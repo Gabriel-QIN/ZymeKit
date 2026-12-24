@@ -1,6 +1,8 @@
 # Protein Family Classification
 
-Part of **[Functional Annotation](../README.md)**. EC number prediction, catalytic site and mechanism annotation, protein family classification, and reaction informatics.
+Part of **[Functional Annotation](../README.md)**.
+
+Proteins sharing conserved domains, folds, or evolutionary ancestry are organized into families (Pfam, CATH, SCOPe, CAZy, MEROPS, PANTHER, etc.). **Family classification** assigns structural and functional lineage labels to guide enzyme mining and comparison.
 
 ## Tools
 

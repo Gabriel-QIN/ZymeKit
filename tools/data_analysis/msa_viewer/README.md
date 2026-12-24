@@ -1,6 +1,8 @@
 # Msa Viewer
 
-Part of **[Data Analysis](../README.md)**. Embedding projection, clustering, MSA viewing, multi-objective Pareto/TOPSIS ranking, and scientific visualization.
+Part of **[Data Analysis](../README.md)**.
+
+Inspecting multiple sequence alignments visually reveals conserved columns, active-site motifs, and gap-rich loops that summary statistics miss.
 
 ## Tools
 

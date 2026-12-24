@@ -1,6 +1,8 @@
 # Enzyme Kinetics
 
-Part of **[Enzyme Properties](../README.md)**. Prediction of enzyme kinetics, optimal pH/temperature, thermostability, solubility, aggregation, cleavage, and localization.
+Part of **[Enzyme Properties](../README.md)**.
+
+Catalytic turnover ({	ext{cat}}$), substrate affinity ($), and catalytic efficiency ({	ext{cat}}/K_m$) quantify how fast and effectively an enzyme works. **Enzyme kinetics prediction** estimates these parameters from sequence and substrate structure to prioritize high-activity variants.
 
 ## Tools
 

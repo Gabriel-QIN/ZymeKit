@@ -1,6 +1,8 @@
 # Sequence Clustering
 
-Part of **[Sequence Analysis](../README.md)**. Sequence search, multiple sequence alignment, redundancy clustering, and protein language model representations.
+Part of **[Sequence Analysis](../README.md)**.
+
+Large sequence collections from metagenomes and databases contain extensive redundancy. **Sequence clustering and filtering** group similar sequences by identity thresholds, deduplicate datasets, summarize length/composition statistics, and prepare clean non-redundant candidate sets for downstream modeling.
 
 ## Tools
 

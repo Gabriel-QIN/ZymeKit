@@ -1,6 +1,8 @@
 # Molecular Docking
 
-Part of **[Molecular Modeling](../README.md)**. Conformational ensemble sampling, molecular docking, molecular dynamics, trajectory analysis, and non-covalent interactions.
+Part of **[Molecular Modeling](../README.md)**.
+
+Molecular docking predicts how a small-molecule substrate, cofactor, or inhibitor binds inside a protein pocket and estimates relative binding affinity to prioritize poses and candidate ligands.
 
 ## Tools
 

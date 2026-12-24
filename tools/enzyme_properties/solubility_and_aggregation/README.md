@@ -1,6 +1,8 @@
 # Solubility And Aggregation
 
-Part of **[Enzyme Properties](../README.md)**. Prediction of enzyme kinetics, optimal pH/temperature, thermostability, solubility, aggregation, cleavage, and localization.
+Part of **[Enzyme Properties](../README.md)**.
+
+Poor solubility and aggregation hotspots are leading causes of failure in recombinant enzyme expression and storage. **Solubility and aggregation prediction** highlights hydrophobic patches and ranks variants for improved soluble yield.
 
 ## Tools
 

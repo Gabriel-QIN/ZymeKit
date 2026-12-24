@@ -1,6 +1,8 @@
 # Reaction Informatics
 
-Part of **[Functional Annotation](../README.md)**. EC number prediction, catalytic site and mechanism annotation, protein family classification, and reaction informatics.
+Part of **[Functional Annotation](../README.md)**.
+
+Reaction informatics represents chemical transformations computationally using SMILES, atom mappings, fingerprints, and learned embeddings. **Reaction–enzyme matching** maps substrates and chemical reactions to candidate EC numbers and enzyme sequences.
 
 ## Tools
 

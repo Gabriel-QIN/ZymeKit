@@ -1,6 +1,8 @@
 # Function And Ec Prediction
 
-Part of **[Functional Annotation](../README.md)**. EC number prediction, catalytic site and mechanism annotation, protein family classification, and reaction informatics.
+Part of **[Functional Annotation](../README.md)**.
+
+Assigning Enzyme Commission (EC) numbers and Gene Ontology (GO) terms reveals what chemical reaction an uncharacterized protein catalyzes. **Function and EC prediction** uses deep learning on sequences, domains, and structures to annotate orphan enzymes.
 
 ## Tools
 

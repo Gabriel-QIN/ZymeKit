@@ -1,6 +1,8 @@
 # Sequence Similarity Networks
 
-Part of **[Evolutionary Analysis](../README.md)**. Phylogenetic inference, site-specific conservation, orthology and genome neighborhood context, and sequence similarity networks.
+Part of **[Evolutionary Analysis](../README.md)**.
+
+Sequence similarity networks (SSNs) represent proteins as nodes and pairwise similarity scores as edges. **SSN construction and graph clustering** let researchers visualize large enzyme superfamilies interactively and partition them into isofunctional subfamilies.
 
 ## Tools
 

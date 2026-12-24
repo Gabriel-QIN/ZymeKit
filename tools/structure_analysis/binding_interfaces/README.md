@@ -1,6 +1,8 @@
 # Binding Interfaces
 
-Part of **[Structure Analysis](../README.md)**. 3D structure prediction, structural alignment and search, binding pockets/tunnels, interfaces, and quality assessment.
+Part of **[Structure Analysis](../README.md)**.
+
+Proteins rarely act in isolation; they assemble into dimers, multimers, and signaling complexes. **Binding interface prediction** identifies surface residues likely to mediate protein–protein, protein–DNA/RNA, or protein–ligand interactions.
 
 ## Tools
 

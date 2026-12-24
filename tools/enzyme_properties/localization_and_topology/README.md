@@ -1,6 +1,8 @@
 # Localization And Topology
 
-Part of **[Enzyme Properties](../README.md)**. Prediction of enzyme kinetics, optimal pH/temperature, thermostability, solubility, aggregation, cleavage, and localization.
+Part of **[Enzyme Properties](../README.md)**.
+
+Knowing whether a protein is soluble, secreted (carrying a signal peptide), or membrane-embedded (transmembrane helices) guides expression strategy, purification design, and biological interpretation.
 
 ## Tools
 

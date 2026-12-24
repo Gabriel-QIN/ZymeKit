@@ -1,6 +1,8 @@
 # Molecular Dynamics
 
-Part of **[Molecular Modeling](../README.md)**. Conformational ensemble sampling, molecular docking, molecular dynamics, trajectory analysis, and non-covalent interactions.
+Part of **[Molecular Modeling](../README.md)**.
+
+Molecular dynamics (MD) integrates Newton’s equations of motion over atomic force fields to simulate protein and ligand behavior in explicit solvent, capturing stability, hydrogen-bond networks, and induced fit.
 
 ## Tools
 

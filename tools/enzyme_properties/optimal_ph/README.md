@@ -1,6 +1,8 @@
 # Optimal Ph
 
-Part of **[Enzyme Properties](../README.md)**. Prediction of enzyme kinetics, optimal pH/temperature, thermostability, solubility, aggregation, cleavage, and localization.
+Part of **[Enzyme Properties](../README.md)**.
+
+Every enzyme operates best within a characteristic pH window dictated by the protonation states of its catalytic and surrounding residues. **Optimal pH prediction** helps select or engineer enzymes suited to acidic, neutral, or alkaline industrial conditions.
 
 ## Tools
 

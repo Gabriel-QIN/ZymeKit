@@ -1,6 +1,8 @@
 # Protease Cleavage Prediction
 
-Part of **[Enzyme Properties](../README.md)**. Prediction of enzyme kinetics, optimal pH/temperature, thermostability, solubility, aggregation, cleavage, and localization.
+Part of **[Enzyme Properties](../README.md)**.
+
+Proteases recognize and cleave specific peptide bond motifs. **Cleavage site prediction** identifies vulnerable processing sites for biologics stability engineering and pathway analysis.
 
 ## Tools
 

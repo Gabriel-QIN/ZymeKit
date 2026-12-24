@@ -1,6 +1,8 @@
 # Sequence Search
 
-Part of **[Sequence Analysis](../README.md)**. Sequence search, multiple sequence alignment, redundancy clustering, and protein language model representations.
+Part of **[Sequence Analysis](../README.md)**.
+
+Sequence search retrieves evolutionarily related homologs from large protein databases using pairwise similarity or profile Hidden Markov Models (HMMs). **Homology search** is the primary entry point for discovering new enzyme candidates and assigning putative functions from known sequences.
 
 ## Tools
 

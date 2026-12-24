@@ -1,6 +1,8 @@
 # Catalytic Site Annotation
 
-Part of **[Functional Annotation](../README.md)**. EC number prediction, catalytic site and mechanism annotation, protein family classification, and reaction informatics.
+Part of **[Functional Annotation](../README.md)**.
+
+Enzymatic catalysis depends on precise spatial arrangements of a small subset of active-site residues. **Catalytic site annotation** identifies those key residues and matches 3D catalytic motifs against curated references such as M-CSA.
 
 ## Tools
 

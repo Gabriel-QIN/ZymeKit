@@ -1,6 +1,8 @@
 # Inverse Folding
 
-Part of **[Protein Engineering](../README.md)**. Inverse folding sequence design, mutation ddG/effect scoring, and de novo protein/binder generation.
+Part of **[Protein Engineering](../README.md)**.
+
+Inverse folding solves the reverse of structure prediction: given a fixed 3D backbone (and optionally bound ligands or metals), it designs new amino-acid sequences expected to fold into that exact geometry with improved stability or solubility.
 
 ## Tools
 

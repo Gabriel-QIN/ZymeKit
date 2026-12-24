@@ -1,6 +1,8 @@
 # Catalytic Mechanism
 
-Part of **[Functional Annotation](../README.md)**. EC number prediction, catalytic site and mechanism annotation, protein family classification, and reaction informatics.
+Part of **[Functional Annotation](../README.md)**.
+
+Curated biochemical databases record the exact substrates, products, cofactors, and kinetic measurements for characterized enzymes. **Catalytic mechanism lookup** grounds computational predictions in verified experimental reactions from BRENDA, Rhea, KEGG, and SABIO-RK.
 
 ## Tools
 

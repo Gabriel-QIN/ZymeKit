@@ -1,6 +1,8 @@
 # Molecular Dynamics Analysis
 
-Part of **[Molecular Modeling](../README.md)**. Conformational ensemble sampling, molecular docking, molecular dynamics, trajectory analysis, and non-covalent interactions.
+Part of **[Molecular Modeling](../README.md)**.
+
+MD simulations generate large trajectories of atomic coordinates over time. **Trajectory analysis** extracts RMSD, RMSF, distances, contacts, and conformational clusters to turn raw frames into mechanistic insight.
 
 ## Tools
 

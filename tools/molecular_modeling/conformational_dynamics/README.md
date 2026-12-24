@@ -1,6 +1,8 @@
 # Conformational Dynamics
 
-Part of **[Molecular Modeling](../README.md)**. Conformational ensemble sampling, molecular docking, molecular dynamics, trajectory analysis, and non-covalent interactions.
+Part of **[Molecular Modeling](../README.md)**.
+
+Proteins are dynamic molecules whose function relies on conformational transitions, loop gating, and intrinsic flexibility. **Conformational dynamics sampling** generates structural ensembles and normal modes beyond a single static snapshot.
 
 ## Tools
 

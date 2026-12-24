@@ -1,6 +1,8 @@
 # Protein Representation
 
-Part of **[Sequence Analysis](../README.md)**. Sequence search, multiple sequence alignment, redundancy clustering, and protein language model representations.
+Part of **[Sequence Analysis](../README.md)**.
+
+Protein language models (PLMs) learn evolutionary, structural, and functional patterns directly from millions of unlabeled amino-acid sequences (and optionally 3D structure or text). **Generating protein representations** maps each residue or whole protein into dense numerical embeddings that power homology search, zero-shot mutation scoring, clustering, and downstream property prediction without task-specific retraining.
 
 ## Tools
 

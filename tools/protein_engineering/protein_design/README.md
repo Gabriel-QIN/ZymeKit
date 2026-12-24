@@ -1,6 +1,8 @@
 # Protein Design
 
-Part of **[Protein Engineering](../README.md)**. Inverse folding sequence design, mutation ddG/effect scoring, and de novo protein/binder generation.
+Part of **[Protein Engineering](../README.md)**.
+
+De novo protein and binder design generates entirely new 3D backbones and sequences tailored to bind a target epitope, scaffold a catalytic motif, or perform a novel function.
 
 ## Tools
 
