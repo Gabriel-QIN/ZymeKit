@@ -1,5 +1,7 @@
 # BLASTp
 
+![BLASTp Banner](assets/banner.jpg)
+
 Pairwise BLASTp on two supplied strings, no external database. Original repository: <https://blast.ncbi.nlm.nih.gov/>.
 
 ## What It Does
