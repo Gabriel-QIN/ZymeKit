@@ -1,5 +1,7 @@
 # CATH
 
+![cath Banner](assets/banner.jpg)
+
 **CATH** is a hierarchical protein domain structure classification database that organizes experimentally determined and predicted 3D protein structures across four primary levels: Class (C), Architecture (A), Topology (T), and Homologous Superfamily (H). It further subdivides homologous superfamilies into Functional Families (FunFams) to support structure-based functional annotation and evolutionary studies.
 
 ## Installation & Model Weights

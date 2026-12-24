@@ -1,5 +1,7 @@
 # SCOPe
 
+![scope Banner](assets/banner.jpg)
+
 **SCOPe** (Structural Classification of Proteins — extended) is a curated and semi-automated database that provides a detailed description of the structural and evolutionary relationships among known protein domains. Extending the classic SCOP hierarchy—Class, Fold, Superfamily, and Family—SCOPe combines rigorous automated classification algorithms with manual curation to maintain high accuracy as structural databases expand.
 
 ## Installation & Model Weights
