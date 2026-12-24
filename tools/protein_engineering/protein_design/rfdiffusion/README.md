@@ -1,5 +1,7 @@
 # RFdiffusion
 
+![RFdiffusion Banner](assets/banner.jpg)
+
 Standalone Python API (`api.py`).
 
 Denoising diffusion probabilistic model on $SE(3)$ for de novo protein backbone design ([RosettaCommons/RFdiffusion](https://github.com/RosettaCommons/RFdiffusion)).
