@@ -1,5 +1,7 @@
 # FastTree
 
+![FastTree Banner](assets/banner.jpg)
+
 **FastTree** infers approximately-maximum-likelihood phylogenetic trees from large multiple sequence alignments (MSAs). It combines heuristic neighbor-joining, minimum-evolution topology optimization (NNI/SPR), and a CAT-like rate heterogeneity approximation, evaluating branch reliability with SH-like local support values.
 
 Compared with traditional maximum-likelihood tools, FastTree offers exceptional efficiency (scaling roughly as $O(N^{1.5})$), enabling phylogenetic analysis of tens to hundreds of thousands of nucleotide or protein sequences — ideal for metagenomics, pan-genomics, and massive enzyme families.

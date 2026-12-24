@@ -1,5 +1,7 @@
 # MCL
 
+![MCL Banner](assets/banner.jpg)
+
 The **Markov Cluster Algorithm (MCL)** is a fast, scalable, unsupervised graph clustering algorithm widely used for protein family partitioning and orthology clustering (such as TribeMCL and OrthoMCL). Based on simulated random walks over a graph, it alternates **expansion** (matrix multiplication for multi-step walks) and **inflation** (element-wise exponentiation and normalization to strengthen dense intra-cluster ties while pruning sparse edges).
 
 MCL requires no pre-specified cluster count and exhibits high robustness and accuracy on large sequence similarity networks.
