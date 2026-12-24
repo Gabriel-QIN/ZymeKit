@@ -1,14 +1,8 @@
 # eggNOG-mapper report reader
 
-Measure field completeness in an existing eggNOG-mapper annotations file.
+**eggNOG-mapper** performs high-speed functional annotation using precomputed orthology assignments. It aligns query sequences against the eggNOG database via DIAMOND, MMseqs2, or HMMER and transfers annotations based on fine-grained orthology relationships rather than raw sequence similarity, avoiding misannotations caused by paralogs.
 
-eggNOG-mapper performs fast orthology-based functional annotation by mapping protein sequences against precomputed eggNOG orthologous groups, transferring Gene Ontology (GO) terms, EC numbers, KEGG pathways, and COG categories. Auditing the completeness of exported annotation columns is a routine quality-control step before downstream enrichment or comparative analysis.
-
-This toolkit measures per-field completeness across an existing eggNOG-mapper annotations file. Only the report reader is integrated; de novo annotation inference is not executed.
-
-Compare missing-value rates across exported annotation fields or verify that an archived eggNOG-mapper output contains the expected columns and coverage.
-
-The installed eggNOG-mapper SDK supplies the expected annotation column order. As the reader scans each row, empty values and lone hyphens (`-`) are counted as missing while populated entries contribute to column completeness totals.
+In a single pass, eggNOG-mapper outputs rich multi-dimensional annotations including GO terms, KEGG pathways, COG/KOG categories, EC numbers, Pfam domains, and CAZy families — well suited for genome and metagenome batches.
 
 ## Installation & Model Weights
 

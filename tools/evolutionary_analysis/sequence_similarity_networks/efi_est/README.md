@@ -1,22 +1,8 @@
 # EFI-EST network density
 
-Compute the density of an existing undirected network from its node and edge counts.
+**EFI-EST** (Enzyme Function Initiative – Enzyme Similarity Tool) constructs Sequence Similarity Networks (SSNs) for large protein families. Using all-by-all BLAST comparisons on Pfam/InterPro families or custom sequence sets, it builds nodes and edges filtered by alignment score or E-value thresholds, partitioning large superfamilies into putative isofunctional clusters.
 
-The Enzyme Function Initiative Enzyme Similarity Tool (EFI-EST) generates sequence similarity networks (SSNs) from all-by-all pairwise sequence comparisons, allowing researchers to separate large protein superfamilies into putative isofunctional clusters. Network density (convergence ratio) summarizes how tightly connected a graph is at a given alignment-score threshold.
-
-This toolkit computes the density of an existing undirected network directly from its node and edge counts using the pinned `pyEFI` statistics module.
-
-Compare graph connectivity across SSN thresholds or verify that summary statistics follow the same edge-counting convention; for example, a four-node graph with three unique edges has density 0.5.
-
-EFI calls network density the convergence ratio, defined as the observed edge count divided by the number of unordered pairs of distinct nodes (including isolated nodes). The Python API imports and executes the pinned `pyEFI` statistics module directly from the local installation.
-
-### Alignment-score thresholding for SSNs
-
-EFI-EST constructs a sequence similarity network $G = (V, E)$ from all-by-all pairwise BLAST comparisons by retaining edges whose negative base-10 log E-value (alignment score $S_{ij}$) meets a cutoff $\tau$:
-
-$$S_{ij} = -\log_{10}(E_{ij}), \qquad (i, j) \in E \iff S_{ij} \ge \tau$$
-
-where $E_{ij}$ is the pairwise BLAST E-value between sequences $i$ and $j$.
+Resulting SSNs can be explored interactively in Cytoscape, making EFI-EST a staple tool for large-scale enzyme discovery and classification.
 
 ## Installation & Model Weights
 

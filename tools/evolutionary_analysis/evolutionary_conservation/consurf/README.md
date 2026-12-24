@@ -1,26 +1,8 @@
 # ConSurf alignment summary
 
-Count invariant and gapped columns in a supplied protein alignment.
+**ConSurf** estimates evolutionary conservation at individual amino-acid or nucleotide positions across homologous sequences. It searches homologs, builds a multiple sequence alignment and phylogenetic tree, computes site-specific evolutionary rates using Empirical Bayesian or maximum-likelihood inference, and maps normalized conservation grades from **1** (highly variable) to **9** (highly conserved) directly onto 3D protein structures.
 
-ConSurf estimates site-specific evolutionary conservation across a multiple sequence alignment (MSA) mapped onto a phylogenetic tree, helping researchers pinpoint functionally important catalytic, binding, and structural residues. Slow-evolving sites are typically conserved under purifying selection, while variable sites tolerate greater substitution diversity.
-
-This toolkit currently exposes an MSA column-summary operation that counts invariant and gapped columns in a supplied aligned protein FASTA file and reports descriptive site statistics.
-
-Check the width, residue occupancy, and gap frequency of an existing alignment, or verify column counts across different exports before running full conservation scoring.
-
-The ConSurf MSA parser reads an aligned FASTA file and accumulates residue types and non-gap totals at each reference position. An ungapped first row ensures that the reference positions cover every column in the alignment.
-
-### Empirical-Bayes evolutionary conservation
-
-ConSurf estimates the evolutionary rate $r_j$ at each alignment site $j$ over a phylogenetic tree $T$ via the empirical-Bayes posterior expectation:
-
-$$\hat{r}_j = \mathbb{E}[r_j \mid D_j, T] = \frac{\int_0^\infty r\, P(D_j \mid T, r)\, p(r)\, dr}{\int_0^\infty P(D_j \mid T, r)\, p(r)\, dr}$$
-
-Normalized conservation scores are standardized across the $L$ sites as:
-
-$$z_j = \frac{\hat{r}_j - \mu_r}{\sigma_r}$$
-
-where negative $z_j$ indicates slower evolution (higher conservation).
+ConSurf accurately highlights functionally critical regions including catalytic active sites, ligand-binding pockets, and protein–protein interaction interfaces.
 
 ## Installation & Model Weights
 
