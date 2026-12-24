@@ -1,5 +1,7 @@
 # RDKit
 
+![RDKit Banner](assets/banner.jpg)
+
 **RDKit** is a widely adopted open-source cheminformatics and machine learning software toolkit written in C++ and Python. It provides comprehensive functionality for reading, writing, and manipulating molecular structures, computing 2D/3D descriptors and fingerprints, performing substructure and similarity searches, and handling chemical reaction transformations.
 
 ## Installation & Model Weights
