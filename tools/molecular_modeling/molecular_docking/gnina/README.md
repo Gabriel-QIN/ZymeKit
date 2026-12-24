@@ -1,5 +1,7 @@
 # GNINA – native definition tables
 
+![GNINA Banner](assets/banner.jpg)
+
 Inspect the built-in GNINA atom type or term table.
 
 GNINA is a deep-learning molecular docking framework that extends AutoDock Vina with 3D convolutional neural network (CNN) scoring functions to improve pose selection and virtual screening enrichment. By evaluating spatial grids of receptor and ligand atoms, it captures non-linear binding-pocket complementarity beyond classical empirical terms.
