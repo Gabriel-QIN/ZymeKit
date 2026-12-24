@@ -1,24 +1,10 @@
 # IQ-TREE
 
-Infer one maximum-likelihood tree from an aligned protein matrix.
+![IQ-TREE Banner](assets/banner.jpg)
 
-IQ-TREE is a high-accuracy maximum-likelihood phylogenetic inference package widely used for evolutionary reconstruction, substitution-model selection, and branch-support estimation across diverse protein families. Its efficient tree-search algorithm delivers strong likelihood optimization on both small curated alignments and large phylogenomic datasets.
+**IQ-TREE** is a fast, accurate, stochastic maximum-likelihood (ML) software package for inferring phylogenetic trees from multiple sequence alignments. It combines an efficient hill-climbing and stochastic perturbation tree search with **ModelFinder** (automatic substitution model selection) and **UFBoot** (ultrafast bootstrap approximation) to assess branch support.
 
-This toolkit infers a single maximum-likelihood tree from an aligned protein matrix and returns both the original Newick string and parsed branch lengths without requiring a separate tree parser.
-
-Reconstruct a protein phylogeny under a specified substitution model, compare estimated branch lengths across models, or confirm tip-label preservation after converting alignment formats.
-
-IQ-TREE fits a continuous-time Markov substitution model across aligned sites by maximizing the phylogenetic log-likelihood. This adapter explicitly sets the sequence type to protein and applies the requested model, defaulting to LG with model amino acid frequencies and a single rate category.
-
-### Maximum-likelihood phylogenetic inference
-
-Given a multiple sequence alignment $D$ of $N$ taxa over $L$ sites, a tree topology $T$ with branch lengths $\mathbf{b}$, and a substitution model $\theta$, IQ-TREE maximizes the log-likelihood:
-
-$$\ell(T, \mathbf{b}, \theta \mid D) = \sum_{j=1}^{L} \log P(D_j \mid T, \mathbf{b}, \theta), \qquad P_{xy}(t) = \bigl(e^{Qt}\bigr)_{xy}$$
-
-where $Q$ is the instantaneous rate matrix. Model selection compares candidate models via the Bayesian Information Criterion:
-
-$$\mathrm{BIC} = -2\ell + k \log L$$
+Widely regarded as a gold standard in phylogenetics, IQ-TREE scales gracefully from small enzyme subfamilies to large phylogenomic supermatrices.
 
 ## Installation & Model Weights
 
