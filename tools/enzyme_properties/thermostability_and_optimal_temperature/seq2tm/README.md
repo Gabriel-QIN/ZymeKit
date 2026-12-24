@@ -110,40 +110,16 @@ No prediction code, model weights or original dataset is included. The cited Seq
 - [Qiu et al., Briefings in Bioinformatics, 2025](https://doi.org/10.1093/bib/bbaf114) describes the original project.
 - [Python statistics](https://docs.python.org/3/library/statistics.html) · [Source notes](links.yaml) · [Citations](cite.bib)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-legacy_operation: seq2tm
-legacy_version: official-v1.0.0-adapter-1
-legacy_entry_type: dispatcher
-legacy_handler: zymeforge.harness.tools:seq2tm_predict
-entrypoint_sha256: 7f4ad2b3207e890f01b45ca200c651a150b368e61b2c2aa4b64b7671cc4baed2
-scope: Aggregate file quality for the project's measured_melting_temperature_c column only.
-fixture: Project Seq2Topt example benchmark.csv, copied without changes.
-references:
+**Source**:
 - https://github.com/SizheQiu/Seq2Topt/blob/47536787aebbe52dc3361612d83cc0bde3aaa9d9/README.md
 - https://github.com/SizheQiu/Seq2Topt/blob/47536787aebbe52dc3361612d83cc0bde3aaa9d9/LICENSE
 - https://doi.org/10.1093/bib/bbaf114
 - https://docs.python.org/3/library/statistics.html
 - https://docs.python.org/3/library/csv.html
-```
 
-### License
-
-```yaml
-implementation: Independent standard-library CSV reader. No original model code bundled.
-upstream_software: The referenced Seq2Topt repository includes GNU GPL version 3.
-upstream_license: https://github.com/SizheQiu/Seq2Topt/blob/47536787aebbe52dc3361612d83cc0bde3aaa9d9/LICENSE
-dependency: https://docs.python.org/3/license.html
-legacy_dispatcher: No dispatcher code bundled. License not independently verified.
-weights: No weights bundled. Original terms unverified.
-data: Project arithmetic fixture only. No third-party experimental dataset included.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{qiu2025seq2topt,
   author = {Qiu, S. and Hu, B. and Zhao, J. and Xu, W. and Yang, A.},

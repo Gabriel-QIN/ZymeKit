@@ -67,31 +67,17 @@ The interface uses `-ter 3` for the first segment of the first chain. A TER reco
 
 Use alpha-carbon records in fixed-width PDB or an mmCIF `_atom_site` table. If an input has no recognized segment or the native output lacks one score, inspect `TMalign -v` and run `./install.sh --check`. The [schema](schema.json) lists the input bounds.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://zhanggroup.org/TM-align/
+- https://github.com/pylelab/USalign
+- https://doi.org/10.1093/nar/gki524
+- https://www.rcsb.org/structure/1UBI
 
-```yaml
-references:
-  - https://zhanggroup.org/TM-align/
-  - https://github.com/pylelab/USalign
-  - https://doi.org/10.1093/nar/gki524
-  - https://www.rcsb.org/structure/1UBI
-```
+**License**: Bioconda tmalign 20240303 declares a BSD-like license. Check the notices for each standalone executable.
 
-### License
-
-```yaml
-software: Bioconda tmalign 20240303 declares a BSD-like license. Check the notices for each standalone executable.
-reference: https://github.com/pylelab/USalign
-weights: not applicable
-data: RCSB PDB entry 1UBI and its local mmCIF conversion
-data_terms: https://www.rcsb.org/pages/policies
-redistribution: Verify the terms of the selected release and retain all notices.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{zhang2005tmalign,
   author = {Zhang, Yang and Skolnick, Jeffrey},

@@ -69,27 +69,14 @@ This interface accepts fixed-width PDB input only and returns classic DSSP text.
 
 If the dictionary cannot be loaded, reinstall the Conda package with its dependencies and check the version reported by `./install.sh --check`. For an empty residue table, confirm the input includes protein backbone ATOM records. An empty or incomplete report raises an error even if the process exits successfully.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/PDB-REDO/dssp
-```
 
-### License
+**License**: BSD-2-Clause (DSSP 4.0.4 package copyright)
 
-```yaml
-software: BSD-2-Clause (DSSP 4.0.4 package copyright)
-reference: https://github.com/PDB-REDO/dssp
-weights: not applicable
-data: Check RCSB PDB usage policies and the terms of the installed mmCIF dictionary.
-redistribution: Retain copyright and license notices. Review the target DSSP release before redistribution.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{kabsch1983dssp,
   author = {Kabsch, Wolfgang and Sander, Christian},

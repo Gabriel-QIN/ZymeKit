@@ -100,35 +100,19 @@ ESM-2 650M runs on CPU or CUDA; CPU loading uses approximately 5.4 GiB RSS. Regr
 - Ensure `OPHPRED_DATA` points to the full deployment directory with `oph_pred.py` and `vendor/`.
 - Start a fresh Python process if another `esm` package was imported before OphPred.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/i-Molecule/optimalPh
 - https://github.com/i-Molecule/optimalPh/tree/e838ee46589996240ecad2e3ebee11ab9bdd0b1e
 - https://github.com/i-Molecule/optimalPh/blob/e838ee46589996240ecad2e3ebee11ab9bdd0b1e/README.md
 - https://polyformproject.org/licenses/noncommercial/1.0.0
 - https://doi.org/10.1021/acssynbio.4c00465
 - https://github.com/i-Molecule/optimalPh/blob/e838ee46589996240ecad2e3ebee11ab9bdd0b1e/pictures/img_pipeline.jpeg
-```
 
-### License
+**License**: PolyForm-Noncommercial-1.0.0
 
-```yaml
-data: unverified
-redistribution: The original README names PolyForm Noncommercial 1.0.0. Commercial
-  use requires separate permission. Retain required notices and review the full terms
-  for any permitted distribution. Verify model, data, figure and third-party rights
-  separately.
-reference: https://github.com/i-Molecule/optimalPh/blob/e838ee46589996240ecad2e3ebee11ab9bdd0b1e/README.md
-software: PolyForm-Noncommercial-1.0.0
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{ophpred,
   title = {{OptimalPh (OphPred)}},

@@ -104,28 +104,15 @@ No docking, pose optimization or binding scores. The bundled example contains no
 
 Supply a distinct numeric identifier and ENDMDL for each MODEL. An unwrapped ligand file is rejected.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/ccsb-scripps/AutoDock-Vina
 - https://github.com/ccsb-scripps/AutoDock-Vina/releases
-```
 
-### License
+**License**: Apache-2.0 (Vina 1.2.3)
 
-```yaml
-software: Apache-2.0 (Vina 1.2.3)
-data: Illustrative ethanol file generated using Open Babel.
-weights: None required
-reference: https://github.com/ccsb-scripps/AutoDock-Vina
-redistribution: Keep original notices and review dependency licenses.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{autodock_vina,
   title = {AutoDock Vina},

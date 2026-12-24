@@ -90,26 +90,14 @@ The adapter supports amino-acid easy-search only. It does not perform clustering
 
 Use `./install.sh --check` to confirm the executable and allow enough RAM for its in-memory prefilter. A malformed tab-separated record, unknown target ID or nonfinite score raises a report error with the row number. See [schema.json](schema.json) for the input and output contract.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://doi.org/10.1038/nbt.3988
 
-```yaml
-publication: https://doi.org/10.1038/nbt.3988
-```
+**License**: GPL-3.0 for the tested Debian distribution
 
-### License
-
-```yaml
-example: Synthetic example
-redistribution: Consult original and bundled dependency notices.
-software: GPL-3.0 for the tested Debian distribution
-source: https://github.com/soedinglab/MMseqs2
-weights: none
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{mmseqs,
   title={MMseqs2 enables sensitive protein sequence searching for the analysis of massive data sets},

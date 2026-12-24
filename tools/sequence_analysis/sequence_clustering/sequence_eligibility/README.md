@@ -103,48 +103,9 @@ The [license record](license.yaml) documents the unresolved rights for the histo
 
 [Legacy inventory](../inventory.json) · [Source records](links.yaml) · [Registration citation](cite.bib)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-legacy_operation: sequence_eligibility
-legacy_category: candidate_filter
-legacy_version: exact-model-input-admission-1
-catalog_version: exact-model-input-admission-1
-inventory: ../inventory.json
-manifest_sources:
-- method.yaml
-- tool.yaml
-entry_type: registry
-legacy_handler: zymeforge.harness.sequence_eligibility:sequence_eligibility
-entrypoint_sha256: null
-preflight:
-  date: '2026-12-17'
-  result: preflight_ready
-inventory_observations:
-  runtime: unconfirmed
-  weight_files: 0
-references: []
-reference_scope: No external source listed by the legacy catalog.
-```
-
-### License
-
-```yaml
-legacy_operation: sequence_eligibility
-adapter: unverified
-evidence: The old catalog lists no external source or license for the admission handler. No rights to supporting
-  model metadata have been established.
-weights: No weight file recorded for this registration.
-data: Synthetic audit example created for this package. No third-party data supplied.
-redistribution: No license grant inferred from the registry or catalog.
-bundled_content: Local archive reader, tests, synthetic example, documentation and provenance records.
-sources: links.yaml
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{zymeforge_sequence_eligibility,
   title = {{ZymeForge} legacy registration for {Sequence eligibility}},

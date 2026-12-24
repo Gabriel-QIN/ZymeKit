@@ -87,27 +87,12 @@ Coverage is limited to the selected snapshot.
 
 The provisional prefix `n` belongs only at the fourth level. For example, `1.1.1.n11` is a valid key. Run `./install.sh --check` from the intended environment. Compare fields to [schema.json](schema.json) and the bundled [request](examples/request.json). Check the executable search path and data permissions before retrying.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://sabiork.h-its.org/
-```
 
-### License
-
-```yaml
-data: unverified
-redistribution: Review original terms before distributing.
-reference: https://sabiork.h-its.org/
-software: unverified
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{sabio_rk,
   title = {SABIO-RK},

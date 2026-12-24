@@ -78,35 +78,13 @@ Open `tools/data_analysis/ranking_and_selection/nsga_ii/example.ipynb` in Jupyte
 - Use `./install.sh --check` to verify the active interpreter and pinned dependencies.
 - Keep `examples/request.json` and `test_api.py` intact when validating local installations.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/anyoptimization/pymoo
 - https://doi.org/10.1109/4235.996017
-```
 
-### License
-
-```yaml
-data: unverified
-installed_distributions:
-  numpy:
-    license: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
-    version: 2.5.5
-  pymoo:
-    license: Apache-2.0
-    version: 0.6.2
-redistribution: Review original terms before distributing.
-reference: https://github.com/anyoptimization/pymoo
-software: See installed distribution metadata. Confirm the original license for release.
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{nsga_ii,
   title = {NSGA-II},

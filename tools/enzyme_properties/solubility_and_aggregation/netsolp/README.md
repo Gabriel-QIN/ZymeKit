@@ -103,32 +103,17 @@ Quantized CPU inference runs in ~3 seconds on a 76-residue sequence with ~2 GB R
 - `Set NETSOLP_DATA`: point `NETSOLP_DATA` to the directory holding the two `.onnx` files (or its parent containing `models/`).
 - `Requested CUDAExecutionProvider is unavailable`: install `onnxruntime-gpu` or pass `device="cpu"`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/teevee112/NetSolP-1.0
 - https://github.com/teevee112/NetSolP-1.0/blob/2b46f418d240f09e143e497b100662d90f46f124/LICENSE
 - https://doi.org/10.1093/bioinformatics/btab801
 - https://github.com/TviNet/NetSolP-1.0
-```
 
-### License
+**License**: BSD-3-Clause
 
-```yaml
-data: unverified
-redistribution: The repository applies BSD-3-Clause to its code. Retain the copyright
-  notice, conditions and disclaimer and respect the non-endorsement clause. Check
-  model artifacts and the external vocabulary separately.
-reference: https://github.com/teevee112/NetSolP-1.0/blob/2b46f418d240f09e143e497b100662d90f46f124/LICENSE
-software: BSD-3-Clause
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{netsolp,
   title = {NetSolP},

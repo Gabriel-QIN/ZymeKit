@@ -80,39 +80,14 @@ See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
 - Multi-chain sequences are joined with `:` in the output.
 - Missing `LIGANDMPNN_DATA` or checkpoint files returns a structured error without remote fallback.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/dauparas/LigandMPNN
-catalog_id: ligandmpnn
-web_id: ligandmpnn
-source_record: legacy
-attribution: Dauparas et al. (2025). *Atomic context-conditioned protein sequence design using LigandMPNN*.
-  Nature Methods 22, 717–723.
-source_readme_sha256: 52d37fc1b25fc5a8d421bfcaf7cdf8cfe61cafcb5100af88f3723cc9b20a4272
-```
 
-### License
+**License**: MIT
 
-```yaml
-data: unverified
-redistribution: The inspected software notice credits Justas Dauparas (2024) and uses MIT. The accompanying
-  README states that the released parameters also use MIT. Preserve notices and verify third-party rights
-  separately.
-reference: https://github.com/dauparas/LigandMPNN
-software: MIT
-weights: MIT for original release
-evidence: The source LICENSE credits Justas Dauparas (2024). The README also covers released model parameters.
-documentation_images: No third-party artwork included. Image rights have not been verified.
-packaging: Catalog documentation only. No source distribution, program, data or model weights are bundled.
-license_sha256: 8af7ba31868e08e8949e20ce2ef3c0b1d0ef78c9358c91563a60a9fe3b36c9ea
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{ligandmpnn,
   title = {LigandMPNN},

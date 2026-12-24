@@ -91,27 +91,16 @@ resp = call(pdb_path="12ca.cif", chain="A", metal="ZN")
 - Requires the `prime` CLI (`prime-metal`) and ~6.5 GB of checkpoints from Hugging Face Hub; otherwise returns `BACKEND_UNAVAILABLE`.
 - Does not symmetrize protein structures automatically (symmetry mates should be generated beforehand with names starting with `sym`).
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://github.com/xu-shi-jie/prime
+- https://huggingface.co/xushijie/prime
+- https://www.biorxiv.org/content/10.1101/2025.10.04.680417
 
-```yaml
-references:
-  - https://github.com/xu-shi-jie/prime
-  - https://huggingface.co/xushijie/prime
-  - https://www.biorxiv.org/content/10.1101/2025.10.04.680417
-```
+**License**: MIT
 
-### License
-
-```yaml
-software: MIT
-reference: https://github.com/xu-shi-jie/prime/blob/main/LICENSE
-weights: Check https://huggingface.co/xushijie/prime for checkpoint terms.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{xu2025prime,
   title={Probe-Based Identification of Metal-Binding Sites Using Deep Learning Representations},

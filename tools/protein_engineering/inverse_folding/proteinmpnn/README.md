@@ -78,38 +78,14 @@ See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
 - Multi-chain complexes are joined with `:` in output sequences.
 - Ensure `PROTEINMPNN_DATA` or `LIGANDMPNN_DATA` points to valid local weights.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/dauparas/ProteinMPNN
-catalog_id: proteinmpnn
-web_id: proteinmpnn
-source_record: legacy
-attribution: Dauparas et al. (2022). *Robust deep learning–based protein sequence design using ProteinMPNN*.
-  Science 378, 49–56.
-source_readme_sha256: 52d37fc1b25fc5a8d421bfcaf7cdf8cfe61cafcb5100af88f3723cc9b20a4272
-```
 
-### License
+**License**: MIT
 
-```yaml
-data: unverified
-redistribution: The reference inventory identifies MIT for the released code and model files. Preserve
-  the applicable copyright and permission notices and check separately sourced assets.
-reference: https://github.com/dauparas/ProteinMPNN
-software: MIT
-weights: MIT for original release
-evidence: The archived README names ProteinMPNN and LigandMPNN under MIT. The inspected software notice credits Justas Dauparas (2024). The checkpoint revision remains unverified.
-documentation_images: No third-party artwork included. Image rights have not been verified.
-packaging: Catalog documentation only. No source distribution, program, data or model weights are bundled.
-license_sha256: 8af7ba31868e08e8949e20ce2ef3c0b1d0ef78c9358c91563a60a9fe3b36c9ea
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{proteinmpnn,
   title = {ProteinMPNN},

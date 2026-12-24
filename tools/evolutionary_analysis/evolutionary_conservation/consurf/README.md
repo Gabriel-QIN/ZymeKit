@@ -111,35 +111,15 @@ No alignment generation, rate estimation, structure mapping or conservation scor
 
 Remove FASTA headers and whitespace from the input strings. Confirm that the first row has no hyphens. If MSA_parser.py cannot be loaded, use the interpreter from the configured prefix.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://consurf.tau.ac.il/
+- https://github.com/leezx/ConSurf-StandAlone/tree/56d5fb4bdb7fcee979dc75d08e74216bafc1e670
 
-```yaml
-official: https://consurf.tau.ac.il/
-source: https://github.com/leezx/ConSurf-StandAlone/tree/56d5fb4bdb7fcee979dc75d08e74216bafc1e670
-revision: 56d5fb4bdb7fcee979dc75d08e74216bafc1e670
-author: ConSurf team, Tel Aviv University
-source_type: third-party mirror
-```
+**License**: spdx: NOASSERTION
 
-### License
-
-```yaml
-code:
-  spdx: NOASSERTION
-  url: https://consurf.tau.ac.il/terms/
-  attribution_required: true
-  commercial_use: unverified
-  redistribution: not cleared
-weights: none
-database: No external database bundled
-third_party:
-  Conda: See conda-meta for package licenses
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{consurf,
   author = {{ConSurf team, Tel Aviv University}},

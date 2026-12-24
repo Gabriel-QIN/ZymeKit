@@ -86,27 +86,12 @@ Coverage is limited to the selected snapshot.
 
 Use four numeric EC levels. For example, `1.1.1` lacks the fourth level. Run `./install.sh --check` from the intended environment. Compare fields to [schema.json](schema.json) and the bundled [request](examples/request.json). Check the executable search path and data permissions before retrying.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/hesther/enzymemap
-```
 
-### License
-
-```yaml
-data: unverified
-redistribution: Review original terms before distributing.
-reference: https://github.com/hesther/enzymemap
-software: unverified
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{brenda,
   title = {BRENDA},

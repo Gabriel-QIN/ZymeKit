@@ -64,49 +64,12 @@ The original catalog cites [ZymeForge catalog reference](https://github.com/Gabr
 
 [Legacy inventory](../inventory.json) · [Source records](links.yaml) · [Registration citation](cite.bib)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-legacy_operation: structure_filter
-legacy_category: candidate_filter
-legacy_version: evidence-threshold-2
-catalog_version: evidence-threshold-2
-inventory: ../inventory.json
-manifest_sources:
-- method.yaml
-- tool.yaml
-entry_type: dispatcher
-legacy_handler: zymeforge.harness.filters:structure_filter
-entrypoint_sha256: 1d51571f316e93815e5d7d8484f49e5e33cd7e0e387b2c79e287edf117e57651
-preflight:
-  date: '2026-12-17'
-  result: preflight_ready
-inventory_observations:
-  runtime: python
-  weight_files: 0
-references:
+**Source**:
 - https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/structure_scoring/structure_filter
-reference_scope: Catalog references only. Online availability and release identity were not checked.
-```
 
-### License
-
-```yaml
-legacy_operation: structure_filter
-adapter: unverified
-evidence: The catalog names a ZymeForge development location. The dispatcher and supporting evidence have no verified
-  license in the supplied records.
-weights: No weight file recorded for this registration.
-data: No data supplied. Usage and redistribution terms not verified.
-redistribution: No license grant inferred from the registry or catalog.
-bundled_content: Documentation and provenance records only.
-sources: links.yaml
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{zymeforge_structure_filter,
   title = {{ZymeForge} legacy registration for {Structure evidence filter}},

@@ -109,44 +109,19 @@ See [`example.ipynb`](example.ipynb) for an executable walkthrough including PyM
 - Full prediction with `run_data_pipeline=true` requires large local genetic databases.
 - GPU with substantial VRAM is strongly recommended for diffusion inference.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://github.com/google-deepmind/alphafold3
+- https://github.com/google-deepmind/alphafold3/tree/2ffe43f574436e6473bf3ab1c0c61c040edc59fd
+- https://github.com/google-deepmind/alphafold3/blob/2ffe43f574436e6473bf3ab1c0c61c040edc59fd/docs/installation.md#obtaining-genetic-databases
+- https://github.com/google-deepmind/alphafold3/blob/2ffe43f574436e6473bf3ab1c0c61c040edc59fd/README.md#mirrored-and-reference-databases
+- https://github.com/google-deepmind/alphafold3/blob/2ffe43f574436e6473bf3ab1c0c61c040edc59fd/LICENSE
+- https://github.com/google-deepmind/alphafold3/blob/2ffe43f574436e6473bf3ab1c0c61c040edc59fd/WEIGHTS_TERMS_OF_USE.md
 
-```yaml
-references:
-  - https://github.com/google-deepmind/alphafold3
-  - https://github.com/google-deepmind/alphafold3/tree/2ffe43f574436e6473bf3ab1c0c61c040edc59fd
-  - https://github.com/google-deepmind/alphafold3/blob/2ffe43f574436e6473bf3ab1c0c61c040edc59fd/docs/installation.md#obtaining-genetic-databases
-  - https://github.com/google-deepmind/alphafold3/blob/2ffe43f574436e6473bf3ab1c0c61c040edc59fd/README.md#mirrored-and-reference-databases
-  - https://github.com/google-deepmind/alphafold3/blob/2ffe43f574436e6473bf3ab1c0c61c040edc59fd/LICENSE
-  - https://github.com/google-deepmind/alphafold3/blob/2ffe43f574436e6473bf3ab1c0c61c040edc59fd/WEIGHTS_TERMS_OF_USE.md
-  - https://github.com/google-deepmind/alphafold3/blob/2ffe43f574436e6473bf3ab1c0c61c040edc59fd/WEIGHTS_PROHIBITED_USE_POLICY.md
-  - https://github.com/google-deepmind/alphafold3/blob/2ffe43f574436e6473bf3ab1c0c61c040edc59fd/OUTPUT_TERMS_OF_USE.md
-  - https://doi.org/10.1038/s41586-024-07487-w
-upstream_images:
-  header: https://github.com/google-deepmind/alphafold3/blob/2ffe43f574436e6473bf3ab1c0c61c040edc59fd/docs/header.jpg
-```
+**License**: CC-BY-NC-SA-4.0
 
-### License
-
-```yaml
-software: CC-BY-NC-SA-4.0
-reference: https://github.com/google-deepmind/alphafold3/blob/2ffe43f574436e6473bf3ab1c0c61c040edc59fd/LICENSE
-software_reference: '3.0.0'
-commit: 2ffe43f574436e6473bf3ab1c0c61c040edc59fd
-weights: Separate Google AlphaFold 3 Model Parameters Terms of Use for qualifying non-commercial uses.
-weights_reference: https://github.com/google-deepmind/alphafold3/blob/2ffe43f574436e6473bf3ab1c0c61c040edc59fd/WEIGHTS_TERMS_OF_USE.md
-prohibited_use: https://github.com/google-deepmind/alphafold3/blob/2ffe43f574436e6473bf3ab1c0c61c040edc59fd/WEIGHTS_PROHIBITED_USE_POLICY.md
-outputs: https://github.com/google-deepmind/alphafold3/blob/2ffe43f574436e6473bf3ab1c0c61c040edc59fd/OUTPUT_TERMS_OF_USE.md
-data: Individual database terms apply to each release and any modified collection.
-data_reference: https://github.com/google-deepmind/alphafold3/blob/2ffe43f574436e6473bf3ab1c0c61c040edc59fd/README.md#mirrored-and-reference-databases
-redistribution: Preserve attribution, noncommercial and share-alike terms for the source. No public distribution of Google model parameters. Internal sharing is subject to the model terms. Review output restrictions separately.
-artwork: No separate image grant was identified in this release. Review rights before republishing artwork or logos.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{abramson2024accurate,
   author = {Abramson, Josh and Adler, Jonas and Dunger, Jack and others},

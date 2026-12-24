@@ -98,33 +98,18 @@ Molecules must contain 1-69 heavy atoms (70-node GNN padding limit). Protein seq
 
 Ensure `ESP_DATA` points to the directory containing `GNN/` and `saved_models/`. On Linux systems where the system `libstdc++.so.6` is older than the Conda environment's RDKit/XGBoost builds, `api.py` automatically preloads `lib/libstdc++.so.6` from the active interpreter environment.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/AlexanderKroll/ESP_prediction_function
 - https://github.com/AlexanderKroll/ESP_prediction_function/tree/e2080ca2e0f3a335062210c18ffe8b95f6d82dd2
 - https://github.com/AlexanderKroll/ESP_prediction_function/blob/e2080ca2e0f3a335062210c18ffe8b95f6d82dd2/README.md
 - https://github.com/AlexanderKroll/ESP_prediction_function/blob/e2080ca2e0f3a335062210c18ffe8b95f6d82dd2/LICENSE
 - https://doi.org/10.1038/s41467-023-38347-2
-```
 
-### License
+**License**: MIT
 
-```yaml
-data: unverified
-redistribution: The original MIT License carries a 2022 copyright notice for AlexanderKroll.
-  Retain the copyright and permission notices with copies. External datasets, model
-  files and third-party dependencies need their own rights review.
-reference: https://github.com/AlexanderKroll/ESP_prediction_function/blob/e2080ca2e0f3a335062210c18ffe8b95f6d82dd2/LICENSE
-software: MIT
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{esp,
   title = {{ESP}},

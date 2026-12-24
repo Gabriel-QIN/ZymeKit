@@ -93,42 +93,13 @@ Use one reaction without a name, a separate agent field or whitespace. Each dot-
 
 `call("C>>O", min_radius=2)` reports an invalid minimum radius. Use 0 or 1. If the legacy RDKit wheel fails to load, use the pinned NumPy 1.x release in an isolated environment.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/reymond-group/drfp
 - https://doi.org/10.1039/D1DD00006C
-```
 
-### License
-
-```yaml
-data: unverified
-installed_distributions:
-  drfp:
-    license: MIT
-    version: 0.3.6
-  numpy:
-    license: See distribution license
-    version: 1.26.4
-  rdkit-pypi:
-    license: BSD-3-Clause
-    version: 2022.9.5
-  rdkit:
-    license: BSD-3-Clause
-    version: 2026.3.6
-    note: The existing worker imports this distribution. The clean installation targets rdkit-pypi.
-redistribution: Review original terms before distributing.
-reference: https://github.com/reymond-group/drfp
-software: See installed distribution metadata. Confirm the original license for release.
-weights: Not used
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{probst2022drfp,
   title = {Reaction Classification and Yield Prediction using the Differential Reaction Fingerprint {DRFP}},

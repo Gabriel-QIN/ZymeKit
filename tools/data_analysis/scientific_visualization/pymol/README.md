@@ -75,38 +75,12 @@ Open `tools/data_analysis/scientific_visualization/pymol/example.ipynb` in Jupyt
 - Use `./install.sh --check` to verify the active interpreter and pinned dependencies.
 - Keep `examples/request.json` and `test_api.py` intact when validating local installations.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/schrodinger/pymol-open-source
-```
 
-### License
-
-```yaml
-data: >-
-  The deposited 1UBI coordinates are available under CC0. The JSON request
-  embeds the PDB file. Gemmi 0.7.5 converted that file to PDBx/mmCIF.
-data_source: https://www.rcsb.org/structure/1UBI
-data_policy: https://www.wwpdb.org/about/usage-policies
-installed_distributions:
-  gemmi:
-    license: MPL-2.0
-    version: 0.7.5
-  pymol-open-source:
-    license: See distribution license
-    version: 3.2.0a0.post5859
-redistribution: Review original terms before distributing.
-reference: https://github.com/schrodinger/pymol-open-source
-software: See installed distribution metadata. Confirm the original license for release.
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{pymol,
   title = {PyMOL},

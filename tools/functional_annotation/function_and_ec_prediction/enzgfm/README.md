@@ -97,52 +97,13 @@ Only factual event metadata are included. Source, training data and weight redis
 
 [EnzGFM source](https://github.com/DeepBxM/EnzGFM) · [Zenodo record](https://zenodo.org/records/22042585) · [Archive digest](links.yaml) · [Citation](cite.bib)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-legacy_operation: enzgfm
-legacy_category: function_prediction
-legacy_version: 650M
-catalog_version: 650M
-inventory: ../inventory.json
-manifest_sources:
-- method.yaml
-- tool.yaml
-entry_type: registry
-legacy_handler: zymeforge.harness.requested_method_tools:predict_requested_method
-entrypoint_sha256: null
-preflight:
-  date: '2026-12-17'
-  result: preflight_ready
-inventory_observations:
-  runtime: python
-  weight_files: 1
-references:
+**Source**:
 - https://github.com/DeepBxM/EnzGFM
 - https://zenodo.org/records/22042585
-reference_scope: Catalog references only. Online availability and release identity were not checked.
-offline_report:
-  file: trainer_state.json
-  sha256: 1084f0e1269295a2b58884ffef8640ab404e914657c9c1b324cf546f12cd988e
-  transformation: Keep only global_step and the step field of the first five events.
-  identity: Correspondence to a specific Zenodo version has not been independently verified.
-```
 
-### License
-
-```yaml
-legacy_operation: enzgfm
-adapter: Project terms apply to this independent metadata reader.
-weights: Not included. Separate terms unverified.
-data: No training examples, model parameters or metric values included.
-bundled_content: Global step and first five logged step numbers only.
-sources: links.yaml
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{zymeforge_enzgfm,
   title = {{ZymeForge} legacy registration for {EnzGFM}},

@@ -79,37 +79,12 @@ Open `tools/data_analysis/msa_viewer/dash_bio_alignmentchart/example.ipynb` in J
 - Use `./install.sh --check` to verify the active interpreter and pinned dependencies.
 - Keep `examples/request.json` and `test_api.py` intact when validating local installations.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/plotly/dash-bio
-```
 
-### License
-
-```yaml
-data: unverified
-installed_distributions:
-  dash:
-    license: MIT
-    version: 4.5.2
-  dash-bio:
-    license: MIT License
-    version: 1.0.2
-  six:
-    license: MIT
-    version: 1.17.0
-redistribution: Review original terms before distributing.
-reference: https://github.com/plotly/dash-bio
-software: See installed distribution metadata. Confirm the original license for release.
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{dash_bio_alignmentchart,
   title = {Dash Bio AlignmentChart},

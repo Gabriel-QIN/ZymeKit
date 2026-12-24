@@ -107,33 +107,16 @@ Interactive notebook: [example.ipynb](example.ipynb).
 - `Set UNIKP_DATA ...`: export `UNIKP_DATA` pointing to the local UniKP model directory.
 - `Requested CUDA device is unavailable`: pass `device="cpu"` or `device="auto"`, or verify `CUDA_VISIBLE_DEVICES`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/Luo-SynBioLab/UniKP
 - https://github.com/Luo-SynBioLab/UniKP/tree/3ad5576aaa2c8c0dd0e0b6c283c1d365ab23c6ea
 - https://github.com/Luo-SynBioLab/UniKP/blob/3ad5576aaa2c8c0dd0e0b6c283c1d365ab23c6ea/README.md#license
 - https://doi.org/10.1038/s41467-023-44113-1
-upstream_images:
-  overview: https://github.com/Luo-SynBioLab/UniKP/blob/3ad5576aaa2c8c0dd0e0b6c283c1d365ab23c6ea/Figures/UniKP.png
-```
+- https://github.com/Luo-SynBioLab/UniKP/blob/3ad5576aaa2c8c0dd0e0b6c283c1d365ab23c6ea/Figures/UniKP.png
 
-### License
-
-```yaml
-software: GPL version 3 is stated in the README. A standalone license file and the scope of individual grants remain unverified.
-reference: https://github.com/Luo-SynBioLab/UniKP/blob/3ad5576aaa2c8c0dd0e0b6c283c1d365ab23c6ea/README.md#license
-weights: No independent terms were verified for bundled serialized files or externally sourced weights.
-data: Third-party datasets, vocabularies and components require separate review.
-redistribution: Verify the applicable grant before distributing any component. Only local inspection of an authorized copy is documented.
-artwork: Verify the rights for the linked figure before republishing it.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{unikp,
   title = {{UniKP}},

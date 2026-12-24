@@ -112,55 +112,19 @@ The full BioEmu2 runtime remains **MISSING_DEPENDENCY**. Its original package ma
 - **Truncated XTC coordinates**. Check the complete binary against its source. Base64 must contain the entire file without line breaks.
 - **Import failure**. Point `PYTHON_BIN` at an environment with the three reader packages and run `./install.sh --check`. A package listing alone cannot verify that its compiled modules load.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/microsoft/bioemu2/blob/c87387a640c2a63d4a187f24c55e93552429903e/src/bioemu2/trajectory_io.py
 - https://www.rcsb.org/structure/2K39
 - https://github.com/microsoft/bioemu2/blob/c87387a640c2a63d4a187f24c55e93552429903e/NOTICES.md
 - https://www.wwpdb.org/about/usage-policies
 - https://github.com/microsoft/bioemu2/tree/c87387a640c2a63d4a187f24c55e93552429903e
 - https://mdtraj.org/1.10.3/api/generated/mdtraj.formats.XTCTrajectoryFile.html
-- https://www.biotite-python.org/latest/apidoc/biotite.structure.io.pdbx.get_structure.html
-- https://doi.org/10.2210/pdb2K39/pdb
-- https://pypi.org/project/ProDy/2.6.1/
-- https://github.com/microsoft/bioemu2/blob/c87387a640c2a63d4a187f24c55e93552429903e/LICENSE
-- https://github.com/prody/ProDy
-- https://github.com/microsoft/bioemu2
-- https://github.com/microsoft/bioemu2/blob/c87387a640c2a63d4a187f24c55e93552429903e/pyproject.toml
-- https://doi.org/10.1016/j.bpj.2015.08.015
-- https://doi.org/10.1186/s12859-018-2367-z
-```
 
-### License
+**License**: MIT for Microsoft-authored BioEmu2 source
 
-```yaml
-software: MIT for Microsoft-authored BioEmu2 source
-reference: https://github.com/microsoft/bioemu2/blob/c87387a640c2a63d4a187f24c55e93552429903e/LICENSE
-redistribution: Retain the copyright and permission notices for the original software. Review original third-party notices separately.
-notices: https://github.com/microsoft/bioemu2/blob/c87387a640c2a63d4a187f24c55e93552429903e/NOTICES.md
-data: PDB 2K39 deposited coordinates, CC0 under the wwPDB usage policy.
-data_reference: https://www.wwpdb.org/about/usage-policies
-weights: No model weights are required or bundled with this reader.
-dependencies:
-  mdtraj: LGPL-2.1-or-later
-  biotite: BSD-3-Clause
-  numpy: BSD-3-Clause with additional notices for bundled libraries
-fixture:
-  source: ProDy 2.6.1 prody/tests/datafiles/pdb2k39_ca.pdb
-  source_sha256: fbeaed961e6564d5ff077cf6d79b43d2edc6c8e9896aa1753a5a78f80f57af48
-  conversion: First model to PDBx/mmCIF with Biotite 1.6.0 and first four models to XTC with MDTraj 1.10.3.
-  topology_cif_sha256: d49aa02050a9d574b030dd0b6cebddd3f618a40fee1c7072d79228e5f2911842
-  samples_xtc_sha256: 14ac94f33c772a717aba5506a35dc30c6eb10da3e135087db10ac6dfa1441dfb
-  source_package: ProDy, MIT License, Copyright (C) 2010-2014 University of Pittsburgh.
-  source_package_reference: https://github.com/prody/ProDy
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{bioemu2,
   author = {{Microsoft Research}},

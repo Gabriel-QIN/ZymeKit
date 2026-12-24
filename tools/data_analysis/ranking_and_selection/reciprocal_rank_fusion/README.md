@@ -77,32 +77,13 @@ Open `tools/data_analysis/ranking_and_selection/reciprocal_rank_fusion/example.i
 - Use `./install.sh --check` to verify the active interpreter and pinned dependencies.
 - Keep `examples/request.json` and `test_api.py` intact when validating local installations.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/AmenRa/ranx
 - https://doi.org/10.1145/1571941.1572114
-```
 
-### License
-
-```yaml
-data: unverified
-installed_distributions:
-  ranx:
-    license: MIT License
-    version: 0.3.21
-redistribution: Review original terms before distributing.
-reference: https://github.com/AmenRa/ranx
-software: See installed distribution metadata. Confirm the original license for release.
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{reciprocal_rank_fusion,
   title = {Reciprocal Rank Fusion},

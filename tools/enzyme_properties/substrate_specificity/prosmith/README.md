@@ -97,32 +97,17 @@ Protein sequences longer than 1,018 residues and SMILES token sequences longer t
 
 Ensure `PROSMITH_DATA` contains `ProSmith/files/data 2/training_data/ESP/saved_model/ESP_2gpus_bs48_1e-05_layers6.txt.pkl`, `CLEAN/esm/esm1b_t33_650M_UR50S.pt`, and `ProSmith/hf_cache`. All Hugging Face loads use `local_files_only=True` and never make network requests.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/AlexanderKroll/ProSmith
 - https://github.com/AlexanderKroll/ProSmith/tree/d051e1379c3e5bb2062112321be13e7228b7fab0
 - https://github.com/AlexanderKroll/ProSmith/blob/d051e1379c3e5bb2062112321be13e7228b7fab0/README.md
 - https://github.com/AlexanderKroll/ProSmith/blob/d051e1379c3e5bb2062112321be13e7228b7fab0/LICENSE
-```
 
-### License
+**License**: MIT
 
-```yaml
-data: unverified
-redistribution: The original MIT License carries a 2023 copyright notice for AlexanderKroll.
-  Preserve the copyright and permission notices with copies. Review the separate research
-  archive, model files and external dependencies under their own terms.
-reference: https://github.com/AlexanderKroll/ProSmith/blob/d051e1379c3e5bb2062112321be13e7228b7fab0/LICENSE
-software: MIT
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{prosmith,
   title = {{ProSmith}},

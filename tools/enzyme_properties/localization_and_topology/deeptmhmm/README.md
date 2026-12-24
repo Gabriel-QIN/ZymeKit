@@ -98,32 +98,16 @@ Single-record topology only. No batch submissions, probability exports or hosted
 
 Check the extracted directory and run the installer with `--check`. Legacy PyTorch source warnings can occur with this release. A digest mismatch stops loading. If system cuDNN conflicts with the PyTorch wheel, run the isolated interpreter with LD_LIBRARY_PATH unset. For MCP use the per-tool cuda_python launcher to keep this change local.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://services.healthtech.dtu.dk/services/DeepTMHMM-1.0/
 - https://dtu.biolib.com/DeepTMHMM
 - https://doi.org/10.1101/2022.04.08.487609
-```
 
-### License
+**License**: DTU terms for hosted and local use
 
-```yaml
-data: unverified
-redistribution: DTU states that its hosted service is free for academic and commercial
-  users. DTU requires a commercial license for local commercial use and exempts academic
-  users from that requirement. No redistribution grant for local code, models or data
-  was verified here.
-reference: https://services.healthtech.dtu.dk/services/DeepTMHMM-1.0/
-software: DTU terms for hosted and local use
-weights: Academic release 1.0, non-commercial academic use only. See ESM-License.txt for the embedded encoder.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{deeptmhmm,
   title = {DeepTMHMM},

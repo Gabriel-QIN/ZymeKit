@@ -89,28 +89,15 @@ The returned length describes a local segment. The API exposes neither alignment
 
 A FASTA title, whitespace or a gap in a direct string argument raises `ValueError`. Read FASTA with the [example parser](example.py) first. An incomplete or nonfinite table raises `RuntimeError`. Verify the executable with `./install.sh --check` and check [schema.json](schema.json).
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://blast.ncbi.nlm.nih.gov/
-publication: https://doi.org/10.1186/1471-2105-10-421
-```
+- https://doi.org/10.1186/1471-2105-10-421
 
-### License
+**License**: NCBI-PD according to the Bioconda blast 2.16.0 package metadata
 
-```yaml
-software: NCBI-PD according to the Bioconda blast 2.16.0 package metadata
-reference: https://blast.ncbi.nlm.nih.gov/
-weights: none
-data: Synthetic example
-redistribution: Review the NCBI release and third-party notices before redistribution.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{camacho2009blast,
   author = {Camacho, Christiam and Coulouris, George and Avagyan, Vahram and Ma, Ning and Papadopoulos, Jason and Bealer, Kevin and Madden, Thomas L.},

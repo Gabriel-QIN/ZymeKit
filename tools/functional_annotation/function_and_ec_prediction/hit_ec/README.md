@@ -105,27 +105,12 @@ Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single 
 - `Checksum mismatch`: confirm the files come from the official HIT-EC v2.0.0 release.
 - `Unsupported amino-acid symbols`: remove gap characters or non-standard letters outside the 21-letter alphabet.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/datax-lab/HIT-EC
-```
 
-### License
-
-```yaml
-data: Use authorized files only
-reference: https://github.com/datax-lab/HIT-EC
-scope: Standalone HIT-EC v2.0.0 inference and trace reader
-upstream_software: MIT
-weights: Official HIT-EC v2.0.0 release checkpoint (not redistributed in repo)
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{hit_ec,
   title = {HIT-EC},

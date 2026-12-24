@@ -78,37 +78,12 @@ Open `tools/data_analysis/msa_viewer/pymsaviz/example.ipynb` in Jupyter and run 
 - Use `./install.sh --check` to verify the active interpreter and pinned dependencies.
 - Keep `examples/request.json` and `test_api.py` intact when validating local installations.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/moshi4/pyMSAviz
-```
 
-### License
-
-```yaml
-data: unverified
-installed_distributions:
-  biopython:
-    license: LicenseRef-Biopython-License-Agreement
-    version: '1.88'
-  matplotlib:
-    license: See distribution license
-    version: 3.11.2
-  pymsaviz:
-    license: MIT
-    version: 0.5.0
-redistribution: Review original terms before distributing.
-reference: https://github.com/moshi4/pyMSAviz
-software: See installed distribution metadata. Confirm the original license for release.
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{pymsaviz,
   title = {pyMSAviz},

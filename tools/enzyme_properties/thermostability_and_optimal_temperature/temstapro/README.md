@@ -101,34 +101,18 @@ ProtT5-XL-UniRef50 is ~11 GB on disk. GPU execution uses fp16 for the encoder an
 - `Missing local ProtT5-XL-UniRef50 weights`: set `PROTT5_DATA` or place `Rostlab--prot_t5_xl_uniref50` beside `TEMSTAPRO_DATA`.
 - `Requested CUDA device is unavailable`: pass `device="cpu"` or `device="auto"`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/ievapudz/TemStaPro
 - https://github.com/ievapudz/TemStaPro/tree/25d5b69df8d017a6e914402f4554d1b637c106f7
 - https://github.com/ievapudz/TemStaPro/blob/25d5b69df8d017a6e914402f4554d1b637c106f7/README.md
 - https://github.com/ievapudz/TemStaPro/blob/25d5b69df8d017a6e914402f4554d1b637c106f7/LICENCE.md
 - https://doi.org/10.1093/bioinformatics/btae157
-```
 
-### License
+**License**: MIT
 
-```yaml
-data: unverified
-redistribution: The original MIT License carries a 2023 copyright notice for Ieva
-  Pudžiuvelytė. Retain its copyright and permission notices with copies. External
-  language models, research datasets and third-party libraries require separate rights
-  review.
-reference: https://github.com/ievapudz/TemStaPro/blob/25d5b69df8d017a6e914402f4554d1b637c106f7/LICENCE.md
-software: MIT
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{temstapro,
   title = {{TemStaPro}},

@@ -71,25 +71,14 @@ For an incomplete residue table, check the PDB atom columns and confirm that the
 
 Run `./install.sh --check` from the intended environment. Compare fields to [schema.json](schema.json) and the bundled [request](examples/request.json). Check the executable search path and data permissions before retrying.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://webclu.bio.wzw.tum.de/stride/
-```
 
-### License
+**License**: Academic use
 
-```yaml
-software: Academic use
-commercial_use: Prior written permission required
-reference: https://github.com/MDAnalysis/stride/blob/867a5eb0f2479cb16615512a53ee472c54649505/LICENSE
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{stride,
   title = {STRIDE},

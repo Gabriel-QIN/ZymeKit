@@ -102,28 +102,12 @@ The original service is a behavioral reference. Its code is absent from this pac
 
 [Legacy handler and dependency](links.yaml) · [Software citation](cite.bib) · [Input and output schema](schema.json)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://biopython.org/
 
-```yaml
-legacy_handler: zymeforge.harness.preparation_tools:convert_fasta
-legacy_operation: fastatojson
-legacy_version: '1'
-library: https://biopython.org/
-```
-
-### License
-
-```yaml
-adapter: unverified
-legacy_code: not bundled
-weights: none
-dependency: https://github.com/biopython/biopython/blob/master/LICENSE.rst
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{fastatojson,
   title = {ZymeForge fastatojson},

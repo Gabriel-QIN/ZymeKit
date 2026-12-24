@@ -105,33 +105,13 @@ The synthetic records require no external dataset. This adapter contains no lega
 
 [Legacy registration and set operations](links.yaml) · [Software citation](cite.bib) · [Regression tests](test_api.py)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/database_retrieval/reaction_similarity
+- https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset
 
-```yaml
-legacy_handler: zymeforge.harness.tools:reaction_similarity
-legacy_operation: reaction_similarity
-legacy_version: local-ngram-1.0.0
-legacy_reference: https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/database_retrieval/reaction_similarity
-legacy_dispatcher_sha256: 5dcb17faaeea34b5bb005a504fa0b6470f15e88b43b9f39e263e94ec34856f54
-set_operations: https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset
-```
-
-### License
-
-```yaml
-adapter: No separate license declared
-example: Two illustrative reaction strings. The first reuses the bundled DRFP text.
-legacy_code: Not bundled
-dependencies:
-  python: https://docs.python.org/3/license.html
-weights: none
-database: none
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{reactionsimilarity,
   title = {{ZymeForge} character n-gram reaction registration},

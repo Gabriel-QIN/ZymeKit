@@ -75,34 +75,12 @@ Open `tools/data_analysis/scientific_visualization/logomaker/example.ipynb` in J
 - Use `./install.sh --check` to verify the active interpreter and pinned dependencies.
 - Keep `examples/request.json` and `test_api.py` intact when validating local installations.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/jbkinney/logomaker
-```
 
-### License
-
-```yaml
-data: unverified
-installed_distributions:
-  logomaker:
-    license: See distribution license
-    version: 0.8.7
-  matplotlib:
-    license: See distribution license
-    version: 3.11.2
-redistribution: Review original terms before distributing.
-reference: https://github.com/jbkinney/logomaker
-software: See installed distribution metadata. Confirm the original license for release.
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{logomaker,
   title = {Logomaker},

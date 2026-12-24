@@ -106,28 +106,13 @@ Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single 
 - `CLEAN requires fair-esm 2.x`: ensure `CLEAN_DATA/vendor/esm` contains fair-esm 2.0.0.
 - `Checksum mismatch`: verify `split100.csv`, `split100.pth`, and `100.pt` match the official release.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/tttianhao/CLEAN
 - https://doi.org/10.1126/science.adf2465
-```
 
-### License
-
-```yaml
-data: Use authorized files only
-reference: https://github.com/tttianhao/CLEAN
-scope: Standalone CLEAN split100 inference and CSV reader
-upstream_software: Non-exclusive research license (see original LICENSE)
-weights: Official CLEAN split100 and ESM-1b checkpoints (not redistributed in repo)
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{clean,
   title = {CLEAN},

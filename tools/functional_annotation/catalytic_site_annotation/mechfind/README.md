@@ -101,54 +101,12 @@ The original notebook, code and rule data have unverified redistribution terms. 
 
 [MechFind repository](https://github.com/maranasgroup/MechFind) · [Notebook digest and historical registration](links.yaml) · [Citations](cite.bib) · [Tests](test_api.py)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-legacy_operation: mechfind
-legacy_category: function_prediction
-legacy_version: fcc089623714dc85f6d1613855c607312b4a9a17
-catalog_version: fcc089623714dc85f6d1613855c607312b4a9a17
-inventory: ../inventory.json
-manifest_sources:
-- method.yaml
-- tool.yaml
-entry_type: registry
-legacy_handler: zymeforge.harness.requested_method_tools:predict_requested_method
-entrypoint_sha256: null
-preflight:
-  date: '2026-12-17'
-  result: preflight_ready
-inventory_observations:
-  runtime: python
-  weight_files: 0
-references:
+**Source**:
 - https://github.com/maranasgroup/MechFind
-reference_scope: Historical registration and local archived example. No release identity was verified.
-archived_example:
-  filename: MechFind_example.ipynb
-  sha256: 8d698dd73fbaaea3e38f44e5ad97c5f0423d3725d3f46c6c7d33f303d7bccd52
-  display: 'cells[2].outputs[1].data["text/plain"]'
-  bundled: examples/saved_display.ipynb
-  transformation: Kept row order and equality pattern only. Removed source code, stream text and original values.
-```
 
-### License
-
-```yaml
-legacy_operation: mechfind
-adapter: Independently written Python standard library reader.
-evidence: No license grant identified for the archived notebook, original code or rules.
-weights: None required or included.
-data: Only the display shape and repetition pattern are retained using opaque tokens.
-redistribution: Original redistribution terms remain unverified.
-bundled_content: Reader, documentation, tests and a redacted display example.
-sources: links.yaml
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{zymeforge_mechfind,
   title = {{ZymeForge} legacy registration for {MechFind}},

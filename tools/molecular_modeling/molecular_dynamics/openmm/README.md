@@ -111,35 +111,14 @@ Only one mmCIF data block is accepted. The reader creates no simulation context.
 
 If an mmCIF file fails the PDB atom check, pass its text as `pdb` and set `file_format="mmcif"`. Check the [schema](schema.json) and run `./install.sh --check` to verify the local installation.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://openmm.org/
-```
 
-### License
+**License**: MIT (API, Reference and CPU), LGPL (CUDA and OpenCL)
 
-```yaml
-data: >-
-  The deposited 1UBI coordinates are available under CC0. The JSON request
-  embeds the PDB file. Gemmi 0.7.5 converted that file to PDBx/mmCIF.
-data_source: https://www.rcsb.org/structure/1UBI
-data_policy: https://www.wwpdb.org/about/usage-policies
-installed_distributions:
-  openmm:
-    license: MIT (API, Reference and CPU), LGPL (CUDA and OpenCL)
-    version: 8.6.0
-redistribution: Review original terms before distributing.
-reference: https://openmm.org/
-software: MIT (API, Reference and CPU), LGPL (CUDA and OpenCL)
-weights: Not used
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{openmm,
   title = {OpenMM},

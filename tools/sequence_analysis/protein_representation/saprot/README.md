@@ -104,29 +104,16 @@ This interface consumes existing paired tokens. It does not infer 3Di symbols fr
 
 A raw amino acid string is invalid. Keep the case and the # symbols as supplied. If loading fails, check the directory and the installed versions with `bash install.sh --check`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/westlake-repl/SaProt
 - https://huggingface.co/westlake-repl/SaProt_35M_AF2
 - https://huggingface.co/westlake-repl/SaProt_650M_AF2
-```
 
-### License
+**License**: Apache-2.0 (Transformers)
 
-```yaml
-software: Apache-2.0 (Transformers)
-weights: MIT (model card)
-data: No database required.
-reference: https://huggingface.co/westlake-repl/SaProt_35M_AF2
-redistribution: Check original notices before sharing any weights.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{saprot,
   title = {SaProt},

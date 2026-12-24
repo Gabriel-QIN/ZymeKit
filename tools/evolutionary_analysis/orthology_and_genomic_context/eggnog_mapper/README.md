@@ -89,27 +89,12 @@ The local eggnog.db database is absent. This reader does not execute annotation 
 
 Restore the original 2.1 header if a spreadsheet reordered columns.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://github.com/eggnogdb/eggnog-mapper
 
-```yaml
-format: eggnogmapper.annotation.output.ANNOTATIONS_WHOLE_HEADER
-source: https://github.com/eggnogdb/eggnog-mapper
-version: 2.1.15
-```
-
-### License
-
-```yaml
-data: Use authorized reports only.
-redistribution: Review original terms before redistribution.
-reference: https://github.com/eggnogdb/eggnog-mapper
-weights: unused
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{eggnog_mapper,
   title = {eggNOG-mapper 2.1.15},

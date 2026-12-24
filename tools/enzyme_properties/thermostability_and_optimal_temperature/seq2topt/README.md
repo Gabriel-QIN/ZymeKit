@@ -102,33 +102,18 @@ Because the backbone is `esm2_t6_8M_UR50D`, inference runs in ~2 seconds on CPU 
 - `Requested CUDA device is unavailable`: pass `device="cpu"` or `device="auto"`, or run on a CUDA-enabled worker.
 - Unsupported amino-acid symbols: strip digits, gaps, and stop codons (`*`).
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/SizheQiu/Seq2Topt
 - https://github.com/SizheQiu/Seq2Topt/tree/47536787aebbe52dc3361612d83cc0bde3aaa9d9
 - https://github.com/SizheQiu/Seq2Topt/blob/47536787aebbe52dc3361612d83cc0bde3aaa9d9/README.md
 - https://github.com/SizheQiu/Seq2Topt/blob/47536787aebbe52dc3361612d83cc0bde3aaa9d9/LICENSE
 - https://doi.org/10.1093/bib/bbaf114
-```
 
-### License
+**License**: GNU GPL version 3
 
-```yaml
-data: unverified
-redistribution: The repository includes the GNU GPL version 3. Retain applicable notices
-  and meet its corresponding-source obligations when distributing covered software.
-  Check model artifacts, third-party software and each external dataset independently.
-reference: https://github.com/SizheQiu/Seq2Topt/blob/47536787aebbe52dc3361612d83cc0bde3aaa9d9/LICENSE
-software: GNU GPL version 3
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{seq2topt,
   title = {{Seq2Topt}},

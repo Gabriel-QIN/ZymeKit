@@ -94,30 +94,13 @@ CPU-only deployment using the legacy `zymeforge-prosperousplus` Python 3.8 envir
 - If `PROSPEROUSPLUS_DATA is not configured` is raised, export `PROSPEROUSPLUS_DATA`.
 - If `Unknown protease` is raised, check the folder names under `$PROSPEROUSPLUS_DATA/finalModels`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/lifuyi774/ProsperousPlus
 - https://doi.org/10.1093/bib/bbad372
-```
 
-### License
-
-```yaml
-data: unverified
-redistribution: The reviewed repository contained no explicit top-level software license
-  or README grant. Confirm authorization with the authors before redistributing code.
-  Verify rights for serialized models, data and third-party components separately.
-reference: https://github.com/lifuyi774/ProsperousPlus
-software: unverified
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{prosperousplus,
   title = {ProsperousPlus},

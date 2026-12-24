@@ -76,35 +76,13 @@ Open `tools/data_analysis/ranking_and_selection/weighted_sum/example.ipynb` in J
 - Use `./install.sh --check` to verify the active interpreter and pinned dependencies.
 - Keep `examples/request.json` and `test_api.py` intact when validating local installations.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/kotbaton/pymcdm
 - https://doi.org/10.1007/978-3-642-48318-9
-```
 
-### License
-
-```yaml
-data: unverified
-installed_distributions:
-  numpy:
-    license: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
-    version: 2.5.5
-  pymcdm:
-    license: MIT
-    version: 1.4.1
-redistribution: Review original terms before distributing.
-reference: https://github.com/kotbaton/pymcdm
-software: See installed distribution metadata. Confirm the original license for release.
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{weighted_sum,
   title = {Weighted Sum},

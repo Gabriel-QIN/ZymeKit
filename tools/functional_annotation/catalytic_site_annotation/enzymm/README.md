@@ -102,36 +102,19 @@ Only single-model ASCII PDB inputs containing `ATOM` records up to 500,000 chara
 
 A missing image, digest mismatch, nonzero exit or incomplete TSV header produces an error. Check the `singularity` executable on `PATH` and verify `ENZYMM_DATA` points to the directory containing `enzymm-0.5.0.sif`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/RayHackett/enzymm
 - https://github.com/RayHackett/enzymm/tree/9d1e44251f9ef2b385b7ce7ccbaeedc4d0c3192a
 - https://github.com/RayHackett/enzymm/blob/9d1e44251f9ef2b385b7ce7ccbaeedc4d0c3192a/LICENSE
 - https://doi.org/10.1002/pro.70744
 - https://doi.org/10.1093/nar/gkx1012
 - https://github.com/RayHackett/enzymm/blob/9d1e44251f9ef2b385b7ce7ccbaeedc4d0c3192a/CITATION.cff
-- https://www.rcsb.org/structure/1UBI
-upstream_images:
-  overview: https://github.com/RayHackett/enzymm/blob/9d1e44251f9ef2b385b7ce7ccbaeedc4d0c3192a/docs/guide/images/enzymm-abstract.png
-```
 
-### License
+**License**: MIT (original source and EnzyMM 0.5.0 CLI notice)
 
-```yaml
-software: MIT (original source and EnzyMM 0.5.0 CLI notice)
-weights: No separate weight license was verified.
-data: The RCSB PDB 1UBI example is CC0. Review the terms of M-CSA reference material and container data independently.
-redistribution: Preserve the MIT copyright and permission notices for source copies. Review the container, its dependencies and reference data separately.
-artwork: No figure-specific grant was identified. Confirm rights before reproducing the graphical abstract.
-reference: https://github.com/RayHackett/enzymm/blob/9d1e44251f9ef2b385b7ce7ccbaeedc4d0c3192a/LICENSE
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{enzymm,
   title = {{EnzyMM}},

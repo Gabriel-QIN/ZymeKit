@@ -108,37 +108,17 @@ Interactive notebook: [example.ipynb](example.ipynb).
 - `GLIBCXX_3.4.31 not found`: `api.py` automatically preloads `$PREFIX/lib/libstdc++.so.6` via `ctypes.CDLL`.
 - `Requested CUDA device is unavailable`: pass `device="cpu"` or `device="auto"`, or verify `CUDA_VISIBLE_DEVICES`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/zchwang/CataPro
 - https://github.com/zchwang/CataPro/tree/cc89b2c81768665cf6fd76dfda607ce88691f601
 - https://github.com/zchwang/CataPro/blob/cc89b2c81768665cf6fd76dfda607ce88691f601/LICENSE
-upstream_images:
-  overview: https://github.com/zchwang/CataPro/blob/cc89b2c81768665cf6fd76dfda607ce88691f601/models/catapro.png
-documentation_images:
-- source: https://github.com/zchwang/CataPro/blob/cc89b2c81768665cf6fd76dfda607ce88691f601/models/catapro.png
-  file: assets/catapro.png
-  sha256: d21f1dd022b722ca1db02a7d8abed756160a95f8c7a6382884012db0847b1d75
-```
+- https://github.com/zchwang/CataPro/blob/cc89b2c81768665cf6fd76dfda607ce88691f601/models/catapro.png
 
-### License
+**License**: MIT
 
-```yaml
-software: MIT
-reference: https://github.com/zchwang/CataPro/blob/cc89b2c81768665cf6fd76dfda607ce88691f601/LICENSE
-weights: No separate grant was verified for model weights or third-party representations.
-data: BRENDA and SABIO-RK data are subject to their respective providers' terms.
-redistribution: Retain the MIT copyright and permission notices. Check the separate terms of any referenced data and models.
-artwork: Unmodified project documentation from the pinned MIT repository. Keep assets/LICENSE.txt with copies. 
-  SHA-256 of each file.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{catapro,
   title = {{CataPro}},

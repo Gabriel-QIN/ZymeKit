@@ -78,29 +78,14 @@ No database search, hit ranking, alignment, mutation generation or variant scori
 
 Check both directory names and the tokenizer files when the encoder cannot load. Use the complete XL-UniRef50 checkpoint. A TM-Vec head alone is insufficient.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/tymor22/tm-vec
 - https://huggingface.co/scikit-bio/tmvec
 - https://huggingface.co/Rostlab/prot_t5_xl_uniref50
-```
 
-### License
-
-```yaml
-data: unverified
-redistribution: Review original terms before distributing.
-reference: https://github.com/tymor22/tm-vec
-software: unverified
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{tmvec,
   title = {TM-Vec},

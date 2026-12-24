@@ -118,42 +118,15 @@ This independent reader includes no DaliLite software or legacy alignment implem
 - [Stockholm format](https://sonnhammer.sbc.su.se/Stockholm.html) · [HH-suite A3M documentation](https://github.com/soedinglab/hh-suite/wiki)
 - [Citations](cite.bib) · [Source notes](links.yaml)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-legacy_operation: dali_masked_msa
-legacy_version: dali-reference-masked-1
-legacy_entry_type: registry
-legacy_handler: zymeforge.harness.profile_tools:dali_masked_align
-scope: Existing teaching alignment text only. No alignment generation or DALI execution.
-legacy_evidence:
-- ZymeForge dali_masked README describes omitted target insertions.
-- ZymeForge test_dali_masked_msa.py checks aligned FASTA output.
-fixtures: Project pyMSAviz illustrative aligned FASTA, A3M and Stockholm files, renamed without changing the bytes.
-references:
+**Source**:
 - https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/sequence_alignment/dali_masked
 - https://doi.org/10.1002/pro.3749
 - https://sonnhammer.sbc.su.se/Stockholm.html
 - https://github.com/soedinglab/hh-suite/wiki
-```
 
-### License
-
-```yaml
-implementation: Independent Python text reader. No DALI code or legacy alignment implementation bundled.
-dependency: https://docs.python.org/3/license.html
-legacy_reference: The legacy source manifest separates repository code, a contributed algorithm and external DALI terms.
-dalilite_reference:
-  terms: The referenced DaliLite v5 release limits use to academic and noncommercial purposes. Commercial use requires prior written permission.
-  source: https://github.com/liisaholm/DaliLite.v5/blob/152dc04c257019d1714bf198592a69853c3f4681/LICENCE
-weights: none
-data: Project teaching examples only. No third-party structural database included.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{holm2020dali,
   author = {Holm, Liisa},

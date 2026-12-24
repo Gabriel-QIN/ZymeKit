@@ -102,33 +102,13 @@ The illustrative strings are synthetic. The legacy dispatcher is absent from thi
 
 [Source and comparison rules](links.yaml) · [Software citation](cite.bib) · [Regression tests](test_api.py)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/database_retrieval/reaction_exact
+- https://docs.python.org/3/reference/expressions.html#comparisons
 
-```yaml
-legacy_handler: zymeforge.harness.tools:reaction_exact
-legacy_operation: reaction_exact
-legacy_version: local-exact-1.0.0
-legacy_reference: https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/database_retrieval/reaction_exact
-legacy_dispatcher_sha256: 9f91ee3e531e5a347f75522e10c698dd532f3fd2c638e494ba2372377cf918ca
-text_comparison: https://docs.python.org/3/reference/expressions.html#comparisons
-```
-
-### License
-
-```yaml
-adapter: No separate license declared
-example: Synthetic reaction lines with intentional repetitions and alternate text
-legacy_code: Not bundled
-dependencies:
-  python: https://docs.python.org/3/license.html
-weights: none
-database: none
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{reactionexact,
   title = {{ZymeForge} exact reaction registration},

@@ -67,31 +67,17 @@ The value is a numerical estimate from the supplied coordinates. It depends on a
 
 Run `./install.sh --check` in the intended environment. The Python bindings alone do not supply the CLI. For mmCIF, use `file_format="mmcif"` and ensure the file contains an `_atom_site` table. For HETATM-only input, enable `include_hetero` and inspect any atom-classification warnings. A missing report block, duplicate total or zero atom count raises an error.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://freesasa.github.io/
+- https://github.com/mittinatten/freesasa
+- https://doi.org/10.12688/f1000research.7931.1
+- https://www.rcsb.org/structure/1UBI
 
-```yaml
-references:
-  - https://freesasa.github.io/
-  - https://github.com/mittinatten/freesasa
-  - https://doi.org/10.12688/f1000research.7931.1
-  - https://www.rcsb.org/structure/1UBI
-```
+**License**: MIT (FreeSASA 2.1.4, verified with freesasa --version)
 
-### License
-
-```yaml
-software: MIT (FreeSASA 2.1.4, verified with freesasa --version)
-reference: https://github.com/mittinatten/freesasa
-weights: not applicable
-data: RCSB PDB entry 1UBI, including a local conversion to mmCIF
-data_terms: https://www.rcsb.org/pages/policies
-redistribution: Retain the MIT copyright and permission notices with distributed software.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{mitternacht2016freesasa,
   author = {Mitternacht, Simon},

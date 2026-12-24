@@ -99,33 +99,16 @@ This interface handles one aligned FASTA output. It does not read ensemble FASTA
 
 Check the installed release with `muscle -version`. If an option is ignored, the output file is empty, a record is missing or its ungapped sequence changes, the adapter reports an error. See [schema.json](schema.json) and the [direct Super5 comparison](test_api.py).
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://drive5.com/muscle/
 - https://github.com/rcedgar/muscle
 - https://doi.org/10.1038/s41467-022-34630-w
-```
 
-### License
+**License**: GPL-3.0-only
 
-```yaml
-software: GPL-3.0-only
-reference: https://github.com/rcedgar/muscle
-installed_distributions:
-  muscle:
-    version: "5.3"
-    license: GPL-3.0-only
-redistribution: Check the terms of the selected distribution, including GPL source and notice obligations.
-data: Synthetic example protein records distributed with this toolkit.
-weights: not applicable
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{edgar2022muscle,
   author = {Edgar, Robert C.},

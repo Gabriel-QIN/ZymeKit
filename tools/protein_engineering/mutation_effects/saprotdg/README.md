@@ -77,35 +77,12 @@ See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
 - Sequence-only masked mode is less accurate than full 3Di structure-conditioned scoring.
 - Requires local checkpoint assets under `SAPROTDG_DATA`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/yehlincho/absolute-stability-predictor
-catalog_id: saprotdg
-web_id: saprotdg
-source_record: legacy
-attribution: The legacy reference points to an absolute-stability project. The exact correspondence to
-  the SaProt-ddG label remains open.
-```
 
-### License
-
-```yaml
-data: unverified
-redistribution: The association with a repository does not establish license coverage for all model files.
-  Software, weights and third-party terms remain unverified for this record.
-reference: https://github.com/yehlincho/absolute-stability-predictor
-software: unverified
-weights: unverified
-documentation_images: No third-party artwork included. Image rights have not been verified.
-packaging: Catalog documentation only. No source distribution, program, data or model weights are bundled.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{saprotdg,
   title = {SaProt-ddG},

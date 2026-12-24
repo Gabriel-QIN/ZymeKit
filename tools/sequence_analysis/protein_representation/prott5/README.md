@@ -107,28 +107,15 @@ The local limit reserves one of 512 tokens for the end marker. The adapter does 
 
 Keep the supplied sequence unspaced. A mismatched SentencePiece file can change the number of encoded tokens. If loading fails, check the directory and the installed versions with `bash install.sh --check`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/agemagician/ProtTrans
 - https://huggingface.co/Rostlab/prot_t5_xl_uniref50
-```
 
-### License
+**License**: Apache-2.0 (Transformers)
 
-```yaml
-software: Apache-2.0 (Transformers)
-weights: unverified
-data: No database required.
-reference: https://huggingface.co/Rostlab/prot_t5_xl_uniref50
-redistribution: Check original notices before sharing any weights.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{prott5,
   title = {ProtT5},

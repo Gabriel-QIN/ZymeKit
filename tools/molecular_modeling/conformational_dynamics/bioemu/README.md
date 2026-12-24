@@ -102,36 +102,18 @@ Only plain, uncompressed FASTA text is accepted. No A3M insertions, alignment ga
 
 If a record fails validation, check its ID, sequence alphabet and spacing. For example, `call(">empty\n")` returns `ok=False` because the record has no residues. If the optional reference comparison reports missing files, check the pinned snapshot with `python source.py check`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://github.com/microsoft/bioemu
+- https://github.com/microsoft/bioemu/blob/28d6bac7bb102ee2948a816da2ca280aa2c6ce6b/src/bioemu/seq_io.py
+- https://biopython.org/docs/latest/api/Bio.SeqIO.FastaIO.html
+- https://doi.org/10.1126/science.adv9817
+- https://doi.org/10.1093/bioinformatics/btp163
 
-```yaml
-references:
-  - https://github.com/microsoft/bioemu
-  - https://github.com/microsoft/bioemu/blob/28d6bac7bb102ee2948a816da2ca280aa2c6ce6b/src/bioemu/seq_io.py
-  - https://biopython.org/docs/latest/api/Bio.SeqIO.FastaIO.html
-  - https://doi.org/10.1126/science.adv9817
-  - https://doi.org/10.1093/bioinformatics/btp163
-```
+**License**: MIT
 
-### License
-
-```yaml
-software: MIT
-reference: https://github.com/microsoft/bioemu/blob/28d6bac7bb102ee2948a816da2ca280aa2c6ce6b/LICENSE
-copyright: Copyright (c) Microsoft Corporation.
-redistribution: Retain the copyright and permission notices for the original source.
-dependency:
-  name: Biopython
-  license: Biopython License Agreement or BSD-3-Clause
-  reference: https://github.com/biopython/biopython/blob/master/LICENSE.rst
-weights: No weights used or redistributed.
-data: Two illustrative records from the project's FASTA summary example.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{lewis2025bioemu,
   author = {Lewis, Sarah and Hempel, Tim and Jim{\'e}nez-Luna, Jos{\'e} and others},

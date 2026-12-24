@@ -107,38 +107,14 @@ Each input must contain one 3D conformer with 1 to 256 atoms. Both files must us
 
 If an SDF record is incomplete, check for exactly one final `$$$$` line and select `file_format="sdf"`. Check the [schema](schema.json) and run `./install.sh --check` to verify the local installation.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://prolif.readthedocs.io/
-```
 
-### License
+**License**: Apache-2.0
 
-```yaml
-software: Apache-2.0
-reference: https://pypi.org/project/prolif/2.2.1/
-copyright: Copyright 2017-2026 Cédric BOUYSSET
-license_file: LICENSE.ProLIF
-data: >-
-  ProLIF 2.2.1 includes prolif/data/donor.mol2 and prolif/data/acceptor.mol2.
-  Its package metadata covers files in subdirectories under Apache-2.0 unless
-  otherwise noted. Neither water sample has a separate license notice.
-changes: >-
-  enzyme-tools removed trailing whitespace, added change notices, embedded the
-  MOL2 records in examples/request.json and converted both to SDF with RDKit.
-redistribution: >-
-  Supply LICENSE.ProLIF with these samples and derivatives. Preserve applicable
-  attribution and copyright notices and mark changes in modified files.
-  No separate NOTICE was listed in the installed 2.2.1 distribution.
-weights: Not used
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{prolif,
   title = {ProLIF},

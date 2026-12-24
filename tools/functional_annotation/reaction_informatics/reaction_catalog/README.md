@@ -102,34 +102,14 @@ The adapter contains a synthetic example and no bundled legacy dispatcher. Check
 
 [Legacy registration and Python references](links.yaml) · [Software citation](cite.bib) · [Regression tests](test_api.py)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/database_retrieval/reaction_catalog
+- https://docs.python.org/3/library/stdtypes.html#str.casefold
+- https://docs.python.org/3/library/hashlib.html
 
-```yaml
-legacy_handler: zymeforge.harness.tools:reaction_catalog
-legacy_operation: reaction_catalog
-legacy_version: 1.0.0
-legacy_reference: https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/database_retrieval/reaction_catalog
-legacy_dispatcher_sha256: e8389f93e0fe9b202e439dbab486b44e23ff308ea14f38a43dbcbc93f190d9d0
-unicode_casefold: https://docs.python.org/3/library/stdtypes.html#str.casefold
-checksum: https://docs.python.org/3/library/hashlib.html
-```
-
-### License
-
-```yaml
-adapter: No separate license declared
-example: Synthetic TSV label table using simple ethanol-related reaction strings
-legacy_code: Not bundled
-dependencies:
-  python: https://docs.python.org/3/license.html
-weights: none
-database: none
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{reactioncatalog,
   title = {{ZymeForge} reaction catalog registration},

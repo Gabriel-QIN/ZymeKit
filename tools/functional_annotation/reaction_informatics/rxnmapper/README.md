@@ -102,58 +102,12 @@ The API accepts one reaction at a time. It rejects whitespace, separate agent fi
 
 An explicit CUDA request fails if PyTorch cannot access a GPU. Check the selected environment with `./install.sh --check --device cuda`. Automatic mode selects CPU if CUDA is unavailable. If loading fails, verify that the wheel includes the default checkpoint and that `pkg_resources` remains available. See [schema.json](schema.json) and the [SDK comparison tests](test_api.py).
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/rxn4chemistry/rxnmapper
-```
 
-### License
-
-```yaml
-data: unverified
-installed_distributions:
-  numpy:
-    license: See distribution license
-    version: 1.26.4
-  pandas:
-    license: See distribution license
-    version: 2.3.3
-  rdkit:
-    license: BSD-3-Clause
-    version: 2026.9.1
-  rxn-chem-utils:
-    license: MIT
-    version: 1.6.0
-  rxnmapper:
-    license: MIT
-    version: 0.4.3
-  scipy:
-    license: See distribution license
-    version: 1.13.1
-  setuptools:
-    license: MIT
-    version: 81.0.0
-  tokenizers:
-    license: Apache Software License
-    version: 0.22.2
-  torch:
-    license: BSD-3-Clause
-    version: 2.11.0+cu128
-  transformers:
-    license: Apache 2.0 License
-    version: 4.57.6
-redistribution: Review original terms before distributing.
-reference: https://github.com/rxn4chemistry/rxnmapper
-software: See installed distribution metadata. Confirm the original license for release.
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{rxnmapper,
   title = {RXNMapper},

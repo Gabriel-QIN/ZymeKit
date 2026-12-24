@@ -94,49 +94,12 @@ The report follows the [CLEAN project](https://github.com/tttianhao/CLEAN) expor
 
 [Legacy registration](https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/sequence_filter/clean_ec_filter) · [Source records and digest](links.yaml) · [Registration citation](cite.bib)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-legacy_operation: clean_ec_filter
-legacy_category: candidate_filter
-legacy_version: clean-reference-top1-2
-catalog_version: clean-reference-top1-2
-inventory: ../inventory.json
-manifest_sources:
-- method.yaml
-- tool.yaml
-entry_type: script
-legacy_handler: zymeforge.harness.reference_selection:clean_ec_filter
-entrypoint_sha256: 3ee0a61d2f69f1cbd2e8cf1cb3584a4dba0aba902027b0b7c14dcbc7c72610f2
-preflight:
-  date: '2026-12-17'
-  result: preflight_ready
-inventory_observations:
-  runtime: unconfirmed
-  weight_files: 0
-references:
+**Source**:
 - https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/sequence_filter/clean_ec_filter
-reference_scope: Catalog references only. Online availability and release identity were not checked.
-```
 
-### License
-
-```yaml
-legacy_operation: clean_ec_filter
-adapter: unverified
-evidence: The manifest lists a ZymeForge source location. It supplies no verified license for the decision script
-  or inherited classification records.
-weights: No weight file recorded for this registration.
-data: Original synthetic CSV and TSV examples. External archive licenses remain unverified.
-redistribution: No license grant inferred from the registry or catalog.
-bundled_content: Standalone aggregate benchmark, tests, synthetic fixtures and provenance records.
-sources: links.yaml
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{zymeforge_clean_ec_filter,
   title = {{ZymeForge} legacy registration for {CLEAN EC filter}},

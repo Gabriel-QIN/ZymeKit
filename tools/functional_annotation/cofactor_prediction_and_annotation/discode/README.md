@@ -104,32 +104,16 @@ Whole-record classification only. No probabilities, saliency maps, residue ranki
 
 The adapter loads only the reviewed `discode/models.py` from the installed distribution. It checks the source digest before import to avoid loading unrelated plotting modules. If that check fails, verify the 1.0.1 distribution and review any original changes.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/SBML-Kimlab/DISCODE
 - https://github.com/facebookresearch/esm
 - https://github.com/SBML-Kimlab/DISCODE/blob/af7884d2681549946786b9a4f2bc30de5e1bcabf/LICENSE
 - https://github.com/SBML-Kimlab/DISCODE/blob/af7884d2681549946786b9a4f2bc30de5e1bcabf/pyproject.toml
-upstream_images:
-  project: https://github.com/SBML-Kimlab/DISCODE/blob/af7884d2681549946786b9a4f2bc30de5e1bcabf/DISCODE.png
-```
+- https://github.com/SBML-Kimlab/DISCODE/blob/af7884d2681549946786b9a4f2bc30de5e1bcabf/DISCODE.png
 
-### License
-
-```yaml
-data: unverified
-redistribution: Preserve the software copyright and MIT permission notice. Review model files, third-party components and data separately.
-reference: https://github.com/SBML-Kimlab/DISCODE/blob/af7884d2681549946786b9a4f2bc30de5e1bcabf/LICENSE
-software: MIT for the reviewed 1.0.1 source
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{discode,
   title = {DISCODE},

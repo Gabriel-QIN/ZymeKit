@@ -64,49 +64,12 @@ The original catalog cites [ZymeForge catalog reference](https://github.com/Gabr
 
 [Legacy inventory](../inventory.json) · [Source records](links.yaml) · [Registration citation](cite.bib)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-legacy_operation: novelty_filter
-legacy_category: candidate_filter
-legacy_version: mmseqs-threshold-novelty-1
-catalog_version: mmseqs-threshold-novelty-1
-inventory: ../inventory.json
-manifest_sources:
-- method.yaml
-- tool.yaml
-entry_type: dispatcher
-legacy_handler: zymeforge.harness.filters:novelty_filter
-entrypoint_sha256: 7f40b3dc39f3a0e5175b05b98514febee2bda6f6cecbc4c0507d2afd6147d145
-preflight:
-  date: '2026-12-17'
-  result: preflight_ready
-inventory_observations:
-  runtime: python
-  weight_files: 0
-references:
+**Source**:
 - https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/sequence_filter/novelty_filter
-reference_scope: Catalog references only. Online availability and release identity were not checked.
-```
 
-### License
-
-```yaml
-legacy_operation: novelty_filter
-adapter: unverified
-evidence: The catalog references a ZymeForge development location. Program, adapter and reference-collection rights
-  require separate review.
-weights: No weight file recorded for this registration.
-data: No data supplied. Usage and redistribution terms not verified.
-redistribution: No license grant inferred from the registry or catalog.
-bundled_content: Documentation and provenance records only.
-sources: links.yaml
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{zymeforge_novelty_filter,
   title = {{ZymeForge} legacy registration for {Sequence novelty filter}},

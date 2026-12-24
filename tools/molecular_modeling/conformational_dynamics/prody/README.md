@@ -109,31 +109,14 @@ Only one PDB model is counted per request. Chain IDs must be single alphanumeric
 
 If a selection is empty, omit `chain` and `subset` and verify the chain IDs in column 22. Check the [schema](schema.json) and run `./install.sh --check` to verify the local installation.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://prody.csb.pitt.edu/
-```
 
-### License
+**License**: MIT
 
-```yaml
-data: 1UBI under the wwPDB CC0 data policy.
-installed_distributions:
-  prody:
-    license: MIT License
-    version: 2.6.1
-redistribution: Review original terms before distributing.
-reference: https://prody.csb.pitt.edu/
-software: MIT
-weights: Not used
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{prody,
   title = {ProDy},

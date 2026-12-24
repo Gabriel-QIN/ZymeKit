@@ -105,31 +105,14 @@ A malformed frame invalidates the file even when the slice excludes it. Atom ord
 
 For a slice beyond the trajectory, omit `stop` and choose a zero-based start below the total frame count. Check the [schema](schema.json) and run `./install.sh --check` to verify the local installation.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://www.mdanalysis.org/
-```
 
-### License
+**License**: LGPL-3.0-or-later
 
-```yaml
-data: 1UBI under the wwPDB CC0 data policy.
-installed_distributions:
-  mdanalysis:
-    license: LGPL-3.0-or-later
-    version: 2.11.0
-redistribution: Review original terms before distributing.
-reference: https://www.mdanalysis.org/
-software: LGPL-3.0-or-later
-weights: Not used
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{mdanalysis,
   title = {MDAnalysis},

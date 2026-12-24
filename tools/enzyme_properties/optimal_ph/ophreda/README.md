@@ -101,38 +101,18 @@ Runs on CPU (~3.3 GiB peak RSS) or CUDA GPU with PyTorch cosine matrix retrieval
 
 - Verify `OPHREDA_DATA` includes `plm/esm2_t30_150M_UR50D/model.safetensors`, `retrieval/database.pt`, and `pretrained/model.safetensors`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/RIA-lab/OpHReda
 - https://github.com/RIA-lab/OpHReda/tree/66715f87815e5640217f1d647e3734f181467e32
 - https://github.com/RIA-lab/OpHReda/blob/66715f87815e5640217f1d647e3734f181467e32/README.md
 - https://github.com/RIA-lab/OpHReda/blob/66715f87815e5640217f1d647e3734f181467e32/LICENSE
 - https://github.com/RIA-lab/OpHReda/blob/66715f87815e5640217f1d647e3734f181467e32/architecture.png
-documentation_images:
-- source: https://github.com/RIA-lab/OpHReda/blob/66715f87815e5640217f1d647e3734f181467e32/architecture.png
-  file: assets/architecture.png
-  sha256: 777e68d1c267e35bc49454ae63f6ebb379dd28442cf4d709cfad9c8c4ee84e59
-```
 
-### License
+**License**: MIT
 
-```yaml
-data: unverified
-redistribution: The MIT License carries a 2025 copyright notice for Ziqi Zhang. Retain the copyright and permission notices with copies. Review
-  external model files, data, illustrations and third-party components separately.
-reference: https://github.com/RIA-lab/OpHReda/blob/66715f87815e5640217f1d647e3734f181467e32/LICENSE
-software: MIT
-weights: unverified
-artwork: Unmodified project documentation from the pinned MIT repository. Keep assets/LICENSE.txt with copies. 
-  SHA-256 of each file.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{ophreda,
   title = {{OpHReda}},

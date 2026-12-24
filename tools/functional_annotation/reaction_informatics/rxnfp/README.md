@@ -105,49 +105,15 @@ The API requires both sides of one reaction. It rejects whitespace, a separate a
 
 An explicit CUDA request raises an error if PyTorch cannot use CUDA. Check the assigned device and wheel with `./install.sh --check --device cuda`. Only `auto` selects CPU when CUDA is unavailable. For a model hash mismatch, restore the original RXNFP 0.1.0 package. The [SDK comparison tests](test_api.py) compare every class score with a separate Transformers load and the default vector with the fingerprint SDK. See also the [schema](schema.json).
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/rxn4chemistry/rxnfp
 - https://pypi.org/project/rxnfp/0.1.0/
 - https://github.com/rxn4chemistry/rxnfp/blob/master/rxnfp/tokenization.py
 - https://github.com/rxn4chemistry/rxnfp/blob/master/rxnfp/models.py
-```
 
-### License
-
-```yaml
-data: unverified
-installed_distributions:
-  numpy:
-    license: BSD
-    version: 1.21.6
-  rdkit:
-    license: BSD-3-Clause
-    version: 2023.9.6
-  rxnfp:
-    license: MIT License
-    version: 0.1.0
-  tokenizers:
-    license: Apache License 2.0
-    version: 0.13.3
-  torch:
-    license: BSD-3
-    version: 2.2.2+cpu
-  transformers:
-    license: Apache 2.0 License
-    version: 4.30.2
-redistribution: Review original terms before distributing.
-reference: https://github.com/rxn4chemistry/rxnfp
-software: See installed distribution metadata. Confirm the original license for release.
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{schwaller2021mapping,
   title = {Mapping the space of chemical reactions using attention-based neural networks},

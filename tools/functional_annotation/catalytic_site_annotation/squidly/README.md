@@ -95,53 +95,13 @@ The repository ships an [MIT notice](LICENSE-Squidly.txt). The [license record](
 
 [Squidly source](https://github.com/WRiegs/Squidly) · [Model collection](https://huggingface.co/WillRieger/Squidly) · [File digest](links.yaml) · [Citation](cite.bib)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-legacy_operation: squidly
-legacy_category: function_prediction
-legacy_version: 0.1.0-3B-cpu-cuda-2
-catalog_version: 0.1.0-3B
-inventory: ../inventory.json
-manifest_sources:
-- method.yaml
-- tool.yaml
-entry_type: registry
-legacy_handler: zymeforge.harness.structure_annotation_tools:annotate_sequence
-entrypoint_sha256: null
-preflight:
-  date: '2026-12-17'
-  result: preflight_ready
-inventory_observations:
-  runtime: programs
-  weight_files: 3
-references:
+**Source**:
 - https://github.com/WRiegs/Squidly
 - https://huggingface.co/WillRieger/Squidly
-reference_scope: Catalog references only. Online availability and release identity were not checked.
-offline_report:
-  repository: https://github.com/WRiegs/Squidly
-  file: revision/output/families_results.csv
-  sha256: 15147a9bdcba44f7d59ab10b3ad3b6f4e467825674285d07c464ea11fe3bbb92
-  transformation: Original CSV retained without changes.
-```
 
-### License
-
-```yaml
-legacy_operation: squidly
-adapter: Project terms apply to the independent CSV reader.
-notice: LICENSE-Squidly.txt
-bundled_content: The repository table revision/output/families_results.csv, unchanged.
-data: Repository MIT notice included. Redistribution terms specific to the CSV have not been verified. No separate source datasets included.
-weights: Not bundled. Model collection terms not verified.
-sources: links.yaml
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{zymeforge_squidly,
   title = {{ZymeForge} legacy registration for {Squidly}},

@@ -105,37 +105,19 @@ See [`example.ipynb`](example.ipynb) for an executable walkthrough including PyM
 - Requires the full `opendde` Python dependency stack and local checkpoint files under `OPENDDE_DATA`.
 - `use_msa=true` requires precomputed MSAs or local search databases.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/aurekaresearch/OpenDDE
 - https://github.com/aurekaresearch/OpenDDE/tree/bc9ebfa96f775b882e401cec708200b11ecb9588
 - https://github.com/aurekaresearch/OpenDDE/blob/bc9ebfa96f775b882e401cec708200b11ecb9588/LICENSE
 - https://github.com/aurekaresearch/OpenDDE/blob/bc9ebfa96f775b882e401cec708200b11ecb9588/LICENSE-OpenDDE-v2.md
 - https://github.com/aurekaresearch/OpenDDE/blob/bc9ebfa96f775b882e401cec708200b11ecb9588/README.md#license
 - https://arxiv.org/abs/2607.03787
-upstream_images:
-  benchmarks: https://github.com/aurekaresearch/OpenDDE/blob/bc9ebfa96f775b882e401cec708200b11ecb9588/assets/opendde_v2_benchmarks.png
-```
 
-### License
+**License**: Apache-2.0 for the code and documentation identified in the original license table.
 
-```yaml
-software: Apache-2.0 for the code and documentation identified in the original license table.
-reference: https://github.com/aurekaresearch/OpenDDE/blob/bc9ebfa96f775b882e401cec708200b11ecb9588/LICENSE
-weights: Apache-2.0 for v1. OpenDDE-v2 Community License for the v2 materials and model derivatives it covers.
-weights_reference: https://github.com/aurekaresearch/OpenDDE/blob/bc9ebfa96f775b882e401cec708200b11ecb9588/LICENSE-OpenDDE-v2.md
-data: Review each third-party component or dataset separately.
-redistribution: Review the current license and release manifest. The v2 terms require copyright and license retention for substantial redistribution and additional identification for model derivatives.
-external_service: Sections 3 and 7 distinguish hosting providers, who need a prior signed agreement, from other providers who may qualify for interim authorization with notice.
-artwork: Check image rights separately. The v2 license does not grant rights to Aureka logos.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{opendde,
   title = {{OpenDDE}},

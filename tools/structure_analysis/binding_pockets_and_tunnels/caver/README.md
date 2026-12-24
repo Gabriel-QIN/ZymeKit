@@ -70,28 +70,15 @@ Single snapshot only. This is a geometric summary without site selection, trajec
 
 Some CAVER failures exit with code zero. This adapter checks for severe log entries, the completion line and the expected CSV header.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://www.caver.cz/
 - https://www.caver.cz/fil/download/caver30/303/caver_3.0.3.zip
-```
 
-### License
+**License**: GPL-3.0-only (CAVER 3.0 license)
 
-```yaml
-software: GPL-3.0-only (CAVER 3.0 license)
-data: PDB 1UBI (CC0)
-weights: None required
-reference: https://www.caver.cz/
-redistribution: Keep original notices and review dependency licenses.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{caver,
   title = {CAVER},

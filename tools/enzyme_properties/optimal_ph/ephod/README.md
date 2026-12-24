@@ -98,35 +98,19 @@ CPU inference is supported for single sequences; a CUDA GPU is recommended for h
 - If `EPHOD_DATA` is unset or incomplete, `api.py` raises an explicit error listing the missing asset.
 - If `call(..., device="cuda")` fails with unavailable CUDA, switch to `"cpu"` or `"auto"`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/jafetgado/EpHod
 - https://github.com/jafetgado/EpHod/tree/e823cd2f1172258dc1e81cc00326e6975f22d10a
 - https://github.com/jafetgado/EpHod/blob/e823cd2f1172258dc1e81cc00326e6975f22d10a/README.rst
 - https://github.com/jafetgado/EpHod/blob/e823cd2f1172258dc1e81cc00326e6975f22d10a/LICENSE
 - https://doi.org/10.5281/zenodo.15015124
 - https://doi.org/10.1038/s42256-025-01026-6
-```
 
-### License
+**License**: MIT
 
-```yaml
-data: unverified
-redistribution: The repository publishes the MIT License with a 2023 copyright notice
-  for Japheth Gado and the National Renewable Energy Laboratory. Retain the copyright
-  and permission notices with copies. Review the external model, data deposit and
-  dependencies under their own terms.
-reference: https://github.com/jafetgado/EpHod/blob/e823cd2f1172258dc1e81cc00326e6975f22d10a/LICENSE
-software: MIT
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{ephod,
   title = {{EpHod}},

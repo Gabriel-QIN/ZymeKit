@@ -77,38 +77,14 @@ See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
 - Side-chain packing is not performed by this standalone API.
 - Requires local `SOLUBLEMPNN_DATA` or `LIGANDMPNN_DATA`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/dauparas/LigandMPNN
-catalog_id: solublempnn
-web_id: solublempnn
-source_record: legacy
-attribution: The software record credits the shared LigandMPNN project. The local inventory identifies
-  no separate SolubleMPNN publication.
-source_readme_sha256: 52d37fc1b25fc5a8d421bfcaf7cdf8cfe61cafcb5100af88f3723cc9b20a4272
-```
 
-### License
+**License**: MIT for the inspected parent code only
 
-```yaml
-data: unverified
-redistribution: The parent project carries an MIT notice. The terms of the particular SolubleMPNN checkpoint
-  and any separately supplied files still need verification.
-reference: https://github.com/dauparas/LigandMPNN
-software: MIT for the inspected parent code only
-weights: unverified
-evidence: The parent LigandMPNN project has an MIT notice. A separate release has not been verified.
-documentation_images: No third-party artwork included. Image rights have not been verified.
-packaging: Catalog documentation only. No source distribution, program, data or model weights are bundled.
-license_sha256: 8af7ba31868e08e8949e20ce2ef3c0b1d0ef78c9358c91563a60a9fe3b36c9ea
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{solublempnn,
   title = {SolubleMPNN},

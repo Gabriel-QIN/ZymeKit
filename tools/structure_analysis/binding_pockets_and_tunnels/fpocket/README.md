@@ -70,28 +70,15 @@ Only ATOM records are used. No pocket coordinates, residue assignments or rankin
 
 An empty report is accepted when the native log confirms no pockets and no cavity files remain. Multiple MODEL blocks are rejected.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/Discngine/fpocket
 - https://anaconda.org/conda-forge/fpocket
-```
 
-### License
+**License**: MIT (Conda package metadata)
 
-```yaml
-software: MIT (Conda package metadata)
-data: PDB 1UBI (CC0)
-weights: None required
-reference: https://github.com/Discngine/fpocket
-redistribution: Keep original notices and review dependency licenses.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{fpocket,
   title = {fpocket},

@@ -108,31 +108,17 @@ Interactive notebook: [example.ipynb](example.ipynb).
 - `GLIBCXX_3.4.31 not found`: `api.py` automatically preloads `$PREFIX/lib/libstdc++.so.6` via `ctypes.CDLL`.
 - `Requested CUDA device is unavailable`: pass `device="cpu"` or `device="auto"`, or verify `CUDA_VISIBLE_DEVICES`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/AlexanderKroll/kcat_prediction_function
 - https://github.com/AlexanderKroll/kcat_prediction_function/tree/164a646385e333a984886ac9eef44320c8ddfdef
 - https://github.com/AlexanderKroll/kcat_prediction_function/blob/164a646385e333a984886ac9eef44320c8ddfdef/LICENSE
 - https://doi.org/10.5281/zenodo.8038678
-```
 
-### License
+**License**: MIT
 
-```yaml
-software: MIT
-reference: https://github.com/AlexanderKroll/kcat_prediction_function/blob/164a646385e333a984886ac9eef44320c8ddfdef/LICENSE
-weights: The software license alone does not establish the release terms of model files.
-data: The README cites a separate Zenodo record. Its data distribution terms were not verified in the software review.
-redistribution: Preserve the MIT copyright and permission notices when distributing the source. Check the terms of separately supplied files.
-data_reference: https://doi.org/10.5281/zenodo.8038678
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{turnup,
   title = {{TurNup}},

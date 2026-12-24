@@ -72,36 +72,14 @@ See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
 - Sequence-only model: does not account for explicit ligands, pH, or temperature.
 - GPU recommended for fast scoring of long sequences or large mutation lists.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/facebookresearch/esm
-catalog_id: esm1v
-web_id: esm1v
-source_record: native
-attribution: The recorded project is the ESM repository maintained under the Facebook Research organization.
-  The local citation identifies the software family.
-```
 
-### License
+**License**: MIT for original ESM code
 
-```yaml
-data: unverified
-redistribution: The ESM codebase has an MIT notice in the local reference materials. Confirm the notice
-  for the exact release and verify the terms of each checkpoint independently.
-reference: https://github.com/facebookresearch/esm
-software: MIT for original ESM code
-weights: unverified
-evidence: The codebase license does not establish the identity of the checkpoint recorded by another package.
-documentation_images: No third-party artwork included. Image rights have not been verified.
-packaging: Catalog documentation only. No source distribution, program, data or model weights are bundled.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{esm1v,
   title = {ESM-1v},

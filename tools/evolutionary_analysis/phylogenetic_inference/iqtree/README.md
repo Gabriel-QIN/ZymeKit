@@ -108,31 +108,16 @@ The Newick representation places an arbitrary root on the unrooted tree. The ser
 
 If a label check fails, ensure that every FASTA ID is unique after splitting on whitespace. If the limit expires, increase `timeout` within its documented range. The [schema](schema.json) lists the supported fields.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://www.iqtree.org/
 - https://doi.org/10.1093/molbev/msu300
 - https://www.iqtree.org/doc/Command-Reference
-```
 
-### License
+**License**: GPL-2.0-or-later
 
-```yaml
-data: Illustrative alignment, no external data package.
-redistribution: Review original terms before distributing.
-reference: https://www.iqtree.org/
-software: GPL-2.0-or-later
-source: Bioconda package metadata
-version: 3.1.4
-weights: No separate checkpoint.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{nguyen2015iqtree,
   title = {{IQ-TREE}: A Fast and Effective Stochastic Algorithm for Estimating Maximum-Likelihood Phylogenies},

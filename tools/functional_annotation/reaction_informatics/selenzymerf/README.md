@@ -88,29 +88,14 @@ Optional EMBOSS/MSA conservation and host taxonomic distance reranking from the 
 
 Ensure `SELENZYMERF_DATA` contains all nine required files and `LD_LIBRARY_PATH` includes the Conda environment's `lib/` directory if RDKit reports a missing `GLIBCXX` symbol.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/RuthStoney/selenzyme2023
 - https://doi.org/10.1016/j.csbj.2023.11.039
 - https://www.metanetx.org/
-```
 
-### License
-
-```yaml
-data: MetaNetX 4.4, CC BY 4.0 with original exceptions as recorded in reac_xref.tsv
-redistribution: Review original terms before distributing.
-reference: https://github.com/RuthStoney/selenzyme2023
-software: unverified
-weights: Not used
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{selenzymerf,
   title = {Selenzyme},
