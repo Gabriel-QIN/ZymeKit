@@ -86,49 +86,12 @@ The Kazusa resource is a database citation. See [license.yaml](license.yaml).
 
 [Legacy inventory](../inventory.json) · [Source records](links.yaml) · [Registration citation](cite.bib)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-legacy_operation: codon_optimize_gene
-legacy_category: data_preparation
-legacy_version: local-codon-frequency-1
-catalog_version: local-codon-frequency-1
-inventory: ../inventory.json
-manifest_sources:
-- method.yaml
-- tool.yaml
-entry_type: registry
-legacy_handler: zymeforge.harness.gene_design:codon_optimize_gene
-entrypoint_sha256: null
-preflight:
-  date: '2026-12-17'
-  result: preflight_ready
-inventory_observations:
-  runtime: unconfirmed
-  weight_files: 0
-references:
+**Source**:
 - https://www.kazusa.or.jp/codon/
-reference_scope: Catalog references only. Online availability and release identity were not checked.
-```
 
-### License
-
-```yaml
-legacy_operation: codon_optimize_gene
-adapter: unverified
-evidence: The Kazusa resource is a database citation. Terms for the legacy handler and any historical table snapshot
-  remain unverified.
-weights: No weight file recorded for this registration.
-data: No data supplied. Usage and redistribution terms not verified.
-redistribution: No license grant inferred from the registry or catalog.
-bundled_content: Documentation and provenance records only.
-sources: links.yaml
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{zymeforge_codon_optimize_gene,
   title = {{ZymeForge} legacy registration for {Gene codon optimization}},

@@ -72,27 +72,12 @@ No structure processing, pocket prediction or site assignment is performed. A he
 
 For an order error, use the original unfiltered predictions file or disable order checking for a subset.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://github.com/rdk/p2rank
 
-```yaml
-format: README.md, prediction CSV output
-source: https://github.com/rdk/p2rank
-version: 2.5.1
-```
-
-### License
-
-```yaml
-data: Use authorized reports only.
-redistribution: Review original terms before redistribution.
-reference: https://github.com/rdk/p2rank
-weights: unused
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{p2rank,
   title = {P2Rank 2.5.1},

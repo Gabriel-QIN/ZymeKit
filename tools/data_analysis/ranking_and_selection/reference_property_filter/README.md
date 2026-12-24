@@ -64,49 +64,12 @@ The original catalog cites [ZymeForge catalog reference](https://github.com/Gabr
 
 [Legacy inventory](../inventory.json) · [Source records](links.yaml) · [Registration citation](cite.bib)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-legacy_operation: reference_property_filter
-legacy_category: candidate_filter
-legacy_version: strict-recorded-wt-predictions-2
-catalog_version: strict-recorded-wt-predictions-2
-inventory: ../inventory.json
-manifest_sources:
-- method.yaml
-- tool.yaml
-entry_type: script
-legacy_handler: zymeforge.harness.property_comparison:reference_property_filter
-entrypoint_sha256: 4299d5c16d036121111f1854b9550d8221335ee5145a1445d6863cd11641b1a8
-preflight:
-  date: '2026-12-17'
-  result: preflight_ready
-inventory_observations:
-  runtime: unconfirmed
-  weight_files: 0
-references:
+**Source**:
 - https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/sequence_filter/reference_property_filter
-reference_scope: Catalog references only. Online availability and release identity were not checked.
-```
 
-### License
-
-```yaml
-legacy_operation: reference_property_filter
-adapter: unverified
-evidence: The previous ZymeForge source reference provides no verified license for the script or for reuse of property
-  reports.
-weights: No weight file recorded for this registration.
-data: No data supplied. Usage and redistribution terms not verified.
-redistribution: No license grant inferred from the registry or catalog.
-bundled_content: Documentation and provenance records only.
-sources: links.yaml
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{zymeforge_reference_property_filter,
   title = {{ZymeForge} legacy registration for {Reference property filter}},

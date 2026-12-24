@@ -99,32 +99,17 @@ With a supplied `pdb_path`, ProtSolM runs ESM-2 650M + ProtSSN EGNN (~3.6 GB wei
 - `Input/PDB sequence mismatch`: ensure the PDB file contains the exact same single-chain sequence.
 - `Requested CUDA device is unavailable`: pass `device="cpu"` or `device="auto"`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/tyang816/ProtSolM
 - https://github.com/tyang816/ProtSolM/blob/3ae6593826851a3c2642023e03d22a3ecc72c727/LICENSE
 - https://creativecommons.org/licenses/by-nc-nd/4.0/
 - https://ieeexplore.ieee.org/document/10822310
-```
 
-### License
+**License**: CC-BY-NC-ND-4.0
 
-```yaml
-data: unverified
-redistribution: The authors specify CC BY-NC-ND 4.0. Sharing under that license requires
-  attribution, noncommercial use and unadapted material. External weights, databases
-  and executables can carry other terms.
-reference: https://github.com/tyang816/ProtSolM/blob/3ae6593826851a3c2642023e03d22a3ecc72c727/LICENSE
-software: CC-BY-NC-ND-4.0
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{protsolm,
   title = {ProtSolM},

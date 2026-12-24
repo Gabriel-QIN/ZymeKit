@@ -64,49 +64,12 @@ The original catalog cites [ZymeForge catalog reference](https://github.com/Gabr
 
 [Legacy inventory](../inventory.json) · [Source records](links.yaml) · [Registration citation](cite.bib)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-legacy_operation: tm_filter
-legacy_category: candidate_filter
-legacy_version: predicted-celsius-threshold-1
-catalog_version: predicted-celsius-threshold-1
-inventory: ../inventory.json
-manifest_sources:
-- method.yaml
-- tool.yaml
-entry_type: dispatcher
-legacy_handler: zymeforge.harness.tools:tm_filter
-entrypoint_sha256: d4ad28818c1a9a9d5567c1cdbb2177710d2611628e858fde1bc1f155b7042abe
-preflight:
-  date: '2026-12-17'
-  result: preflight_ready
-inventory_observations:
-  runtime: python
-  weight_files: 0
-references:
+**Source**:
 - https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/Tm/tm_filter
-reference_scope: Catalog references only. Online availability and release identity were not checked.
-```
 
-### License
-
-```yaml
-legacy_operation: tm_filter
-adapter: unverified
-evidence: The catalog gives a ZymeForge source location. The dispatcher, model-specific output and archived reports
-  have no verified redistribution terms here.
-weights: No weight file recorded for this registration.
-data: No data supplied. Usage and redistribution terms not verified.
-redistribution: No license grant inferred from the registry or catalog.
-bundled_content: Documentation and provenance records only.
-sources: links.yaml
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{zymeforge_tm_filter,
   title = {{ZymeForge} legacy registration for {Melting temperature filter}},

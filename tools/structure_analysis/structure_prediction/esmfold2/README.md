@@ -88,41 +88,19 @@ See [`example.ipynb`](example.ipynb) for an executable walkthrough including PyM
 - Currently wraps confidence logit reduction (`plddt_logits` + `atom_to_token`); requires `torch` and the ESM SDK.
 - `atom_mean` and `token_mean` are returned on the fractional `[0, 1]` scale.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/Biohub/esm
 - https://github.com/Biohub/esm/tree/0e49787c701f63416d39b0007a2ee4269e740620/esm/models/esmfold2
 - https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/LICENSE.md
 - https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/README.md#licenses
 - https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/THIRD_PARTY_NOTICE.md
 - https://doi.org/10.64898/2026.06.03.729735
-upstream_images:
-  folding: https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/_assets/esmfold2_folding.png
-documentation_images:
-- source: https://github.com/biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/_assets/esmfold2_folding.png
-  file: assets/esmfold2_folding.png
-  sha256: be49d5ecb6d526a100548dc6fca42bbde9fe19cf5e0b39a6c462dda156902c49
-```
 
-### License
+**License**: MIT
 
-```yaml
-software: MIT
-reference: https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/LICENSE.md
-weights: MIT as reported by the original README. Check the exact release metadata separately.
-weights_reference: https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/README.md#licenses
-data: Review any external collections independently.
-dependencies_reference: https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/THIRD_PARTY_NOTICE.md
-redistribution: Retain the MIT notices and all applicable third-party notices for the specific files distributed.
-  SHA-256 of each file.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{esmfold2,
   title = {{ESMFold v2}},

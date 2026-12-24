@@ -104,27 +104,14 @@ The result contains totals only. A zero count is valid for a complete report.
 
 If the requested model is absent, inspect the MODEL records for the actual serial. For the bundled file use `model=1`. Check the [schema](schema.json) and run `./install.sh --check` to verify the local installation.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/pharmai/plip
-```
 
-### License
+**License**: GPL-2.0-only
 
-```yaml
-data: 1UBI under the wwPDB CC0 data policy.
-redistribution: Review original terms before distributing.
-reference: https://github.com/pharmai/plip
-software: GPL-2.0-only
-weights: Not used
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{plip,
   title = {PLIP},

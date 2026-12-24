@@ -77,35 +77,9 @@ See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
 - Short `timesteps` (e.g., `15`) are intended for fast smoke testing, not production-quality folds.
 - A CUDA GPU is strongly recommended for longer proteins or 50+ diffusion steps.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references: []
-status: Public source for this release has not been verified.
-catalog_id: rfdiffusion
-web_id: rfdiffusion
-source_record: native
-attribution: Watson et al. (2023). *De novo design of protein structure and function with RFdiffusion*.
-  Nature 620, 1089–1100. The source revision in the inventory is unverified.
-```
-
-### License
-
-```yaml
-data: unverified
-redistribution: A publication citation does not grant rights to software, data or checkpoints. Terms for
-  the specific recorded distribution remain unverified.
-reference: unverified
-software: unverified
-weights: unverified
-documentation_images: No third-party artwork included. Image rights have not been verified.
-packaging: Catalog documentation only. No source distribution, program, data or model weights are bundled.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{rfdiffusion,
   title = {De novo design of protein structure and function with {RFdiffusion}},

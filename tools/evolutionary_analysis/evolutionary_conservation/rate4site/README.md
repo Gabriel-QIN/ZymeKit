@@ -112,26 +112,14 @@ No user tree or external data retrieval. Scores describe the supplied alignment 
 
 Use an alignment containing variation with an ungapped reference. Degenerate alignments can produce undefined estimates.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://doi.org/10.1093/bioinformatics/18.suppl_1.S71
 
-```yaml
-publication: https://doi.org/10.1093/bioinformatics/18.suppl_1.S71
-```
+**License**: GPL-2.0-or-later for the tested distribution
 
-### License
-
-```yaml
-example: Synthetic example
-redistribution: Consult original and bundled dependency notices.
-software: GPL-2.0-or-later for the tested distribution
-source: https://www.tau.ac.il/~itaymay/cp/rate4site.html
-weights: none
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{rate4site,
   title={Rate4Site: an algorithmic tool for the identification of functional regions in proteins by surface mapping of evolutionary determinants within their homologues},

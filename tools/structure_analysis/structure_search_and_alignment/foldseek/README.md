@@ -73,30 +73,17 @@ When `operation` is omitted, `identifiers` dispatches to `fetch_pdbs`, `first` +
 - `fetch_pdbs` retrieves structures from RCSB PDB and AlphaFold DB (trying AFDB `v6`, `v4`, `v3`). Set `extract_chain=true` (requires `biotite`) to save single-chain PDB files for specific author chains (including multi-character mmCIF chains).
 - `local_search` is CPU only and requires the `foldseek` binary on `PATH` and a writable temporary directory.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://doi.org/10.1038/s41587-023-01773-0
+- https://search.foldseek.com
+- https://github.com/Gabriel-QIN/unZipro/blob/master/script/foldseek_api.py
+- https://github.com/Gabriel-QIN/unZipro/blob/master/script/fetch_PDB_parallel.py
 
-```yaml
-publication: https://doi.org/10.1038/s41587-023-01773-0
-web_server: https://search.foldseek.com
-reference_scripts:
-  - https://github.com/Gabriel-QIN/unZipro/blob/master/script/foldseek_api.py
-  - https://github.com/Gabriel-QIN/unZipro/blob/master/script/fetch_PDB_parallel.py
-```
+**License**: GPL-3.0 for the tested distribution
 
-### License
-
-```yaml
-example: PDB 1UBI (RCSB PDB, CC0)
-redistribution: Consult original and bundled dependency notices.
-software: GPL-3.0 for the tested distribution
-source: https://github.com/steineggerlab/foldseek
-weights: none
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{foldseek,
   title={Fast and accurate protein structure search with Foldseek},

@@ -88,50 +88,13 @@ References to ProteinMPNN and unZipro do not license archived scores. See [licen
 
 [Legacy inventory](../inventory.json) · [Source records](links.yaml) · [Registration citation](cite.bib)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-legacy_operation: mutation_rank_fusion
-legacy_category: candidate_ranking
-legacy_version: rank-fusion-1
-catalog_version: rank-fusion-1
-inventory: ../inventory.json
-manifest_sources:
-- method.yaml
-- tool.yaml
-entry_type: registry
-legacy_handler: zymeforge.harness.mutation_scoring:mutation_rank_fusion
-entrypoint_sha256: null
-preflight:
-  date: '2026-12-17'
-  result: preflight_ready
-inventory_observations:
-  runtime: unconfirmed
-  weight_files: 0
-references:
+**Source**:
 - https://github.com/dauparas/ProteinMPNN
 - https://github.com/Gabriel-QIN/unZipro
-reference_scope: Catalog references only. Online availability and release identity were not checked.
-```
 
-### License
-
-```yaml
-legacy_operation: mutation_rank_fusion
-adapter: unverified
-evidence: References to ProteinMPNN and unZipro do not license the fusion handler or any archived scores. The registration
-  supplies no independent grant.
-weights: No weight file recorded for this registration.
-data: No data supplied. Usage and redistribution terms not verified.
-redistribution: No license grant inferred from the registry or catalog.
-bundled_content: Documentation and provenance records only.
-sources: links.yaml
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{zymeforge_mutation_rank_fusion,
   title = {{ZymeForge} legacy registration for {Mutation rank fusion}},

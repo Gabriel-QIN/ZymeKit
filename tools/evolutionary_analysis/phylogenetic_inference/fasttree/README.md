@@ -110,30 +110,15 @@ The root position follows the serialized unrooted tree. A support value is local
 
 If the executable is missing, check its case with `command -v FastTree`. If a model combination is rejected, supply `model="WAG"` alone or use the original `wag=True` argument alone. See the [schema](schema.json).
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://morgannprice.github.io/fasttree/
 - https://doi.org/10.1371/journal.pone.0009490
-```
 
-### License
+**License**: GPL-2.0-or-later
 
-```yaml
-data: Illustrative alignment, no external data package.
-redistribution: Review original terms before distributing.
-reference: https://morgannprice.github.io/fasttree/
-software: GPL-2.0-or-later
-source: Bioconda package metadata
-version: 2.2.0
-weights: No separate checkpoint.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{price2010fasttree,
   title = {{FastTree} 2 -- Approximately Maximum-Likelihood Trees for Large Alignments},

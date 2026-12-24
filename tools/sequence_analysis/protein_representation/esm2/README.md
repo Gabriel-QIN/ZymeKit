@@ -134,30 +134,17 @@ The adapter performs no alignment. An offset count is meaningful only for record
 
 Remove FASTA labels and whitespace. Use gaps only in alignment_summary. Only the 20 standard letters are accepted. If loading fails, check the directory and the installed versions with `bash install.sh --check`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/facebookresearch/esm
 - https://huggingface.co/facebook/esm2_t6_8M_UR50D
 - https://huggingface.co/facebook/esm2_t33_650M_UR50D
 - https://github.com/facebookresearch/esm/blob/v2.0.0/esm/pretrained.py
-```
 
-### License
+**License**: Apache-2.0 (Transformers), MIT (fair-esm)
 
-```yaml
-software: Apache-2.0 (Transformers), MIT (fair-esm)
-weights: MIT (model card)
-data: No database required.
-reference: https://huggingface.co/facebook/esm2_t6_8M_UR50D
-redistribution: Check original notices before sharing any weights.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{esm2,
   title = {ESM-2},

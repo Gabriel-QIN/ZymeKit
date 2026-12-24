@@ -82,28 +82,13 @@ Similarity matching operates on normalized SMILES component sets and character t
 
 Ensure `REACTION2EC_DATA` points to a readable directory containing both `rhea2ec.tsv` and `rhea-reaction-smiles.tsv`. Provide exactly one of `rhea_id` or `reaction_smiles`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://www.rhea-db.org/
 - https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv
-```
 
-### License
-
-```yaml
-data: unverified
-redistribution: Review original terms before distributing.
-reference: https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/EC/reaction2ec
-software: unverified
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{reaction2ec,
   title = {Reaction2EC},

@@ -69,27 +69,12 @@ If the number of FASTA records differs from two, check the chain and model count
 
 Run `./install.sh --check` from the intended environment. Compare fields to [schema.json](schema.json) and the bundled [request](examples/request.json). Check the executable search path and data permissions before retrying.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/steineggerlab/foldmason
-```
 
-### License
-
-```yaml
-data: unverified
-redistribution: Review original terms before distributing.
-reference: https://github.com/steineggerlab/foldmason
-software: unverified
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{foldmason,
   title = {FoldMason},

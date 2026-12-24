@@ -89,33 +89,14 @@ For disconnected structures, descriptors include all components. Dummy and query
 
 `call(smiles="O", sdf="...")` returns an error. Remove one molecular input. For SD files, preserve the title and counts lines and the final record separator. The [tests](test_api.py) include both SD versions, CRLF, isotope labels, invalid inputs and multi-record rejection.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://www.rdkit.org/
 - https://www.rdkit.org/docs/source/rdkit.Chem.rdmolfiles.html
 - https://www.rdkit.org/docs/source/rdkit.Chem.rdMolDescriptors.html
-```
 
-### License
-
-```yaml
-data: unverified
-installed_distributions:
-  rdkit:
-    license: BSD-3-Clause
-    version: 2026.9.3
-redistribution: Review original terms before distributing.
-reference: https://www.rdkit.org/
-software: See installed distribution metadata. Confirm the original license for release.
-weights: Not used
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{rdkit,
   title = {RDKit},

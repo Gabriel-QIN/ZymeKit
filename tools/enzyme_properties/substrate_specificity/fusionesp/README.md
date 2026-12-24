@@ -99,33 +99,16 @@ Protein sequences must be shorter than 5,500 residues. Substrates must be valid 
 
 Ensure `FUSIONESP_DATA` contains `verification/source/best_model.api.pt` and the complete `MoLFormer-XL-both-10pct/` directory. All Hugging Face loads use `local_files_only=True` and never make network requests. On Linux systems where system `libstdc++.so.6` is older than the Conda environment's RDKit build, `api.py` automatically preloads `lib/libstdc++.so.6`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/dzjxzyd/FusionESP_server_1280
 - https://github.com/dzjxzyd/FusionESP_server_1280/tree/9507453b0a72ff5d76156686b3eade81a067feda
 - https://github.com/dzjxzyd/FusionESP_server_1280/blob/9507453b0a72ff5d76156686b3eade81a067feda/README.md
 - https://github.com/dzjxzyd/FusionESP_server_1280/blob/9507453b0a72ff5d76156686b3eade81a067feda/static/css/Whole%20architecture.png
 - https://github.com/dzjxzyd/FusionESP_server_1280/blob/9507453b0a72ff5d76156686b3eade81a067feda/static/css/Whole%20architecture.jpg
-```
 
-### License
-
-```yaml
-data: unverified
-redistribution: The reviewed tree contains no top-level license, and the README gives
-  no explicit redistribution permission. Verify rights for the server code, architecture
-  figures, model files, external data and dependencies before sharing them.
-reference: https://github.com/dzjxzyd/FusionESP_server_1280/tree/9507453b0a72ff5d76156686b3eade81a067feda
-software: unverified
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{fusionesp,
   title = {{FusionESP}},

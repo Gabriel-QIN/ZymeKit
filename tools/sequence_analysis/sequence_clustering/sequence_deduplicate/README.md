@@ -97,28 +97,12 @@ The original service is a behavioral reference. Its code is absent from this pac
 
 [Legacy handler and dependency](links.yaml) · [Software citation](cite.bib) · [Input and output schema](schema.json)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://docs.python.org/3/library/
 
-```yaml
-legacy_handler: zymeforge.harness.filters:sequence_deduplicate
-legacy_operation: sequence_deduplicate
-legacy_version: exact-and-mmseqs-cluster-1
-library: https://docs.python.org/3/library/
-```
-
-### License
-
-```yaml
-adapter: unverified
-legacy_code: not bundled
-weights: none
-dependency: https://docs.python.org/3/license.html
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{sequence_deduplicate,
   title = {ZymeForge sequence deduplicate},

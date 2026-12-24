@@ -98,27 +98,12 @@ Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single 
 - If `GRAPHEC_DATA is not configured` is raised, export `GRAPHEC_DATA`.
 - If `mkdssp binary not found`, ensure `mkdssp` is installed on `PATH` or under `$GRAPHEC_DATA/tools/mkdssp`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/biomed-AI/GraphEC
-```
 
-### License
-
-```yaml
-data: Use authorized files only
-reference: https://github.com/biomed-AI/GraphEC
-scope: Independent file reader
-upstream_software: Apache-2.0
-weights: Not used or distributed
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{graphec,
   title = {GraphEC},

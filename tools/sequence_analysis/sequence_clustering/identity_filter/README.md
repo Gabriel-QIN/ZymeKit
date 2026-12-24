@@ -64,49 +64,12 @@ The original catalog cites [ZymeForge catalog reference](https://github.com/Gabr
 
 [Legacy inventory](../inventory.json) · [Source records](links.yaml) · [Registration citation](cite.bib)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-legacy_operation: identity_filter
-legacy_category: sequence_identity_filter
-legacy_version: 1.0.0
-catalog_version: 1.0.0
-inventory: ../inventory.json
-manifest_sources:
-- method.yaml
-- tool.yaml
-entry_type: dispatcher
-legacy_handler: zymeforge.harness.tools:identity_filter
-entrypoint_sha256: a0eed98ebb1f005dca2eee432f4d65acc928a2154fae1f97f28e26308569cc06
-preflight:
-  date: '2026-12-17'
-  result: preflight_ready
-inventory_observations:
-  runtime: python
-  weight_files: 0
-references:
+**Source**:
 - https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/sequence_filter/identity_filter
-reference_scope: Catalog references only. Online availability and release identity were not checked.
-```
 
-### License
-
-```yaml
-legacy_operation: identity_filter
-adapter: unverified
-evidence: The catalog points to a ZymeForge adapter. The mention of Biotite supplies no independent license for
-  the filtering code or archived data.
-weights: No weight file recorded for this registration.
-data: No data supplied. Usage and redistribution terms not verified.
-redistribution: No license grant inferred from the registry or catalog.
-bundled_content: Documentation and provenance records only.
-sources: links.yaml
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{zymeforge_identity_filter,
   title = {{ZymeForge} legacy registration for {Sequence identity filter}},

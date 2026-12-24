@@ -120,31 +120,17 @@ Only the sequence branch is evaluated. A scaled dot product is not a probability
 
 Keep the original checkpoint filename and matching encoder configuration. A plain ESM-2 checkpoint lacks the trained projection. If loading fails, check the directory and the installed versions with `bash install.sh --check`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/westlake-repl/ProTrek
 - https://huggingface.co/westlake-repl/ProTrek_35M
 - https://huggingface.co/westlake-repl/ProTrek_650M
 - https://huggingface.co/datasets/westlake-repl/faiss_index/tree/897d3661620e991653bba48cc2dac12bc54fa5e1/SwissProt/ProTrek_650M_UniRef50
-```
 
-### License
+**License**: MIT
 
-```yaml
-software: MIT
-weights: MIT (model card)
-data: No database required for the sequence API. The optional index card declares MIT. Check SwissProt terms separately.
-index_reference: https://huggingface.co/datasets/westlake-repl/faiss_index/tree/897d3661620e991653bba48cc2dac12bc54fa5e1/SwissProt/ProTrek_650M_UniRef50
-reference: https://huggingface.co/westlake-repl/ProTrek_35M
-redistribution: Check original notices before sharing any weights.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{protrek,
   title = {ProTrek},

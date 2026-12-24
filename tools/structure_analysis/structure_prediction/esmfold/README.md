@@ -101,34 +101,19 @@ See [`example.ipynb`](example.ipynb) for an executable walkthrough including PyM
 - Single-chain only; use AlphaFold 2/3, Boltz-2, or Chai-1 for multimers and ligands.
 - `operation='summarize_confidence'` works offline with zero GPU/weight requirements.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/Biohub/esm-archive
 - https://github.com/Biohub/esm-archive/tree/2b369911bb5b4b0dda914521b9475cad1656b2ac/esm/esmfold
 - https://github.com/Biohub/esm-archive/blob/2b369911bb5b4b0dda914521b9475cad1656b2ac/LICENSE
 - https://huggingface.co/facebook/esmfold_v1
 - https://huggingface.co/facebook/esmfold_v1/blob/75a3841ee059df2bf4d56688166c8fb459ddd97a/README.md
 - https://github.com/facebookresearch/esm
-- https://doi.org/10.1126/science.ade2574
-```
 
-### License
+**License**: MIT
 
-```yaml
-software: MIT
-reference: https://github.com/Biohub/esm-archive/blob/2b369911bb5b4b0dda914521b9475cad1656b2ac/LICENSE
-weights: MIT as identified in the reviewed model card. The legacy checkpoint revision remains unknown.
-weights_reference: https://huggingface.co/facebook/esmfold_v1/blob/75a3841ee059df2bf4d56688166c8fb459ddd97a/README.md
-data: No reference database is included in this entry.
-redistribution: Include MIT copyright and permission notices when redistributing source. Review the checkpoint distribution separately.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{esmfold,
   title = {{ESMFold v1}},

@@ -99,29 +99,14 @@ Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single 
 - If `DEEPFRI_DATA is not configured for model inference` is raised, export `DEEPFRI_DATA` pointing to the directory containing the DeepFRI weights.
 - If `Requested CUDA device 0 is unavailable`, use `device="cpu"` or `device="auto"`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/flatironinstitute/DeepFRI
 - https://www.rcsb.org/structure/1S3P
 - https://www.rcsb.org/structure/1UBI
-```
 
-### License
-
-```yaml
-data: Public 1S3P-A sequence from the DeepFRI example and 1UBI chain A from RCSB PDB
-reference: https://github.com/flatironinstitute/DeepFRI
-scope: Independent CSV reader and fixed PyTorch regressions for the eight DeepFRI checkpoints
-upstream_software: BSD-3-Clause
-weights: User-supplied local checkpoints. No model weights or converted tensors are distributed.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{deepfri,
   title = {DeepFRI},

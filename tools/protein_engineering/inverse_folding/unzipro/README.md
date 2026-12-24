@@ -68,38 +68,14 @@ See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
 - Requires local `UNZIPRO_DATA` assets and the compatible `unZipro` environment.
 - Returns an explicit error if weights or dependencies are missing.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/Gabriel-QIN/unZipro
-catalog_id: unzipro
-web_id: unzipro
-source_record: legacy
-attribution: The project README credits Qin et al. (2026), *Simplifying in silico protein evolution with
-  minimal screening by unZipro*, Molecular Cell.
-source_readme_sha256: ab6bb57c812e5fef711d8b9c05a7bd2e58e78781d5ffaee5ce97b134f7b8030f
-```
 
-### License
+**License**: Apache-2.0
 
-```yaml
-data: unverified
-redistribution: The inspected source distribution carries Apache-2.0. The exact terms for weights, training
-  data and illustrations remain unverified. Retain applicable copyright, license and notice files.
-reference: https://github.com/Gabriel-QIN/unZipro
-software: Apache-2.0
-weights: unverified
-evidence: The source LICENSE and README give Apache-2.0 for the software.
-documentation_images: No third-party artwork included. Image rights have not been verified.
-packaging: Catalog documentation only. No source distribution, program, data or model weights are bundled.
-license_sha256: ce38a0fad69b3f0965dff8ad4b00526dd6538c6bb32ecdee14797202ca5ed83c
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{unzipro,
   title = {unZipro},

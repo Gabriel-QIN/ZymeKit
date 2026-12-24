@@ -67,31 +67,17 @@ Only monomeric comparisons are supported. The bundled examples validate protein 
 
 A nonexistent chain or model can produce an empty native result even with exit code zero. The API rejects any report missing a chain length, either normalized score or the alignment summary. Check the original identifiers and the binary version, then retry.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://zhanggroup.org/US-align/
+- https://github.com/pylelab/USalign
+- https://doi.org/10.1038/s41592-022-01585-1
+- https://www.rcsb.org/structure/1UBI
 
-```yaml
-references:
-  - https://zhanggroup.org/US-align/
-  - https://github.com/pylelab/USalign
-  - https://doi.org/10.1038/s41592-022-01585-1
-  - https://www.rcsb.org/structure/1UBI
-```
+**License**: US-align license in the Bioconda 20241201 archive
 
-### License
-
-```yaml
-software: US-align license in the Bioconda 20241201 archive
-reference: https://github.com/pylelab/USalign/blob/master/LICENSE
-weights: not applicable
-data: RCSB PDB entry 1UBI and a converted mmCIF copy
-data_terms: https://www.rcsb.org/pages/policies
-redistribution: Retain the header notices, reference information and copyright notice in copies or substantial portions. Confirm terms for other releases.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{zhang2022usalign,
   author = {Zhang, Chengxin and Shine, Morgan and Pyle, Anna Marie and Zhang, Yang},

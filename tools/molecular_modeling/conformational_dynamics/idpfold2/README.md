@@ -87,28 +87,13 @@ See [`example.ipynb`](example.ipynb) for an executable walkthrough including PyM
 - Requires `torch`, `torch_geometric`, `esm`, and downloaded Zenodo weights (`IDPFold2_ema_0.999_260114.pth`).
 - Large `nsamples` on long sequences should be run on CUDA GPUs.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://github.com/Junjie-Zhu/IDPFold2
+- https://doi.org/10.5281/zenodo.18239595
 
-```yaml
-repository: https://github.com/Junjie-Zhu/IDPFold2
-commit: c1b6b2c1a62899e38ded98a49d47e3ae59f5d81a
-weights_doi: https://doi.org/10.5281/zenodo.18239595
-weights_file: IDPFold2_ema_0.999_260114.pth
-```
-
-### License
-
-```yaml
-spdx: MIT
-name: MIT License
-url: https://github.com/Junjie-Zhu/IDPFold2/blob/c1b6b2c1a62899e38ded98a49d47e3ae59f5d81a/LICENSE
-notes: Model weights are distributed separately on Zenodo (DOI 10.5281/zenodo.18239595).
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{idpfold2_2026,
   author       = {Zhu, Junjie and others},

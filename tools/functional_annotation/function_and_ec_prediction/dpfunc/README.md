@@ -103,29 +103,14 @@ Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single 
 - If `DPFUNC_DATA is not configured for model inference` is raised, export `DPFUNC_DATA`.
 - If `Requested CUDA device 0 is unavailable`, use `device="cpu"` or `device="auto"`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/CSUBioGroup/DPFunc
 - https://doi.org/10.1038/s41467-024-54816-8
 - https://www.rcsb.org/structure/1UBI
-```
 
-### License
-
-```yaml
-data: Use authorized files only
-reference: https://github.com/CSUBioGroup/DPFunc
-scope: Independent manifest reader and the fixed PyTorch regressions for the CC, BP and MF ensembles
-upstream_software: MIT
-weights: User-supplied local checkpoints. No weights are distributed.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{dpfunc,
   title = {DPFunc},

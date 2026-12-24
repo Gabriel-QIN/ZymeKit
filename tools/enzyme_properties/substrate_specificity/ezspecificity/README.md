@@ -97,33 +97,15 @@ Raw amino-acid sequence and SMILES strings alone are insufficient for EZSpecific
 
 Ensure `EZSPECIFICITY_DATA` points to the directory containing `saved_model/model/run_0/models/best-checkpoint.ckpt` and `verification/compat-src/Models/ss.py`, and that `lmdb` is installed in the selected Python environment.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/antecede/EZSpecificity
 - https://github.com/antecede/EZSpecificity/tree/88279eac84ac39e478b31b7b01e1f99f6d0f41bf
 - https://github.com/antecede/EZSpecificity/blob/88279eac84ac39e478b31b7b01e1f99f6d0f41bf/readme.md
 - https://github.com/antecede/EZSpecificity/blob/88279eac84ac39e478b31b7b01e1f99f6d0f41bf/other_softwares/grover_software/LICENSE
-```
 
-### License
-
-```yaml
-data: unverified
-redistribution: The reviewed revision contains no root license or explicit project-wide
-  grant in its README. The nested GROVER license applies to that component under its
-  own terms. Obtain confirmation from the relevant rights holders before redistributing
-  the parent software, weights or data.
-reference: https://github.com/antecede/EZSpecificity/tree/88279eac84ac39e478b31b7b01e1f99f6d0f41bf
-software: unverified
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{ezspecificity,
   title = {{EZSpecificity}},

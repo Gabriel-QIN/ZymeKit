@@ -92,27 +92,12 @@ Accepts 11, 13, 14 or 15 columns with 1-based inclusive positions. No scan, MD5 
 
 For a location error, compare the start and end in columns 7 and 8 with the length in column 3. Row numbers include comment lines. The reader removes one initial UTF-8 BOM before counting distinct identifiers.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://github.com/ebi-pf-team/interproscan6
 
-```yaml
-format: docs/output.md, TSV section
-source: https://github.com/ebi-pf-team/interproscan6
-version: 6.0.3.0
-```
-
-### License
-
-```yaml
-data: Use authorized reports only.
-redistribution: Review original terms before redistribution.
-reference: https://github.com/ebi-pf-team/interproscan6
-weights: unused
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{interproscan,
   title = {InterProScan 6.0.3.0},

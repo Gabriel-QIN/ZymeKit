@@ -79,33 +79,18 @@ Check the field names, numeric data and units against the example. A report with
 
 If the historical catalog points to a cofactor operation, check the original adapter identifier before merging records. An original PeSTo source revision does not prove compatibility with that operation.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/LBM-EPFL/PeSTo
 - https://github.com/LBM-EPFL/PeSTo/tree/ba651aa29aaa839d0ee2c458dee90ca1f934d90a
 - https://github.com/LBM-EPFL/PeSTo/blob/ba651aa29aaa839d0ee2c458dee90ca1f934d90a/LICENSE
 - https://doi.org/10.1038/s41467-023-37701-8
-upstream_images:
-  summary: https://github.com/LBM-EPFL/PeSTo/blob/ba651aa29aaa839d0ee2c458dee90ca1f934d90a/img/pesto_summary.png
-```
+- https://github.com/LBM-EPFL/PeSTo/blob/ba651aa29aaa839d0ee2c458dee90ca1f934d90a/img/pesto_summary.png
 
-### License
+**License**: CC-BY-NC-SA-4.0
 
-```yaml
-software: CC-BY-NC-SA-4.0
-reference: https://github.com/LBM-EPFL/PeSTo/blob/ba651aa29aaa839d0ee2c458dee90ca1f934d90a/LICENSE
-weights: No independent permissive checkpoint license was verified.
-data: Review dataset and third-party component permissions separately.
-redistribution: The repository license requires attribution and limits use to noncommercial purposes. Share adapted material under the applicable ShareAlike terms.
-artwork: Confirm the rights for the selected illustration before reproducing it.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{pesto,
   title = {{PeSTo}},

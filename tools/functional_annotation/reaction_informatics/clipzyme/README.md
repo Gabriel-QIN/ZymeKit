@@ -97,30 +97,17 @@ Input reactions must have complete, unique, nonzero atom mappings matching betwe
 
 Ensure `CLIPZYME_DATA` contains `clipzyme_model.ckpt` and `clipzyme_screening_set.p` (either under `files/` or at root), and include `zymeforge/lib` in `LD_LIBRARY_PATH` if RDKit reports a missing `GLIBCXX` symbol.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/pgmikhael/CLIPZyme
 - https://github.com/pgmikhael/CLIPZyme/tree/6e48ae05e2cf705af16368afc579246d80767326
 - https://github.com/pgmikhael/CLIPZyme/blob/6e48ae05e2cf705af16368afc579246d80767326/LICENSE.txt
 - https://arxiv.org/abs/2402.06748
-```
 
-### License
+**License**: Apache-2.0 (CLIPZyme source)
 
-```yaml
-software: Apache-2.0 (CLIPZyme source)
-weights: Not required by the molecular graph operation. No separate checkpoint terms were verified.
-data: The graph operation reads supplied molecular records. External data collections require an independent license review.
-redistribution: Include the Apache license and applicable notices, identify changed files and review the licenses of all distributed dependencies.
-reference: https://github.com/pgmikhael/CLIPZyme/blob/6e48ae05e2cf705af16368afc579246d80767326/LICENSE.txt
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{clipzyme,
   title = {{CLIPZyme}},

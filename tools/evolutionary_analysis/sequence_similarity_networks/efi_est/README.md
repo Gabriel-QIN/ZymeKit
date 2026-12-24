@@ -96,35 +96,15 @@ The calculation assumes a simple graph without loops, parallel edges or directio
 
 If a graph has too many edges, check for duplicated pairs and loops. If Python cannot locate statistics.py, check that the interpreter uses the same prefix as the installer.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://efi.igb.illinois.edu/efi-est/
+- https://github.com/EnzymeFunctionInitiative/EST/tree/8d14bd156d53137e0ea8ca8a39a8f98791caefcf
 
-```yaml
-official: https://efi.igb.illinois.edu/efi-est/
-source: https://github.com/EnzymeFunctionInitiative/EST/tree/8d14bd156d53137e0ea8ca8a39a8f98791caefcf
-revision: 8d14bd156d53137e0ea8ca8a39a8f98791caefcf
-author: Enzyme Function Initiative, University of Illinois
-source_type: official
-```
+**License**: spdx: GPL-3.0-only
 
-### License
-
-```yaml
-code:
-  spdx: GPL-3.0-only
-  url: https://github.com/EnzymeFunctionInitiative/EST/blob/8d14bd156d53137e0ea8ca8a39a8f98791caefcf/LICENSE
-  attribution_required: true
-  commercial_use: subject to GPLv3
-  redistribution: subject to GPLv3
-weights: none
-database: No external database bundled
-third_party:
-  Conda: See conda-meta for package licenses
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{efi_est,
   author = {{Enzyme Function Initiative, University of Illinois}},

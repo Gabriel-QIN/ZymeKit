@@ -86,38 +86,13 @@ Open `tools/data_analysis/embedding_analysis/faiss/example.ipynb` in Jupyter and
 - Use `./install.sh --check` to verify the active interpreter and pinned dependencies. If `device='cuda'` fails, verify the NVIDIA driver, visible GPUs, and CUDA environment with `./install.sh --check-cuda`; explicit CUDA requests never fall back to CPU.
 - Keep `examples/request.json` and `test_api.py` intact when validating local installations.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/facebookresearch/faiss
 - https://github.com/Di-Is/faiss-gpu-wheels
-```
 
-### License
-
-```yaml
-data: unverified
-installed_distributions:
-  faiss-cpu:
-    license: MIT
-    version: 1.16.1
-  numpy:
-    license: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
-    version: 2.5.5
-redistribution: Review original terms before distributing.
-reference: https://github.com/facebookresearch/faiss
-software: See installed distribution metadata. Confirm the original license for release.
-weights: unverified
-optional_cuda_dependencies:
-  faiss-gpu-cu12: MIT (third-party wheel packaging)
-  cuda_libraries: Review the NVIDIA distribution terms for the installed release.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{faiss,
   title = {FAISS},

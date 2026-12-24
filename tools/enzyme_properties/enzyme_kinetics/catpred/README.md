@@ -112,32 +112,18 @@ Interactive notebook: [example.ipynb](example.ipynb).
 - `GLIBCXX_3.4.31 not found`: `api.py` automatically preloads `$PREFIX/lib/libstdc++.so.6` via `ctypes.CDLL`; ensure the Conda environment's `lib/` directory is intact.
 - `Requested CUDA device is unavailable`: pass `device="cpu"` or `device="auto"`, or verify `CUDA_VISIBLE_DEVICES`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/maranasgroup/CatPred
 - https://github.com/maranasgroup/CatPred/tree/b314a28a84d388755237de90d9f336f951b291b3
 - https://github.com/maranasgroup/CatPred/blob/b314a28a84d388755237de90d9f336f951b291b3/LICENSE
 - https://github.com/maranasgroup/CatPred/blob/b314a28a84d388755237de90d9f336f951b291b3/LICENSE.txt
 - https://doi.org/10.1038/s41467-025-57215-9
-```
 
-### License
+**License**: MIT
 
-```yaml
-software: MIT
-reference: https://github.com/maranasgroup/CatPred/blob/b314a28a84d388755237de90d9f336f951b291b3/LICENSE
-weights: The original license paragraph addresses source code. Separate model distribution terms have not been confirmed.
-data: Review the license of each training or benchmark collection independently.
-redistribution: Retain both MIT notices. The copyright lines in LICENSE and LICENSE.txt differ.
-additional_notice: https://github.com/maranasgroup/CatPred/blob/b314a28a84d388755237de90d9f336f951b291b3/LICENSE.txt
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{catpred,
   title = {{CatPred}},

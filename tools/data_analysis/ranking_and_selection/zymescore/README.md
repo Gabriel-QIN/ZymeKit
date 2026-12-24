@@ -64,49 +64,12 @@ The original catalog cites [ZymeForge catalog reference](https://github.com/Gabr
 
 [Legacy inventory](../inventory.json) · [Source records](links.yaml) · [Registration citation](cite.bib)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-legacy_operation: zymescore
-legacy_category: candidate_ranking
-legacy_version: 1.1.0
-catalog_version: 1.1.0
-inventory: ../inventory.json
-manifest_sources:
-- method.yaml
-- tool.yaml
-entry_type: dispatcher
-legacy_handler: zymeforge.harness.tools:rank_candidates
-entrypoint_sha256: 3d99a95513f19d8ff00533afe2510e11c5575dc5101d89b322345757c49d016a
-preflight:
-  date: '2026-12-17'
-  result: preflight_ready
-inventory_observations:
-  runtime: python
-  weight_files: 0
-references:
+**Source**:
 - https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/candidate_ranking/zymescore
-reference_scope: Catalog references only. Online availability and release identity were not checked.
-```
 
-### License
-
-```yaml
-legacy_operation: zymescore
-adapter: unverified
-evidence: The catalog source is a ZymeForge development path. The ranking handler and the underlying reports have
-  no verified grant in these manifests.
-weights: No weight file recorded for this registration.
-data: No data supplied. Usage and redistribution terms not verified.
-redistribution: No license grant inferred from the registry or catalog.
-bundled_content: Documentation and provenance records only.
-sources: links.yaml
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{zymeforge_zymescore,
   title = {{ZymeForge} legacy registration for {ZymeScore}},

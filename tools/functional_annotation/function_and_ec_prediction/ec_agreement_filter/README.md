@@ -87,49 +87,12 @@ The example is synthetic. The original script and third-party annotations have u
 
 [EC nomenclature](https://iubmb.qmul.ac.uk/enzyme/) · [HIT-EC project](https://github.com/datax-lab/HIT-EC) · [Legacy registration](https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/sequence_filter/ec_agreement_filter) · [Source records](links.yaml) · [Registration citation](cite.bib)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-legacy_operation: ec_agreement_filter
-legacy_category: candidate_filter
-legacy_version: hit-ec-top1-reference-2
-catalog_version: hit-ec-top1-reference-2
-inventory: ../inventory.json
-manifest_sources:
-- method.yaml
-- tool.yaml
-entry_type: script
-legacy_handler: zymeforge.harness.reference_selection:ec_agreement_filter
-entrypoint_sha256: f7b57f57232897fbadd55d6552c62efaa14b4aaf2e9edbf809c4e859e40c1a89
-preflight:
-  date: '2026-12-17'
-  result: preflight_ready
-inventory_observations:
-  runtime: unconfirmed
-  weight_files: 0
-references:
+**Source**:
 - https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/sequence_filter/ec_agreement_filter
-reference_scope: Catalog references only. Online availability and release identity were not checked.
-```
 
-### License
-
-```yaml
-legacy_operation: ec_agreement_filter
-adapter: unverified
-evidence: The original field points to the earlier ZymeForge script. Terms for that script and transferred HIT-EC
-  annotations are unverified.
-weights: No weight file recorded for this registration.
-data: Synthetic label pairs only. External archive terms remain unverified.
-redistribution: No license grant inferred from the registry or catalog.
-bundled_content: Independent summary code, illustrative pairs, tests, documentation and provenance records.
-sources: links.yaml
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{zymeforge_ec_agreement_filter,
   title = {{ZymeForge} legacy registration for {EC agreement filter}},

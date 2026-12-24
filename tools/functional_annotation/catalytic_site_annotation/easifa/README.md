@@ -94,54 +94,13 @@ The source project supplies an [MIT notice](LICENSE-EasIFA.txt). See the [licens
 
 [EasIFA source](https://github.com/wangxr0526/EasIFA2.0_Core) · [Metadata](https://huggingface.co/xiaoruiwang/EasIFA2.0_Metadata) · [Source records and sample digest](links.yaml) · [Citation](cite.bib)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-legacy_operation: easifa
-legacy_category: function_prediction
-legacy_version: 2.0-sequence-only-cpu-cuda-2
-catalog_version: 2.0-sequence-only-candidate-batch-1
-inventory: ../inventory.json
-manifest_sources:
-- method.yaml
-- tool.yaml
-entry_type: registry
-legacy_handler: zymeforge.harness.structure_annotation_tools:annotate_sequence
-entrypoint_sha256: null
-preflight:
-  date: '2026-12-17'
-  result: preflight_ready
-inventory_observations:
-  runtime: programs
-  weight_files: 1
-references:
+**Source**:
 - https://github.com/wangxr0526/EasIFA2.0_Core
 - https://huggingface.co/xiaoruiwang/EasIFA2.0_Metadata
-reference_scope: Catalog references only. Online availability and release identity were not checked.
-offline_report:
-  repository: https://github.com/wangxr0526/EasIFA2.0_Core
-  file: test/batch_results.json
-  sha256: f8f3905f336212f1946dab064bb6bc444e798f82f0eb52aed2f642302c03eb36
-  format_source: easifa_predict.py
-  transformation: Retain counts and lengths, replace identifiers and remove payloads.
-```
 
-### License
-
-```yaml
-legacy_operation: easifa
-adapter: Project terms apply to the independent report reader.
-notice: LICENSE-EasIFA.txt
-bundled_content: Redacted batch counters and lengths derived from test/batch_results.json.
-weights: Not included. Separate terms unverified.
-data: No original input sequences, reaction records or predictions included.
-sources: links.yaml
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{zymeforge_easifa,
   title = {{ZymeForge} legacy registration for {EasIFA 2.0}},

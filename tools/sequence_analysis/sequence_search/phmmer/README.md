@@ -102,37 +102,17 @@ Both tested HMMER binaries report BSD licensing. Keep the copyright, conditions 
 
 [HMMER source](https://github.com/EddyRivasLab/hmmer) · [phmmer manual](https://manpages.debian.org/bookworm/hmmer/phmmer.1.en.html) · [Legacy registration and sources](links.yaml) · [Citation](cite.bib)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://github.com/EddyRivasLab/hmmer
+- https://github.com/EddyRivasLab/hmmer/blob/hmmer-3.3.2/src/phmmer.c
+- https://manpages.debian.org/bookworm/hmmer/phmmer.1.en.html
+- https://anaconda.org/bioconda/hmmer
 
-```yaml
-legacy_operation: phmmer
-legacy_version: cli-wrapper-1.0
-legacy_handler: zymeforge.harness.tools:phmmer_search
-legacy_scope: Registration reference only. A single supplied pair is compared.
-source: https://github.com/EddyRivasLab/hmmer
-native_program: https://github.com/EddyRivasLab/hmmer/blob/hmmer-3.3.2/src/phmmer.c
-manual: https://manpages.debian.org/bookworm/hmmer/phmmer.1.en.html
-conda: https://anaconda.org/bioconda/hmmer
-```
+**License**: HMMER 3.3.2 and 3.4
 
-### License
-
-```yaml
-adapter: No separate license declared
-legacy_code: Not bundled
-software: HMMER 3.3.2 and 3.4
-license: BSD
-source: https://github.com/EddyRivasLab/hmmer
-redistribution: Preserve the applicable copyright, conditions and disclaimer.
-weights: none
-database: none
-example: Two synthetic alphabet records reused from the BLASTp teaching example
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{eddy2011phmmer,
   author = {Eddy, Sean R.},

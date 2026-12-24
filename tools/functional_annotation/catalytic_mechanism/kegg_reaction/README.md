@@ -86,27 +86,12 @@ Coverage is limited to the selected snapshot.
 
 Use the bare uppercase ID in requests. Supply `R00001` for a stored `rn:R00001`. Run `./install.sh --check` from the intended environment. Compare fields to [schema.json](schema.json) and the bundled [request](examples/request.json). Check the executable search path and data permissions before retrying.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://www.genome.jp/kegg/reaction/
-```
 
-### License
-
-```yaml
-data: unverified
-redistribution: Review original terms before distributing.
-reference: https://www.genome.jp/kegg/reaction/
-software: unverified
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{kegg_reaction,
   title = {KEGG Reaction},

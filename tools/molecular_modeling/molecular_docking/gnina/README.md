@@ -99,28 +99,13 @@ No CNN inference, docking, affinity estimates or pose scoring. Property names an
 
 If table parsing fails, verify the native version. Older builds may not expose the same flags or columns.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/gnina/gnina
 - https://github.com/gnina/gnina/releases
-```
 
-### License
-
-```yaml
-data: unverified
-redistribution: Review original terms before distributing.
-reference: https://github.com/gnina/gnina
-software: unverified
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{gnina,
   title = {GNINA},

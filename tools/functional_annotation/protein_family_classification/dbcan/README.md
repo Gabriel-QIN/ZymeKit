@@ -106,27 +106,12 @@ Does not perform a sequence scan, substrate analysis or database search. Family 
 
 For a header error, include Gene ID, EC#, dbCAN_hmm, dbCAN_sub, DIAMOND and #ofTools.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://github.com/bcb-unl/run_dbcan_new
 
-```yaml
-format: dbcan.utils.utils.ReadOverView and dbcan.constants.OverviewGenerator_constants
-source: https://github.com/bcb-unl/run_dbcan_new
-version: 5.2.9
-```
-
-### License
-
-```yaml
-data: Use authorized reports only.
-redistribution: Review original terms before redistribution.
-reference: https://github.com/bcb-unl/run_dbcan_new
-weights: unused
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{dbcan,
   title = {dbCAN 5.2.9},

@@ -96,28 +96,12 @@ The original service is a behavioral reference. Its code is absent from this pac
 
 [Legacy handler and dependency](links.yaml) · [Software citation](cite.bib) · [Input and output schema](schema.json)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://docs.python.org/3/library/
 
-```yaml
-legacy_handler: zymeforge.harness.fasta_summary:summarize_fasta
-legacy_operation: fasta_summary
-legacy_version: 1.0.0
-library: https://docs.python.org/3/library/
-```
-
-### License
-
-```yaml
-adapter: unverified
-legacy_code: not bundled
-weights: none
-dependency: https://docs.python.org/3/license.html
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{fasta_summary,
   title = {ZymeForge fasta summary},

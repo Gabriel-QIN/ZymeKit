@@ -96,28 +96,13 @@ No variant generation, variant effects, structure prediction or search. Other ES
 
 `MISSING_WEIGHTS` means the required snapshot file was absent. The root must include the `data` directory. A successful tokenizer check alone cannot verify model inference.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/evolutionaryscale/esm
 - https://huggingface.co/biohub/esm3-sm-open-v1
-```
 
-### License
-
-```yaml
-data: unverified
-redistribution: Review original terms before distributing.
-reference: https://github.com/evolutionaryscale/esm
-software: unverified
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{esm3,
   title = {ESM-3},

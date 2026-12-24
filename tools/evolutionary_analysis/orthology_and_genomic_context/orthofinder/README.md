@@ -105,27 +105,12 @@ No orthology inference or tree reconstruction. Unassigned singleton genes are ab
 
 For a total error, compare the sum of all species columns with the final column.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://github.com/davidemms/OrthoFinder
 
-```yaml
-format: scripts_of/__main__.py, MCL.CreateOrthogroupTable
-source: https://github.com/davidemms/OrthoFinder
-version: 2.5.5
-```
-
-### License
-
-```yaml
-data: Use authorized reports only.
-redistribution: Review original terms before redistribution.
-reference: https://github.com/davidemms/OrthoFinder
-weights: unused
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{orthofinder,
   title = {OrthoFinder 2.5.5},

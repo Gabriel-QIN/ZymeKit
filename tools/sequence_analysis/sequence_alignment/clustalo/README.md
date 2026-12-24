@@ -93,32 +93,15 @@ Only ungapped protein strings are accepted. FASTA identifiers are omitted from t
 
 Run `./install.sh --check` and verify the binary version. Check [schema.json](schema.json) for accepted parameters. The [regression test](test_api.py) verifies row integrity, wrapped lines and native output with iterative refinement enabled.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://www.clustal.org/omega/
 - https://doi.org/10.1038/msb.2011.75
-```
 
-### License
+**License**: GPL-2.0-or-later
 
-```yaml
-software: GPL-2.0-or-later
-reference: https://www.clustal.org/omega/
-installed_distributions:
-  clustalo:
-    version: 1.2.4
-    license: GPL-2.0-or-later
-redistribution: Review GPL source and notice obligations before redistributing a binary.
-data: Synthetic example protein records distributed with this toolkit.
-weights: not applicable
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{sievers2011clustal,
   author = {Sievers, Fabian and Wilm, Andreas and Dineen, David and Gibson, Toby J. and Karplus, Kevin and Li, Weizhong and Lopez, Rodrigo and McWilliam, Hamish and Remmert, Michael and S{\"o}ding, Johannes and Thompson, Julie D. and Higgins, Desmond G.},

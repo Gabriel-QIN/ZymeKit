@@ -73,35 +73,9 @@ See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
 - Multi-chain complex design and ligand context are not exposed in this wrapper.
 - Requires `PIFOLD_DATA` pointing to local weights and source files.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references: []
-status: Public source for this release has not been verified.
-catalog_id: pifold
-web_id: pifold
-source_record: partial
-attribution: The existing bibliography records the project name. It does not identify the revision used
-  in the benchmark.
-```
-
-### License
-
-```yaml
-data: unverified
-redistribution: Verify the benchmark distribution and the original method separately. The catalog establishes
-  no rights to republish code, model files or data.
-reference: unverified
-software: unverified
-weights: unverified
-documentation_images: No third-party artwork included. Image rights have not been verified.
-packaging: Catalog documentation only. No source distribution, program, data or model weights are bundled.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{pifold,
   title = {PiFold},

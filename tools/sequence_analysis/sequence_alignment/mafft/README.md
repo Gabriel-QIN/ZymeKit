@@ -97,29 +97,16 @@ The wrapper expects complete ungapped protein records. It rejects headers, white
 
 Use `./install.sh --check` to confirm the right executable. The [regression tests](test_api.py) compare a nondefault strategy against direct MAFFT output. Check [schema.json](schema.json) for option bounds and mutual exclusions. An incomplete or altered alignment raises an error.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://mafft.cbrc.jp/alignment/software/
 - https://mafft.cbrc.jp/alignment/software/manual/manual.html
 - https://doi.org/10.1093/molbev/mst010
-```
 
-### License
+**License**: MAFFT 7 core uses BSD-style three-clause terms.
 
-```yaml
-software: MAFFT 7 core uses BSD-style three-clause terms.
-reference: https://mafft.cbrc.jp/alignment/software/license.txt
-redistribution: Retain the copyright, conditions and disclaimer. Do not imply endorsement. Check each extension separately.
-weights: not applicable
-data: Synthetic example protein records distributed with this toolkit.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{katoh2013mafft,
   author = {Katoh, Kazutaka and Standley, Daron M.},

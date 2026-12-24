@@ -93,31 +93,16 @@ CPU-only deployment using TensorFlow 2.15 CPU, Keras 2.15, NumPy 1.26, Biopython
 - If `DEEPSIG_DATA is not configured` is raised, export `DEEPSIG_DATA=/data2026/public/ZymeScientist/models/active/DeepSig`.
 - Explicit `device="cuda"` fails as expected because DeepSig is CPU-only.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/BolognaBiocomp/deepsig
 - https://github.com/BolognaBiocomp/deepsig/blob/727941b1b0caad580de47c17caabcf0354afcc84/LICENSE
 - https://doi.org/10.1093/bioinformatics/btx818
-```
 
-### License
+**License**: GNU GPL version 3
 
-```yaml
-data: unverified
-redistribution: The repository includes the GNU GPL version 3. Follow its notice and
-  corresponding-source obligations when distributing covered software. Verify the
-  native component, trained models and data under their respective terms.
-reference: https://github.com/BolognaBiocomp/deepsig/blob/727941b1b0caad580de47c17caabcf0354afcc84/LICENSE
-software: GNU GPL version 3
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{deepsig,
   title = {DeepSig},

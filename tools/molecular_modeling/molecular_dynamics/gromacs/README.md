@@ -106,27 +106,14 @@ Only standard-width GRO and PDB text are supported. The operation executes no si
 
 If the selected prefix has no gmx executable, choose a prefix containing both Python and gmx. Check the [schema](schema.json) and run `./install.sh --check` to verify the local installation.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://www.gromacs.org/
-```
 
-### License
+**License**: LGPL-2.1-or-later
 
-```yaml
-data: 1UBI under the wwPDB CC0 data policy.
-redistribution: Review original terms before distributing.
-reference: https://www.gromacs.org/
-software: LGPL-2.1-or-later
-weights: Not used
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{gromacs,
   title = {GROMACS},

@@ -78,35 +78,13 @@ Open `tools/data_analysis/ranking_and_selection/maximal_marginal_relevance/examp
 - Use `./install.sh --check` to verify the active interpreter and pinned dependencies.
 - Keep `examples/request.json` and `test_api.py` intact when validating local installations.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/langchain-ai/langchain
 - https://doi.org/10.1145/290941.291025
-```
 
-### License
-
-```yaml
-data: unverified
-installed_distributions:
-  langchain-core:
-    license: MIT
-    version: 1.9.5
-  numpy:
-    license: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
-    version: 2.5.5
-redistribution: Review original terms before distributing.
-reference: https://github.com/langchain-ai/langchain
-software: See installed distribution metadata. Confirm the original license for release.
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{maximal_marginal_relevance,
   title = {Maximal Marginal Relevance},

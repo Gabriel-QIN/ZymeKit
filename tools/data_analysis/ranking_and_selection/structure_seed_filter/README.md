@@ -64,49 +64,12 @@ The original catalog cites [ZymeForge catalog reference](https://github.com/Gabr
 
 [Legacy inventory](../inventory.json) · [Source records](links.yaml) · [Registration citation](cite.bib)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-legacy_operation: structure_seed_filter
-legacy_category: candidate_filter
-legacy_version: explicit-structure-seed-1
-catalog_version: explicit-structure-seed-1
-inventory: ../inventory.json
-manifest_sources:
-- method.yaml
-- tool.yaml
-entry_type: script
-legacy_handler: zymeforge.harness.profile_selection:structure_seed_filter
-entrypoint_sha256: da93680455248b500d3e21324162413bc0a8cb81d528f9ab0741f748b71c7f4b
-preflight:
-  date: '2026-12-17'
-  result: preflight_ready
-inventory_observations:
-  runtime: unconfirmed
-  weight_files: 0
-references:
+**Source**:
 - https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/structure_scoring/structure_seed_filter
-reference_scope: Catalog references only. Online availability and release identity were not checked.
-```
 
-### License
-
-```yaml
-legacy_operation: structure_seed_filter
-adapter: unverified
-evidence: A ZymeForge source reference appears in the catalog. Rights to the former script and third-party comparison
-  reports remain undetermined.
-weights: No weight file recorded for this registration.
-data: No data supplied. Usage and redistribution terms not verified.
-redistribution: No license grant inferred from the registry or catalog.
-bundled_content: Documentation and provenance records only.
-sources: links.yaml
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{zymeforge_structure_seed_filter,
   title = {{ZymeForge} legacy registration for {Structure seed filter}},

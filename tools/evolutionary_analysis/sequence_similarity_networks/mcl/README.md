@@ -101,34 +101,12 @@ The SDK can return overlapping groups, especially with few iterations. Reaching 
 
 If a matrix is rejected, check row order, diagonal handling and weights in both directions. The [schema](schema.json) describes the numeric bounds. An optional plotting warning from the SDK does not affect clustering.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/GuyAllard/markov_clustering
-```
 
-### License
-
-```yaml
-data: unverified
-installed_distributions:
-  markov-clustering:
-    license: MIT
-    version: 0.0.6.dev0
-  numpy:
-    license: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
-    version: 2.5.5
-redistribution: Review original terms before distributing.
-reference: https://github.com/GuyAllard/markov_clustering
-software: See installed distribution metadata. Confirm the original license for release.
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{mcl,
   title = {MCL},

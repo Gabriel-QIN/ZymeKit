@@ -89,28 +89,15 @@ Group order comes from CD-HIT. The first array position in a group need not iden
 
 If a record contains fewer than 11 residues, the API raises `ValueError` before invoking CD-HIT. For a malformed membership report, check the installed CD-HIT version and rerun `./install.sh --check`. See [schema.json](schema.json) for the complete input and output contract.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/weizhongli/cdhit
-publication: https://doi.org/10.1093/bioinformatics/btl158
-```
+- https://doi.org/10.1093/bioinformatics/btl158
 
-### License
+**License**: GPL-2.0-or-later according to the Debian CD-HIT 4.8.1 distribution notice
 
-```yaml
-software: GPL-2.0-or-later according to the Debian CD-HIT 4.8.1 distribution notice
-reference: https://github.com/weizhongli/cdhit
-weights: none
-data: Synthetic example
-redistribution: Preserve the applicable GPL notices and meet the corresponding source obligations.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{li2006cdhit,
   author = {Li, Weizhong and Godzik, Adam},

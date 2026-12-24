@@ -99,34 +99,18 @@ Five-fold graph inference runs quickly on CPU or CUDA. Fresh feature generation 
 
 - Ensure `GRAPH_EC_PH_DATA` points to the deployment directory containing all 5 checkpoints and `vendor/torch_cluster`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/biomed-AI/GraphEC
 - https://github.com/biomed-AI/GraphEC/tree/1413229f8f5b9ad1e3ef7c66c3c23154ba954aa3
 - https://github.com/biomed-AI/GraphEC/blob/1413229f8f5b9ad1e3ef7c66c3c23154ba954aa3/README.md
 - https://github.com/biomed-AI/GraphEC/blob/1413229f8f5b9ad1e3ef7c66c3c23154ba954aa3/LICENSE
 - https://github.com/YidongSong/GraphEC/assets/42714970/a4bbacbe-72d3-4884-9d94-7924f63a8aea
-```
 
-### License
+**License**: Apache-2.0
 
-```yaml
-data: unverified
-redistribution: The repository contains the Apache License 2.0. Preserve its license
-  and required notices, retain applicable attribution and identify modifications when
-  distributing covered code. External figures, model files and datasets require separate
-  review.
-reference: https://github.com/biomed-AI/GraphEC/blob/1413229f8f5b9ad1e3ef7c66c3c23154ba954aa3/LICENSE
-software: Apache-2.0
-weights: unverified
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{graph_ec_ph,
   title = {{GraphEC_pH}},

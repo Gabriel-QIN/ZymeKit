@@ -102,35 +102,15 @@ This summary cannot infer new neighbors, search genomes or handle tables larger 
 
 For Perl module errors, verify that the prefix contains DBI and DBD::SQLite. If the reader fails to load, check that reader.pl was copied with api.py and the prefix contains the pinned modules.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://efi.igb.illinois.edu/efi-gnt/
+- https://github.com/EnzymeFunctionInitiative/EST/tree/8d14bd156d53137e0ea8ca8a39a8f98791caefcf
 
-```yaml
-official: https://efi.igb.illinois.edu/efi-gnt/
-source: https://github.com/EnzymeFunctionInitiative/EST/tree/8d14bd156d53137e0ea8ca8a39a8f98791caefcf
-revision: 8d14bd156d53137e0ea8ca8a39a8f98791caefcf
-author: Enzyme Function Initiative, University of Illinois
-source_type: official
-```
+**License**: spdx: GPL-3.0-only
 
-### License
-
-```yaml
-code:
-  spdx: GPL-3.0-only
-  url: https://github.com/EnzymeFunctionInitiative/EST/blob/8d14bd156d53137e0ea8ca8a39a8f98791caefcf/LICENSE
-  attribution_required: true
-  commercial_use: subject to GPLv3
-  redistribution: subject to GPLv3
-weights: none
-database: No external database bundled
-third_party:
-  Conda: See conda-meta for package licenses
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{efi_gnt,
   author = {{Enzyme Function Initiative, University of Illinois}},

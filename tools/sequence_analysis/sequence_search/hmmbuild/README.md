@@ -109,37 +109,17 @@ HMMER 3.3.2 and 3.4 report a BSD license. Retain the applicable copyright, condi
 
 [HMMER source](https://github.com/EddyRivasLab/hmmer) · [hmmbuild manual](https://manpages.debian.org/bookworm/hmmer/hmmbuild.1.en.html) · [Legacy registration and sources](links.yaml) · [Citation](cite.bib)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://github.com/EddyRivasLab/hmmer
+- https://github.com/EddyRivasLab/hmmer/blob/hmmer-3.3.2/src/hmmbuild.c
+- https://manpages.debian.org/bookworm/hmmer/hmmbuild.1.en.html
+- https://anaconda.org/bioconda/hmmer
 
-```yaml
-legacy_operation: hmmbuild
-legacy_version: typed-hmmer-1
-legacy_handler: zymeforge.harness.profile_tools:hmmbuild_profile
-legacy_scope: Registration reference only. No output profile is retained.
-source: https://github.com/EddyRivasLab/hmmer
-native_program: https://github.com/EddyRivasLab/hmmer/blob/hmmer-3.3.2/src/hmmbuild.c
-manual: https://manpages.debian.org/bookworm/hmmer/hmmbuild.1.en.html
-conda: https://anaconda.org/bioconda/hmmer
-```
+**License**: HMMER 3.3.2 and 3.4
 
-### License
-
-```yaml
-adapter: No separate license declared
-legacy_code: Not bundled
-software: HMMER 3.3.2 and 3.4
-license: BSD
-source: https://github.com/EddyRivasLab/hmmer
-redistribution: Preserve the applicable copyright, conditions and disclaimer.
-weights: none
-database: none
-example: Synthetic alignment reused from the Logomaker teaching example
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{eddy2011hmmbuild,
   author = {Eddy, Sean R.},

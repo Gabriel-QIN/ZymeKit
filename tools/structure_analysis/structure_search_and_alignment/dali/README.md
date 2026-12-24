@@ -59,29 +59,14 @@ Only a single alphanumeric chain per input is supported. A missing summary raise
 
 Make sure the full DaliLite bin directory and Perl are on PATH. Verify the build includes serialcompare, fssp and dsspcmbi.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://doi.org/10.1093/bioinformatics/btz536
 
-```yaml
-publication: https://doi.org/10.1093/bioinformatics/btz536
-```
+**License**: Academic and non-commercial use only for the pinned DaliLite v5 source
 
-### License
-
-```yaml
-software: Academic and non-commercial use only for the pinned DaliLite v5 source
-source: https://github.com/liisaholm/DaliLite.v5/blob/152dc04c257019d1714bf198592a69853c3f4681/LICENCE
-commercial_use: Requires prior written permission from the copyright holder
-redistribution: Non-commercial only. Preserve copyright notice and license conditions.
-citation: Publications must cite Holm (2019), DOI 10.1093/bioinformatics/btz536.
-legacy_distribution: The local legacy build includes a separate GPL-3.0-or-later COPYING file. Do not transfer that grant to the pinned version.
-weights: none
-example: PDB 1UBI (RCSB PDB, CC0)
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{dali,
   title={Benchmarking fold detection by DaliLite v.5},

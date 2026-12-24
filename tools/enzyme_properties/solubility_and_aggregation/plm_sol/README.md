@@ -100,36 +100,17 @@ ProtT5-XL-UniRef50 is ~11 GB on disk. GPU execution uses fp16 for the encoder an
 - `Missing local ProtT5-XL-UniRef50 weights`: set `PROTT5_DATA` or link `model/prot_t5_xl_uniref50`.
 - `Requested CUDA device is unavailable`: pass `device="cpu"` or `device="auto"`.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/Violet969/PLM_Sol
 - https://github.com/Violet969/PLM_Sol/blob/697eb6699d4f7fa66129ec36f8575e8c921070c0/LICENSE
 - https://doi.org/10.1093/bib/bbae404
-documentation_images:
-- source: https://github.com/Violet969/PLM_Sol/blob/697eb6699d4f7fa66129ec36f8575e8c921070c0/PLM_Sol_arch.png
-  file: assets/PLM_Sol_arch.png
-  sha256: 5098c7b34a9e368cd239f601f0d4f7b9a56c45d6b0e30da79ac1779e07882200
-```
+- https://github.com/Violet969/PLM_Sol/blob/697eb6699d4f7fa66129ec36f8575e8c921070c0/PLM_Sol_arch.png
 
-### License
+**License**: MIT
 
-```yaml
-data: unverified
-redistribution: The original software uses the MIT License. Retain the copyright and permission notice in copies. Check separate terms for externally
-  published models and benchmark data.
-reference: https://github.com/Violet969/PLM_Sol/blob/697eb6699d4f7fa66129ec36f8575e8c921070c0/LICENSE
-software: MIT
-weights: unverified
-artwork: Unmodified project documentation from the pinned MIT repository. Keep assets/LICENSE.txt with copies. 
-  SHA-256 of each file.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{plm_sol,
   title = {PLM_Sol},

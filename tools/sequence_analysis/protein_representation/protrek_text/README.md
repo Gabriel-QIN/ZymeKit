@@ -64,51 +64,12 @@ The original catalog cites [ProTrek source](https://github.com/westlake-repl/Pro
 
 [Legacy inventory](../inventory.json) · [Source records](links.yaml) · [Registration citation](cite.bib)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-legacy_operation: protrek_text
-legacy_category: function_search
-legacy_version: official-wrapper-1
-catalog_version: official-wrapper-1
-inventory: ../inventory.json
-manifest_sources:
-- method.yaml
-- tool.yaml
-entry_type: dispatcher
-legacy_handler: zymeforge.harness.tools:protrek_text_search
-entrypoint_sha256: 937e5d260ff2520a40e74ddc729d115093df9124e2c212bb723a5dd1284672a0
-preflight:
-  date: '2026-12-17'
-  result: preflight_ready
-inventory_observations:
-  runtime: python
-  weight_files: 1
-references:
+**Source**:
 - https://github.com/westlake-repl/ProTrek
-reference_scope: Catalog references only. Online availability and release identity were not checked.
-related_record: ../../tools/sequence_analysis/protein_representation/protrek/README.md
-```
 
-### License
-
-```yaml
-legacy_operation: protrek_text
-adapter: unverified
-evidence: The related ProTrek record cites MIT software and model terms. No license for the text-search adapter,
-  annotations or search collection is documented here.
-weights: unverified
-data: No data supplied. Usage and redistribution terms not verified.
-redistribution: No license grant inferred from the registry or catalog.
-bundled_content: Documentation and provenance records only.
-sources: links.yaml
-related_evidence: ../../tools/sequence_analysis/protein_representation/protrek/license.yaml
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{zymeforge_protrek_text,
   title = {{ZymeForge} legacy registration for {ProTrek text search}},

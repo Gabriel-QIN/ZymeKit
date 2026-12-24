@@ -64,49 +64,12 @@ The original catalog cites [ZymeForge catalog reference](https://github.com/Gabr
 
 [Legacy inventory](../inventory.json) · [Source records](links.yaml) · [Registration citation](cite.bib)
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-legacy_operation: profile_ec_tm_rank
-legacy_category: candidate_filter
-legacy_version: clean-top1-4-to-3-tm25-35-1
-catalog_version: clean-top1-4-to-3-tm25-35-1
-inventory: ../inventory.json
-manifest_sources:
-- method.yaml
-- tool.yaml
-entry_type: script
-legacy_handler: zymeforge.harness.profile_selection:profile_ec_tm_rank
-entrypoint_sha256: f7d700ea14aaebe83baf3d5160ebab492a8ac510947ec0f42c7f304871b92f6d
-preflight:
-  date: '2026-12-17'
-  result: preflight_ready
-inventory_observations:
-  runtime: unconfirmed
-  weight_files: 0
-references:
+**Source**:
 - https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/candidate_ranking/profile_ec_tm_rank
-reference_scope: Catalog references only. Online availability and release identity were not checked.
-```
 
-### License
-
-```yaml
-legacy_operation: profile_ec_tm_rank
-adapter: unverified
-evidence: The source field identifies a ZymeForge development branch. There is no verified license record for the
-  ranking script or inherited annotations.
-weights: No weight file recorded for this registration.
-data: No data supplied. Usage and redistribution terms not verified.
-redistribution: No license grant inferred from the registry or catalog.
-bundled_content: Documentation and provenance records only.
-sources: links.yaml
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{zymeforge_profile_ec_tm_rank,
   title = {{ZymeForge} legacy registration for {Profile EC and Tm ranking}},

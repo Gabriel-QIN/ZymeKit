@@ -81,39 +81,13 @@ Open `tools/data_analysis/embedding_analysis/umap/example.ipynb` in Jupyter and 
 - Use `./install.sh --check` to verify the active interpreter and pinned dependencies. If `device='cuda'` fails, verify the NVIDIA driver, visible GPUs, and CUDA environment with `./install.sh --check-cuda`; explicit CUDA requests never fall back to CPU.
 - Keep `examples/request.json` and `test_api.py` intact when validating local installations.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/lmcinnes/umap
 - https://docs.rapids.ai/api/cuml/stable/api/
-```
 
-### License
-
-```yaml
-data: unverified
-installed_distributions:
-  numpy:
-    license: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
-    version: 2.5.5
-  umap-learn:
-    license: BSD
-    version: 0.6.0
-redistribution: Review original terms before distributing.
-reference: https://github.com/lmcinnes/umap
-software: See installed distribution metadata. Confirm the original license for release.
-weights: unverified
-optional_cuda_dependencies:
-  cuml-cu12: Apache-2.0
-  cupy-cuda12x: MIT
-  cuda_libraries: Review the NVIDIA distribution terms for the installed release.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{umap,
   title = {UMAP},

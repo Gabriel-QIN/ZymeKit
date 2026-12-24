@@ -88,26 +88,14 @@ Only inline aligned rows and a temporary profile are supported. Scores depend on
 
 Install both executables from the same HMMER3 release. The reader rejects multiple Stockholm headers, rows with only gaps and inconsistent match widths. An incomplete HMMER table, duplicate target ID or inconsistent domain counts raise an error. The [schema](schema.json) lists the required report fields.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
+**Source**:
+- https://doi.org/10.1371/journal.pcbi.1002195
 
-```yaml
-publication: https://doi.org/10.1371/journal.pcbi.1002195
-```
+**License**: BSD for HMMER 3.3.2
 
-### License
-
-```yaml
-example: Synthetic example
-redistribution: Consult original and bundled dependency notices.
-software: BSD for HMMER 3.3.2
-source: https://github.com/EddyRivasLab/hmmer
-weights: none
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @article{hmmsearch,
   title={Accelerated Profile HMM Searches},

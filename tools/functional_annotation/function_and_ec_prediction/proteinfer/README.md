@@ -87,27 +87,12 @@ The input is an existing file supplied as text. The original prediction model is
 
 Compare line breaks, column delimiters and identifiers with the [schema](schema.json). Use the original text export to avoid spreadsheet conversions.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/google-research/proteinfer
-```
 
-### License
-
-```yaml
-data: Use authorized files only
-reference: https://github.com/google-research/proteinfer
-scope: Independent file reader
-upstream_software: Apache-2.0
-weights: Not used or distributed
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{proteinfer,
   title = {ProteInfer},

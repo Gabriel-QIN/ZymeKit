@@ -88,34 +88,18 @@ See [`example.ipynb`](example.ipynb) for an executable walkthrough including PyM
 - Scoped to asset verification and the fixed 5VHT dimer benchmark (`ca_counts: {A: 99, B: 99}`).
 - Requires `rc-foundry` installed in the active Python environment.
 
-## Sources, License, and Citation
+## Sources & Citation
 
-### Sources
-
-```yaml
-references:
+**Source**:
 - https://github.com/RosettaCommons/foundry
 - https://github.com/RosettaCommons/foundry/tree/9bb95da2defaf4c690d18b5e710d59fb17ae1f1b/models/rf3
 - https://github.com/RosettaCommons/foundry/blob/9bb95da2defaf4c690d18b5e710d59fb17ae1f1b/LICENSE.md
 - https://doi.org/10.1101/2025.08.14.670328
-upstream_images:
-  rf3: https://github.com/RosettaCommons/foundry/blob/9bb95da2defaf4c690d18b5e710d59fb17ae1f1b/docs/_static/prot_dna.png
-```
+- https://github.com/RosettaCommons/foundry/blob/9bb95da2defaf4c690d18b5e710d59fb17ae1f1b/docs/_static/prot_dna.png
 
-### License
+**License**: BSD-3-Clause
 
-```yaml
-software: BSD-3-Clause
-reference: https://github.com/RosettaCommons/foundry/blob/9bb95da2defaf4c690d18b5e710d59fb17ae1f1b/LICENSE.md
-weights: BSD-3-Clause for weights referenced for download in the original README.
-weights_reference: https://github.com/RosettaCommons/foundry/blob/9bb95da2defaf4c690d18b5e710d59fb17ae1f1b/LICENSE.md
-data: Check any third-party data and software under their own terms.
-redistribution: Retain copyright, license terms and disclaimer. Use of the institution or contributor names for endorsement requires prior written permission.
-artwork: Verify the rights for the selected illustration before reuse.
-```
-
-### Citation
-
+**Citation**:
 ```bibtex
 @misc{rosettafold3,
   title = {{RoseTTAFold3}},
