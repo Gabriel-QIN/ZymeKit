@@ -253,6 +253,18 @@ def atom_distance(
     return math.dist(coords[k1], coords[k2])
 
 
+
+# Sequence & MSA helper utilities migrated from tools/
+from utils_helpers.dali_masked_msa import run as dali_masked_msa
+from utils_helpers.sequence_deduplicate import run as sequence_deduplicate
+from utils_helpers.fasta_summary import run as fasta_summary
+from utils_helpers.fastatojson import run as fasta_to_json
+from utils_helpers.codon_optimize_gene import run as codon_optimize_gene
+from utils_helpers.sequence_eligibility import run as sequence_eligibility
+from utils_helpers.clean_ec_filter import run as clean_ec_filter
+from utils_helpers.ec_agreement_filter import run as ec_agreement_filter
+from utils_helpers.mutation_rank_fusion import run as mutation_rank_fusion
+
 __all__ = [
     "read_fasta",
     "write_fasta",
@@ -265,4 +277,13 @@ __all__ = [
     "extract_sequence",
     "pairwise_sequence_identity",
     "atom_distance",
+    "dali_masked_msa",
+    "sequence_deduplicate",
+    "fasta_summary",
+    "fasta_to_json",
+    "codon_optimize_gene",
+    "sequence_eligibility",
+    "clean_ec_filter",
+    "ec_agreement_filter",
+    "mutation_rank_fusion",
 ]

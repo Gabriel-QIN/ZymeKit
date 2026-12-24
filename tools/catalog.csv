@@ -10,7 +10,7 @@ order,module,categories,category,web_id,id,title,mode,category_order
 10,Sequence Analysis,Protein Representation,protein_representation,prott5,prott5,ProtT5,native,4
 11,Sequence Analysis,Protein Representation,protein_representation,saprot,saprot,SaProt,legacy,4
 12,Sequence Analysis,Protein Representation,protein_representation,protrek,protrek,ProTrek,legacy,4
-13,Sequence Analysis,Protein Representation,protein_representation,esm3,esm3,ESM-3,partial,4
+13,Sequence Analysis,Protein Representation,protein_representation,esm3,esm3,ESM3,partial,4
 14,Evolutionary Analysis,Phylogenetic Inference,phylogenetic_inference,iqtree,iqtree,IQ-TREE,local,5
 15,Evolutionary Analysis,Phylogenetic Inference,phylogenetic_inference,fasttree,fasttree,FastTree,local,5
 16,Evolutionary Analysis,Evolutionary Conservation,evolutionary_conservation,consurf,consurf,ConSurf,catalog,6
@@ -32,11 +32,11 @@ order,module,categories,category,web_id,id,title,mode,category_order
 32,Functional Annotation,Function & EC Prediction,function_and_ec_prediction,clean,clean,CLEAN,legacy,11
 33,Functional Annotation,Function & EC Prediction,function_and_ec_prediction,proteinfer,proteinfer,ProteInfer,catalog,11
 34,Functional Annotation,Function & EC Prediction,function_and_ec_prediction,graphec,graphec,GraphEC,legacy,11
-35,Functional Annotation,Function & EC Prediction,function_and_ec_prediction,hit_ec,hit_ec,HIT-EC,legacy,11
+35,Functional Annotation,Function & EC Prediction,function_and_ec_prediction,hit_ec,hit_ec,HitEC,legacy,11
 36,Functional Annotation,Function & EC Prediction,function_and_ec_prediction,deepfri,deepfri,DeepFRI,legacy,11
 37,Functional Annotation,Function & EC Prediction,function_and_ec_prediction,dpfunc,dpfunc,DPFunc,legacy,11
-38,Functional Annotation,Reaction Informatics,reaction_informatics,selenzymerf,selenzymerf,Selenzyme,legacy,12
-39,Functional Annotation,Reaction Informatics,reaction_informatics,clipzyme,clipzyme,CLIPZyme,legacy,12
+38,Functional Annotation,Reaction Informatics,reaction_informatics,selenzymerf,selenzymerf,SelenzymeRF,legacy,12
+39,Functional Annotation,Reaction Informatics,reaction_informatics,clipzyme,clipzyme,ClipZyme,legacy,12
 40,Functional Annotation,Reaction Informatics,reaction_informatics,reaction2ec,reaction2ec,Reaction2EC,legacy,12
 41,Functional Annotation,Reaction Informatics,reaction_informatics,enzymecage,enzymecage,EnzymeCAGE,legacy,12
 42,Functional Annotation,Reaction Informatics,reaction_informatics,reaction2enzyme,reaction2enzyme,Reaction2Enzyme,legacy,12
@@ -51,12 +51,12 @@ order,module,categories,category,web_id,id,title,mode,category_order
 51,Functional Annotation,Catalytic Mechanism,catalytic_mechanism,sabio_rk,sabio_rk,SABIO-RK,local,14
 52,Functional Annotation,Catalytic Mechanism,catalytic_mechanism,kegg_reaction,kegg_reaction,KEGG Reaction,local,14
 53,Functional Annotation,Cofactor Prediction & Annotation,cofactor_prediction_and_annotation,discode,discode,DISCODE,legacy,10
-54,Functional Annotation,Cofactor Prediction & Annotation,cofactor_prediction_and_annotation,uniprot,uniprot_function_search,UniProt,local,10
+54,Functional Annotation,Cofactor Prediction & Annotation,cofactor_prediction_and_annotation,uniprot,uniprot_function_search,UniProt Function Search,local,10
 55,Structure Analysis,Structure Prediction,structure_prediction,alphafold2,alphafold2,AlphaFold 2,native,15
 56,Structure Analysis,Structure Prediction,structure_prediction,alphafold3,alphafold3,AlphaFold 3,legacy,15
 58,Structure Analysis,Structure Prediction,structure_prediction,boltz2,boltz2,Boltz-2,legacy,15
-59,Structure Analysis,Structure Prediction,structure_prediction,esmfold,esmfold,ESMFold v1,legacy,15
-60,Structure Analysis,Structure Prediction,structure_prediction,esmfold2,esmfold2,ESMFold v2,legacy,15
+59,Structure Analysis,Structure Prediction,structure_prediction,esmfold,esmfold,ESMFold,legacy,15
+60,Structure Analysis,Structure Prediction,structure_prediction,esmfold2,esmfold2,ESMFold2,legacy,15
 61,Structure Analysis,Structure Prediction,structure_prediction,rosettafold3,rosettafold3,RoseTTAFold3,catalog,15
 63,Structure Analysis,Structure Prediction,structure_prediction,opendde,opendde,OpenDDE,catalog,15
 64,Structure Analysis,Structure Search & Alignment,structure_search_and_alignment,foldseek,foldseek,Foldseek,legacy,16
@@ -76,15 +76,15 @@ order,module,categories,category,web_id,id,title,mode,category_order
 84,Enzyme Properties,Enzyme Kinetics,enzyme_kinetics,catpred,catpred,CatPred,legacy,22
 85,Enzyme Properties,Enzyme Kinetics,enzyme_kinetics,unikp,unikp,UniKP,legacy,22
 86,Enzyme Properties,Enzyme Kinetics,enzyme_kinetics,catapro,catapro,CataPro,legacy,22
-87,Enzyme Properties,Enzyme Kinetics,enzyme_kinetics,turnup,turnup,TurNup,legacy,22
+87,Enzyme Properties,Enzyme Kinetics,enzyme_kinetics,turnup,turnup,TurNuP,legacy,22
 89,Enzyme Properties,Substrate Specificity,substrate_specificity,esp,esp,ESP,legacy,23
 90,Enzyme Properties,Substrate Specificity,substrate_specificity,prosmith,prosmith,ProSmith,legacy,23
 91,Enzyme Properties,Substrate Specificity,substrate_specificity,ezspecificity,ezspecificity,EZSpecificity,legacy,23
 92,Enzyme Properties,Substrate Specificity,substrate_specificity,fusionesp,fusionesp,FusionESP,legacy,23
 93,Enzyme Properties,Optimal pH,optimal_ph,ephod,ephod,EpHod,legacy,24
-94,Enzyme Properties,Optimal pH,optimal_ph,ophpred,ophpred,OptimalPh,legacy,24
+94,Enzyme Properties,Optimal pH,optimal_ph,ophpred,ophpred,OpHPred,legacy,24
 95,Enzyme Properties,Optimal pH,optimal_ph,ophreda,ophreda,OpHReda,legacy,24
-96,Enzyme Properties,Optimal pH,optimal_ph,graph_ec_ph,graph_ec_ph,GraphEC_pH,legacy,24
+96,Enzyme Properties,Optimal pH,optimal_ph,graph_ec_ph,graph_ec_ph,GraphEC-pH,legacy,24
 97,Enzyme Properties,Thermostability & Optimal Temperature,thermostability_and_optimal_temperature,temstapro,temstapro,TemStaPro,legacy,25
 98,Enzyme Properties,Thermostability & Optimal Temperature,thermostability_and_optimal_temperature,seq2topt,seq2topt,Seq2Topt,legacy,25
 99,Enzyme Properties,Solubility & Aggregation,solubility_and_aggregation,netsolp,netsolp,NetSolP,legacy,26
@@ -98,7 +98,7 @@ order,module,categories,category,web_id,id,title,mode,category_order
 112,Protein Engineering,Mutation Effects,mutation_effects,foldx,foldx,FoldX,catalog,30
 114,Protein Engineering,Mutation Effects,mutation_effects,esm1v,esm1v,ESM-1v,native,30
 115,Protein Engineering,Mutation Effects,mutation_effects,thermompnn,thermompnn,ThermoMPNN,catalog,30
-116,Protein Engineering,Mutation Effects,mutation_effects,saprotdg,saprotdg,SaProt-ddG,legacy,30
+116,Protein Engineering,Mutation Effects,mutation_effects,saprotdg,saprotdg,SaProtDG,legacy,30
 118,Protein Engineering,Inverse Folding,inverse_folding,proteinmpnn,proteinmpnn,ProteinMPNN,legacy,31
 119,Protein Engineering,Inverse Folding,inverse_folding,ligandmpnn,ligandmpnn,LigandMPNN,legacy,31
 120,Protein Engineering,Inverse Folding,inverse_folding,solublempnn,solublempnn,SolubleMPNN,legacy,31
@@ -139,23 +139,14 @@ order,module,categories,category,web_id,id,title,mode,category_order
 156,Data Analysis,MSA Viewer,msa_viewer,dash_bio_alignmentchart,dash_bio_alignmentchart,Dash Bio AlignmentChart,local,41
 157,Data Analysis,MSA Viewer,msa_viewer,pymsaviz,pymsaviz,pyMSAviz,local,41
 158,sequence_analysis,sequence_search,sequence_search,,hmmbuild,hmmbuild,standalone,99
-159,sequence_analysis,sequence_search,sequence_search,,phmmer,phmmer,standalone,99
-161,sequence_analysis,sequence_alignment,sequence_alignment,,dali_masked_msa,Dali Masked Msa,standalone,99
-165,sequence_analysis,sequence_clustering,sequence_clustering,,sequence_deduplicate,Sequence Deduplicate,standalone,99
-168,sequence_analysis,sequence_clustering,sequence_clustering,,fasta_summary,Fasta Summary,standalone,99
-169,sequence_analysis,sequence_clustering,sequence_clustering,,fastatojson,Fastatojson,standalone,99
-170,sequence_analysis,sequence_clustering,sequence_clustering,,codon_optimize_gene,Codon Optimize Gene,standalone,99
-171,sequence_analysis,sequence_clustering,sequence_clustering,,sequence_eligibility,Sequence Eligibility,standalone,99
-172,functional_annotation,catalytic_site_annotation,catalytic_site_annotation,,easifa,Easifa,standalone,99
-173,functional_annotation,catalytic_site_annotation,catalytic_site_annotation,,mechfind,Mechfind,standalone,99
+159,sequence_analysis,sequence_search,sequence_search,,phmmer,pHMMER,standalone,99
+172,functional_annotation,catalytic_site_annotation,catalytic_site_annotation,,easifa,EasIFA,standalone,99
+173,functional_annotation,catalytic_site_annotation,catalytic_site_annotation,,mechfind,MechFind,standalone,99
 174,functional_annotation,catalytic_site_annotation,catalytic_site_annotation,,squidly,Squidly,standalone,99
-175,functional_annotation,function_and_ec_prediction,function_and_ec_prediction,,enzgfm,Enzgfm,standalone,99
-176,functional_annotation,function_and_ec_prediction,function_and_ec_prediction,,clean_ec_filter,Clean Ec Filter,standalone,99
-177,functional_annotation,function_and_ec_prediction,function_and_ec_prediction,,ec_agreement_filter,Ec Agreement Filter,standalone,99
+175,functional_annotation,function_and_ec_prediction,function_and_ec_prediction,,enzgfm,EnzGFM,standalone,99
 178,functional_annotation,reaction_informatics,reaction_informatics,,reaction_catalog,Reaction Catalog,standalone,99
 179,functional_annotation,reaction_informatics,reaction_informatics,,reaction_exact,Reaction Exact,standalone,99
 180,functional_annotation,reaction_informatics,reaction_informatics,,reaction_similarity,Reaction Similarity,standalone,99
 185,enzyme_properties,thermostability_and_optimal_temperature,thermostability_and_optimal_temperature,,seq2tm,Seq2Tm,standalone,99
 187,data_analysis,ranking_and_selection,ranking_and_selection,,candidate_subset,Candidate Subset,standalone,99
-189,data_analysis,ranking_and_selection,ranking_and_selection,,mutation_rank_fusion,Mutation Rank Fusion,standalone,99
 190,structure_analysis,metal_binding_sites,metal_binding_sites,,prime,PRIME,standalone,1

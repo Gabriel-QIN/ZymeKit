@@ -1,3 +1,0 @@
-# Conda environment. Runtime uses the Python standard library.
-python=3.13
-pip

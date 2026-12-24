@@ -1,1 +1,0 @@
-{"input_count": 3, "retained_count": 2, "candidates": [{"candidate_id": "A", "sequence": "ACDE"}, {"candidate_id": "B", "sequence": "ACDF"}], "decisions": [{"candidate_id": "A", "representative": "A", "retained": true}, {"candidate_id": "B", "representative": "B", "retained": true}, {"candidate_id": "C", "representative": "A", "retained": false}]}
