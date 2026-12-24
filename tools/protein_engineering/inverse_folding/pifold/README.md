@@ -1,5 +1,7 @@
 # PiFold
 
+![PiFold Banner](assets/banner.jpg)
+
 Standalone Python API (`api.py`).
 
 Fast one-shot graph neural network for backbone-conditioned protein inverse folding ([A4Bio/PiFold](https://github.com/A4Bio/PiFold)).
