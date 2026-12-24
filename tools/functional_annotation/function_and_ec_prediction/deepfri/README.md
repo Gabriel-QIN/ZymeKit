@@ -1,6 +1,6 @@
 # DeepFRI
 
-Predict GO terms (CC, BP, MF) or EC numbers from a protein sequence (DeepCNN) or C-alpha structure (GraphConv) using DeepFRI pretrained models, run the fixed public reference benchmark, or inspect an exported CSV report. Upstream repository: <https://github.com/flatironinstitute/DeepFRI>.
+Predict GO terms (CC, BP, MF) or EC numbers from a protein sequence (DeepCNN) or C-alpha structure (GraphConv) using DeepFRI pretrained models, run the fixed public reference benchmark, or inspect an exported CSV report. Original repository: <https://github.com/flatironinstitute/DeepFRI>.
 
 ## What It Does
 
@@ -88,7 +88,7 @@ Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single 
 
 ## Limitations & Troubleshooting
 
-**Hardware:** Runs on CPU or NVIDIA CUDA GPU (PyTorch). GraphConv layers run in float64 to match the upstream Keras reference within tight numerical tolerance.
+**Hardware:** Runs on CPU or NVIDIA CUDA GPU (PyTorch). GraphConv layers run in float64 to match the original Keras reference within tight numerical tolerance.
 
 - Single-chain PDB input only for `variant="structure"`.
 - Requires C-alpha atoms (`CA`) on standard residues.

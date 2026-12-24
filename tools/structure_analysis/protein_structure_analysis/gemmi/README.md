@@ -1,6 +1,6 @@
 # Gemmi
 
-Parse, inspect, and convert PDB/mmCIF macromolecular structures with Gemmi. Upstream: [Gemmi](https://github.com/project-gemmi/gemmi).
+Parse, inspect, and convert PDB/mmCIF macromolecular structures with Gemmi.
 
 ## What It Does
 - Accepts a PDB or mmCIF structure block.
@@ -76,9 +76,9 @@ installed_distributions:
   gemmi:
     license: MPL-2.0
     version: 0.7.5
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://gemmi.readthedocs.io/
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 ```
 

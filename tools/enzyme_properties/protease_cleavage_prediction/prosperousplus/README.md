@@ -18,7 +18,7 @@ $$
 P(\text{cleavage} \mid \mathbf{x}_{\mathcal{S}}) = f_{\text{AutoML}}(\mathbf{x}_{\mathcal{S}}) \in [0, 1]
 $$
 
-**Upstream repository:** [https://github.com/lifuyi774/ProsperousPlus](https://github.com/lifuyi774/ProsperousPlus)
+**Original repository:** [https://github.com/lifuyi774/ProsperousPlus](https://github.com/lifuyi774/ProsperousPlus)
 
 ## Installation & Model Weights
 

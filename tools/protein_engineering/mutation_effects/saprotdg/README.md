@@ -1,7 +1,5 @@
 # SaProt-ddG
 
-[Mutation Effects](../README.md) · `saprotdg` · [Implementation audit](../../../../TOOL_AUDIT.md)
-
 Standalone Python API (`api.py`).
 
 Structure-aware protein language model wrapper predicting single-site mutation thermodynamic stability changes ($\Delta\Delta G$).

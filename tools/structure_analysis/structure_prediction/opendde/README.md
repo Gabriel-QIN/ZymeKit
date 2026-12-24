@@ -1,6 +1,6 @@
 # OpenDDE v1
 
-Predicts all-atom biomolecular structures with OpenDDE v1.2.0 (Apache-2.0, `opendde_v1`) or inspects the local model manifest. Upstream repository: [https://github.com/aurekaresearch/OpenDDE](https://github.com/aurekaresearch/OpenDDE).
+Predicts all-atom biomolecular structures with OpenDDE v1.2.0 (Apache-2.0, `opendde_v1`) or inspects the local model manifest.
 
 ## What It Does
 
@@ -115,7 +115,7 @@ upstream_images:
 ### License
 
 ```yaml
-software: Apache-2.0 for the code and documentation identified in the upstream license table.
+software: Apache-2.0 for the code and documentation identified in the original license table.
 reference: https://github.com/aurekaresearch/OpenDDE/blob/bc9ebfa96f775b882e401cec708200b11ecb9588/LICENSE
 weights: Apache-2.0 for v1. OpenDDE-v2 Community License for the v2 materials and model derivatives it covers.
 weights_reference: https://github.com/aurekaresearch/OpenDDE/blob/bc9ebfa96f775b882e401cec708200b11ecb9588/LICENSE-OpenDDE-v2.md

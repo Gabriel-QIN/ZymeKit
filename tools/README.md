@@ -1,7 +1,5 @@
 # Tool catalog
 
-[Unified Python and CLI](../README.md#unified-python-and-cli) · [MCP verification](../MCP_REVIEW.md) · [Migration status](../TOOL_AUDIT.md) · [Installation](../CONTRIBUTING.md) · [Examples by tool](../examples/INDEX.md)
-
 The [catalog](catalog.csv) groups 154 toolkits into 8 modules. Each toolkit has one primary directory and local key, even when listed in several categories.
 
 | Module | Toolkits | Coverage |

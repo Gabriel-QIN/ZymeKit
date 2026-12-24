@@ -18,7 +18,7 @@ $$
 P(\text{target} \mid \mathbf{e}) = \sigma(z) = \frac{1}{1 + e^{-z}}
 $$
 
-**Upstream repository:** [https://github.com/teevee112/NetSolP-1.0](https://github.com/teevee112/NetSolP-1.0)
+**Original repository:** [https://github.com/teevee112/NetSolP-1.0](https://github.com/teevee112/NetSolP-1.0)
 
 ## Installation & Model Weights
 

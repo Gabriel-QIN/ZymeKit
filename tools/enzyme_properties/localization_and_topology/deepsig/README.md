@@ -18,7 +18,7 @@ $$
 \mathbf{y}^* = \arg\max_{\mathbf{y}} \log P(\mathbf{y} \mid \mathbf{x}_{1:96})
 $$
 
-**Upstream repository:** [https://github.com/BolognaBiocomp/deepsig](https://github.com/BolognaBiocomp/deepsig)
+**Original repository:** [https://github.com/BolognaBiocomp/deepsig](https://github.com/BolognaBiocomp/deepsig)
 
 ## Installation & Model Weights
 
@@ -82,7 +82,7 @@ Interactive notebook: [example.ipynb](example.ipynb).
 CPU-only deployment using TensorFlow 2.15 CPU, Keras 2.15, NumPy 1.26, Biopython, and the bundled `biocrf-static` binary.
 
 - CPU-only; CUDA is intentionally unsupported.
-- Uses only the first 96 N-terminal residues for classification, matching upstream DeepSig.
+- Uses only the first 96 N-terminal residues for classification, matching original DeepSig.
 - Does not distinguish Sec/Tat/lipoprotein subtypes.
 
 - If `DEEPSIG_DATA is not configured` is raised, export `DEEPSIG_DATA=/data2026/public/ZymeScientist/models/active/DeepSig`.

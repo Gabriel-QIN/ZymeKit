@@ -1,6 +1,6 @@
 # MMseqs2
 
-Search an inline protein FASTA collection with one supplied protein query. Upstream repository: <https://github.com/soedinglab/MMseqs2>.
+Search an inline protein FASTA collection with one supplied protein query. Original repository: <https://github.com/soedinglab/MMseqs2>.
 
 ## What It Does
 
@@ -96,14 +96,13 @@ Use `./install.sh --check` to confirm the executable and allow enough RAM for it
 
 ```yaml
 publication: https://doi.org/10.1038/nbt.3988
-upstream: https://github.com/soedinglab/MMseqs2
 ```
 
 ### License
 
 ```yaml
 example: Synthetic example
-redistribution: Consult upstream and bundled dependency notices.
+redistribution: Consult original and bundled dependency notices.
 software: GPL-3.0 for the tested Debian distribution
 source: https://github.com/soedinglab/MMseqs2
 weights: none

@@ -1,17 +1,9 @@
 # Protease Cleavage Prediction
 
-[Module](../README.md) · [All modules](../../README.md) · [Verification](../../../TOOL_AUDIT.md)
+Part of **[Enzyme Properties](../README.md)**. Prediction of enzyme kinetics, optimal pH/temperature, thermostability, solubility, aggregation, cleavage, and localization.
 
-Cleavage annotations refer to a bond between residues. Preserve the numbering convention stated by the source.
+## Tools
 
-| Typical input | Information covered |
-|---|---|
-| An existing cleavage annotation report | Duplicate and conflicting records |
-
-## Toolkits
-
-Open a toolkit README to check its installation requirements and current scope. For a local deployment, see [environment setup](../../../CONTRIBUTING.md#environments) and the [example formats](../../../examples/README.md).
-
-| Toolkit | Local key | Default Python operation | References |
-|---|---|---|---|
-| [ProsperousPlus](prosperousplus/README.md) | `prosperousplus` | Detect duplicate or conflicting annotations in an existing ProsperousPlus results.csv file. No model inference. | [Sources](prosperousplus/links.yaml) · [License](prosperousplus/license.yaml) |
+| Tool | Key | Summary |
+|---|---|---|
+| [prosperousplus](prosperousplus/README.md) | `prosperousplus` | Predict protease cleavage sites from a single protein sequence using pretrained ProsperousPlus models (CPU-only PyCar... |

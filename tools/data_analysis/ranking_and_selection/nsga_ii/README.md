@@ -1,6 +1,6 @@
 # NSGA-II Ranking
 
-Rank multi-objective candidates using non-dominated sorting and crowding distance (NSGA-II). Upstream repository: [NSGA-II Ranking](https://github.com/anyoptimization/pymoo).
+Rank multi-objective candidates using non-dominated sorting and crowding distance (NSGA-II).
 
 ## What It Does
 - Accepts a matrix of candidate objective values (plus optimization directions) and returns Pareto front ranks, crowding distances, and a combined ordering. Used to prioritize enzyme variants balancing competing objectives such as activity, thermostability, and solubility.
@@ -91,9 +91,9 @@ installed_distributions:
   pymoo:
     license: Apache-2.0
     version: 0.6.2
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/anyoptimization/pymoo
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 ```
 

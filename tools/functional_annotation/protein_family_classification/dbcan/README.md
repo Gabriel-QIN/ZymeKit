@@ -1,6 +1,6 @@
 # dbCAN report reader
 
-Run real dbCAN CAZyme annotation on protein FASTA or summarize an existing overview.tsv report. Upstream repository: <https://github.com/bcb-unl/run_dbcan_new>.
+Run real dbCAN CAZyme annotation on protein FASTA or summarize an existing overview.tsv report. Original repository: <https://github.com/bcb-unl/run_dbcan_new>.
 
 ## What It Does
 
@@ -33,9 +33,9 @@ conda activate "$TOOL_PREFIX"
 
 ### Model Weights & Assets
 
-The reader runs on Python 3.10 or newer using only the standard library. A fresh Conda installation selects Python 3.13. It reads the supplied table in memory without installing the upstream pipeline, fetching databases or loading a model.
+The reader runs on Python 3.10 or newer using only the standard library. A fresh Conda installation selects Python 3.13. It reads the supplied table in memory without installing the original pipeline, fetching databases or loading a model.
 
-For an optional comparison in an existing environment with dbCAN 5.2.9, run the following from this directory. The [reference check](test_api.py) compares the bundled report and a multi-domain table with the upstream `ReadOverView` reader at each threshold from 0 through 3.
+For an optional comparison in an existing environment with dbCAN 5.2.9, run the following from this directory. The [reference check](test_api.py) compares the bundled report and a multi-domain table with the original `ReadOverView` reader at each threshold from 0 through 3.
 
 ```bash
 python -c 'from test_api import check_sdk_parity; check_sdk_parity()'
@@ -94,7 +94,7 @@ Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single 
 
 **Hardware:** CPU only. Tested on Linux x86_64. The report is held in memory.
 
-Does not perform a sequence scan, substrate analysis or database search. Family and subfamily labels remain distinct. Example rows are illustrative parser inputs. No upstream inference is claimed.
+Does not perform a sequence scan, substrate analysis or database search. Family and subfamily labels remain distinct. Example rows are illustrative parser inputs. No original inference is claimed.
 
 **Troubleshooting:**
 
@@ -114,9 +114,8 @@ version: 5.2.9
 
 ```yaml
 data: Use authorized reports only.
-redistribution: Review upstream terms before redistribution.
+redistribution: Review original terms before redistribution.
 reference: https://github.com/bcb-unl/run_dbcan_new
-upstream: GPL-3.0
 weights: unused
 ```
 

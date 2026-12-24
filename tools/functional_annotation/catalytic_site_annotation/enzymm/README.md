@@ -1,8 +1,8 @@
 # EnzyMM
 
-Search a single PDB structure against M-CSA catalytic site templates with EnzyMM 0.5.0 (Singularity) and return ranked motif residue assignments and summary counts. Upstream repository: <https://github.com/RayHackett/enzymm>.
+Search a single PDB structure against M-CSA catalytic site templates with EnzyMM 0.5.0 (Singularity) and return ranked motif residue assignments and summary counts. Original repository: <https://github.com/RayHackett/enzymm>.
 
-![EnzyMM overview](upstream/docs/guide/images/enzymm-abstract.png)
+![EnzyMM overview](assets/enzymm-abstract.png)
 
 ## What It Does
 
@@ -37,7 +37,7 @@ python example.py
 
 ### Source verification
 
-The optional `python source.py check` compares selected upstream documentation, metadata and utilities with the [source lock](source.lock.json). It checks `ENZYMM_SOURCE_DIR` when set and otherwise checks `upstream/`. This source directory is separate from `ENZYMM_DATA` and `ENZYMM_IMAGE`. A Git revision does not establish the identity of a container image.
+The optional `python source.py check` compares selected original documentation, metadata and utilities with the [source lock](source.lock.json). It checks `ENZYMM_SOURCE_DIR` when set and otherwise checks `upstream/`. This source directory is separate from `ENZYMM_DATA` and `ENZYMM_IMAGE`. A Git revision does not establish the identity of a container image.
 
 ### Model Weights & Assets
 
@@ -120,7 +120,7 @@ upstream_images:
 ### License
 
 ```yaml
-software: MIT (upstream source and EnzyMM 0.5.0 CLI notice)
+software: MIT (original source and EnzyMM 0.5.0 CLI notice)
 weights: No separate weight license was verified.
 data: The RCSB PDB 1UBI example is CC0. Review the terms of M-CSA reference material and container data independently.
 redistribution: Preserve the MIT copyright and permission notices for source copies. Review the container, its dependencies and reference data separately.

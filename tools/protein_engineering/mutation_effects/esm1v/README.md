@@ -1,7 +1,5 @@
 # ESM-1v
 
-[Mutation Effects](../README.md) · `esm1v` · [Implementation audit](../../../../TOOL_AUDIT.md)
-
 Standalone Python API (`api.py`).
 
 Zero-shot protein language model (`esm1v_t33_650M_UR90S_1`) for scoring single-site mutation effects via log-likelihood ratios ([facebookresearch/esm](https://github.com/facebookresearch/esm)).
@@ -88,7 +86,7 @@ data: unverified
 redistribution: The ESM codebase has an MIT notice in the local reference materials. Confirm the notice
   for the exact release and verify the terms of each checkpoint independently.
 reference: https://github.com/facebookresearch/esm
-software: MIT for upstream ESM code
+software: MIT for original ESM code
 weights: unverified
 evidence: The codebase license does not establish the identity of the checkpoint recorded by another package.
 documentation_images: No third-party artwork included. Image rights have not been verified.

@@ -25,7 +25,7 @@ $$
 \hat{k}_{\text{cat}} = 10^{\hat{y}}
 $$
 
-**Upstream repository:** [https://github.com/AlexanderKroll/kcat_prediction_function](https://github.com/AlexanderKroll/kcat_prediction_function)
+**Original repository:** [https://github.com/AlexanderKroll/kcat_prediction_function](https://github.com/AlexanderKroll/kcat_prediction_function)
 
 ## Installation & Model Weights
 

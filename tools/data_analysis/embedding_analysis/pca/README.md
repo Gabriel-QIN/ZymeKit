@@ -1,6 +1,6 @@
 # PCA
 
-Center a feature matrix and project observations onto orthogonal principal axes ordered by variance. Upstream repository: [PCA](https://github.com/scikit-learn/scikit-learn).
+Center a feature matrix and project observations onto orthogonal principal axes ordered by variance.
 
 ## What It Does
 - Accepts a rectangular feature or embedding matrix and returns low-dimensional projected coordinates and explained variance ratios. Used for exploratory visualization of PLM embeddings, denoising high-dimensional descriptors, and verifying batch separation in enzyme datasets.
@@ -92,9 +92,9 @@ installed_distributions:
   scikit-learn:
     license: BSD-3-Clause
     version: 1.10.0
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/scikit-learn/scikit-learn
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 optional_cuda_dependencies:
   cuml-cu12: Apache-2.0

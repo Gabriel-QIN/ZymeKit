@@ -1,22 +1,12 @@
 # Mutation Effects
 
-[Module](../README.md) · [All modules](../../README.md) · [Verification](../../../TOOL_AUDIT.md)
+Part of **[Protein Engineering](../README.md)**. Inverse folding sequence design, mutation ddG/effect scoring, and de novo protein/binder generation.
 
-PRIME retains its historical catalog key. Its file check provides no mutation effect estimate. The other toolkit pages record source and access information.
+## Tools
 
-| Typical input | Information covered |
-|---|---|
-| An existing PRIME ion-only PDB export | Fixed-width HETATM record checks |
-
-## Toolkits
-
-Open a toolkit README to check its installation requirements and current scope. For a local deployment, see [environment setup](../../../CONTRIBUTING.md#environments) and the [example formats](../../../examples/README.md).
-
-| Toolkit | Local key | Default Python operation | References |
-|---|---|---|---|
-| [FoldX](foldx/README.md) | `foldx` | No standalone API | [Sources](foldx/links.yaml) · [License](foldx/license.yaml) |
-| [GEMME](gemme/README.md) | `gemme` | No standalone API | [Sources](gemme/links.yaml) · [License](gemme/license.yaml) |
-| [ESM-1v](esm1v/README.md) | `esm1v` | No standalone API | [Sources](esm1v/links.yaml) · [License](esm1v/license.yaml) |
-| [ThermoMPNN](thermompnn/README.md) | `thermompnn` | No standalone API | [Sources](thermompnn/links.yaml) · [License](thermompnn/license.yaml) |
-| [SaProt-ddG](saprotdg/README.md) | `saprotdg` | No standalone API | [Sources](saprotdg/links.yaml) · [License](saprotdg/license.yaml) |
-| [PRIME](probe_metal_site/README.md) | `probe_metal_site` (web ID `prime`) | Check fixed-width HETATM records in an existing PRIME ion-only PDB export. No model inference. | [Sources](probe_metal_site/links.yaml) · [License](probe_metal_site/license.yaml) |
+| Tool | Key | Summary |
+|---|---|---|
+| [esm1v](esm1v/README.md) | `esm1v` | Score single-site protein mutations using ESM-1v (esm1v_t33_650M_UR90S_1) zero-shot log-likelihood ratios. |
+| [foldx](foldx/README.md) | `foldx` | Input schema for standalone FoldX empirical force-field operations (BuildModel, RepairPDB, Stability, AnalyseComplex). |
+| [saprotdg](saprotdg/README.md) | `saprotdg` | Predict single-site mutation ΔΔG (ΔG_mutant - ΔG_wild_type) using SaProt-ddG with sequence-only masked structure toke... |
+| [thermompnn](thermompnn/README.md) | `thermompnn` | Single-mutation thermodynamic stability change (ddG, kcal/mol) prediction using ThermoMPNN (thermoMPNN_default.pt). |

@@ -97,7 +97,7 @@ For an entry missing the state field, include `"state": null` when the log lacks
 
 ## License
 
-The [license record](license.yaml) documents the unresolved rights for the historical registration. The example contains synthetic data only. No upstream code, data or weights are bundled. Python is distributed under the [PSF license](https://docs.python.org/3/license.html).
+The [license record](license.yaml) documents the unresolved rights for the historical registration. The example contains synthetic data only. No original code, data or weights are bundled. Python is distributed under the [PSF license](https://docs.python.org/3/license.html).
 
 ## References
 

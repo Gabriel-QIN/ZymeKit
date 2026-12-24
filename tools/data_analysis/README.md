@@ -1,18 +1,12 @@
 # Data Analysis
 
-[All modules](../README.md) · [Verification](../../TOOL_AUDIT.md) · [Environment setup](../../CONTRIBUTING.md#environments)
+Embedding projection, clustering, MSA viewing, multi-objective Pareto/TOPSIS ranking, and scientific visualization.
 
-Project, cluster, rank and visualize numeric tables, structures and alignments.
+## Categories
 
-| Category | Typical input | Information covered |
-|---|---|---|
-| [Embedding Analysis](embedding_analysis/README.md) | A numeric matrix with observations in rows | Projected coordinates, cluster labels or neighbor distances |
-| [Ranking & Selection](ranking_and_selection/README.md) | Numeric criteria, weights, query vectors or rank lists | Scores, ordering or sets of indices |
-| [Scientific Visualization](scientific_visualization/README.md) | PDB coordinates or a labeled alignment | Static figures or a local viewer |
-| [MSA Viewer](msa_viewer/README.md) | Labeled rows from an existing alignment | Interactive views or exported figures |
-
-## Installation and verification
-
-Each category links to the toolkit README and its source and license records. Check the audit for the exact operation tested. A source checkout, a report reader and a verified model run represent different levels of support.
-
-[Example files](../../examples/INDEX.md) · [Input formats](../../examples/README.md) · [Local MCP service](../../README.md#local-mcp-service)
+| Category | Tools | Description |
+|---|---:|---|
+| [Embedding Analysis](embedding_analysis/README.md) | 7 | Return exact nearest neighbors with zero-based indices and squared Euclidean distances |
+| [Msa Viewer](msa_viewer/README.md) | 2 | View a prealigned text matrix with a conservation track |
+| [Ranking And Selection](ranking_and_selection/README.md) | 14 | Select detached JSON records by exact ID, respecting the requested order |
+| [Scientific Visualization](scientific_visualization/README.md) | 3 | Plot a per-column letter count logo |

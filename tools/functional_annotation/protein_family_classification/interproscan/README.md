@@ -1,6 +1,6 @@
 # InterProScan report reader
 
-Count match locations by analysis in a protein TSV export. Upstream repository: <https://github.com/ebi-pf-team/interproscan6>.
+Count match locations by analysis in a protein TSV export. Original repository: <https://github.com/ebi-pf-team/interproscan6>.
 
 ## What It Does
 
@@ -82,7 +82,7 @@ Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single 
 
 **Hardware:** CPU only. Tested on Linux x86_64. The report is held in memory.
 
-Accepts 11, 13, 14 or 15 columns with 1-based inclusive positions. No scan, MD5 recomputation or Nextflow execution. Example rows are illustrative parser inputs. No upstream inference is claimed.
+Accepts 11, 13, 14 or 15 columns with 1-based inclusive positions. No scan, MD5 recomputation or Nextflow execution. Example rows are illustrative parser inputs. No original inference is claimed.
 
 **Troubleshooting:**
 
@@ -102,9 +102,8 @@ version: 6.0.3.0
 
 ```yaml
 data: Use authorized reports only.
-redistribution: Review upstream terms before redistribution.
+redistribution: Review original terms before redistribution.
 reference: https://github.com/ebi-pf-team/interproscan6
-upstream: Apache-2.0
 weights: unused
 ```
 

@@ -1,6 +1,6 @@
 # PyMOL
 
-Render static 3D molecular structure images headlessly using open-source PyMOL. Upstream repository: [PyMOL](https://github.com/schrodinger/pymol-open-source).
+Render static 3D molecular structure images headlessly using open-source PyMOL.
 
 ## What It Does
 - Accepts a structure input and rendering options and outputs static image artifacts. Used for automated visualization of enzyme active-site pockets, mutation sites, and docked substrate poses in high-throughput pipelines.
@@ -91,9 +91,9 @@ installed_distributions:
   pymol-open-source:
     license: See distribution license
     version: 3.2.0a0.post5859
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/schrodinger/pymol-open-source
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 ```
 

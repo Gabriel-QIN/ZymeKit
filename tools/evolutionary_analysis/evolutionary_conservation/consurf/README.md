@@ -24,8 +24,6 @@ $$z_j = \frac{\hat{r}_j - \mu_r}{\sigma_r}$$
 
 where negative $z_j$ indicates slower evolution (higher conservation).
 
-Upstream repository: [ConSurf-StandAlone (GitHub)](https://github.com/leezx/ConSurf-StandAlone/tree/56d5fb4bdb7fcee979dc75d08e74216bafc1e670). Official portal: [ConSurf](https://consurf.tau.ac.il/).
-
 ## Installation & Model Weights
 
 Use Linux x86_64 with Conda, Bash, curl, tar and sha256sum. Review the source terms before installing. Run from this directory and set HTTPS_PROXY for downloads.

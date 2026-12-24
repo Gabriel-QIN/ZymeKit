@@ -1,6 +1,6 @@
 # FAISS
 
-Perform exact or approximate nearest-neighbor search over dense embedding matrices using FAISS. Upstream repository: [FAISS](https://github.com/facebookresearch/faiss).
+Perform exact or approximate nearest-neighbor search over dense embedding matrices using FAISS.
 
 ## What It Does
 - Accepts a reference matrix and a query matrix (plus optional index/metric settings) and returns the top-$k$ neighbor indices and distances for each query. Commonly used to retrieve homologous enzyme embeddings, identify sequence-space neighbors, and deduplicate large protein libraries.
@@ -96,9 +96,9 @@ installed_distributions:
   numpy:
     license: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
     version: 2.5.5
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/facebookresearch/faiss
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 optional_cuda_dependencies:
   faiss-gpu-cu12: MIT (third-party wheel packaging)

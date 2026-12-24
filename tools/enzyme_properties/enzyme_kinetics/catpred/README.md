@@ -30,7 +30,7 @@ $$
 \hat{k} = 10^{\hat{y}}
 $$
 
-**Upstream repository:** [https://github.com/maranasgroup/CatPred](https://github.com/maranasgroup/CatPred)
+**Original repository:** [https://github.com/maranasgroup/CatPred](https://github.com/maranasgroup/CatPred)
 
 ## Installation & Model Weights
 
@@ -128,7 +128,7 @@ references:
 ```yaml
 software: MIT
 reference: https://github.com/maranasgroup/CatPred/blob/b314a28a84d388755237de90d9f336f951b291b3/LICENSE
-weights: The upstream license paragraph addresses source code. Separate model distribution terms have not been confirmed.
+weights: The original license paragraph addresses source code. Separate model distribution terms have not been confirmed.
 data: Review the license of each training or benchmark collection independently.
 redistribution: Retain both MIT notices. The copyright lines in LICENSE and LICENSE.txt differ.
 additional_notice: https://github.com/maranasgroup/CatPred/blob/b314a28a84d388755237de90d9f336f951b291b3/LICENSE.txt

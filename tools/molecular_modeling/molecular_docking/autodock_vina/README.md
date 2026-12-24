@@ -12,7 +12,6 @@ Read existing PDBQT records and audit the number of atoms per model.
 
 Vina distributes vina_split to separate MODEL blocks and flexible residues in a saved file. Model numbers are preserved separately from output filenames.
 
-
 ### Mathematical formulation
 
 AutoDock Vina scores each ligand pose using an empirical free-energy function summing weighted steric, hydrophobic, and hydrogen-bond pairwise terms over inter- and intra-molecular atom pairs $(i, j)$ at distance $r_{ij}$, scaled by the number of rotatable bonds $N_{\text{rot}}$:
@@ -21,11 +20,11 @@ $$\Delta G_{\text{Vina}} = \frac{c_{\text{inter}} + c_{\text{intra}}}{1 + w_{\te
 
 More negative $\Delta G_{\text{Vina}}$ values (in $\mathrm{kcal\,mol^{-1}}$) indicate stronger predicted binding affinity.
 
-- **Upstream repository**: [ccsb-scripps/AutoDock-Vina](https://github.com/ccsb-scripps/AutoDock-Vina)
+- **Original repository**: [ccsb-scripps/AutoDock-Vina](https://github.com/ccsb-scripps/AutoDock-Vina)
 
 ## Installation & Model Weights
 
-Add `vina_split` to PATH. On Ubuntu 22.04 the `autodock-vina` distribution includes this program. Alternatively set `VINA_SPLIT_BINARY` to a verified upstream executable and run `bash install.sh`. Add `$HOME/.local/vina-split/bin` or `$TOOL_PREFIX/bin` to PATH.
+Add `vina_split` to PATH. On Ubuntu 22.04 the `autodock-vina` distribution includes this program. Alternatively set `VINA_SPLIT_BINARY` to a verified original executable and run `bash install.sh`. Add `$HOME/.local/vina-split/bin` or `$TOOL_PREFIX/bin` to PATH.
 
 An explicit `TOOL_PREFIX` selects `$TOOL_PREFIX/bin/vina_split` even when a different copy is on PATH. `PYTHON_BIN` selects the Python interpreter separately. Relative paths, including `VINA_SPLIT_BINARY`, resolve from the calling directory. Without an explicit prefix, the installer tries PATH and then the default prefix. It reuses an existing executable without a proxy. The offline `--check` command never installs files and fails if the selected executable is missing.
 
@@ -116,7 +115,7 @@ software: Apache-2.0 (Vina 1.2.3)
 data: Illustrative ethanol file generated using Open Babel.
 weights: None required
 reference: https://github.com/ccsb-scripps/AutoDock-Vina
-redistribution: Keep upstream notices and review dependency licenses.
+redistribution: Keep original notices and review dependency licenses.
 ```
 
 ### Citation

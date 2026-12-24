@@ -16,7 +16,7 @@ $$
 P(\text{active}) = \sigma(z) = \frac{1}{1 + e^{-z}}
 $$
 
-**Upstream repository:** [https://github.com/antecede/EZSpecificity](https://github.com/antecede/EZSpecificity)
+**Original repository:** [https://github.com/antecede/EZSpecificity](https://github.com/antecede/EZSpecificity)
 
 ## Installation & Model Weights
 

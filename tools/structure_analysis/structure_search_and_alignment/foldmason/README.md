@@ -1,6 +1,6 @@
 # FoldMason
 
-Compute multiple protein structure alignments (MSTA) using 3Di structural alphabets and progressive alignment. Upstream: [FoldMason](https://github.com/steineggerlab/foldmason).
+Compute multiple protein structure alignments (MSTA) using 3Di structural alphabets and progressive alignment.
 
 ## What It Does
 - Accepts multiple PDB/mmCIF structures.
@@ -74,7 +74,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/steineggerlab/foldmason
 software: unverified
 weights: unverified

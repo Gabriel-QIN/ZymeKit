@@ -1,6 +1,6 @@
 # CATH
 
-Read local CATH 4.3.0 domain classes. Upstream repository: <https://www.cathdb.info/>.
+Read local CATH 4.3.0 domain classes. Original repository: <https://www.cathdb.info/>.
 
 ## What It Does
 
@@ -93,7 +93,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://www.cathdb.info/
 software: unverified
 weights: unverified

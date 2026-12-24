@@ -1,6 +1,6 @@
 # pyMSAviz
 
-Export publication-ready static multiple sequence alignment figures in PNG, SVG, and PDF formats. Upstream repository: [pyMSAviz](https://github.com/moshi4/pyMSAviz).
+Export publication-ready static multiple sequence alignment figures in PNG, SVG, and PDF formats.
 
 ## What It Does
 - Accepts aligned residue rows and optional labels, wrap length, consensus track, count track, and grid settings, and outputs static figure files. Used for documenting enzyme alignments, highlighting active-site motifs, and generating manuscript-ready MSA panels.
@@ -93,9 +93,9 @@ installed_distributions:
   pymsaviz:
     license: MIT
     version: 0.5.0
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/moshi4/pyMSAviz
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 ```
 

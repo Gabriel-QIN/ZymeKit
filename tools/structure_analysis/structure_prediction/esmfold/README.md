@@ -1,6 +1,6 @@
 # ESMFold v1
 
-Predicts single-chain protein 3D structures directly from sequence without MSAs using ESMFold v1, or summarizes B-factor pLDDT scores from an existing PDB file. Upstream repository: [https://github.com/Biohub/esm-archive](https://github.com/Biohub/esm-archive).
+Predicts single-chain protein 3D structures directly from sequence without MSAs using ESMFold v1, or summarizes B-factor pLDDT scores from an existing PDB file.
 
 ## What It Does
 

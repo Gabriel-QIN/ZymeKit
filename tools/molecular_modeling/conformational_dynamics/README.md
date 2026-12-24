@@ -1,19 +1,13 @@
 # Conformational Dynamics
 
-[Module](../README.md) · [All modules](../../README.md) · [Verification](../../../TOOL_AUDIT.md)
+Part of **[Molecular Modeling](../README.md)**. Conformational ensemble sampling, molecular docking, molecular dynamics, trajectory analysis, and non-covalent interactions.
 
-The ProDy example reports atom and chain counts. A single coordinate snapshot cannot establish time-dependent behavior.
+## Tools
 
-| Typical input | Information covered |
-|---|---|
-| Coordinates or conformational ensembles | Structure summaries and motion descriptors |
-
-## Toolkits
-
-Open a toolkit README to check its installation requirements and current scope. For a local deployment, see [environment setup](../../../CONTRIBUTING.md#environments) and the [example formats](../../../examples/README.md).
-
-| Toolkit | Local key | Default Python operation | References |
-|---|---|---|---|
-| [ProDy](prody/README.md) | `prody` | Count atoms, chains and residues from one PDB model using ProDy chain and atom filters. | [Sources](prody/links.yaml) · [License](prody/license.yaml) |
-| [BioEmu](bioemu/README.md) | `bioemu` | Read and rewrap plain protein FASTA records, reporting IDs and lengths. File handling only. No BioEmu model inference. | [Sources](bioemu/links.yaml) · [License](bioemu/license.yaml) |
-| [BioEmu2](bioemu2/README.md) | `bioemu2` | Inspect an existing BioEmu2 topology.cif and samples.xtc pair. Check every frame and report coordinate bounds for the selected stride. No model execution. | [Sources](bioemu2/links.yaml) · [License](bioemu2/license.yaml) |
+| Tool | Key | Summary |
+|---|---|---|
+| [bioemu](bioemu/README.md) | `bioemu` | Read and rewrap plain protein FASTA records, reporting IDs and lengths. File handling only. No BioEmu model inference. |
+| [bioemu2](bioemu2/README.md) | `bioemu2` | Inspect an existing BioEmu2 topology.cif and samples.xtc pair. Check every frame and report coordinate bounds for the... |
+| [dynamut2](dynamut2/README.md) | `dynamut2` | — |
+| [idpfold2](idpfold2/README.md) | `idpfold2` | Generate conformational ensembles of intrinsically disordered proteins (IDPs) and multimers from sequence using IDPFo... |
+| [prody](prody/README.md) | `prody` | Count atoms, chains and residues from one PDB model using ProDy chain and atom filters. |

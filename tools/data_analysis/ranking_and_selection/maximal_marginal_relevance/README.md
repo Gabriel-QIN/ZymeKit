@@ -1,6 +1,6 @@
 # Maximal Marginal Relevance (MMR)
 
-Select a subset of candidates that balances relevance score against pairwise diversity. Upstream repository: [Maximal Marginal Relevance (MMR)](https://github.com/scipy/scipy).
+Select a subset of candidates that balances relevance score against pairwise diversity.
 
 ## What It Does
 - Accepts candidate relevance scores, feature vectors (or similarity matrix), selection size $k$, and trade-off parameter $\lambda$, returning the selected indices in greedy order. Used to assemble diverse yet high-scoring enzyme mutant panels for experimental screening.
@@ -89,9 +89,9 @@ installed_distributions:
   numpy:
     license: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
     version: 2.5.5
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/langchain-ai/langchain
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 ```
 

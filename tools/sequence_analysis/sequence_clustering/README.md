@@ -1,18 +1,16 @@
 # Sequence Clustering
 
-[Module](../README.md) · [All modules](../../README.md) · [Verification](../../../TOOL_AUDIT.md)
+Part of **[Sequence Analysis](../README.md)**. Sequence search, multiple sequence alignment, redundancy clustering, and protein language model representations.
 
-CD-HIT reports zero-based positions in the input. The cross-listed MMseqs2 page describes a search operation.
+## Tools
 
-| Typical input | Information covered |
-|---|---|
-| Unaligned FASTA records | Cluster membership |
-
-## Toolkits
-
-Open a toolkit README to check its installation requirements and current scope. For a local deployment, see [environment setup](../../../CONTRIBUTING.md#environments) and the [example formats](../../../examples/README.md).
-
-| Toolkit | Local key | Default Python operation | References |
-|---|---|---|---|
-| [MMseqs2](../sequence_search/mmseqs/README.md) (also in Sequence Search) | `mmseqs` | Search an inline protein FASTA collection with one supplied protein query. | [Sources](../sequence_search/mmseqs/links.yaml) · [License](../sequence_search/mmseqs/license.yaml) |
-| [CD-HIT](cdhit/README.md) | `cdhit` | Cluster supplied rows with CD-HIT. Only equal-length records can share a cluster. | [Sources](cdhit/links.yaml) · [License](cdhit/license.yaml) |
+| Tool | Key | Summary |
+|---|---|---|
+| [cdhit](cdhit/README.md) | `cdhit` | Cluster supplied rows with CD-HIT. Only equal-length records can share a cluster. |
+| [codon_optimize_gene](codon_optimize_gene/README.md) | `codon_optimize_gene` | Deterministically codon-optimize a protein sequence for E. coli, yeast, or human expression with restriction-site avo... |
+| [fasta_summary](fasta_summary/README.md) | `fasta_summary` | Summarize a supplied unaligned ASCII FASTA document in memory. |
+| [fastatojson](fastatojson/README.md) | `fastatojson` | Read ordinary FASTA text as JSON-compatible records without generating jobs. |
+| [identity_filter](identity_filter/README.md) | `identity_filter` | — |
+| [novelty_filter](novelty_filter/README.md) | `novelty_filter` | — |
+| [sequence_deduplicate](sequence_deduplicate/README.md) | `sequence_deduplicate` | Group exact text duplicates after case and whitespace normalization. |
+| [sequence_eligibility](sequence_eligibility/README.md) | `sequence_eligibility` | Evaluate protein sequences for length, canonical amino-acid alphabet, and model-specific caps (ESM-1b/CLEAN 1022, HIT... |

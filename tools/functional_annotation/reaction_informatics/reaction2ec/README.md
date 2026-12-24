@@ -1,6 +1,6 @@
 # reaction2ec
 
-Search EC numbers by Rhea reaction SMILES (exact and similarity-ranked against rhea-reaction-smiles.tsv) or look up exact EC cross-references by Rhea identifier. Upstream repository: <https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/EC/reaction2ec>.
+Search EC numbers by Rhea reaction SMILES (exact and similarity-ranked against rhea-reaction-smiles.tsv) or look up exact EC cross-references by Rhea identifier. Original repository: <https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/EC/reaction2ec>.
 
 ## What It Does
 
@@ -96,7 +96,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/EC/reaction2ec
 software: unverified
 weights: unverified

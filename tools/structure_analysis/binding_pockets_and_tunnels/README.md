@@ -1,19 +1,11 @@
-# Binding Pockets & Tunnels
+# Binding Pockets And Tunnels
 
-[Module](../README.md) · [All modules](../../README.md) · [Verification](../../../TOOL_AUDIT.md)
+Part of **[Structure Analysis](../README.md)**. 3D structure prediction, structural alignment and search, binding pockets/tunnels, interfaces, and quality assessment.
 
-The P2Rank example checks an existing CSV export. Coordinate-based tools document their own geometric assumptions.
+## Tools
 
-| Typical input | Information covered |
-|---|---|
-| Coordinates or existing geometry reports | Cavity summaries and report statistics |
-
-## Toolkits
-
-Open a toolkit README to check its installation requirements and current scope. For a local deployment, see [environment setup](../../../CONTRIBUTING.md#environments) and the [example formats](../../../examples/README.md).
-
-| Toolkit | Local key | Default Python operation | References |
-|---|---|---|---|
-| [P2Rank](p2rank/README.md) | `p2rank` | Validate ranks and summarize numeric ranges in an existing P2Rank predictions CSV. | [Sources](p2rank/links.yaml) · [License](p2rank/license.yaml) |
-| [fpocket](fpocket/README.md) | `fpocket` | Count cavities and summarize global geometry for one existing PDB model with fpocket. | [Sources](fpocket/links.yaml) · [License](fpocket/license.yaml) |
-| [CAVER](caver/README.md) | `caver` | Summarize CAVER geometry for one frame at its ATOM centroid. | [Sources](caver/links.yaml) · [License](caver/license.yaml) |
+| Tool | Key | Summary |
+|---|---|---|
+| [caver](caver/README.md) | `caver` | Compute and rank protein tunnel profiles for one PDB frame using CAVER 3.0.3 with configurable starting point and pro... |
+| [fpocket](fpocket/README.md) | `fpocket` | Detect and rank binding pockets with druggability scores, volumes, SASA, centers, and lining residues on one PDB mode... |
+| [p2rank](p2rank/README.md) | `p2rank` | Predict ligand-binding pockets from an inline PDB or mmCIF structure using P2Rank 2.5.1, or validate an existing pred... |

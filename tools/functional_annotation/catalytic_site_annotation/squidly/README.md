@@ -133,7 +133,6 @@ offline_report:
 ```yaml
 legacy_operation: squidly
 adapter: Project terms apply to the independent CSV reader.
-upstream: MIT
 notice: LICENSE-Squidly.txt
 bundled_content: The repository table revision/output/families_results.csv, unchanged.
 data: Repository MIT notice included. Redistribution terms specific to the CSV have not been verified. No separate source datasets included.

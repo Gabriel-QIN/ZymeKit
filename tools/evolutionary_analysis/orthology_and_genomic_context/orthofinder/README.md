@@ -20,8 +20,6 @@ $$B'_{ij} = \frac{B_{ij}}{a\,(L_i L_j)^b}$$
 
 The normalized graph is then clustered with MCL to infer orthogroups and construct rooted gene and species trees.
 
-Upstream repository: [davidemms/OrthoFinder (GitHub)](https://github.com/davidemms/OrthoFinder).
-
 ## Installation & Model Weights
 
 Run `./install.sh` to reuse a compatible Python or set `TOOL_PREFIX` to select a dedicated Conda environment. A selected prefix takes precedence over `PYTHON_BIN`. The installer tests existing environments without changing them. Set `HTTPS_PROXY` or `https_proxy` before downloading packages.
@@ -101,7 +99,7 @@ The reader accepts UTF-8 text with an optional BOM and LF or CRLF line endings. 
 
 ## Limitations & Troubleshooting
 
-No orthology inference or tree reconstruction. Unassigned singleton genes are absent from this format. Example rows are illustrative parser inputs. No upstream inference is claimed.
+No orthology inference or tree reconstruction. Unassigned singleton genes are absent from this format. Example rows are illustrative parser inputs. No original inference is claimed.
 
 For a total error, compare the sum of all species columns with the final column.
 
@@ -119,9 +117,8 @@ version: 2.5.5
 
 ```yaml
 data: Use authorized reports only.
-redistribution: Review upstream terms before redistribution.
+redistribution: Review original terms before redistribution.
 reference: https://github.com/davidemms/OrthoFinder
-upstream: GPL-3.0
 weights: unused
 ```
 

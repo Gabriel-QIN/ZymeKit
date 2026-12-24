@@ -1,6 +1,6 @@
 # CAZy
 
-CAZy family cross-references in the local dbCAN subset. Upstream repository: <https://www.cazy.org/>.
+CAZy family cross-references in the local dbCAN subset. Original repository: <https://www.cazy.org/>.
 
 ## What It Does
 
@@ -94,7 +94,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://www.cazy.org/
 software: unverified
 weights: unverified

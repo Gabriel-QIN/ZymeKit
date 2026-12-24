@@ -1,6 +1,6 @@
 # EnzymeCAGE
 
-Score enzyme-reaction compatibility pairs using pretrained EnzymeCAGE (GVP geometric pocket + ESM-C 600M + DRFP features). Upstream repository: <https://github.com/GENTEL-lab/EnzymeCAGE>.
+Score enzyme-reaction compatibility pairs using pretrained EnzymeCAGE (GVP geometric pocket + ESM-C 600M + DRFP features). Original repository: <https://github.com/GENTEL-lab/EnzymeCAGE>.
 
 ## What It Does
 
@@ -113,12 +113,12 @@ upstream_images:
 ### License
 
 ```yaml
-software: The upstream license includes custom restrictions beyond its CC BY-NC 4.0 heading. The CSV audit uses independent code.
+software: The original license includes custom restrictions beyond its CC BY-NC 4.0 heading. The CSV audit uses independent code.
 weights: Restricted. No checkpoints are used by the CSV audit.
-data: The bundled CSV is illustrative and contains no model outputs. The upstream README restricts commercial use of the model and data.
+data: The bundled CSV is illustrative and contains no model outputs. The original README restricts commercial use of the model and data.
 outputs: The license limits use of covered outputs and derivatives to influence other large language models, protein structure prediction technologies and similar third-party models.
 redistribution: Review the noncommercial, drug discovery, drug development and output restrictions in the complete license. This entry covers only local checks of authorized materials.
-artwork: The upstream illustration is linked at its source. No separate right to reproduce it was established.
+artwork: The original illustration is linked at its source. No separate right to reproduce it was established.
 reference: https://github.com/GENTEL-lab/EnzymeCAGE/blob/84997aab938d1c93fee21501ddc5325b5a15402d/LICENSE
 ```
 

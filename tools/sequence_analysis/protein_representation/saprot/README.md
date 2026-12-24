@@ -1,6 +1,6 @@
 # SaProt
 
-Compute a whole-record SaProt embedding or pair similarity. The differences task compares existing equal-length records without a model. Requires paired amino acid and 3Di letters. Inspect local vocabulary IDs with tokenize without running the model. Use alignment_summary on two aligned rows with -- marking one gap. Upstream repository: <https://github.com/westlake-repl/SaProt>.
+Compute a whole-record SaProt embedding or pair similarity. The differences task compares existing equal-length records without a model. Requires paired amino acid and 3Di letters. Inspect local vocabulary IDs with tokenize without running the model. Use alignment_summary on two aligned rows with -- marking one gap. Original repository: <https://github.com/westlake-repl/SaProt>.
 
 ## What It Does
 
@@ -18,7 +18,6 @@ Audit structural coverage and compare two supplied token records with the same e
 
 SaProt uses a joint vocabulary. The tokenizer must recover the exact pairs from the input. The encoder sees the complete record even when unknown structural positions are excluded from pooling.
 
-
 ### Mathematical formulation
 
 SaProt pairs each residue token $r_i \in \mathcal{V}_{\text{AA}}$ with its Foldseek 3Di structural token $s_i \in \mathcal{V}_{\text{3Di}}$ into a joint structure-aware token $t_i = (r_i, s_i) \in \mathcal{V}_{\text{AA}} \times \mathcal{V}_{\text{3Di}}$, trained with masked language modeling:
@@ -27,7 +26,7 @@ $$\mathcal{L}_{\text{SaProt}}(\theta) = -\sum_{i \in \mathcal{M}} \log p_\theta\
 
 Mean-pooled embeddings $\bar{h}(t) = \frac{1}{L}\sum_{i=1}^{L} h_i$ capture both sequence identity and local 3D geometry; similarity between proteins is measured with cosine similarity $\mathrm{sim}(u, v) = \frac{\bar{h}(u)^\top \bar{h}(v)}{\lVert \bar{h}(u) \rVert_2 \,\lVert \bar{h}(v) \rVert_2}$.
 
-- **Upstream repository**: [westlake-repl/SaProt](https://github.com/westlake-repl/SaProt)
+- **Original repository**: [westlake-repl/SaProt](https://github.com/westlake-repl/SaProt)
 
 SaProt is a structure-aware protein language model operating on a combined residue–3Di structural alphabet (Foldseek tokens). Its encoder embeds both sequence identity and local backbone geometry simultaneously.
 
@@ -123,7 +122,7 @@ software: Apache-2.0 (Transformers)
 weights: MIT (model card)
 data: No database required.
 reference: https://huggingface.co/westlake-repl/SaProt_35M_AF2
-redistribution: Check upstream notices before sharing any weights.
+redistribution: Check original notices before sharing any weights.
 ```
 
 ### Citation

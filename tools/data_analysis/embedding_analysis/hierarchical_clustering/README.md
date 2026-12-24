@@ -1,6 +1,6 @@
 # Hierarchical Clustering
 
-Build an agglomerative clustering hierarchy over embedding vectors and assign flat cluster labels. Upstream repository: [Hierarchical Clustering](https://github.com/scipy/scipy).
+Build an agglomerative clustering hierarchy over embedding vectors and assign flat cluster labels.
 
 ## What It Does
 - Accepts a numeric matrix and linkage parameters and returns cluster assignments (and linkage metadata where supported). Ideal for organizing enzyme variant families, comparing functional motifs across homologs, and exploring multi-scale similarity trees.
@@ -94,9 +94,9 @@ installed_distributions:
   scikit-learn:
     license: BSD-3-Clause
     version: 1.10.0
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/scikit-learn/scikit-learn
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 optional_cuda_dependencies:
   cuml-cu12: Apache-2.0

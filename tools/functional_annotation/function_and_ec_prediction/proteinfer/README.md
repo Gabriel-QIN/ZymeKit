@@ -1,6 +1,6 @@
 # ProteInfer file inspection
 
-Tally annotation types in an existing ProteInfer export. File inspection only. No model inference. Upstream repository: <https://github.com/google-research/proteinfer>.
+Tally annotation types in an existing ProteInfer export. File inspection only. No model inference. Original repository: <https://github.com/google-research/proteinfer>.
 
 ## What It Does
 
@@ -16,7 +16,7 @@ Check exported files before importing them into a report. Only GO, EC and Pfam p
 
 ## How It Works
 
-The reader follows the format in `proteinfer.py` in the [upstream project](https://github.com/google-research/proteinfer). A tab-separated export with sequence_name, predicted_label, confidence and description columns.
+The reader follows the format in `proteinfer.py` in the [original project](https://github.com/google-research/proteinfer). A tab-separated export with sequence_name, predicted_label, confidence and description columns.
 
 ## Installation & Model Weights
 
@@ -79,7 +79,7 @@ Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single 
 
 **Hardware:** CPU only. Memory scales with the input size.
 
-The input is an existing file supplied as text. The upstream prediction model is outside this operation. No functional prediction can be inferred from a successful file check.
+The input is an existing file supplied as text. The original prediction model is outside this operation. No functional prediction can be inferred from a successful file check.
 
 **Troubleshooting:**
 

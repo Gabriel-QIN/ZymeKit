@@ -1,6 +1,6 @@
 # TM-align
 
-Align two protein structures and compute the length-independent TM-score and RMSD. Upstream: [TM-align](https://zhanggroup.org/TM-align/).
+Align two protein structures and compute the length-independent TM-score and RMSD.
 
 ## What It Does
 - Accepts two protein structures (PDB/mmCIF).

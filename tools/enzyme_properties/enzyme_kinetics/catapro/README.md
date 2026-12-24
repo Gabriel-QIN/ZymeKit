@@ -23,7 +23,7 @@ $$
 \hat{y}_p = \frac{1}{10} \sum_{m=1}^{10} f_{p,m}(\mathbf{x}), \qquad \hat{v}_p = 10^{\hat{y}_p}
 $$
 
-**Upstream repository:** [https://github.com/zchwang/CataPro](https://github.com/zchwang/CataPro)
+**Original repository:** [https://github.com/zchwang/CataPro](https://github.com/zchwang/CataPro)
 
 ![CataPro architecture overview](assets/catapro.png)
 

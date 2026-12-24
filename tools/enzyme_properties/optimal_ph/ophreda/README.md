@@ -20,7 +20,7 @@ $$
 
 Retrieved class frequencies are fused with learned logits and refined by a Transformer calibrator to produce $\widehat{\mathrm{pH}}_{\text{opt}}$.
 
-**Upstream repository:** [https://github.com/RIA-lab/OpHReda](https://github.com/RIA-lab/OpHReda)
+**Original repository:** [https://github.com/RIA-lab/OpHReda](https://github.com/RIA-lab/OpHReda)
 
 ![OpHReda architecture overview](assets/architecture.png)
 

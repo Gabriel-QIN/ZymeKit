@@ -1,17 +1,11 @@
 # Protein Engineering
 
-[All modules](../README.md) · [Verification](../../TOOL_AUDIT.md) · [Environment setup](../../CONTRIBUTING.md#environments)
+Inverse folding sequence design, mutation ddG/effect scoring, and de novo protein/binder generation.
 
-Review method scope, source provenance and usage restrictions for engineering software.
+## Categories
 
-| Category | Typical input | Information covered |
-|---|---|---|
-| [Mutation Effects](mutation_effects/README.md) | An existing PRIME ion-only PDB export | Fixed-width HETATM record checks |
-| [Inverse Folding](inverse_folding/README.md) | Method documentation | Source provenance and access conditions |
-| [Protein Design](protein_design/README.md) | Method-specific project descriptions | Source provenance and integration limits |
-
-## Installation and verification
-
-Each category links to the toolkit README and its source and license records. Check the audit for the exact operation tested. A source checkout, a report reader and a verified model run represent different levels of support.
-
-[Example files](../../examples/INDEX.md) · [Input formats](../../examples/README.md) · [Local MCP service](../../README.md#local-mcp-service)
+| Category | Tools | Description |
+|---|---:|---|
+| [Inverse Folding](inverse_folding/README.md) | 7 | Inverse-folding sequence log-likelihood scoring and backbone-conditioned sequence sampling using ESM-IF1 (esm_if1_gvp4_t16_142M_UR50) |
+| [Mutation Effects](mutation_effects/README.md) | 4 | Score single-site protein mutations using ESM-1v (esm1v_t33_650M_UR90S_1) zero-shot log-likelihood ratios |
+| [Protein Design](protein_design/README.md) | 4 | Input contract for standalone BindCraft2 de novo protein, peptide, and scaffolded binder design |

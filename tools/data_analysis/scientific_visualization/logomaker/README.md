@@ -1,6 +1,6 @@
 # Logomaker
 
-Plot per-column sequence logos from aligned residue strings using Logomaker. Upstream repository: [Logomaker](https://github.com/jbkinney/logomaker).
+Plot per-column sequence logos from aligned residue strings using Logomaker.
 
 ## What It Does
 - Accepts aligned amino acid or nucleotide strings and optional labels and stacking order, exporting sequence logo figure artifacts. Used to visualize conserved binding motifs, catalytic triads, and position-specific residue preferences.
@@ -87,9 +87,9 @@ installed_distributions:
   matplotlib:
     license: See distribution license
     version: 3.11.2
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/jbkinney/logomaker
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 ```
 

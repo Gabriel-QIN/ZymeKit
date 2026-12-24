@@ -18,8 +18,6 @@ Given coordinates $\mathbf{r}_i(t)$ aligned to a reference frame $\mathbf{r}_i^{
 
 $$\mathrm{RMSD}(t) = \sqrt{\frac{1}{N}\sum_{i=1}^{N}\bigl\|\mathbf{r}_i(t) - \mathbf{r}_i^{\mathrm{ref}}\bigr\|_2^2}, \qquad \mathrm{RMSF}_i = \sqrt{\frac{1}{T}\sum_{t=1}^{T}\bigl\|\mathbf{r}_i(t) - \bar{\mathbf{r}}_i\bigr\|_2^2}$$
 
-Upstream repository: [MDAnalysis](https://www.mdanalysis.org/).
-
 ## Installation & Model Weights
 
 Run `./install.sh --check` on Linux x86-64 to test the active interpreter offline. Use `PYTHON_BIN` to select an existing interpreter. An explicit `TOOL_PREFIX` takes precedence and must contain Python for a check. Relative paths resolve from the calling directory.
@@ -120,7 +118,7 @@ installed_distributions:
   mdanalysis:
     license: LGPL-3.0-or-later
     version: 2.11.0
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://www.mdanalysis.org/
 software: LGPL-3.0-or-later
 weights: Not used

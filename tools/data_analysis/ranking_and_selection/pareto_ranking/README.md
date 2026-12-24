@@ -1,6 +1,6 @@
 # Pareto Ranking
 
-Identify non-dominated Pareto fronts across multiple competing numeric objectives. Upstream repository: [Pareto Ranking](https://github.com/scipy/scipy).
+Identify non-dominated Pareto fronts across multiple competing numeric objectives.
 
 ## What It Does
 - Accepts a matrix of candidates by objectives and optional maximize/minimize directions, returning Pareto front indices and non-dominated ordering. Used to shortlist enzyme designs where no single weighted scalarization captures the trade-off between stability, kinetics, and expression.
@@ -89,9 +89,9 @@ installed_distributions:
   pymoo:
     license: Apache-2.0
     version: 0.6.2
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/anyoptimization/pymoo
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 ```
 

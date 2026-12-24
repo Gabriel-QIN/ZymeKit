@@ -1,7 +1,5 @@
 # LigandMPNN
 
-[Inverse Folding](../README.md) · `ligandmpnn` · [Implementation audit](../../../../TOOL_AUDIT.md)
-
 Standalone Python API (`api.py`).
 
 Atomic-context message-passing neural network for designing amino-acid sequences around proteins, small-molecule ligands, nucleotides, and metal ions ([dauparas/LigandMPNN](https://github.com/dauparas/LigandMPNN)).
@@ -96,7 +94,7 @@ redistribution: The inspected software notice credits Justas Dauparas (2024) and
   separately.
 reference: https://github.com/dauparas/LigandMPNN
 software: MIT
-weights: MIT for upstream release
+weights: MIT for original release
 evidence: The source LICENSE credits Justas Dauparas (2024). The README also covers released model parameters.
 documentation_images: No third-party artwork included. Image rights have not been verified.
 packaging: Catalog documentation only. No source distribution, program, data or model weights are bundled.

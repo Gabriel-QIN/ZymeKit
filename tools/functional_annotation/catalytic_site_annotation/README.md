@@ -1,18 +1,13 @@
 # Catalytic Site Annotation
 
-[Module](../README.md) · [All modules](../../README.md) · [Verification](../../../TOOL_AUDIT.md)
+Part of **[Functional Annotation](../README.md)**. EC number prediction, catalytic site and mechanism annotation, protein family classification, and reaction informatics.
 
-The M-CSA lookup returns an existing EC cross-reference. Its output does not locate a residue in a structure.
+## Tools
 
-| Typical input | Information covered |
-|---|---|
-| A PDB file or an M-CSA identifier | EnzyMM report counts and M-CSA to EC cross-references |
-
-## Toolkits
-
-Open a toolkit README to check its installation requirements and current scope. For a local deployment, see [environment setup](../../../CONTRIBUTING.md#environments) and the [example formats](../../../examples/README.md).
-
-| Toolkit | Local key | Default Python operation | References |
-|---|---|---|---|
-| [EnzyMM](enzymm/README.md) | `enzymm` | Count aggregate output records from a local EnzyMM container on one existing PDB file. | [Sources](enzymm/links.yaml) · [License](enzymm/license.yaml) |
-| [M-CSA](mcsa/README.md) | `mcsa` | M-CSA ID to EC number via the EnzyMM cross-reference only. | [Sources](mcsa/links.yaml) · [License](mcsa/license.yaml) |
+| Tool | Key | Summary |
+|---|---|---|
+| [easifa](easifa/README.md) | `easifa` | Reconcile counts, identifiers and optional array lengths in an archived EasIFA batch report. Only aggregate counts ar... |
+| [enzymm](enzymm/README.md) | `enzymm` | Search a single PDB structure against M-CSA catalytic site templates with EnzyMM 0.5.0 (Singularity) and return ranke... |
+| [mcsa](mcsa/README.md) | `mcsa` | M-CSA ID to EC number via the EnzyMM cross-reference only. |
+| [mechfind](mechfind/README.md) | `mechfind` | Count the dimensions and repetitions in a saved MechFind notebook display. No code or solver is run and no identifier... |
+| [squidly](squidly/README.md) | `squidly` | Check group coverage and F1 arithmetic in an existing Squidly families_results CSV. Returns only aggregate file-quali... |

@@ -2,7 +2,7 @@
 
 Inspect an existing [PDBx/mmCIF topology](examples/topology.cif) and [binary XTC trajectory](examples/samples.xtc).
 
-![Upstream asset](upstream/assets/emu.png)
+![overview asset](assets/emu.png)
 
 ## What It Does
 
@@ -102,7 +102,7 @@ The input contains the first four models from the [2K39 NMR ensemble](https://ww
 
 The file operation checks structure and numeric integrity. Equal counts cannot prove that two files use the same atom order. XTC compression can introduce small first-frame differences. The reader performs no alignment, physical validity assessment, simulation, structure prediction or model loading.
 
-The full BioEmu2 runtime remains **MISSING_DEPENDENCY**. Its upstream package manifest specifies Python 3.12 or newer and additional scientific dependencies. The reader and its tests require none of those model-specific components.
+The full BioEmu2 runtime remains **MISSING_DEPENDENCY**. Its original package manifest specifies Python 3.12 or newer and additional scientific dependencies. The reader and its tests require none of those model-specific components.
 
 - **Atom count mismatch**. Supply the topology from the same export and check whether alternate-location rows were removed from one file.
 - **Truncated XTC coordinates**. Check the complete binary against its source. Base64 must contain the entire file without line breaks.
@@ -136,7 +136,7 @@ references:
 ```yaml
 software: MIT for Microsoft-authored BioEmu2 source
 reference: https://github.com/microsoft/bioemu2/blob/c87387a640c2a63d4a187f24c55e93552429903e/LICENSE
-redistribution: Retain the copyright and permission notices for the original software. Review upstream third-party notices separately.
+redistribution: Retain the copyright and permission notices for the original software. Review original third-party notices separately.
 notices: https://github.com/microsoft/bioemu2/blob/c87387a640c2a63d4a187f24c55e93552429903e/NOTICES.md
 data: PDB 2K39 deposited coordinates, CC0 under the wwPDB usage policy.
 data_reference: https://www.wwpdb.org/about/usage-policies
@@ -162,7 +162,7 @@ fixture:
   author = {{Microsoft Research}},
   title = {{BioEmu2}: trajectory file format and source},
   howpublished = {\url{https://github.com/microsoft/bioemu2/tree/c87387a640c2a63d4a187f24c55e93552429903e}},
-  note = {Upstream package version 0.1.0rc0}
+  note = {Original package version 0.1.0rc0}
 }
 
 @misc{pdb2k39,

@@ -1,6 +1,6 @@
 # BRENDA
 
-Count distinct reaction IDs per EC in EnzymeMap v2 derived from BRENDA 2023. Upstream repository: <https://github.com/hesther/enzymemap>.
+Count distinct reaction IDs per EC in EnzymeMap v2 derived from BRENDA 2023. Original repository: <https://github.com/hesther/enzymemap>.
 
 ## What It Does
 
@@ -97,7 +97,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/hesther/enzymemap
 software: unverified
 weights: unverified

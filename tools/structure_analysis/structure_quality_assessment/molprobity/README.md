@@ -1,6 +1,6 @@
 # MolProbity
 
-Validate protein stereochemistry including Ramachandran geometry, rotamers, and steric clashes. Upstream: [MolProbity](https://github.com/rlabduke/MolProbity).
+Validate protein stereochemistry including Ramachandran geometry, rotamers, and steric clashes.
 
 ## What It Does
 - Accepts a PDB/mmCIF structure.
@@ -76,7 +76,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/cctbx/cctbx_project
 software: unverified
 weights: unverified

@@ -1,8 +1,8 @@
 # PeSTo
 
-Predict protein binding interfaces (and evaluate archived binary classification reports) using an SE(3)-equivariant geometric Transformer. Upstream: [PeSTo](https://github.com/LBM-EPFL/PeSTo).
+Predict protein binding interfaces (and evaluate archived binary classification reports) using an SE(3)-equivariant geometric Transformer.
 
-![PeSTo overview](upstream/img/pesto_summary.png)
+![PeSTo overview](assets/pesto_summary.png)
 
 ## What It Does
 - Accepts a protein structure (for `predict`) or archived binary labels/probabilities (for `evaluate_report`).
@@ -17,7 +17,7 @@ $$p_{r,k} = \sigma\!\left(z_{r,k}\right) = \frac{1}{1 + \exp(-z_{r,k})}$$
 ## Installation & Model Weights
 With `TOOL_PREFIX` set, both `bash install.sh` and `bash install.sh --check` use Python from that prefix. Relative prefixes resolve from the calling directory. Existing prefixes are checked without package downloads. Use a new prefix for installation if dependencies are missing. Without a prefix, `--check` uses `PYTHON_BIN`.
 
-For permitted noncommercial use, set `PESTO_DATA` to the complete local PeSTo checkout containing `src/scoring.py` with SHA-256 `a9367a8bff39278d53d6414ede38a905d86efbe4d5b06aeabfc5acd73bbc2e6a`. The optional [source inventory](source.lock.json) includes this exact file. Use `export PESTO_DATA="$PWD/upstream"` after installing the selected sources. Reuse the installed Python dependencies or set HTTPS_PROXY and run `bash install.sh` to create a Conda environment under TOOL_PREFIX or ~/.conda/envs/enzyme-pesto. Activate that prefix before running Python.
+For permitted noncommercial use, set `PESTO_DATA` to the complete local PeSTo checkout containing `src/scoring.py` with SHA-256 `a9367a8bff39278d53d6414ede38a905d86efbe4d5b06aeabfc5acd73bbc2e6a`. The optional [source inventory](source.lock.json) includes this exact file. Use `export PESTO_DATA="$PWD/original"` after installing the selected sources. Reuse the installed Python dependencies or set HTTPS_PROXY and run `bash install.sh` to create a Conda environment under TOOL_PREFIX or ~/.conda/envs/enzyme-pesto. Activate that prefix before running Python.
 
 ```bash
 PYTHON_BIN=python bash install.sh --check
@@ -26,7 +26,7 @@ python example.py
 
 **Separate source inventory**
 
-Use Python 3.10+ for `python source.py check`. Set `PESTO_SOURCE_DIR` to check an existing source directory. The default is `upstream/`. If that managed directory is missing, `python source.py install` stages the files in [source.lock.json](source.lock.json) from the configured checkout. With `PESTO_SOURCE_DIR` unset, installation uses Git 2.34+ and the configured HTTPS proxy. Review the noncommercial terms first. This command handles declared source files only and excludes upstream trained models and datasets. The optional source-only installer is available with `bash install.sh --source` and `bash install.sh --check-source`.
+Use Python 3.10+ for `python source.py check`. Set `PESTO_SOURCE_DIR` to check an existing source directory. The default is `upstream/`. If that managed directory is missing, `python source.py install` stages the files in [source.lock.json](source.lock.json) from the configured checkout. With `PESTO_SOURCE_DIR` unset, installation uses Git 2.34+ and the configured HTTPS proxy. Review the noncommercial terms first. This command handles declared source files only and excludes original trained models and datasets. The optional source-only installer is available with `bash install.sh --source` and `bash install.sh --check-source`.
 
 The [report dependencies](requirements.txt) are separate from the prediction runtime. No checkpoint is deserialized.
 
@@ -68,7 +68,7 @@ When CUDA is unavailable, `device="cuda"` raises a `ValueError` in `run` and ret
 
 Check the field names, numeric data and units against the example. A report with missing required values must be repaired at the source.
 
-If the historical catalog points to a cofactor operation, check the original adapter identifier before merging records. An upstream PeSTo source revision does not prove compatibility with that operation.
+If the historical catalog points to a cofactor operation, check the original adapter identifier before merging records. An original PeSTo source revision does not prove compatibility with that operation.
 
 ## Sources, License, and Citation
 

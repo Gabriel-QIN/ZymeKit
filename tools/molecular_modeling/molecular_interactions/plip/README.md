@@ -18,8 +18,6 @@ PLIP detects non-covalent protein-ligand contacts from 3D coordinates using dist
 
 $$d(D, A) \le d_{\max}, \qquad \theta(D\text{--}H\text{--}A) = \arccos\!\left(\frac{\mathbf{v}_{HD}\cdot\mathbf{v}_{HA}}{\|\mathbf{v}_{HD}\|\,\|\mathbf{v}_{HA}\|}\right) \ge \theta_{\min}$$
 
-Upstream repository: [pharmai/plip (GitHub)](https://github.com/pharmai/plip).
-
 ## Installation & Model Weights
 
 Run `./install.sh --check` on Linux x86-64 to test the active interpreter offline. Use `PYTHON_BIN` to select an existing interpreter. An explicit `TOOL_PREFIX` takes precedence and must contain Python for a check. Relative paths resolve from the calling directory.
@@ -116,7 +114,7 @@ references:
 
 ```yaml
 data: 1UBI under the wwPDB CC0 data policy.
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/pharmai/plip
 software: GPL-2.0-only
 weights: Not used

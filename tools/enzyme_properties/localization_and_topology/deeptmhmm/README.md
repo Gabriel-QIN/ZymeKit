@@ -18,7 +18,7 @@ $$
 
 Consensus selects the fold with the highest topology agreement count, breaking ties by CRF log-likelihood.
 
-**Upstream repository:** [https://services.healthtech.dtu.dk/services/DeepTMHMM-1.0/](https://services.healthtech.dtu.dk/services/DeepTMHMM-1.0/)
+**Original repository:** [https://services.healthtech.dtu.dk/services/DeepTMHMM-1.0/](https://services.healthtech.dtu.dk/services/DeepTMHMM-1.0/)
 
 ## Installation & Model Weights
 

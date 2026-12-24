@@ -1,6 +1,6 @@
 # ESM3 Open Small
 
-Tokenize a supplied sequence with the ESM3 SDK or compare observed differences in two supplied records. Model inference is unavailable in this MCP release. Use alignment_summary on two aligned rows with - marking one gap. Upstream repository: <https://github.com/evolutionaryscale/esm>.
+Tokenize a supplied sequence with the ESM3 SDK or compare observed differences in two supplied records. Model inference is unavailable in this MCP release. Use alignment_summary on two aligned rows with - marking one gap. Original repository: <https://github.com/evolutionaryscale/esm>.
 
 ## What It Does
 
@@ -29,7 +29,7 @@ PYTHON_BIN=python bash install.sh --check-sdk
 python example.py --tokenize
 ```
 
-For full model checks, use an authorized local copy of the upstream snapshot.
+For full model checks, use an authorized local copy of the original snapshot.
 
 ```bash
 export ESM3_DATA="/path/to/esm3-sm-open-v1"
@@ -110,7 +110,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/evolutionaryscale/esm
 software: unverified
 weights: unverified

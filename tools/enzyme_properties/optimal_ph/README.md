@@ -1,20 +1,12 @@
-# Optimal pH
+# Optimal Ph
 
-[Module](../README.md) · [All modules](../../README.md) · [Verification](../../../TOOL_AUDIT.md)
+Part of **[Enzyme Properties](../README.md)**. Prediction of enzyme kinetics, optimal pH/temperature, thermostability, solubility, aggregation, cleavage, and localization.
 
-The readers check recorded values. No new pH optimum is estimated. The reported optimum depends on assay conditions.
+## Tools
 
-| Typical input | Information covered |
-|---|---|
-| Existing pH model exports | Agreement, normalization and completeness checks |
-
-## Toolkits
-
-Open a toolkit README to check its installation requirements and current scope. For a local deployment, see [environment setup](../../../CONTRIBUTING.md#environments) and the [example formats](../../../examples/README.md).
-
-| Toolkit | Local key | Default Python operation | References |
-|---|---|---|---|
-| [EpHod](ephod/README.md) | `ephod` | Reconcile branch estimates and the ensemble column in an existing EpHod CSV. No model inference. | [Sources](ephod/links.yaml) · [License](ephod/license.yaml) |
-| [OptimalPh](ophpred/README.md) | `ophpred` | Check the primary regressor and measure within-record disagreement in OptimalPh exports. No model inference. | [Sources](ophpred/links.yaml) · [License](ophpred/license.yaml) |
-| [OpHReda](ophreda/README.md) | `ophreda` | Inspect retrieval order, duplicate references and truncation in existing OpHReda exports. No model inference. | [Sources](ophreda/links.yaml) · [License](ophreda/license.yaml) |
-| [GraphEC_pH](graph_ec_ph/README.md) | `graph_ec_ph` | Audit GraphEC-pH five-fold probabilities, normalization and three-class averages. No model inference. | [Sources](graph_ec_ph/links.yaml) · [License](graph_ec_ph/license.yaml) |
+| Tool | Key | Summary |
+|---|---|---|
+| [ephod](ephod/README.md) | `ephod` | Predict enzyme optimal pH from a single protein sequence using EpHod (ESM-1v + RLATtr and SVR ensemble), or reconcile... |
+| [graph_ec_ph](graph_ec_ph/README.md) | `graph_ec_ph` | Classify enzyme optimum pH into acidic (<5), neutral (5-9), or alkaline (>9) using the five-fold GraphEC-pH geometric... |
+| [ophpred](ophpred/README.md) | `ophpred` | Predict enzyme optimal pH from a single protein sequence using OphPred (OptimalPh: ESM-2 650M with XGBoost, KNN, and ... |
+| [ophreda](ophreda/README.md) | `ophreda` | Predict enzyme optimal pH from a single protein sequence using OpHReda (ESM-2 150M + retrieved embedding augmentation... |

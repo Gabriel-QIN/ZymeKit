@@ -1,8 +1,8 @@
 # ESMFold2
 
-Reduces saved ESMFold2 50-bin atom-level pLDDT confidence logits to atom- and token-level means using the ESM SDK. Upstream repository: [https://github.com/Biohub/esm](https://github.com/Biohub/esm).
+Reduces saved ESMFold2 50-bin atom-level pLDDT confidence logits to atom- and token-level means using the ESM SDK.
 
-![ESMFold2 upstream figure](assets/esmfold2_folding.png)
+![ESMFold2 overview figure](assets/esmfold2_folding.png)
 
 ## What It Does
 
@@ -107,7 +107,7 @@ documentation_images:
 ```yaml
 software: MIT
 reference: https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/LICENSE.md
-weights: MIT as reported by the upstream README. Check the exact release metadata separately.
+weights: MIT as reported by the original README. Check the exact release metadata separately.
 weights_reference: https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/README.md#licenses
 data: Review any external collections independently.
 dependencies_reference: https://github.com/Biohub/esm/blob/0e49787c701f63416d39b0007a2ee4269e740620/THIRD_PARTY_NOTICE.md

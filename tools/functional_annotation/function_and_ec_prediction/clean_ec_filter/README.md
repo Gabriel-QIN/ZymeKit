@@ -90,7 +90,7 @@ The example tables are original synthetic fixtures. The previous script and exte
 
 ## References
 
-The report follows the [CLEAN project](https://github.com/tttianhao/CLEAN) export convention. The truth table uses the first two columns of its tab-delimited `split100.csv` layout. No upstream records are bundled.
+The report follows the [CLEAN project](https://github.com/tttianhao/CLEAN) export convention. The truth table uses the first two columns of its tab-delimited `split100.csv` layout. No original records are bundled.
 
 [Legacy registration](https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/sequence_filter/clean_ec_filter) · [Source records and digest](links.yaml) · [Registration citation](cite.bib)
 

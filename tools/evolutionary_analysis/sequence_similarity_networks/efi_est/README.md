@@ -20,8 +20,6 @@ $$S_{ij} = -\log_{10}(E_{ij}), \qquad (i, j) \in E \iff S_{ij} \ge \tau$$
 
 where $E_{ij}$ is the pairwise BLAST E-value between sequences $i$ and $j$.
 
-Upstream repository: [EnzymeFunctionInitiative/EST (GitHub)](https://github.com/EnzymeFunctionInitiative/EST/tree/8d14bd156d53137e0ea8ca8a39a8f98791caefcf). Official portal: [EFI-EST](https://efi.igb.illinois.edu/efi-est/).
-
 ## Installation & Model Weights
 
 Use Linux x86_64 with Conda, Bash, curl, tar and sha256sum. Run from this directory. Set HTTPS_PROXY for downloads.

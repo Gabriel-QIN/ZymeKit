@@ -1,6 +1,6 @@
 # KEGG Reaction
 
-Read a KEGG reaction title and optionally preserve the complete description from a local list. Upstream repository: <https://www.genome.jp/kegg/reaction/>.
+Read a KEGG reaction title and optionally preserve the complete description from a local list. Original repository: <https://www.genome.jp/kegg/reaction/>.
 
 ## What It Does
 
@@ -97,7 +97,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://www.genome.jp/kegg/reaction/
 software: unverified
 weights: unverified

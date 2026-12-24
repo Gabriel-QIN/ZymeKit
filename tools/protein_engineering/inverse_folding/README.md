@@ -1,23 +1,15 @@
 # Inverse Folding
 
-[Module](../README.md) · [All modules](../../README.md) · [Verification](../../../TOOL_AUDIT.md)
+Part of **[Protein Engineering](../README.md)**. Inverse folding sequence design, mutation ddG/effect scoring, and de novo protein/binder generation.
 
-The entries document software provenance and access conditions. A catalog listing does not establish availability of an executable operation.
+## Tools
 
-| Typical input | Information covered |
-|---|---|
-| Method documentation | Source provenance and access conditions |
-
-## Toolkits
-
-Open a toolkit README to check its installation requirements and current scope. For a local deployment, see [environment setup](../../../CONTRIBUTING.md#environments) and the [example formats](../../../examples/README.md).
-
-| Toolkit | Local key | Default Python operation | References |
-|---|---|---|---|
-| [ProteinMPNN](proteinmpnn/README.md) | `proteinmpnn` | No standalone API | [Sources](proteinmpnn/links.yaml) · [License](proteinmpnn/license.yaml) |
-| [LigandMPNN](ligandmpnn/README.md) | `ligandmpnn` | No standalone API | [Sources](ligandmpnn/links.yaml) · [License](ligandmpnn/license.yaml) |
-| [SolubleMPNN](solublempnn/README.md) | `solublempnn` | No standalone API | [Sources](solublempnn/links.yaml) · [License](solublempnn/license.yaml) |
-| [Proton-PottsMPNN](proton_pottsmpnn/README.md) | `proton_pottsmpnn` | No standalone API | [Sources](proton_pottsmpnn/links.yaml) · [License](proton_pottsmpnn/license.yaml) |
-| [ESM-IF1](esm_if1/README.md) | `esm_if1` | No standalone API | [Sources](esm_if1/links.yaml) · [License](esm_if1/license.yaml) |
-| [PiFold](pifold/README.md) | `pifold` | No standalone API | [Sources](pifold/links.yaml) · [License](pifold/license.yaml) |
-| [unZipro](unzipro/README.md) | `unzipro` | No standalone API | [Sources](unzipro/links.yaml) · [License](unzipro/license.yaml) |
+| Tool | Key | Summary |
+|---|---|---|
+| [esm_if1](esm_if1/README.md) | `esm_if1` | Inverse-folding sequence log-likelihood scoring and backbone-conditioned sequence sampling using ESM-IF1 (esm_if1_gvp... |
+| [ligandmpnn](ligandmpnn/README.md) | `ligandmpnn` | Design amino-acid sequences conditioned on a protein backbone and ligand/HETATM atomic context using LigandMPNN (v_32... |
+| [pifold](pifold/README.md) | `pifold` | Predict an amino-acid sequence conditioned on a protein backbone PDB structure using PiFold (one-shot graph neural ne... |
+| [proteinmpnn](proteinmpnn/README.md) | `proteinmpnn` | Design amino-acid sequences conditioned on a protein backbone PDB structure using ProteinMPNN (v_48_020). |
+| [proton_pottsmpnn](proton_pottsmpnn/README.md) | `proton_pottsmpnn` | Protonation-state-aware PottsMPNN for pH-sensitive binder design and per-residue protonation labelling. |
+| [solublempnn](solublempnn/README.md) | `solublempnn` | Design soluble-biased amino-acid sequences conditioned on a protein backbone PDB structure using SolubleMPNN (v_48_020). |
+| [unzipro](unzipro/README.md) | `unzipro` | Predict amino-acid sequence probabilities and recovery from a protein PDB structure using unZipro. |

@@ -17,7 +17,7 @@ $$
 P(\text{interact} \mid \mathbf{x}) = \sigma(z) = \frac{1}{1 + e^{-z}}
 $$
 
-**Upstream repository:** [https://github.com/AlexanderKroll/ESP_prediction_function](https://github.com/AlexanderKroll/ESP_prediction_function)
+**Original repository:** [https://github.com/AlexanderKroll/ESP_prediction_function](https://github.com/AlexanderKroll/ESP_prediction_function)
 
 ## Installation & Model Weights
 
@@ -108,7 +108,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: The upstream MIT License carries a 2022 copyright notice for AlexanderKroll.
+redistribution: The original MIT License carries a 2022 copyright notice for AlexanderKroll.
   Retain the copyright and permission notices with copies. External datasets, model
   files and third-party dependencies need their own rights review.
 reference: https://github.com/AlexanderKroll/ESP_prediction_function/blob/e2080ca2e0f3a335062210c18ffe8b95f6d82dd2/LICENSE

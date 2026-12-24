@@ -18,8 +18,6 @@ GROMACS propagates atomic coordinates $\mathbf{r}$ using the leap-frog integrato
 
 $$\mathbf{v}_i\!\left(t + \tfrac{\Delta t}{2}\right) = \mathbf{v}_i\!\left(t - \tfrac{\Delta t}{2}\right) + \frac{\mathbf{F}_i(t)}{m_i}\,\Delta t, \qquad \mathbf{r}_i(t + \Delta t) = \mathbf{r}_i(t) + \mathbf{v}_i\!\left(t + \tfrac{\Delta t}{2}\right)\Delta t$$
 
-Upstream repository: [GROMACS](https://www.gromacs.org/).
-
 ## Installation & Model Weights
 
 Run `./install.sh --check` on Linux x86-64 to test the active interpreter offline. Use `PYTHON_BIN` to select an existing interpreter. An explicit `TOOL_PREFIX` takes precedence and must contain Python for a check. Relative paths resolve from the calling directory.
@@ -118,7 +116,7 @@ references:
 
 ```yaml
 data: 1UBI under the wwPDB CC0 data policy.
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://www.gromacs.org/
 software: LGPL-2.1-or-later
 weights: Not used

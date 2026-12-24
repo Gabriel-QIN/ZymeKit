@@ -1,6 +1,6 @@
 # DRFP
 
-Compute a binary DRFP reaction fingerprint with selectable width, radius, ring, rooting and hydrogen options. Upstream repository: <https://github.com/reymond-group/drfp>.
+Compute a binary DRFP reaction fingerprint with selectable width, radius, ring, rooting and hydrogen options. Original repository: <https://github.com/reymond-group/drfp>.
 
 ## What It Does
 
@@ -123,9 +123,9 @@ installed_distributions:
     license: BSD-3-Clause
     version: 2026.3.6
     note: The existing worker imports this distribution. The clean installation targets rdkit-pypi.
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/reymond-group/drfp
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: Not used
 ```
 

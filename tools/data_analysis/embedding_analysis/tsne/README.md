@@ -1,6 +1,6 @@
 # t-SNE
 
-Compute a non-linear 2D/3D embedding preserving local neighborhoods with t-distributed Stochastic Neighbor Embedding. Upstream repository: [t-SNE](https://github.com/scikit-learn/scikit-learn).
+Compute a non-linear 2D/3D embedding preserving local neighborhoods with t-distributed Stochastic Neighbor Embedding.
 
 ## What It Does
 - Accepts a numeric matrix and perplexity/optimization parameters and returns low-dimensional coordinates. Used to visualize local clusters in enzyme embedding spaces, inspect variant neighborhoods, and compare sequence-function groupings.
@@ -93,9 +93,9 @@ installed_distributions:
   scikit-learn:
     license: BSD-3-Clause
     version: 1.10.0
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/scikit-learn/scikit-learn
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 optional_cuda_dependencies:
   cuml-cu12: Apache-2.0

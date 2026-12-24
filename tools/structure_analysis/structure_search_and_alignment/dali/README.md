@@ -1,6 +1,6 @@
 # DaliLite
 
-Compare protein 3D structures via distance-matrix alignment using DaliLite v5. Upstream: [DaliLite](http://ekhidna2.biocenter.helsinki.fi/dali/).
+Compare protein 3D structures via distance-matrix alignment using DaliLite v5.
 
 ## What It Does
 - Accepts two PDB structures (query and target).
@@ -13,7 +13,7 @@ Represents each structure as a C$\alpha$–C$\alpha$ intramolecular distance mat
 $$S(A, B) = \sum_{i,j \in \text{aligned}} \left(\theta - \frac{|d_{ij}^A - d_{ij}^B|}{\bar{d}_{ij}}\right) w(\bar{d}_{ij})$$
 
 ## Installation & Model Weights
-Run `./install.sh` with Git, GCC, GNU Fortran, Make and Perl available. It reuses dali.pl on PATH or fetches and builds DaliLite v5 commit `152dc04c257019d1714bf198592a69853c3f4681` in `$HOME/.local/opt/DaliLite.v5` via the configured HTTPS proxy. A specified `DALI_ROOT` takes precedence over PATH in both modes. Relative paths resolve from the calling directory. Add its bin directory to PATH before running Python. Select the interpreter separately with `PYTHON_BIN`. Use a path without spaces or shell metacharacters because the upstream Perl driver invokes shell commands. Run `./install.sh --check` to check the version and run the regression test offline.
+Run `./install.sh` with Git, GCC, GNU Fortran, Make and Perl available. It reuses dali.pl on PATH or fetches and builds DaliLite v5 commit `152dc04c257019d1714bf198592a69853c3f4681` in `$HOME/.local/opt/DaliLite.v5` via the configured HTTPS proxy. A specified `DALI_ROOT` takes precedence over PATH in both modes. Relative paths resolve from the calling directory. Add its bin directory to PATH before running Python. Select the interpreter separately with `PYTHON_BIN`. Use a path without spaces or shell metacharacters because the original Perl driver invokes shell commands. Run `./install.sh --check` to check the version and run the regression test offline.
 
 Python 3.10+ and `dali.pl, Perl and companion binaries` on Linux x86-64. Tested with DaliLite v5. No separate model weights are required.
 
@@ -57,7 +57,6 @@ Make sure the full DaliLite bin directory and Perl are on PATH. Verify the build
 
 ```yaml
 publication: https://doi.org/10.1093/bioinformatics/btz536
-upstream: https://github.com/liisaholm/DaliLite.v5
 ```
 
 ### License

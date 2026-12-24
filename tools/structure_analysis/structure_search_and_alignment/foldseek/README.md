@@ -1,6 +1,6 @@
 # Foldseek
 
-Perform ultra-fast protein structure search and pairwise alignment using the 3Di structural alphabet. Upstream: [Foldseek](https://github.com/steineggerlab/foldseek) and [Foldseek Web Server](https://search.foldseek.com).
+Perform ultra-fast protein structure search and pairwise alignment using the 3Di structural alphabet. and [Foldseek Web Server](https://search.foldseek.com).
 
 ## What It Does
 - **`operation="web_search"`** (default when no local pair is supplied): submits a query PDB to `https://search.foldseek.com/api/ticket`, polls ticket status until `COMPLETE`, and returns ranked structural hits with E-values, scores, sequence identity, alignment coordinates, and extracted `target_id` values.
@@ -74,7 +74,6 @@ When `operation` is omitted, `identifiers` dispatches to `fetch_pdbs`, `first` +
 
 ```yaml
 publication: https://doi.org/10.1038/s41587-023-01773-0
-upstream: https://github.com/steineggerlab/foldseek
 web_server: https://search.foldseek.com
 reference_scripts:
   - https://github.com/Gabriel-QIN/unZipro/blob/master/script/foldseek_api.py
@@ -85,7 +84,7 @@ reference_scripts:
 
 ```yaml
 example: PDB 1UBI (RCSB PDB, CC0)
-redistribution: Consult upstream and bundled dependency notices.
+redistribution: Consult original and bundled dependency notices.
 software: GPL-3.0 for the tested distribution
 source: https://github.com/steineggerlab/foldseek
 weights: none

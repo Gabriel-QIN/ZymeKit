@@ -1,6 +1,6 @@
 # Biotite
 
-Analyze protein structures as NumPy-backed AtomArray objects with Biotite. Upstream: [Biotite](https://github.com/biotite-dev/biotite).
+Analyze protein structures as NumPy-backed AtomArray objects with Biotite.
 
 ## What It Does
 - Accepts a PDB or mmCIF coordinate block.
@@ -76,9 +76,9 @@ installed_distributions:
   biotite:
     license: BSD-3-Clause
     version: 2.0.0
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://www.biotite-python.org/
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 ```
 
