@@ -1,5 +1,7 @@
 # EFI-GNT neighborhood counts
 
+![EFI-GNT Banner](assets/banner.jpg)
+
 **EFI-GNT** (Enzyme Function Initiative – Genome Neighborhood Tool) pairs directly with EFI-EST to leverage the frequent co-localization of functionally related genes in prokaryotic operons and fungal gene clusters. Given an EFI-EST Sequence Similarity Network (SSN), it extracts upstream and downstream genomic context to build Genome Neighborhood Diagrams (GNDs) and Genome Neighborhood Networks (GNNs).
 
 By revealing neighboring Pfam families that frequently co-occur with a target enzyme, EFI-GNT accelerates the discovery of novel metabolic pathways and collaborating enzyme systems.

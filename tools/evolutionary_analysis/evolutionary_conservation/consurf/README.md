@@ -1,5 +1,7 @@
 # ConSurf alignment summary
 
+![ConSurf Banner](assets/banner.jpg)
+
 **ConSurf** estimates evolutionary conservation at individual amino-acid or nucleotide positions across homologous sequences. It searches homologs, builds a multiple sequence alignment and phylogenetic tree, computes site-specific evolutionary rates using Empirical Bayesian or maximum-likelihood inference, and maps normalized conservation grades from **1** (highly variable) to **9** (highly conserved) directly onto 3D protein structures.
 
 ConSurf accurately highlights functionally critical regions including catalytic active sites, ligand-binding pockets, and protein–protein interaction interfaces.

@@ -1,5 +1,7 @@
 # EFI-EST network density
 
+![EFI-EST Banner](assets/banner.jpg)
+
 **EFI-EST** (Enzyme Function Initiative – Enzyme Similarity Tool) constructs Sequence Similarity Networks (SSNs) for large protein families. Using all-by-all BLAST comparisons on Pfam/InterPro families or custom sequence sets, it builds nodes and edges filtered by alignment score or E-value thresholds, partitioning large superfamilies into putative isofunctional clusters.
 
 Resulting SSNs can be explored interactively in Cytoscape, making EFI-EST a staple tool for large-scale enzyme discovery and classification.

@@ -1,5 +1,7 @@
 # OrthoFinder report reader
 
+![OrthoFinder Banner](assets/banner.jpg)
+
 **OrthoFinder** is a fast, accurate, and comprehensive platform for comparative genomics and phylogenetic orthology inference. It identifies cross-species orthogroups and pairwise orthologs, infers rooted gene trees for all orthogroups, reconstructs the species tree, and reconciles gene and species trees to pinpoint gene duplication events.
 
 Overcoming length biases and duplication pitfalls of reciprocal best hits (RBH), OrthoFinder is a gold-standard tool for comparative genomics.

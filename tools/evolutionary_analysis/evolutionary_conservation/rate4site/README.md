@@ -1,5 +1,7 @@
 # Rate4Site
 
+![Rate4Site Banner](assets/banner.jpg)
+
 **Rate4Site** quantitatively computes site-specific evolutionary rates across a protein family (serving as the core computational engine behind ConSurf). Given a multiple sequence alignment and phylogenetic tree, it uses an Empirical Bayesian or maximum-likelihood framework with a Gamma rate distribution to estimate substitution rates at every position.
 
 By distinguishing slowly evolving conserved residues from rapidly evolving variable sites, Rate4Site provides rigorous quantitative evidence for active-site prediction, domain evolution, and adaptive analysis.

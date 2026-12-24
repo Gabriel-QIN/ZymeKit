@@ -1,5 +1,7 @@
 # eggNOG-mapper report reader
 
+![eggNOG-mapper Banner](assets/banner.jpg)
+
 **eggNOG-mapper** performs high-speed functional annotation using precomputed orthology assignments. It aligns query sequences against the eggNOG database via DIAMOND, MMseqs2, or HMMER and transfers annotations based on fine-grained orthology relationships rather than raw sequence similarity, avoiding misannotations caused by paralogs.
 
 In a single pass, eggNOG-mapper outputs rich multi-dimensional annotations including GO terms, KEGG pathways, COG/KOG categories, EC numbers, Pfam domains, and CAZy families — well suited for genome and metagenome batches.
