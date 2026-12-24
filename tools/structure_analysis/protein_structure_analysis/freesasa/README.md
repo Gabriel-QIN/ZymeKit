@@ -1,5 +1,7 @@
 # FreeSASA
 
+![freesasa Banner](assets/banner.jpg)
+
 Compute solvent-accessible surface area (SASA) of protein structures using the Shrake–Rupley or Lee–Richards algorithms.
 
 **FreeSASA** is a fast, open-source C library and CLI for calculating the solvent-accessible surface area (SASA) of proteins and other biomolecules from 3D atomic coordinates. It accurately decomposes total surface exposure into polar and apolar contributions, providing essential quantitative readouts for buried interface analysis, hydrophobic patch detection, and selecting surface-exposed residues for solubility or stability mutagenesis.

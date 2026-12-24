@@ -1,5 +1,7 @@
 # STRIDE
 
+![stride Banner](assets/banner.jpg)
+
 Assign secondary structure to protein coordinates using hydrogen-bond energy and backbone torsion-angle propensities.
 
 **STRIDE** (Structural Identification) is an established secondary-structure assignment tool that combines hydrogen-bond energetics with backbone $(\phi, \psi)$ torsion-angle propensities. While broadly concordant with DSSP, its explicit inclusion of dihedral-angle preferences often gives cleaner boundary assignments in low-resolution crystal structures or slightly distorted predicted models, making it a valuable cross-check for secondary-structure annotation.
