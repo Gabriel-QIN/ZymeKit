@@ -1,5 +1,7 @@
 # BioEmu FASTA reader
 
+![BioEmu Banner](assets/banner.jpg)
+
 Read plain protein FASTA text, report each record's ID and length, and rewrap the sequence lines.
 
 ![overview asset](assets/emu.png)
