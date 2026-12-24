@@ -1,5 +1,7 @@
 # MolProbity
 
+![molprobity Banner](assets/banner.jpg)
+
 Validate protein stereochemistry including Ramachandran geometry, rotamers, and steric clashes.
 
 **MolProbity** is the gold-standard stereochemical validation suite in structural biology for evaluating the physical quality of both experimental crystal/cryo-EM structures and predicted protein models. By checking backbone dihedral geometry, side-chain rotamers, and atomic contacts against high-resolution empirical references, it pinpoints local modeling errors and unphysical conformations prior to docking, simulation, or structural deposition.

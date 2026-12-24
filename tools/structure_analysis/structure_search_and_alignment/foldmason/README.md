@@ -1,5 +1,7 @@
 # FoldMason
 
+![foldmason Banner](assets/banner.jpg)
+
 Compute multiple protein structure alignments (MSTA) using 3Di structural alphabets and progressive alignment.
 
 **FoldMason** is a scalable multiple protein structure alignment (MSTA) method built on the 3Di structural alphabet, enabling accurate alignment of dozens to thousands of protein structures at speeds far beyond traditional geometric aligners. By aligning conserved 3D structural states rather than primary amino-acid letters alone, it reveals subtle active-site motifs, structural insertions, and evolutionary relationships across highly divergent enzyme superfamilies.
