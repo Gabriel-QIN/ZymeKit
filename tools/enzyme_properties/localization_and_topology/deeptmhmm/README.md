@@ -1,7 +1,5 @@
 # DeepTMHMM 1.0 Academic
 
-## What It Does
-
 **DeepTMHMM 1.0** is a widely used deep-learning method for predicting the membrane topology of both alpha-helical and beta-barrel transmembrane proteins directly from sequence, while also distinguishing signal peptides and globular soluble proteins. By combining a pretrained protein language model with structured sequence decoding, it achieves high accuracy across membrane protein classes and helps researchers annotate enzyme localization, domain orientation, and construct boundaries before biochemical or structural studies.
 
 **Supported operations in ZymeKit:**
@@ -11,8 +9,6 @@
 - Distinguishing soluble enzymes from alpha-helical or beta-barrel membrane proteins.
 - Annotating signal peptides and cytoplasmic/extracellular loop boundaries for truncation or tagging designs.
 - Checking whether predicted active-site residues face the cytosolic, periplasmic, or extracellular compartment.
-
-## How It Works
 
 DeepTMHMM feeds per-residue representations from the pretrained ESM-1b protein language model into an ensemble of five recurrent neural network folds that score each amino acid across membrane, loop, and signal-peptide states. Each fold decodes a globally consistent topology path using a linear-chain conditional random field (CRF) to enforce biologically valid state transitions. Finally, consensus selects the fold with the highest topology agreement across the ensemble, breaking ties by CRF log-likelihood.
 

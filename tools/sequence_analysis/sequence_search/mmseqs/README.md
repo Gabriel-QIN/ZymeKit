@@ -2,8 +2,6 @@
 
 Search an inline protein FASTA collection with one supplied protein query. Original repository: <https://github.com/soedinglab/MMseqs2>.
 
-## What It Does
-
 MMseqs2 (Many-against-Many sequence searching) is an ultra-fast, sensitive sequence search and clustering suite designed to scale homology detection to massive protein and metagenomic datasets. Its multi-stage prefilter combines $k$-mer matching, ungapped diagonal scoring, and banded Smith-Waterman alignment to achieve BLAST-like sensitivity at orders-of-magnitude higher speed.
 
 This toolkit searches a single inline protein query against an inline target FASTA collection using `mmseqs easy-search` locally and returns tabular local alignment hits.
@@ -15,8 +13,6 @@ Rapidly screen a small supplied protein library for local homologs, filter match
 - **Inputs:** `query`, `targets`, `evalue`, `min_identity`, `sensitivity`, `threads`, `timeout`.
 
 - **Outputs:** `hits`.
-
-## How It Works
 
 The adapter invokes `mmseqs easy-search` on temporary query and target FASTA files created for the request, applying the configured E-value, minimum identity, and sensitivity thresholds. Local alignments are parsed from the tabular output with sequence identity reported as a percentage.
 

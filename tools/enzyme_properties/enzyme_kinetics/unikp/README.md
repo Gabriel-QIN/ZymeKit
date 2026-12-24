@@ -2,8 +2,6 @@
 
 Standalone pretrained inference wrapper and JSON report auditor for **UniKP** (unified enzyme kinetic parameter prediction: `kcat`, `Km`, and `kcat_Km`).
 
-## What It Does
-
 **UniKP** is a unified machine-learning framework for predicting all three core enzyme kinetic constants—turnover number (`kcat`, s⁻¹), Michaelis constant (`Km`, mM), and catalytic efficiency (`kcat_Km`, s⁻¹ mM⁻¹)—from enzyme sequences and substrate SMILES strings. By pairing pretrained protein and chemical language models with tree-based regression, it offers fast, structure-free kinetic screening across diverse enzyme–substrate pairs to guide rational engineering and metabolic modeling.
 
 **Supported operations in ZymeKit:**
@@ -14,8 +12,6 @@ Standalone pretrained inference wrapper and JSON report auditor for **UniKP** (u
 - Predicting turnover number (`kcat`, s⁻¹), Michaelis constant (`Km`, mM), and catalytic efficiency (`kcat_Km`, s⁻¹ mM⁻¹).
 - Screening enzyme–substrate pairs prior to wet-lab kinetics assays.
 - Auditing exported UniKP JSON reports for unit and scale mismatches.
-
-## How It Works
 
 UniKP encodes each enzyme sequence into a 1,024-dimensional mean-pooled ProtT5-XL-UniRef50 representation and each substrate into a 1,024-dimensional SMILES Transformer representation, avoiding manual descriptor engineering or 3D docking. The concatenated 2,048-dimensional vector is passed to pretrained `ExtraTreesRegressor` ensembles that average predictions across randomized decision trees in $\log_{10}$ space before back-transforming to linear kinetic units. Legacy scikit-learn 0.24.2 tree pickles are reconstructed safely in memory by the deployment wrapper.
 

@@ -4,8 +4,6 @@
 
 Detect and characterize protein tunnels and channels leading from a buried active site to the solvent.
 
-## What It Does
-
 **CAVER** is a widely used geometric analysis tool for detecting and characterizing internal tunnels and channels that connect buried enzyme active sites to the bulk solvent. In biocatalysis and enzyme engineering, access tunnels strongly govern substrate entry, product release, cofactor transport, and solvent exclusion, so identifying narrow bottlenecks provides actionable targets for mutagenesis to alter activity, selectivity, or stability.
 
 **Supported operations in ZymeKit:**
@@ -15,8 +13,6 @@ Detect and characterize protein tunnels and channels leading from a buried activ
 - Discovering substrate and product access tunnels leading from a buried catalytic center to the protein surface.
 - Pinpointing bottleneck-lining residues for rational mutagenesis and tunnel-widening libraries.
 - Comparing tunnel dimensions and curvature across homologous enzymes or conformational states.
-
-## How It Works
 
 CAVER approximates protein atoms as hard spheres and builds a 3D Voronoi diagram whose edges represent the maximal-clearance pathways winding through empty space inside the protein interior. Starting from the user-specified active-site origin, it runs a shortest-path search outward to the solvent boundary using an edge cost that heavily penalizes narrow constrictions along the path radius $r(s)$. Paths are then clustered and ranked by priority score, bottleneck radius, length, and curvature.
 

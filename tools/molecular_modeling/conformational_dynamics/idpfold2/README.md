@@ -2,8 +2,6 @@
 
 Generates conformational ensembles of intrinsically disordered proteins (IDPs) and multimers from sequence using $\mathbb{R}^3$ flow matching with an AF3-style ProteinTransformer and ESM-2 embeddings.
 
-## What It Does
-
 IDPFold2 is a generative conformational ensemble model designed for intrinsically disordered proteins (IDPs), disordered linkers, and disordered multimers—regions that resist single-structure prediction because they populate broad, dynamic ensembles in solution. By pairing protein language model representations with $\mathbb{R}^3$ flow matching, it rapidly samples realistic backbone ensembles directly from sequence without requiring expensive enhanced-sampling molecular dynamics.
 
 In ZymeKit, the standalone API accepts an amino-acid `sequence` (`:`-separated for multimers when `load_multimer=true`), `name`, `nsamples`, `max_batch_length`, `device`, and `seed`. It returns a multi-model PDB ensemble string (`pdb`) along with `sequence_length`, `num_models`, `ca_atom_count`, and resolved `device`.
@@ -12,8 +10,6 @@ In ZymeKit, the standalone API accepts an amino-acid `sequence` (`:`-separated f
 - Sampling diverse conformational ensembles of intrinsically disordered regions (IDRs) and flexible enzyme linkers.
 - Generating initial starting structures for disordered enzyme tails or fuzzy complexes prior to MD simulation.
 - Modeling disordered multimeric assemblies using `load_multimer=true`.
-
-## How It Works
 
 IDPFold2 combines **ESM-2** sequence embeddings with an AlphaFold-3-style **ProteinTransformer** trained via **$\mathbb{R}^3$ flow matching**. Rather than simulating equilibrium trajectories step by step, the model integrates a learned velocity field $v_\theta(x_t, t, \mathbf{h}_{\mathrm{ESM2}})$ that transports Gaussian noise $x_0$ to realistic IDP backbone coordinates $x_1$:
 

@@ -1,7 +1,5 @@
 # ProSmith
 
-## What It Does
-
 **ProSmith** is a multimodal Transformer framework for predicting enzyme–substrate interaction probabilities by allowing protein residues and substrate SMILES tokens to attend to each other directly inside a shared network. Unlike late-fusion models that compress each molecule into a single fixed vector before interaction, token-level cross-modality attention lets ProSmith learn fine-grained associations between conserved motifs and chemical substructures, supporting accurate enzyme ranking and substrate discovery.
 
 **Supported operations in ZymeKit:**
@@ -12,8 +10,6 @@
 - Scoring candidate enzyme–substrate pairs from protein sequences and substrate SMILES strings.
 - Ranking enzyme candidates against a target substrate prior to experimental characterization.
 - Auditing exported ProSmith prediction tables for duplicate IDs and score dispersion.
-
-## How It Works
 
 ProSmith extracts token-level protein embeddings from `esm1b_t33_650M_UR50S` (1,280 dimensions, padded to 1,018 residues) and token-level SMILES representations from `DeepChem/ChemBERTa-77M-MTR` (600-dimensional MLM logits, padded to 256 tokens). Both sequences are projected into a shared 768-dimensional space and concatenated inside a 6-layer multimodal Transformer (`MM_TN`) trained on the ESP binary enzyme–substrate interaction dataset, enabling deep bidirectional attention across protein and ligand tokens. The final `[CLS]` representation is passed to a linear classification head and sigmoid activation to yield an interaction probability.
 

@@ -2,8 +2,6 @@
 
 Standalone pretrained inference wrapper and JSON coverage report auditor for **TurNuP** (enzyme turnover number `kcat` prediction from sequence and complete reaction SMILES).
 
-## What It Does
-
 **TurNuP** is a machine-learning predictor for enzyme turnover numbers (`kcat`, s⁻¹) that accounts for the entire enzymatic reaction—both substrates and products—rather than modeling a single substrate in isolation. Developed to generalize better to unseen enzymes and reactions in genome-scale metabolic modeling, it provides accurate `kcat` estimates when complete reaction stoichiometry is known, making it especially useful for biocatalysis pathway design and enzyme variant screening.
 
 **Supported operations in ZymeKit:**
@@ -14,8 +12,6 @@ Standalone pretrained inference wrapper and JSON coverage report auditor for **T
 - Predicting enzyme turnover numbers (`kcat`, s⁻¹) for complete substrate-to-product reactions.
 - Screening enzyme variants when reaction stoichiometry is known.
 - Auditing exported TurNuP JSON reports for sequence truncation coverage.
-
-## How It Works
 
 Unlike substrate-only predictors, TurNuP explicitly encodes the chemical transformation between reactants and products using RDKit `CreateDifferenceFingerprintForReaction`, which captures bond changes and functional group rearrangements across the balanced reaction. On the protein side, it extracts the layer-33 CLS/BOS representation from a fine-tuned ESM-1b model (`esm1b_t33_650M_UR50S`) to summarize evolutionary and catalytic context. Concatenating the reaction difference fingerprint with the enzyme embedding yields a compact feature vector scored by a gradient-boosted decision tree (XGBoost) regressor in $\log_{10} k_{\text{cat}}$ space.
 

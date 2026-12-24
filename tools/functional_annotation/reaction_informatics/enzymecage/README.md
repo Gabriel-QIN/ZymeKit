@@ -2,8 +2,6 @@
 
 Score enzyme-reaction compatibility pairs using pretrained EnzymeCAGE (GVP geometric pocket + ESM-C 600M + DRFP features). Original repository: <https://github.com/GENTEL-lab/EnzymeCAGE>.
 
-## What It Does
-
 Score enzyme-reaction compatibility pairs using pretrained EnzymeCAGE (geometric pocket GVP + ESM-C 600M + DRFP features).
 
 **Scientific use cases:**
@@ -13,8 +11,6 @@ Prioritize candidate enzymes for a target biochemical reaction, evaluate domain-
 - **Inputs:** `reaction_smiles`, `enzyme_ids`, `feature_dir`, `checkpoint`, `batch_size`, `device`.
 
 - **Outputs:** `model`, `inference_executed`, `device`, `score_type`, `num_pairs`, `predictions`.
-
-## How It Works
 
 EnzymeCAGE combines 3D catalytic pocket geometry encoded via a Geometric Vector Perceptron (GVP), protein language model representations (ESM-C 600M), and differential reaction fingerprints (DRFP) with geometric interaction modules to predict enzyme-reaction compatibility probabilities. Given the learned enzyme representation $\mathbf{z}_e$ and reaction representation $\mathbf{z}_r$, the compatibility score is computed via temperature-scaled contrastive cosine similarity / sigmoid:
 

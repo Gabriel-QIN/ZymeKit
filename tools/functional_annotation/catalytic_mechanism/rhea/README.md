@@ -2,8 +2,6 @@
 
 Look up one exact ID in a local Rhea TSV. A blank EC column is preserved. The reviewed snapshot has no populated EC entries. Original repository: <https://www.rhea-db.org/>.
 
-## What It Does
-
 Rhea is an expert-curated, ChEBI-based knowledgebase of balanced biochemical reactions that underpins enzyme annotation across UniProtKB/Swiss-Prot and major metabolic resources. It assigns unique numeric identifiers to master reactions and their directional variants to support unambiguous cross-referencing.
 
 This toolkit looks up a Rhea identifier in the local `rhea.tsv` snapshot and returns the matching entry along with its verbatim EC cross-reference field, operating fully offline.
@@ -15,8 +13,6 @@ Confirm whether a specific Rhea ID is present in the bundled local export and in
 - **Inputs:** `rhea_id`.
 
 - **Outputs:** `record`.
-
-## How It Works
 
 The adapter searches the local `rhea.tsv` export (36,552 unique IDs) by exact Rhea identifier and preserves the `ec_numbers` column verbatim without inferring or fetching missing links. In the tested snapshot (SHA-256 `376391539e13b49f4090df25ce56dc8d122e24b55b317c2087df30c44568e7cb`), every `ec_numbers` field is blank.
 

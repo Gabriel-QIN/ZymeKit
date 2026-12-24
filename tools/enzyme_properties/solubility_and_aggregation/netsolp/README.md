@@ -1,7 +1,5 @@
 # NetSolP
 
-## What It Does
-
 **NetSolP** (NetSolP-D) is a fast, sequence-based deep-learning predictor of *Escherichia coli* protein solubility and structural usability (likelihood of being both soluble and amenable to purification and structural studies). By distilling a large protein language model into compact quantized graphs, it delivers rapid, accurate expression triage across enzyme libraries without requiring a GPU or 3D structures.
 
 **Supported operations in ZymeKit:**
@@ -12,8 +10,6 @@
 - Triaging candidate enzyme sequences for soluble expression in *E. coli*.
 - Comparing usability scores across a designed mutant panel.
 - Auditing archived five-model NetSolP CSV exports (`operation="inspect_report"`).
-
-## How It Works
 
 Recombinant overexpression in *Escherichia coli* frequently fails due to inclusion-body formation, making *in silico* solubility triage valuable before gene synthesis. NetSolP distills high-dimensional ESM-1b evolutionary representations into compact quantized ONNX Runtime neural models that preserve predictive accuracy while dramatically reducing inference latency. Each model head scores the sequence independently for two complementary targets—`solubility` and `usability`—returning calibrated probabilities in `[0, 1]`.
 

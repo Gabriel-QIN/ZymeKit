@@ -2,8 +2,6 @@
 
 Calculate molecular formula and average mass with RDKit from one inline SMILES or SDF record. Exact mass and isotope-aware formulas are optional. Original repository: <https://www.rdkit.org/>.
 
-## What It Does
-
 RDKit is the standard open-source cheminformatics toolkit for parsing, sanitizing, and computing physicochemical descriptors of small-molecule structures. Accurate formula and molecular-mass calculations are foundational for validating substrate/product stoichiometry, mass-spectrometry workflows, and biochemical reaction databases.
 
 This toolkit parses a single inline SMILES string or SD record with RDKit and returns its molecular formula and average molecular mass, with options for exact monoisotopic mass and isotope-labeled formulas.
@@ -15,8 +13,6 @@ Verify whether two chemical representations correspond to the same molecular for
 - **Inputs:** `smiles`, `sdf`, `separate_isotopes`, `include_exact_mass`.
 
 - **Outputs:** `formula`, `mass_da`, `exact_mass_da`.
-
-## How It Works
 
 RDKit parses and sanitizes the molecular graph using `MolFromSmiles` or `ForwardSDMolSupplier`, then computes `CalcMolFormula` over explicit atoms and inferred hydrogens. Average molecular mass (`MolWt`) uses standard atomic weights for unspecified isotopes, whereas `CalcExactMolWt` sums exact monoisotopic masses.
 

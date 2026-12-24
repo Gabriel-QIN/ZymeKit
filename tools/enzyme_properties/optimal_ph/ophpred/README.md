@@ -1,7 +1,5 @@
 # OphPred (OptimalPh)
 
-## What It Does
-
 **OphPred** (**OptimalPh**) is a sequence-based predictor of continuous enzyme optimal pH that combines pretrained ESM-2 protein language model embeddings with classical gradient-boosted, nearest-neighbor, and k-mer regressors. Reporting predictions from three distinct model families side by side makes it easy to spot consensus versus model disagreement when prioritizing candidate enzymes or variants for acidic, neutral, or alkaline reaction conditions.
 
 **Supported operations in ZymeKit:**
@@ -12,8 +10,6 @@
 - Predicting continuous enzyme optimal pH estimates from sequence.
 - Comparing XGBoost, KNN, and k-mer estimates across candidate variants.
 - Reconciling archived OptimalPh JSON exports with `operation="inspect_report"`.
-
-## How It Works
 
 OphPred computes mean-pooled layer-33 representations from `esm2_t33_650M_UR50D` (excluding BOS and EOS tokens) to obtain a fixed 1,280-dimensional sequence embedding. This embedding feeds both an XGBoost regressor and a KNN regressor trained on curated optimum-pH data, while an independent k-mer frequency baseline scores the raw sequence directly. Following the published convention, `optimal_ph` reports the XGBoost regression estimate alongside all three individual model outputs for transparency.
 

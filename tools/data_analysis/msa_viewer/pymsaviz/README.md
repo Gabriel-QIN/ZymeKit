@@ -2,8 +2,6 @@
 
 Export publication-ready static multiple sequence alignment figures in PNG, SVG, and PDF formats.
 
-## What It Does
-
 pyMSAviz is a Matplotlib-based multiple sequence alignment visualization library designed to produce crisp, publication-ready static figures in PNG, SVG, and PDF formats. Its clean layout controls, chemical-property color schemes, and optional annotation tracks make it ideal for supplementary figures and automated reporting pipelines.
 
 In ZymeKit, the standalone API accepts aligned residue rows along with optional labels, wrap length, consensus track, count track, and grid settings, exporting the rendered static figure files.
@@ -11,8 +9,6 @@ In ZymeKit, the standalone API accepts aligned residue rows along with optional 
 **Scientific use cases:**
 - Documenting enzyme alignments and highlighting conserved active-site motifs.
 - Generating manuscript-ready MSA panels programmatically from earlier alignment runs.
-
-## How It Works
 
 The adapter wraps uniform-length alignment rows ($L$) at `wrap_length` columns, renders each residue tile colored by chemical property or conservation identity, and optionally overlays a per-column consensus sequence and residue count track before saving to the requested output format.
 

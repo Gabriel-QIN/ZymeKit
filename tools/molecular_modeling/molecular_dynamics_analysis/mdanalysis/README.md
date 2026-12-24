@@ -2,8 +2,6 @@
 
 Check all models of an existing PDB trajectory with MDAnalysis.
 
-## What It Does
-
 MDAnalysis is a leading Python library for reading, slicing, and analyzing molecular dynamics trajectories across a wide range of simulation formats. It provides standardized coordinate access and atom-selection tools used for RMSD/RMSF calculations, distance tracking, and conformational clustering.
 
 In ZymeKit, this standalone API validates all models of an existing PDB trajectory with MDAnalysis and returns per-axis coordinate bounds over a requested frame slice.
@@ -11,8 +9,6 @@ In ZymeKit, this standalone API validates all models of an existing PDB trajecto
 **Scientific use cases:**
 - Auditing multi-model PDB trajectories to verify complete frame counts and compare total frames against the subset retained by a frame slice.
 - Checking spatial bounding boxes across selected trajectory frames before downstream alignment or analysis.
-
-## How It Works
 
 The reader iterates through every coordinate frame in the input PDB trajectory to confirm integrity, then reduces only the positions within the requested slice to per-axis minimum and maximum Cartesian bounds.
 

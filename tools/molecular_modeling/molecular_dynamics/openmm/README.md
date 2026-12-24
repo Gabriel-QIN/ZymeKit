@@ -2,16 +2,12 @@
 
 Read PDB or mmCIF topology and one model’s coordinate bounds in OpenMM.
 
-## What It Does
-
 OpenMM is a flexible, GPU-accelerated molecular simulation library commonly used for biomolecular system preparation, energy minimization, and custom classical or hybrid MD workflows. Its clean Python topology model also makes it reliable for validating macromolecular structure representations across standard file formats.
 
 In ZymeKit, this standalone API uses OpenMM strictly for topology inspection: it reads a PDB or mmCIF structure, builds its bond and chain topology, and reports one model's coordinate bounds. It runs no simulation.
 
 **Scientific use cases:**
 - Comparing chain, residue, atom, and bond counts alongside Cartesian coordinate ranges after converting between PDB and mmCIF formats.
-
-## How It Works
 
 OpenMM parses the input structure, assigns standard residue bonds, and constructs an in-memory topology object. Each topology chain is counted individually—even when chain identifiers repeat—and coordinate bounds are computed across the selected model.
 

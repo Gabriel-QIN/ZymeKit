@@ -2,8 +2,6 @@
 
 Rank multi-objective candidates using non-dominated sorting and crowding distance (NSGA-II).
 
-## What It Does
-
 NSGA-II (Non-dominated Sorting Genetic Algorithm II) ranking organizes candidates across multiple competing objectives by pairing Pareto dominance layers with crowding-distance tie-breaking. Rather than collapsing incompatible metrics into a single arbitrary sum, it promotes both optimality and broad coverage along each trade-off front.
 
 In ZymeKit, the standalone API accepts a matrix of candidate objective values together with per-column optimization directions and returns Pareto front ranks, crowding distances, and a combined sorted ordering.
@@ -11,8 +9,6 @@ In ZymeKit, the standalone API accepts a matrix of candidate objective values to
 **Scientific use cases:**
 - Prioritizing enzyme variants that balance competing properties such as catalytic activity, thermostability, and solubility.
 - Preserving diverse trade-off solutions when exploring multi-objective design landscapes.
-
-## How It Works
 
 After aligning all objective columns to maximization, the algorithm partitions candidates into non-dominated fronts $F_1, F_2, \dots$ where $x$ dominates $y$ if $f_m(x) \ge f_m(y)$ for all $m$ with strict inequality for at least one objective. Within each front, ties are broken by normalized crowding distance so isolated boundary and spread-out trade-off points rank higher:
 

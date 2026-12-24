@@ -2,8 +2,6 @@
 
 Render static 3D molecular structure images headlessly using open-source PyMOL.
 
-## What It Does
-
 PyMOL is a standard molecular graphics system widely used in structural biology and protein engineering to render high-quality static images of protein folds, catalytic pockets, and binding interfaces. Running it headlessly enables reproducible, scripted figure generation across large batches of structures without manual GUI sessions.
 
 In ZymeKit, the standalone API accepts a molecular structure input and rendering options and outputs static 3D image artifacts.
@@ -11,8 +9,6 @@ In ZymeKit, the standalone API accepts a molecular structure input and rendering
 **Scientific use cases:**
 - Automated rendering of enzyme active-site pockets, mutation sites, and docked substrate poses in high-throughput design pipelines.
 - Producing consistent, publication-style structural snapshots for side-by-side variant comparison.
-
-## How It Works
 
 The adapter loads the molecular coordinates into a headless open-source PyMOL session, applies the requested cartoon, stick, or surface representations along with coloring rules and camera framing, and draws or ray-traces the scene directly to an output image file.
 

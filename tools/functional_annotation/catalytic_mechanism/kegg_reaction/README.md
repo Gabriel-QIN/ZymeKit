@@ -2,8 +2,6 @@
 
 Read a KEGG reaction title and optionally preserve the complete description from a local list. Original repository: <https://www.genome.jp/kegg/reaction/>.
 
-## What It Does
-
 KEGG REACTION is a curated reference database of biochemical transformations used across metabolic pathway reconstruction, enzyme annotation, and reaction-informatics workflows. Each entry assigns a stable `R` identifier linked to chemical equations, substrates, products, and associated enzymatic classes.
 
 This toolkit looks up a reaction identifier in the local `kegg-reaction-list.tsv` snapshot and returns its primary title and optional full description without making network requests.
@@ -15,8 +13,6 @@ Resolve bare or `rn:`-prefixed KEGG reaction IDs into human-readable names durin
 - **Inputs:** `accession`, `include_description`.
 
 - **Outputs:** `record`.
-
-## How It Works
 
 The adapter indexes the tab-separated `kegg-reaction-list.tsv` snapshot (12,490 distinct identifiers), stripping any optional `rn:` prefix to match bare accessions deterministically. Each entry yields the primary reaction name and, when requested, the full description field containing alternative names and the reaction equation.
 

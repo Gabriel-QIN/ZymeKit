@@ -4,8 +4,6 @@
 
 Predict protein binding interfaces (and evaluate archived binary classification reports) using an SE(3)-equivariant geometric Transformer.
 
-## What It Does
-
 **PeSTo** (Protein Structure Transformer) is a parameter-free, geometry-first deep-learning method for predicting protein binding interfaces directly from 3D atomic coordinates—covering protein–protein, protein–nucleic acid, protein–lipid, protein–ion, and protein–ligand interactions. Because it operates directly on raw atom positions without hand-crafted surface meshes, voxel grids, or chemical descriptors, it runs rapidly and generalizes well across diverse folds and oligomeric states, making it useful for hotspot discovery and interface annotation on experimental or predicted enzyme structures.
 
 **Supported operations in ZymeKit:**
@@ -16,8 +14,6 @@ Predict protein binding interfaces (and evaluate archived binary classification 
 - Mapping protein–protein and oligomerization interfaces on experimental or predicted structures.
 - Screening surface patches for potential ligand, ion, nucleic-acid, or lipid binding sites.
 - Auditing archived binary interface prediction exports with reproducible classification metrics.
-
-## How It Works
 
 PeSTo applies an $SE(3)$-equivariant geometric Transformer directly to atomic point clouds, updating each atom's scalar features $s_i$ and directional vector features $\mathbf{v}_i \in \mathbb{R}^{3 \times c}$ from relative displacement vectors $\mathbf{r}_{ij} = \mathbf{r}_j - \mathbf{r}_i$ between spatial neighbors. Equivariance ensures that predicted interface probabilities remain strictly invariant to arbitrary 3D rotations and translations of the input structure. Atomic representations are pooled to the residue level and mapped through a sigmoid head to yield per-residue interface probabilities $p_{r,k}$; separately, `evaluate_report` computes accuracy, MCC, and ROC AUC from archived binary labels and scores.
 

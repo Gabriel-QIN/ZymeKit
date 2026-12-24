@@ -1,7 +1,5 @@
 # TemStaPro
 
-## What It Does
-
 **TemStaPro** is a protein language model framework that predicts enzyme thermostability as calibrated probabilities across nine discrete temperature thresholds from 40 °C to 80 °C (in 5 °C steps). Rather than compressing stability into a single noisy $T_m$ number, this multi-threshold profile reveals the specific temperature window where a candidate transitions from stable to unfolded, making it practical for classifying mesophilic, thermophilic, and hyperthermophilic enzymes and evaluating mutant series.
 
 **Supported operations in ZymeKit:**
@@ -12,8 +10,6 @@
 - Classifying enzyme candidates as mesophilic, thermophilic, or hyperthermophilic.
 - Identifying temperature thresholds where stability drops across a mutant series.
 - Auditing exported TemStaPro JSON reports for monotonicity clashes (`operation="inspect_report"`).
-
-## How It Works
 
 Thermostability screening in biocatalysis often requires knowing whether an enzyme remains stable above a target process temperature rather than predicting an exact calorimetric melting point. TemStaPro encodes each sequence once using frozen, mean-pooled ProtT5-XL-UniRef50 embeddings and feeds that vector into nine separate 5-seed MLP classifier ensembles calibrated at 40, 45, 50, 55, 60, 65, 70, 75, and 80 °C. It then derives left-hand and right-hand stability ranges and raises a clash flag whenever rounded threshold predictions behave non-monotonically with temperature.
 

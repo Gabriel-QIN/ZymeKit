@@ -2,8 +2,6 @@
 
 Identify non-dominated Pareto fronts across multiple competing numeric objectives.
 
-## What It Does
-
 Pareto ranking identifies non-dominated solutions across multiple numeric objectives simultaneously, allowing scientists to inspect true trade-offs without choosing fixed weights in advance. It is a clean, assumption-free filter for protein engineering campaigns where improving one property—such as catalytic turnover—often comes at the expense of another, such as thermostability or expression.
 
 In ZymeKit, the standalone API accepts a matrix of candidates by objectives along with optional maximize/minimize directions and returns Pareto front indices and the resulting layered ordering.
@@ -11,8 +9,6 @@ In ZymeKit, the standalone API accepts a matrix of candidates by objectives alon
 **Scientific use cases:**
 - Shortlisting Pareto-optimal enzyme designs where no single scalarized score captures the trade-off between stability, kinetics, and expression.
 - Peeling successive dominance layers to build tiered experimental screening pools.
-
-## How It Works
 
 After negating any minimization columns so all objectives align with maximization, candidate $i$ dominates candidate $j$ ($i \succ j$) if and only if:
 

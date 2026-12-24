@@ -1,7 +1,5 @@
 # DeepSig
 
-## What It Does
-
 **DeepSig** (v1.2.5) is a fast, CPU-only deep-learning predictor for identifying N-terminal signal peptides, transmembrane regions, and signal-peptidase cleavage sites directly from a single protein sequence. Trained separately for eukaryotic (`euk`), Gram-negative (`gramn`), and Gram-positive (`gramp`) organisms, it helps distinguish truly secreted enzymes from membrane-anchored proteins and informs accurate mature-chain construct design prior to heterologous expression.
 
 **Supported operations in ZymeKit:**
@@ -12,8 +10,6 @@
 - Screening candidate enzymes for native N-terminal signal peptides.
 - Estimating cleavage positions prior to mature-chain construct design.
 - Auditing interval coverage in archived DeepSig JSON exports.
-
-## How It Works
 
 DeepSig (Savojardo et al., *Bioinformatics* 2018) inspects the first 96 N-terminal residues using an ensemble of deep convolutional neural networks (CNNs) trained to recognize the characteristic tripartite architecture (n-, h-, and c-regions) of signal peptides while discriminating them from N-terminal transmembrane helices. When a signal peptide is detected, a conditional random field (`biocrf-static`) decodes the most probable per-residue state sequence to pinpoint the exact cleavage site. Because it relies solely on compact CNN and CRF models without large language models, inference runs rapidly on CPU.
 

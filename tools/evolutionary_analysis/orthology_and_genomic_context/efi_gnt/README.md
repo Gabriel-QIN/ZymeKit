@@ -2,15 +2,11 @@
 
 Count the observations already supplied for each neighborhood record, preserving input order and repeated observations.
 
-## What It Does
-
 The Enzyme Function Initiative Genome Neighborhood Tool (EFI-GNT) extracts flanking genes around sequences from a sequence similarity network (SSN) to reveal conserved operons, co-regulated pathways, and functional context. Genome neighborhood conservation frequently provides decisive clues when sequence homology alone cannot resolve substrate specificity.
 
 This toolkit reads supplied neighborhood records through the official EFI-GNT SQLite GND reader and counts the observations associated with each item, preserving input order and repeated observations.
 
 Verify observation counts in small genome neighborhood tables or confirm that empty neighborhoods remain visible during export and downstream parsing.
-
-## How It Works
 
 The [reader script](reader.pl) inserts supplied records into an isolated SQLite database using the official GND schema and bound parameters, then queries neighbor IDs by item ID through `EFI::GNT::GND::Reader`. The Python API invokes Perl directly and parses its JSON output.
 

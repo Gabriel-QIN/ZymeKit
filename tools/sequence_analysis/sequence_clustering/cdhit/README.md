@@ -4,8 +4,6 @@
 
 Cluster supplied rows with CD-HIT. Only equal-length records can share a cluster. Original repository: <https://github.com/weizhongli/cdhit>.
 
-## What It Does
-
 CD-HIT is a fast greedy clustering tool widely used to reduce sequence redundancy and construct non-redundant protein benchmark sets. By replacing redundant all-by-all alignments with a short-word filter before banded global alignment, it clusters large protein collections rapidly at a chosen sequence-identity cutoff.
 
 This toolkit clusters supplied protein records locally with CD-HIT and returns groups of zero-based input indices, ensuring every input sequence appears in exactly one cluster.
@@ -17,8 +15,6 @@ Deduplicate or group protein sequences by identity threshold before dataset spli
 - **Inputs:** `rows`, `timeout`, `threads`, `identity`.
 
 - **Outputs:** `clusters`.
-
-## How It Works
 
 CD-HIT sorts input records by descending length and greedily assigns each sequence to an existing cluster representative if it passes the short-word filter and meets the global identity threshold. Here the native length-difference ratio is fixed at 1.0, so records of differing lengths cannot merge into the same cluster.
 

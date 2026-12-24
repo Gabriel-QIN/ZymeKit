@@ -2,8 +2,6 @@
 
 Predict Gene Ontology (GO) terms (CC, BP, MF) from a protein chain PDB structure and optional InterPro domain accessions using the pretrained DPFunc 3-fold ensemble (ESM-2 t33 + GCN + domain-guided attention), run the fixed 1UBI-A reference benchmark, or validate a DPFunc manifest. Original repository: <https://github.com/CSUBioGroup/DPFunc>.
 
-## What It Does
-
 DPFunc predicts Gene Ontology (GO) terms across Cellular Component (`cc`, 2,492 terms), Biological Process (`bp`, 19,674 terms), and Molecular Function (`mf`, 6,086 terms) by combining ESM-2 (`esm2_t33_650M_UR50D`, layer 31) residue embeddings, a 12 A C-alpha residue graph, and InterPro domain-guided attention across a 3-fold PyTorch ensemble. It also preserves `operation="predict_reference"` (bundled `1UBI-A` regression check) and `operation="inspect_manifest"` (manifest validator).
 
 **Scientific use cases:**
@@ -13,8 +11,6 @@ DPFunc predicts Gene Ontology (GO) terms across Cellular Component (`cc`, 2,492 
 - Validating DPFunc manifest TSV/CSV files before batch workflows.
 
 - **Inputs:** `operation`, `pdb`, `chain_id`, `interpro_terms`, `ontology`, `min_score`, `top_k`, `device` (see table below).
-
-## How It Works
 
 DPFunc (Wang et al., *Nature Communications* 2025) integrates structural contact graphs with protein language model representations and functional domain annotations using a domain-guided attention mechanism in pure PyTorch (matching the official DGL reference within `~6e-8`). Given residue embeddings $H = [\mathbf{h}_1, \dots, \mathbf{h}_L]$ and an InterPro domain query vector $\mathbf{q}$, domain-guided attention weights each residue as:
 

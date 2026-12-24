@@ -10,24 +10,6 @@ Spanning animals, plants, fungi, bacteria, archaea, and viruses, MEROPS catalogs
 
 MEROPS family and subfamily examples. Original repository: <https://www.ebi.ac.uk/merops/>.
 
-## What It Does
-
-MEROPS is a curated reference database for peptidases (proteases) and their protein inhibitors, organizing enzymes hierarchically into clans, families, and subfamilies based on catalytic mechanism and evolutionary relatedness. It is a standard resource for protease discovery, substrate profiling, and comparative genomics.
-
-This toolkit looks up a MEROPS family identifier in the local `merops.json` snapshot and returns its archived family and subfamily example record offline.
-
-**Scientific use cases:**
-
-Confirm a protease family code and inspect representative subfamily metadata when annotating proteolytic enzymes, validating classification labels, or building curated family dictionaries.
-
-- **Inputs:** `family`.
-
-- **Outputs:** `source`, `record`.
-
-## How It Works
-
-The adapter performs a direct key lookup against the bundled `merops.json` snapshot and returns the matching family record verbatim. Matches depend strictly on the coverage and release version of the local file.
-
 ## Installation & Model Weights
 
 Supply the local snapshot listed below. On Linux x86-64, run `./install.sh --check` to test the selected Python environment without downloading packages. In both modes, `TOOL_PREFIX` selects `bin/python` ahead of `PYTHON_BIN`. Relative prefixes resolve from the calling directory. Existing environments are checked offline and left unchanged. To create a new dedicated Conda prefix, set `HTTPS_PROXY` for the initial download and run the following commands.

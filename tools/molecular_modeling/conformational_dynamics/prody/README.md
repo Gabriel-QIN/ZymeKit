@@ -2,16 +2,12 @@
 
 Count atoms, chains and residues from one PDB model using ProDy chain and atom filters.
 
-## What It Does
-
 ProDy is a widely used Python toolkit for protein structural dynamics analysis, featuring Gaussian and Anisotropic Network Models (GNM/ANM), normal mode analysis, and flexible atom-selection algebra over PDB structures. It is commonly used to characterize collective hinge motions, domain flexibility, and structural ensembles across homologous enzymes.
 
 In ZymeKit, the standalone API currently exposes a lightweight PDB selection inspection operation: it parses a single PDB model with ProDy chain and atom filters and reports the resulting atom, chain, and residue counts.
 
 **Scientific use cases:**
 - Checking the exact size of a chain, backbone, or atom-filtered selection against a reference PDB structure prior to dynamics or normal-mode analysis.
-
-## How It Works
 
 The local adapter streams the supplied PDB file into ProDy while applying the requested model, chain, and atom-selection filters, then aggregates atom, chain, and residue counts strictly over the retained atoms.
 

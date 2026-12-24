@@ -1,7 +1,5 @@
 # ProsperousPlus
 
-## What It Does
-
 **ProsperousPlus** is a machine-learning toolkit for predicting protease-specific cleavage sites across protein sequences by integrating 110 pretrained MEROPS protease models. By combining diverse sequence encodings with automated feature selection and classification over 8-mer P4–P4' substrate windows, it helps researchers flag proteolysis liabilities in therapeutic or industrial enzymes and compare cleavage specificity across protease families.
 
 **Supported operations in ZymeKit:**
@@ -12,8 +10,6 @@
 - Screening enzyme substrates for putative protease cleavage liabilities.
 - Comparing cleavage profiles across MEROPS protease families (e.g., `A01.001`, `C14.003`).
 - Auditing exported ProsperousPlus `results.csv` tables for duplicate or conflicting labels.
-
-## How It Works
 
 ProsperousPlus (Li et al., *Bioinformatics* 2023) extracts sliding 8-mer (P4–P4') windows around each potential scissile bond and encodes them using nine complementary sequence-based feature schemes (`WLS`, `IC50`, `AAF`, `PWM`, `PPM`, `NNS`, `KNN`, `BSI`, and `PAM`). Automated machine-learning feature selection isolates the most discriminative physicochemical and positional signals for each individual MEROPS protease. The selected features are then scored by each protease's trained classifier to output a calibrated cleavage probability.
 

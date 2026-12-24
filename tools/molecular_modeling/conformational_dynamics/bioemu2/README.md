@@ -4,8 +4,6 @@ Inspect an existing [PDBx/mmCIF topology](examples/topology.cif) and [binary XTC
 
 ![overview asset](assets/emu.png)
 
-## What It Does
-
 BioEmu2 extends score-based generative equilibrium ensemble modeling with improved sampling efficiency and conditioning, enabling faster exploration of alternative protein conformational states. When working with generated ensembles, reliable validation of paired topology and binary trajectory files is essential before running downstream structural or free-energy analyses.
 
 In ZymeKit, this standalone API provides the BioEmu2 trajectory file reader: it inspects an existing [PDBx/mmCIF topology](examples/topology.cif) and [binary XTC trajectory](examples/samples.xtc), counts atoms and complete frames, verifies finite coordinates, and summarizes Cartesian bounds in ångströms or nanometers. It runs independently of BioEmu2 model inference, MCP, and the surrounding repository.
@@ -13,8 +11,6 @@ In ZymeKit, this standalone API provides the BioEmu2 trajectory file reader: it 
 **Scientific use cases:**
 - Verifying trajectory file integrity after transfers and counting complete recorded frames.
 - Comparing the first trajectory frame's coordinates against the paired mmCIF topology to spot mismatched files, altered atom ordering, or shifted coordinate origins.
-
-## How It Works
 
 The BioEmu2 [trajectory writer](https://github.com/microsoft/bioemu2/blob/c87387a640c2a63d4a187f24c55e93552429903e/src/bioemu2/trajectory_io.py) stores the first frame in `topology.cif` (in ångströms) and the coordinate series in `samples.xtc` (in nanometers, with no atom names). The local reader converts between the two unit systems (1 nm = 10 Å) when checking consistency and computing bounds.
 

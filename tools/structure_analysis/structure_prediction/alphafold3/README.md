@@ -4,8 +4,6 @@ Predicts all-atom biomolecular complex structures (proteins, nucleic acids, liga
 
 ![AlphaFold 3 Banner](assets/banner.jpg)
 
-## What It Does
-
 **AlphaFold 3** is a unified all-atom deep-learning framework that jointly predicts 3D structures of biomolecular complexes containing proteins, DNA, RNA, small-molecule ligands, post-translational modifications, and metal ions. By moving beyond protein-only frames to direct all-atom coordinate generation, it substantially improves accuracy on protein–ligand and protein–nucleic acid interfaces, making it well suited for modeling enzyme–substrate, cofactor, and multimer assemblies.
 
 **Supported operations in ZymeKit:**
@@ -19,8 +17,6 @@ Predicts all-atom biomolecular complex structures (proteins, nucleic acids, liga
 
 - **Inputs**: A single sequence, AF3 dialect `sequences` list, or `input_json_path` for `operation='predict'`; or `atom_plddts` with optional `atom_chain_ids` for `operation='confidence'`.
 - **Outputs**: Predicted mmCIF structure (`cif_path`), `summary_confidences`, or official AF3 confidence category counts (`high`, `medium`, `low`, `disordered`) and per-chain means.
-
-## How It Works
 
 AlphaFold 3 replaces AlphaFold 2's MSA-heavy Evoformer with a streamlined **Pairformer** stack that focuses computation on pairwise chemical and structural relationships across all molecular entities. Those representations condition an all-atom **diffusion module** that iteratively denoises atomic coordinates directly from isotropic Gaussian noise, naturally handling arbitrary ligands, ions, and covalent modifications without hand-crafted torsion parameterizations. Confidence is reported as per-atom pLDDT, summarized via its mean and partitioned into the four official AF3 bands:
 

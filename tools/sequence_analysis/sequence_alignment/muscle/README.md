@@ -10,8 +10,6 @@ Muscle supports generating an ensemble of alternative alignments with the same h
 
 Align short protein records with MUSCLE 5 and restore input order after a single replicate. Original repository: <https://github.com/rcedgar/muscle>.
 
-## What It Does
-
 Align short protein records with MUSCLE 5. Choose the standard algorithm or Super5 and obtain a single alignment with the original input order restored.
 
 **Scientific use cases:**
@@ -21,8 +19,6 @@ Use the default alignment for a small set of protein records. Supply a specific 
 - **Inputs:** `rows`, `timeout`, `threads`, `mode`, `perm`, `perturb`.
 
 - **Outputs:** `rows`.
-
-## How It Works
 
 MUSCLE can perturb its alignment parameters and permute its guide tree to produce different replicates. Super5 groups records before alignment. Its output order may differ from the input order, so the adapter tracks each sequence with a generated FASTA ID.
 

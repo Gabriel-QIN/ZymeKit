@@ -4,8 +4,6 @@
 
 Assign residue-level secondary structure from backbone geometry and hydrogen-bonding patterns using `mkdssp`.
 
-## What It Does
-
 **DSSP** (Define Secondary Structure of Proteins, executed via `mkdssp`) is the long-standing reference standard for assigning residue-level secondary structure from 3D protein backbone coordinates. By detecting canonical hydrogen-bonding patterns directly from atomic geometry, it produces reproducible 8-state annotations (`H`, `B`, `E`, `G`, `I`, `P`, `T`, `S`) used across structural biology, fold comparison, and downstream machine-learning feature pipelines.
 
 **Supported operations in ZymeKit:**
@@ -15,8 +13,6 @@ Assign residue-level secondary structure from backbone geometry and hydrogen-bon
 - Checking secondary-structure composition (alpha-helix, beta-sheet, turn, coil) of experimental or predicted enzyme models.
 - Annotating precise helix and strand boundaries for domain truncation or loop-engineering designs.
 - Detecting polyproline-II helix stretches via the configurable `min_pp_stretch` threshold.
-
-## How It Works
 
 DSSP locates backbone amide–carbonyl hydrogen bonds using the Kabsch–Sander electrostatic interaction energy $E$ between partial charges on the `C=O` and `N-H` groups, accepting a hydrogen bond when $E < -0.5\,\text{kcal/mol}$. Based on repeating patterns of these hydrogen bonds—such as $i \to i+4$ turns for $\alpha$-helices and parallel or antiparallel bridges for $\beta$-sheets—it assigns one of eight standard secondary-structure codes (`H`, `B`, `E`, `G`, `I`, `P`, `T`, `S`) to each residue.
 

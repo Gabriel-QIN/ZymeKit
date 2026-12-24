@@ -4,8 +4,6 @@
 
 Read Pfam-A 39.0 family metadata by accession. Original repository: <https://www.ebi.ac.uk/interpro/entry/pfam/>.
 
-## What It Does
-
 Pfam-A is the primary manually curated collection of protein domain families built from profile hidden Markov models (HMMs), widely used to delineate domain architectures and annotate uncharacterized sequences. Pfam metadata provides canonical family identifiers, descriptions, and clan relationships used throughout protein bioinformatics.
 
 This toolkit retrieves Pfam-A 39.0 family metadata by accession from the local `pfam_a.dat` snapshot without executing HMM searches or making network requests.
@@ -17,8 +15,6 @@ Resolve Pfam accession numbers (such as `PF00001`) to their canonical names and 
 - **Inputs:** `accession`.
 
 - **Outputs:** `release`, `record`.
-
-## How It Works
 
 The adapter searches the local Pfam-A 39.0 `pfam_a.dat` file for the requested accession and returns the corresponding metadata record alongside the release version. Availability and descriptive fields reflect the pinned Pfam-A 39.0 release.
 

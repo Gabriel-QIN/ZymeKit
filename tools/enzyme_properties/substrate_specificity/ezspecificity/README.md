@@ -1,7 +1,5 @@
 # EZSpecificity
 
-## What It Does
-
 **EZSpecificity** is a structure-and-sequence deep-learning model for predicting pairwise enzyme–substrate specificity by explicitly modeling the 3D active-site pocket around a docked substrate. By combining equivariant geometric reasoning with pretrained protein and molecular representations, it excels at fine-grained discrimination between closely related enzyme variants or regioisomeric substrates when precomputed docking and feature stores are available.
 
 **Supported operations in ZymeKit:**
@@ -12,8 +10,6 @@
 - Scoring enzyme–substrate pairs from prepared docked complex feature sets.
 - Comparing alternative docking poses for the same enzyme–substrate pair.
 - Auditing archived EZSpecificity logit exports for repeated indices.
-
-## How It Works
 
 EZSpecificity encodes each docked enzyme–substrate pocket as a 3D geometric graph processed by a 3-layer equivariant graph neural network (`egnn`, hidden dimension 128), ensuring predictions remain invariant to global rotation and translation of the complex. In parallel, it ingests pretrained ESM residue embeddings and GROVER atom/fingerprint molecular representations, aligning pocket geometry with evolutionary and chemical context through multi-head cross-attention. Because inference requires precomputed pocket, ESM, and GROVER LMDB stores, requests supply a `prepared_config` YAML (or `"bundled"` to run the verification fixture).
 

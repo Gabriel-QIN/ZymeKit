@@ -2,8 +2,6 @@
 
 Predict GO terms (CC, BP, MF) or EC numbers from a protein sequence (DeepCNN) or C-alpha structure (GraphConv) using DeepFRI pretrained models, run the fixed public reference benchmark, or inspect an exported CSV report. Original repository: <https://github.com/flatironinstitute/DeepFRI>.
 
-## What It Does
-
 DeepFRI predicts Gene Ontology (GO) terms (Cellular Component, Biological Process, Molecular Function) and Enzyme Commission (EC) numbers using pretrained DeepCNN sequence models and GraphConv structure models converted from the official Keras checkpoints to PyTorch. It also preserves `operation="predict_reference"` for fixed public benchmarks (`1S3P-A`, `1UBI-A`) and `operation="inspect_report"` for validating four-column DeepFRI CSV exports.
 
 **Scientific use cases:**
@@ -14,8 +12,6 @@ DeepFRI predicts Gene Ontology (GO) terms (Cellular Component, Biological Proces
 - Format validation of exported DeepFRI CSV annotation tables.
 
 - **Inputs:** `operation`, `sequence`, `pdb`, `chain_id`, `variant`, `ontology`, `min_score`, `top_k` (see table below).
-
-## How It Works
 
 DeepFRI (Gligorijevic et al., *Nature Communications* 2021) combines sequence and protein contact-graph deep learning architectures to assign functional annotations across four label sets: CC (555 terms), BP (3,442 terms), MF (942 terms), and EC (1,376 classes). For a residue contact graph with adjacency matrix $A$ and node features $H^{(0)}$, each graph convolution layer updates residue representations as:
 

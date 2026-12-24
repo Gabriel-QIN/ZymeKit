@@ -2,8 +2,6 @@
 
 Read the name and classification metadata for one SABIO-RK EC key, including provisional codes. No kinetic measurements are returned. Original repository: <https://sabiork.h-its.org/>.
 
-## What It Does
-
 SABIO-RK is a curated database of biochemical reaction kinetics that pairs Enzyme Commission (EC) classifications with experimental parameters, reaction equations, and assay conditions. Its hierarchical EC index provides structured naming and level-based classification metadata across enzyme families.
 
 This toolkit queries the local `sabio_rk.json` snapshot by EC number and returns the archived enzyme name and classification metadata only. No kinetic constants or assay measurements are served by this operation.
@@ -15,8 +13,6 @@ Retrieve standardized EC names and hierarchy levels from the archived SABIO-RK d
 - **Inputs:** `ec`.
 
 - **Outputs:** `source`, `ec`, `record`.
-
-## How It Works
 
 The adapter performs an exact lookup against the local `sabio_rk.json` index (5,688 entries, including eight provisional keys, 196 level-zero records, and one record with a null name). Results are returned directly from the pinned file without network access or dynamic querying.
 

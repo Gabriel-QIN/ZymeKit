@@ -2,8 +2,6 @@
 
 Score supplied targets against a temporary profile built from an existing alignment. Original repository: <https://github.com/EddyRivasLab/hmmer>.
 
-## What It Does
-
 HMMER (`hmmsearch`) builds probabilistic profile hidden Markov models (profile HMMs) from multiple sequence alignments and searches protein target sequences for remote homologs with far greater sensitivity than pairwise methods. Position-specific match, insertion, and deletion probabilities allow profile HMMs to capture conserved catalytic motifs and family signatures across divergent lineages.
 
 This toolkit constructs a temporary profile HMM from a supplied protein alignment and scores a list of inline target sequences against it, returning whole-sequence scores and domain counts offline.
@@ -15,8 +13,6 @@ Screen a small collection of candidate enzyme sequences against a curated family
 - **Inputs:** `rows`, `targets`, `evalue`, `threads`, `timeout`.
 
 - **Outputs:** `hits`.
-
-## How It Works
 
 The adapter runs `hmmbuild` to convert the input alignment into a temporary profile HMM and then executes `hmmsearch` against the supplied targets, parsing whole-sequence scores and domain counts from `--tblout`. Statistical significance reflects how much better the profile model explains a target than a random null sequence model.
 

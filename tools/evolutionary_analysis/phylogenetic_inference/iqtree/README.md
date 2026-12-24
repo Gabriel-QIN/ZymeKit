@@ -2,15 +2,11 @@
 
 Infer one maximum-likelihood tree from an aligned protein matrix.
 
-## What It Does
-
 IQ-TREE is a high-accuracy maximum-likelihood phylogenetic inference package widely used for evolutionary reconstruction, substitution-model selection, and branch-support estimation across diverse protein families. Its efficient tree-search algorithm delivers strong likelihood optimization on both small curated alignments and large phylogenomic datasets.
 
 This toolkit infers a single maximum-likelihood tree from an aligned protein matrix and returns both the original Newick string and parsed branch lengths without requiring a separate tree parser.
 
 Reconstruct a protein phylogeny under a specified substitution model, compare estimated branch lengths across models, or confirm tip-label preservation after converting alignment formats.
-
-## How It Works
 
 IQ-TREE fits a continuous-time Markov substitution model across aligned sites by maximizing the phylogenetic log-likelihood. This adapter explicitly sets the sequence type to protein and applies the requested model, defaulting to LG with model amino acid frequencies and a single rate category.
 
