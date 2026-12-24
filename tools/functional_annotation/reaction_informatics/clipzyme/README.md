@@ -1,5 +1,7 @@
 # CLIPZyme
 
+![ClipZyme Banner](assets/banner.jpg)
+
 Encode an atom-mapped biochemical reaction with pretrained CLIPZyme and rank candidate enzymes from the screening index by cosine similarity. Original repository: <https://github.com/pgmikhael/CLIPZyme>.
 
 Encode an atom-mapped biochemical reaction with pretrained CLIPZyme and rank candidate enzymes from the local screening index by cosine similarity, or return the 1280-dimensional L2-normalized reaction embedding.
