@@ -3,7 +3,7 @@
 ![ZymeKit Banner](docs/assets/banner.jpg)
 
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)
-![Tools](https://img.shields.io/badge/Tools-159-046e7a.svg)
+![Tools](https://img.shields.io/badge/Tools-160-046e7a.svg)
 ![MCP Ready](https://img.shields.io/badge/MCP-stdio%20server-046e7a.svg)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![GitHub](https://img.shields.io/badge/GitHub-ZymeKit-181717.svg?logo=github)](https://github.com/Gabriel-QIN/ZymeKit)
@@ -166,8 +166,7 @@ Add the following entry to your MCP client configuration:
 │   ├── <a href="tools/structure_analysis/binding_pockets_and_tunnels/fpocket/">fpocket/</a>                          # Voronoi cavity and pocket detection
 │   └── <a href="tools/structure_analysis/binding_pockets_and_tunnels/p2rank/">p2rank/</a>                           # ML ligand-binding site prediction
 ├── <a href="tools/structure_analysis/metal_binding_sites/">metal_binding_sites/</a>
-│   ├── <a href="tools/structure_analysis/metal_binding_sites/checkmymetal/">checkmymetal/</a>                     # Metal coordination geometry validation
-│   └── <a href="tools/structure_analysis/metal_binding_sites/mib2/">mib2/</a>                             # Metal ion-binding site prediction
+│   └── <a href="tools/structure_analysis/metal_binding_sites/prime/">prime/</a>                            # PRIME probe-based metal-binding site prediction (14 metals)
 ├── <a href="tools/structure_analysis/protein_structure_analysis/">protein_structure_analysis/</a>
 │   ├── <a href="tools/structure_analysis/protein_structure_analysis/dssp/">dssp/</a>                             # Secondary structure assignment
 │   ├── <a href="tools/structure_analysis/protein_structure_analysis/freesasa/">freesasa/</a>                         # Solvent-accessible surface area

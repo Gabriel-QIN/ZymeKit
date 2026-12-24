@@ -1,10 +1,9 @@
 # Metal Binding Sites
 
-Part of **[Structure Analysis](../README.md)**. 3D structure prediction, structural alignment and search, binding pockets/tunnels, interfaces, and quality assessment.
+Part of **[Structure Analysis](../README.md)**.
 
 ## Tools
 
 | Tool | Key | Summary |
 |---|---|---|
-| [checkmymetal](checkmymetal/README.md) | `checkmymetal` | — |
-| [mib2](mib2/README.md) | `mib2` | — |
+| [prime](prime/README.md) | `prime` | Predict protein metal-binding sites for 14 metal ions using PRIME (probe-based deep learning representations). |

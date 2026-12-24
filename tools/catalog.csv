@@ -158,3 +158,4 @@ order,module,categories,category,web_id,id,title,mode,category_order
 185,enzyme_properties,thermostability_and_optimal_temperature,thermostability_and_optimal_temperature,,seq2tm,Seq2Tm,standalone,99
 187,data_analysis,ranking_and_selection,ranking_and_selection,,candidate_subset,Candidate Subset,standalone,99
 189,data_analysis,ranking_and_selection,ranking_and_selection,,mutation_rank_fusion,Mutation Rank Fusion,standalone,99
+190,structure_analysis,metal_binding_sites,metal_binding_sites,,prime,PRIME,standalone,1
