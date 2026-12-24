@@ -1,5 +1,7 @@
 # DeepSig
 
+![DeepSig Banner](assets/banner.jpg)
+
 **DeepSig** (v1.2.5) is a fast, CPU-only deep-learning predictor for identifying N-terminal signal peptides, transmembrane regions, and signal-peptidase cleavage sites directly from a single protein sequence. Trained separately for eukaryotic (`euk`), Gram-negative (`gramn`), and Gram-positive (`gramp`) organisms, it helps distinguish truly secreted enzymes from membrane-anchored proteins and informs accurate mature-chain construct design prior to heterologous expression.
 
 **Supported operations in ZymeKit:**
