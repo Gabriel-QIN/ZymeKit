@@ -4,11 +4,13 @@ M-CSA ID to EC number via the EnzyMM cross-reference only. Original repository: 
 
 ## What It Does
 
-M-CSA ID to EC number via the EnzyMM cross-reference only.
+The Mechanism and Catalytic Site Atlas (M-CSA) curates literature-backed enzyme catalytic mechanisms, active-site residues, and reaction steps anchored to representative protein structures. Cross-referencing M-CSA entry identifiers to Enzyme Commission (EC) numbers bridges detailed structural mechanism annotations with broader biochemical classification workflows.
+
+This toolkit resolves an M-CSA identifier to its associated EC number(s) using the local `MCSA_EC_mapping.json` snapshot bundled from EnzyMM, operating fully offline.
 
 **Scientific use cases:**
 
-Use this operation for catalytic site annotation when you need source, ec.
+Map M-CSA catalytic motif hits back to standard EC classes during active-site annotation, benchmark auditing, or structural mechanism curation without querying external web services.
 
 - **Inputs:** `mcsa_id`.
 
@@ -16,7 +18,7 @@ Use this operation for catalytic site annotation when you need source, ec.
 
 ## How It Works
 
-The local snapshot supplies MCSA_EC_mapping.json. Matches depend on the release and coverage of these files.
+The adapter loads the local `MCSA_EC_mapping.json` dictionary and performs a direct lookup for the requested M-CSA identifier, returning the mapped EC entry verbatim. Coverage and formatting reflect the exact release of the bundled EnzyMM cross-reference file rather than the live M-CSA database.
 
 ## Installation & Model Weights
 

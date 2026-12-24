@@ -5,14 +5,23 @@ Standalone Python API (`api.py`).
 Denoising diffusion probabilistic model on $SE(3)$ for de novo protein backbone design ([RosettaCommons/RFdiffusion](https://github.com/RosettaCommons/RFdiffusion)).
 
 ## What It Does
-- **Inputs**: Backbone `contigs` specification (e.g., `"20-20"`), `num_designs` (1–10), reverse diffusion `timesteps` (15–200), `device`, and `seed`.
-- **Outputs**: Full PDB text of generated backbone(s), `residue_count`, and per-design metadata list `designs`.
-- **Use cases**: (1) Unconditional de novo protein backbone generation; (2) Generating diverse folds for downstream ProteinMPNN sequence design; (3) Rapid smoke-testing of design pipelines with short contigs.
+
+RFdiffusion is a denoising diffusion probabilistic model on $SE(3)$ that generates de novo protein backbones with high experimental designability, ranging from unconditional folds to symmetric assemblies and motif-scaffolded binders. It is a foundational backbone generator in modern protein engineering pipelines, typically paired with inverse-folding tools such as ProteinMPNN for sequence design.
+
+In ZymeKit, the standalone API accepts a backbone `contigs` specification (for example, `"20-20"`), `num_designs` (1–10), reverse diffusion `timesteps` (15–200), `device`, and `seed`. It returns the full PDB text of each generated backbone together with `residue_count` and per-design metadata in `designs`.
+
+**Scientific use cases:**
+- Unconditional de novo protein backbone generation across specified chain lengths.
+- Generating diverse structural folds for subsequent ProteinMPNN sequence design.
+- Rapid smoke-testing of end-to-end design pipelines using short contig specifications.
 
 ## How It Works
-RFdiffusion adapts RoseTTAFold weights into a generative reverse diffusion model over rigid-body residue frames $T_i = (R_i, \mathbf{t}_i) \in SE(3)$. Translations diffuse under a Euclidean Gaussian kernel and rotations on $SO(3)$ under the $\mathrm{IGSO(3)}$ kernel:
+
+RFdiffusion fine-tunes RoseTTAFold structure-prediction weights into a generative reverse diffusion process over rigid-body residue frames $T_i = (R_i, \mathbf{t}_i) \in SE(3)$. Starting from noisy coordinates and orientations, each denoising step updates translations under a Euclidean Gaussian kernel and rotations on $SO(3)$ under an $\mathrm{IGSO(3)}$ kernel:
 
 $$p_\theta\!\left(T^{(t-1)} \mid T^{(t)}\right) = \mathcal{N}\!\left(\mathbf{t}^{(t-1)}; \mu_\theta(\mathbf{t}^{(t)}, t), \sigma_t^2 I\right) \cdot \mathrm{IGSO(3)}\!\left(R^{(t-1)}; \hat{R}_\theta(R^{(t)}, t), \tilde{\beta}_t\right).$$
+
+Iterating this reverse process yields physically coherent protein backbones ready for sequence assignment and refolding validation.
 
 ## Installation & Model Weights
 - **Environment**: Dedicated Conda environment (commonly `SE3nv`) with PyTorch, SE3-Transformer, DGL, Hydra, and `rfdiffusion` installed in editable mode.

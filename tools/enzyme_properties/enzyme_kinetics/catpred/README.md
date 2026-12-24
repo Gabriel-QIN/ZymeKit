@@ -4,18 +4,20 @@ Standalone pretrained inference wrapper and CSV report auditor for **CatPred 1.0
 
 ## What It Does
 
-This toolkit exposes the official CatPred 1.0.1 ten-member MVE ensemble through a typed Python API and stdin/stdout JSON CLI. It supports:
+**CatPred** is a probabilistic deep-learning framework for predicting *in vitro* enzyme kinetic parameters—turnover number (`kcat`, s⁻¹), Michaelis constant (`km`, mM), and inhibition constant (`ki`, mM)—from protein sequence and substrate SMILES. Its core strength is calibrated uncertainty quantification via a ten-member mean-variance-estimation (MVE) ensemble, which distinguishes intrinsic experimental noise (aleatoric uncertainty) from lack of similarity to the training set (epistemic uncertainty) so researchers can prioritize high-confidence candidates before wet-lab assays.
 
-- `operation="predict"` (default): real pretrained model inference for turnover number (`kcat`, s⁻¹), Michaelis constant (`km`, mM), or inhibition constant (`ki`, mM) from an enzyme sequence and substrate SMILES.
-- `operation="inspect_report"`: zero-dependency consistency audit of an exported CatPred `kcat` CSV.
+**Supported operations in ZymeKit:**
+- `operation="predict"` (default): runs pretrained CatPred 1.0.1 ten-member MVE ensemble inference for `kcat`, `km`, or `ki`.
+- `operation="inspect_report"`: performs a zero-dependency consistency audit of an exported CatPred `kcat` CSV.
 
+**Scientific use cases:**
 - Screening enzyme variants for predicted turnover number (`kcat`), substrate affinity (`km`), or inhibition (`ki`).
 - Quantifying predictive uncertainty (epistemic vs. aleatoric) prior to experimental testing.
 - Auditing exported CatPred CSV tables for numerical consistency between linear, log10, and uncertainty columns.
 
 ## How It Works
 
-CatPred couples ESM-2 (650M, layer 33) protein representations with directed message-passing molecular graphs (Chemprop) inside a ten-member ensemble trained with mean-variance estimation (MVE). Each prediction returns both the point estimate (`prediction` and `prediction_log10`) and decomposed total, aleatoric, and epistemic uncertainties in log10 units.
+CatPred couples layer-33 ESM-2 (650M) protein language model representations with directed message-passing neural network (Chemprop) molecular graphs to capture both evolutionary sequence context and substrate chemical topology. Rather than outputting a single scalar, each of the ten ensemble members is trained with a mean-variance estimation (MVE) objective to emit both a mean and a variance in $\log_{10}$ kinetic units. Combining predictions across the ensemble separates data-driven aleatoric variance from model-disagreement epistemic variance, returning `prediction`, `prediction_log10`, and decomposed uncertainty estimates.
 
 Each member $m \in \{1, \dots, M\}$ ($M = 10$) of the MVE ensemble predicts a mean $\mu_m$ and variance $\sigma_m^2$ in $\log_{10}$ kinetic units. The ensemble point estimate, aleatoric variance, epistemic variance, total variance, and back-transformed kinetic constant are:
 

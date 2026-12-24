@@ -6,15 +6,19 @@ Read plain protein FASTA text, report each record's ID and length, and rewrap th
 
 ## What It Does
 
-Read plain protein FASTA text, report each record's ID and length, and rewrap the sequence lines. This operation covers file handling only. It runs no BioEmu inference and produces no structures or ensembles.
+BioEmu is a generative equilibrium ensemble model that samples thousands of statistically independent protein conformations from a single amino-acid sequence, trained on both AlphaFold predictions and large-scale molecular dynamics simulations. In protein engineering, conformational ensembles help capture cryptic pockets, loop flexibility, and alternative catalytic states that static crystal structures miss.
 
-Check that copying a file or changing its line width preserves record order, identifiers and residue counts. The returned FASTA text lets you inspect the result without creating a file.
+In ZymeKit, this standalone API provides the BioEmu FASTA sequence I/O utility only: it parses plain protein FASTA text, reports each record's identifier and residue length, and rewraps sequence lines to a requested width. It performs no BioEmu inference and produces no 3D structures or ensembles.
+
+**Scientific use cases:**
+- Validating that sequence copying or line-width rewrapping preserves record order, unique identifiers, and residue counts before downstream modeling.
+- Inspecting rewrapped protein FASTA text in memory without writing intermediate files.
 
 ## How It Works
 
-The pinned BioEmu [sequence I/O module](https://github.com/microsoft/bioemu/blob/28d6bac7bb102ee2948a816da2ca280aa2c6ce6b/src/bioemu/seq_io.py) reads and writes FASTA with Biopython. The local [API](api.py) calls `Bio.SeqIO.parse` and `FastaWriter` on in-memory text. It uses the same 20-letter protein alphabet and requires nonempty records with unique IDs.
+The pinned BioEmu [sequence I/O module](https://github.com/microsoft/bioemu/blob/28d6bac7bb102ee2948a816da2ca280aa2c6ce6b/src/bioemu/seq_io.py) reads and writes FASTA records using Biopython. The local [API](api.py) applies `Bio.SeqIO.parse` and `FastaWriter` directly to in-memory text, enforcing the 20-letter standard protein alphabet and requiring nonempty records with unique IDs.
 
-BioEmu samples equilibrium protein conformations using a score-based denoising diffusion model trained with both AlphaFold structures and molecular dynamics ensembles:
+For context, the full BioEmu model samples equilibrium protein conformations using a score-based denoising diffusion process trained with AlphaFold structures and molecular dynamics ensembles:
 
 $$d\mathbf{x}_t = -\frac{1}{2}\beta(t)\mathbf{x}_t\,dt + \sqrt{\beta(t)}\,d\mathbf{w}_t, \qquad s_\theta(\mathbf{x}_t, t) \approx \nabla_{\mathbf{x}_t} \log p_t(\mathbf{x}_t \mid \text{seq})$$
 

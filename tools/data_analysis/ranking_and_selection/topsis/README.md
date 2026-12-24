@@ -3,10 +3,18 @@
 Rank multi-criteria alternatives by relative closeness to the positive and negative ideal solutions.
 
 ## What It Does
-- Accepts a decision matrix, nonnegative column weights, and objective directions (`1` maximize, `-1` minimize), returning ranked item indices and closeness scores. Used to rank enzyme variants across heterogeneous metrics such as $k_{\text{cat}}/K_m$, $T_m$, and predicted solubility.
+
+TOPSIS (Technique for Order of Preference by Similarity to Ideal Solution) ranks multi-criteria alternatives by measuring each candidate's geometric distance to both the best possible (positive ideal) and worst possible (negative ideal) profile. It offers an intuitive, reproducible compromise ranking when heterogeneous metrics must be weighed together in a single shortlist.
+
+In ZymeKit, the standalone API accepts a decision matrix, nonnegative column weights, and objective directions (`1` maximize, `-1` minimize), returning ranked item indices and closeness scores in $[0, 1]$.
+
+**Scientific use cases:**
+- Ranking enzyme variants across heterogeneous metrics such as catalytic efficiency ($k_{\text{cat}}/K_m$), melting temperature ($T_m$), and predicted solubility.
+- Comparing candidate designs under explicit stakeholder-chosen criterion weights.
 
 ## How It Works
-Normalizes each criterion to $[0, 1]$, flips cost columns, applies normalized weights $w_j$ ($\sum_j w_j = 1$) to obtain weighted values $v_{ij}$, and computes closeness to the best ideal $v^+$ versus worst ideal $v^-$:
+
+TOPSIS normalizes each criterion column to $[0, 1]$, flips minimization (cost) columns to maximization, and multiplies by normalized weights $w_j$ ($\sum_j w_j = 1$) to form weighted scores $v_{ij}$. Each alternative is then scored by its relative closeness to the positive ideal $v^+$ versus the negative ideal $v^-$:
 
 $$C_i = \frac{\|v_i - v^-\|_2}{\|v_i - v^+\|_2 + \|v_i - v^-\|_2} \in [0, 1]$$
 

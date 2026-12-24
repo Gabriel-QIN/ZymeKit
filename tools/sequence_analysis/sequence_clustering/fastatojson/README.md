@@ -2,11 +2,13 @@
 
 ## Overview
 
-Read ordinary FASTA text as JSON-compatible records without generating jobs.
+Many automated enzyme workflows and web APIs exchange sequence records as structured JSON objects rather than multi-line FASTA text. Converting headers, optional descriptions, and wrapped sequence strings cleanly avoids ad-hoc regex parsing bugs downstream.
+
+This toolkit parses ordinary FASTA text into JSON-compatible records in memory without generating background jobs or modifying input files.
 
 ## Background
 
-The Biopython SimpleFastaParser iterator reads FASTA titles and wrapped sequence text. The adapter splits each title into an ID and optional description while retaining letter case.
+The Biopython `SimpleFastaParser` iterator reads each FASTA header and its wrapped sequence lines. The adapter splits each title into a primary identifier and an optional description string while preserving original letter casing.
 
 ## Applications
 

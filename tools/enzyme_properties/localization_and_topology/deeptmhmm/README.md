@@ -2,13 +2,19 @@
 
 ## What It Does
 
-Predict membrane topology for one protein using the locally licensed academic release. The mainline tool key is `deeptmhmm`.
+**DeepTMHMM 1.0** is a widely used deep-learning method for predicting the membrane topology of both alpha-helical and beta-barrel transmembrane proteins directly from sequence, while also distinguishing signal peptides and globular soluble proteins. By combining a pretrained protein language model with structured sequence decoding, it achieves high accuracy across membrane protein classes and helps researchers annotate enzyme localization, domain orientation, and construct boundaries before biochemical or structural studies.
 
-Annotate a single protein and inspect its predicted membrane regions. Predictions are computational annotations.
+**Supported operations in ZymeKit:**
+- Predicts per-residue membrane topology annotations (`inside`, `outside`, `TMhelix`, `TMbeta`, `signal`, and `periplasm`) for a single protein sequence using the locally licensed academic release (`deeptmhmm`).
+
+**Scientific use cases:**
+- Distinguishing soluble enzymes from alpha-helical or beta-barrel membrane proteins.
+- Annotating signal peptides and cytoplasmic/extracellular loop boundaries for truncation or tagging designs.
+- Checking whether predicted active-site residues face the cytosolic, periplasmic, or extracellular compartment.
 
 ## How It Works
 
-The ESM-1b encoder supplies residue representations to five recurrent models. The API selects the fold with the most topology agreements and breaks ties by CRF log likelihood.
+DeepTMHMM feeds per-residue representations from the pretrained ESM-1b protein language model into an ensemble of five recurrent neural network folds that score each amino acid across membrane, loop, and signal-peptide states. Each fold decodes a globally consistent topology path using a linear-chain conditional random field (CRF) to enforce biologically valid state transitions. Finally, consensus selects the fold with the highest topology agreement across the ensemble, breaking ties by CRF log-likelihood.
 
 For each fold $m \in \{1, \dots, 5\}$, a linear-chain CRF decodes the most probable per-residue topology sequence $\mathbf{y}^*$ maximizing the conditional log-likelihood:
 

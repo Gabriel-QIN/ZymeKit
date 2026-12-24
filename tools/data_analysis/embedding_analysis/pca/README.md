@@ -3,10 +3,19 @@
 Center a feature matrix and project observations onto orthogonal principal axes ordered by variance.
 
 ## What It Does
-- Accepts a rectangular feature or embedding matrix and returns low-dimensional projected coordinates and explained variance ratios. Used for exploratory visualization of PLM embeddings, denoising high-dimensional descriptors, and verifying batch separation in enzyme datasets.
+
+Principal Component Analysis (PCA) is a foundational linear dimensionality-reduction method that projects high-dimensional features onto orthogonal axes ordered by captured variance. Because it is deterministic, fast, and directly interpretable, it is routinely used as a first-pass diagnostic for embeddings, experimental assay tables, and physicochemical descriptors.
+
+In ZymeKit, the standalone API accepts a rectangular feature or embedding matrix and returns low-dimensional projected coordinates together with the explained variance ratio of each principal component.
+
+**Scientific use cases:**
+- Exploratory visualization of protein language model (PLM) embeddings and sequence libraries.
+- Denoising high-dimensional descriptors prior to clustering or regression modeling.
+- Detecting batch effects or subgroup separation in enzyme screening datasets.
 
 ## How It Works
-Given centered data $\tilde{X} \in \mathbb{R}^{n \times d}$ with singular value decomposition $\tilde{X} = U \Sigma V^\top$, projects onto the top-$k$ principal axes $V_k$:
+
+Given a mean-centered data matrix $\tilde{X} \in \mathbb{R}^{n \times d}$ with singular value decomposition $\tilde{X} = U \Sigma V^\top$, PCA projects observations onto the top-$k$ right singular vectors $V_k$ that maximize retained variance:
 
 $$Z = \tilde{X} V_k, \qquad \text{explained variance ratio}_j = \frac{\sigma_j^2}{\sum_{m=1}^{\min(n,d)} \sigma_m^2}$$
 

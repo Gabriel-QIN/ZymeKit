@@ -4,19 +4,19 @@ Compute a whole-record SaProt embedding or pair similarity. The differences task
 
 ## What It Does
 
-Compare two existing residue/3Di strings and report how many residues carry a known structural letter.
+SaProt is a structure-aware protein language model trained with a joint vocabulary that pairs each amino acid letter with its Foldseek 3Di structural conformation token (441 combined tokens). Incorporating local 3D geometry directly into the token stream enables strong performance on structure-sensitive tasks such as mutation-effect, stability, and enzyme-function prediction.
 
-Choose `task="tokenize"` to inspect IDs without inference, `task="embedding"` for a single pooled vector or `task="differences"` for changes already present in two equal-length inputs. Use `task="alignment_summary"` for a supplied alignment with gaps. Both `embedding` and the default `similarity` task report the device that produced the result.
+This toolkit compares two residue/3Di token strings locally while reporting how many positions carry a known structural token, and also supports `embedding`, `tokenize`, `differences`, and `alignment_summary`.
 
 **Scientific use cases:**
 
-Audit structural coverage and compare two supplied token records with the same encoder.
+Audit structural-token coverage across residue/3Di inputs, extract pooled structure-aware embeddings, or compare two structurally encoded protein variants within the same SaProt checkpoint space.
 
 - **Inputs:** `tokens_a`, `tokens_b`, `include_unknown`, `task`, `device`, `checkpoint`.
 
 ## How It Works
 
-SaProt uses a joint vocabulary. The tokenizer must recover the exact pairs from the input. The encoder sees the complete record even when unknown structural positions are excluded from pooling.
+SaProt encodes paired amino-acid and 3Di tokens using a joint vocabulary, so the tokenizer preserves each residue–structure pair exactly. The encoder attends over the full sequence even when positions with unknown structural letters (`#`) are excluded from pooling.
 
 ### Mathematical formulation
 

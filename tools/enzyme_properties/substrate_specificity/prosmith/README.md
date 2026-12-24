@@ -2,13 +2,20 @@
 
 ## What It Does
 
-Predict enzyme-substrate compatibility probabilities using the pretrained ProSmith multimodal Transformer (ESM-1b + ChemBERTa-77M-MTR + 6-layer MM_TN ESP checkpoint), or audit an exported ProSmith JSON report with `operation="inspect_report"`.
+**ProSmith** is a multimodal Transformer framework for predicting enzyme–substrate interaction probabilities by allowing protein residues and substrate SMILES tokens to attend to each other directly inside a shared network. Unlike late-fusion models that compress each molecule into a single fixed vector before interaction, token-level cross-modality attention lets ProSmith learn fine-grained associations between conserved motifs and chemical substructures, supporting accurate enzyme ranking and substrate discovery.
 
-Score candidate enzyme-substrate pairs from protein sequences and substrate SMILES strings, rank enzymes against a substrate, or audit exported ProSmith prediction tables for duplicate IDs and score dispersion.
+**Supported operations in ZymeKit:**
+- `operation="predict"` (default): runs pretrained ProSmith inference (ESM-1b + ChemBERTa-77M-MTR + 6-layer `MM_TN` ESP checkpoint) from protein sequence and substrate SMILES.
+- `operation="inspect_report"`: audits exported ProSmith JSON prediction tables for duplicate IDs and score dispersion.
+
+**Scientific use cases:**
+- Scoring candidate enzyme–substrate pairs from protein sequences and substrate SMILES strings.
+- Ranking enzyme candidates against a target substrate prior to experimental characterization.
+- Auditing exported ProSmith prediction tables for duplicate IDs and score dispersion.
 
 ## How It Works
 
-ProSmith fuses per-residue protein embeddings from `esm1b_t33_650M_UR50S` (1,280-D, padded to 1,018 residues) with token-level SMILES representations from `DeepChem/ChemBERTa-77M-MTR` (600-D MLM logits, padded to 256 tokens) inside a 6-layer multimodal Transformer (`MM_TN`, hidden dimension 768) trained on the ESP binary enzyme-substrate interaction dataset.
+ProSmith extracts token-level protein embeddings from `esm1b_t33_650M_UR50S` (1,280 dimensions, padded to 1,018 residues) and token-level SMILES representations from `DeepChem/ChemBERTa-77M-MTR` (600-dimensional MLM logits, padded to 256 tokens). Both sequences are projected into a shared 768-dimensional space and concatenated inside a 6-layer multimodal Transformer (`MM_TN`) trained on the ESP binary enzyme–substrate interaction dataset, enabling deep bidirectional attention across protein and ligand tokens. The final `[CLS]` representation is passed to a linear classification head and sigmoid activation to yield an interaction probability.
 
 ProSmith projects token-level protein embeddings $\mathbf{E} \in \mathbb{R}^{L_p \times 1280}$ and SMILES logits $\mathbf{S} \in \mathbb{R}^{L_s \times 600}$ into a shared 768-D space inside the multimodal Transformer (`MM_TN`). The final CLS representation yields the interaction probability:
 

@@ -4,11 +4,13 @@ Compute a 256-element RXNFP fingerprint by default or classify one reaction SMIL
 
 ## What It Does
 
-Submit one reaction SMILES to predict its class with `task="classify"`. The model scores 50 classes and returns the three highest by default. Omit `task` to keep the original 256-value fingerprint. Both operations report the device that ran the model.
+RXNFP (Reaction Fingerprint) uses a BERT Transformer pretrained on chemical reaction SMILES to map reactions into continuous 256-dimensional embeddings without requiring atom mapping or hand-crafted fragment rules. It is widely used for reaction classification, clustering, and similarity retrieval across organic and enzymatic transformations.
+
+This toolkit runs RXNFP 0.1.0 locally on a single reaction SMILES to either return the 256-dimensional reaction fingerprint (default) or predict top-k classes across the 50-class `bert_ft_10k_25s` head (`task="classify"`), reporting the execution device in both cases.
 
 **Scientific use cases:**
 
-Group existing reaction records by predicted class index or compare their descriptors. The installed distribution provides no verified mapping from these indices to chemical names. Keep indices tied to this checkpoint.
+Embed biochemical reactions for similarity search or clustering, or group reactions by predicted class index tied to the bundled `bert_ft_10k_25s` checkpoint. Because the installed distribution does not include human-readable names for the 50 class indices, keep indices anchored to this checkpoint.
 
 - **Inputs:** `reaction`, `task`, `top_k`, `device`.
 
@@ -16,7 +18,7 @@ Group existing reaction records by predicted class index or compare their descri
 
 ## How It Works
 
-RXNFP 0.1.0 bundles two different checkpoints used here. The `bert_ft` encoder returns the final hidden state of the `[CLS]` token $\mathbf{h}_{\mathrm{[CLS]}} \in \mathbb{R}^{256}$. The `bert_ft_10k_25s` model includes a trained 50-class head. Classification applies the RXNFP reaction normalizer, tokenizes the complete text, and computes a softmax over all 50 logits $\mathbf{z} \in \mathbb{R}^{50}$ before selecting the requested results:
+RXNFP 0.1.0 supplies two checkpoints used here: `bert_ft` returns the final hidden state of the `[CLS]` token $\mathbf{h}_{\mathrm{[CLS]}} \in \mathbb{R}^{256}$, while `bert_ft_10k_25s` adds a trained 50-class classification head. For classification, the adapter applies the RXNFP reaction normalizer, tokenizes the full string, and computes a softmax over all 50 logits $\mathbf{z} \in \mathbb{R}^{50}$ before returning the top-k entries:
 
 $$P(y = c \mid r) = \frac{\exp(z_c)}{\sum_{k=1}^{50} \exp(z_k)}$$
 

@@ -2,11 +2,13 @@
 
 ## Overview
 
-Group exact text duplicates after case and whitespace normalization.
+Biological sequence collections frequently contain identical entries duplicated across database releases, differing only in letter case or surrounding whitespace. Collapsing exact duplicates prior to alignment, homology search, or model inference saves compute while keeping a traceable mapping back to original records.
+
+This toolkit groups exact text duplicates after ASCII case and whitespace normalization, retaining the earliest row in each group as its representative.
 
 ## Background
 
-Uppercase the supplied ASCII text, strip whitespace and group by the complete normalized string. The earliest row in each group represents that group.
+Each supplied string is uppercased and stripped of leading/trailing whitespace to form a canonical grouping key. Records sharing the same key are merged into one group, preserving the earliest row as the representative and maintaining a source-to-representative lookup.
 
 ## Applications
 

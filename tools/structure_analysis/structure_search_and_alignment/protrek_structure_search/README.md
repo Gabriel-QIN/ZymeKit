@@ -2,7 +2,7 @@
 
 ## Overview
 
-**PENDING** · Migration record for `protrek_structure_search`. The old entry describes similarity retrieval from a structure query.
+**PENDING** · This directory is a documentation-only migration record for `protrek_structure_search`, a legacy handler for similarity retrieval from a protein structure query against indexed sequence and structure collections. No standalone Python or MCP retrieval operation is currently provided here; this record preserves provenance and version metadata (`official-wrapper-1`) so historical structural-search records remain distinct from sequence-based ProTrek lookups and direct 3D alignments.
 
 ## Background
 

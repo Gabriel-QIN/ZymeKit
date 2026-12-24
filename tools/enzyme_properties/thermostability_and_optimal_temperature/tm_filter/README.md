@@ -2,7 +2,7 @@
 
 ## Overview
 
-**PENDING** · Migration record for `tm_filter`. The former dispatcher described decisions associated with predicted melting temperatures.
+**PENDING** · This directory is a documentation-only migration record for `tm_filter`, a legacy candidate-filtering dispatcher that applied Celsius threshold decisions to predicted melting temperatures ($T_m$). No standalone Python or MCP implementation is currently provided here; this record preserves provenance and version metadata (`predicted-celsius-threshold-1`) so historical decision outputs can be distinguished from experimental $T_m$ measurements.
 
 ## Background
 

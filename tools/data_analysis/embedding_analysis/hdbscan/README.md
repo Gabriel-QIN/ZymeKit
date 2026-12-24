@@ -3,14 +3,23 @@
 Cluster embedding vectors hierarchically by density using HDBSCAN, automatically detecting noise points.
 
 ## What It Does
-- Accepts a rectangular feature/embedding matrix and returns cluster labels (with `-1` for noise) and membership probabilities. Used to discover variable-density enzyme subfamilies, isolate functional outliers, and segment protein language model (PLM) embeddings without pre-specifying $k$.
+
+HDBSCAN (Hierarchical Density-Based Spatial Clustering of Applications with Noise) discovers clusters of arbitrary shape and varying density without requiring the number of clusters $k$ to be specified in advance. It naturally separates sparse outlier points from cohesive groups, making it well suited for noisy biological embedding spaces.
+
+In ZymeKit, the standalone API accepts a rectangular feature or embedding matrix and returns integer cluster labels (using `-1` for noise points) together with soft membership probabilities.
+
+**Scientific use cases:**
+- Discovering variable-density enzyme subfamilies from protein language model (PLM) embeddings.
+- Isolating rare functional outliers or atypical folds that fall outside major sequence clusters.
+- Segmenting large variant collections without guessing cluster counts ahead of time.
 
 ## How It Works
-Computes core distances $\text{core}_k(x)$ to the $k$-th nearest neighbor and defines the mutual reachability distance:
+
+HDBSCAN first computes each point's core distance $\text{core}_k(x)$ to its $k$-th nearest neighbor and transforms pairwise distances into mutual reachability distances:
 
 $$d_{\text{mreach-}k}(a, b) = \max\{\text{core}_k(a),\; \text{core}_k(b),\; d(a, b)\}$$
 
-Constructs a minimum spanning tree over this metric, condenses the cluster hierarchy by `min_cluster_size`, and extracts the most persistent (excess-of-mass) flat clusters.
+It then constructs a minimum spanning tree over this density-aware metric, condenses the resulting cluster hierarchy according to `min_cluster_size`, and extracts the most persistent flat clusters by excess of mass.
 
 ## Installation & Model Weights
 - On Linux x86-64, verify an existing environment with `./install.sh --check`.

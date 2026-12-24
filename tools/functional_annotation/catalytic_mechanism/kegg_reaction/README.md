@@ -4,11 +4,13 @@ Read a KEGG reaction title and optionally preserve the complete description from
 
 ## What It Does
 
-Read reaction titles from the local KEGG list.
+KEGG REACTION is a curated reference database of biochemical transformations used across metabolic pathway reconstruction, enzyme annotation, and reaction-informatics workflows. Each entry assigns a stable `R` identifier linked to chemical equations, substrates, products, and associated enzymatic classes.
+
+This toolkit looks up a reaction identifier in the local `kegg-reaction-list.tsv` snapshot and returns its primary title and optional full description without making network requests.
 
 **Scientific use cases:**
 
-Read the first name from a list entry. For records without a name, the title can be an equation.
+Resolve bare or `rn:`-prefixed KEGG reaction IDs into human-readable names during pathway auditing, reaction table normalization, or cross-database mapping. When a record lacks a trivial name, the entry's chemical equation is returned as its title.
 
 - **Inputs:** `accession`, `include_description`.
 
@@ -16,9 +18,9 @@ Read the first name from a list entry. For records without a name, the title can
 
 ## How It Works
 
-The tested list has 12,490 distinct identifiers. Each row contains a bare or `rn:`-prefixed identifier and a tab-separated description.
+The adapter indexes the tab-separated `kegg-reaction-list.tsv` snapshot (12,490 distinct identifiers), stripping any optional `rn:` prefix to match bare accessions deterministically. Each entry yields the primary reaction name and, when requested, the full description field containing alternative names and the reaction equation.
 
-The regression tests use `kegg-reaction-list.tsv` with SHA-256 `502685f60b877a6cca6bdbba0c5fd51f14795f60d9ad2eae4114e72a77c12113`. Other snapshots may yield different results.
+Results depend on the pinned local snapshot (SHA-256 `502685f60b877a6cca6bdbba0c5fd51f14795f60d9ad2eae4114e72a77c12113`); newer KEGG releases may contain additional or revised reaction definitions.
 
 ## Installation & Model Weights
 

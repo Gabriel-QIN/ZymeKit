@@ -4,17 +4,20 @@ Count ProLIF contacts between two supplied MOL2 or SDF molecules sharing one coo
 
 ## What It Does
 
-Count ProLIF contacts between two supplied MOL2 or SDF molecules sharing one coordinate frame.
+ProLIF (Protein–Ligand Interaction Fingerprints) encodes non-covalent contacts between molecules into structured residue-pair interaction fingerprints suitable for comparing docked poses, crystal complexes, and molecular dynamics frames. Built on RDKit and MDAnalysis, it supports reproducible geometric detection of hydrogen bonds, hydrophobic contacts, and electrostatic interactions across chemical formats.
 
-Compare contact totals across two encodings of the same water pair.
+In ZymeKit, this standalone API reads two supplied MOL2 or SDF molecules sharing a single coordinate frame and returns ProLIF contact counts grouped by residue pair and interaction type.
+
+**Scientific use cases:**
+- Quantifying and comparing non-covalent contact totals across different molecular encodings (such as MOL2 versus SDF) of the same coordinate pair.
 
 ## How It Works
 
-RDKit reads two records with explicit hydrogens. ProLIF groups contact events by residue pair and interaction type.
+RDKit parses the two supplied molecular records with explicit hydrogens preserved in their shared coordinate frame. ProLIF evaluates its geometric interaction rules across the pair and groups detected contact events by residue pair and interaction type.
 
 ### Interaction fingerprint similarity
 
-ProLIF encodes detected protein-ligand interactions across residues as a binary fingerprint vector $\mathbf{b} \in \{0, 1\}^M$. Similarity between two poses or frames $\mathbf{a}, \mathbf{b}$ is quantified by the Tanimoto coefficient:
+For reference, ProLIF encodes detected protein-ligand interactions across residues as a binary fingerprint vector $\mathbf{b} \in \{0, 1\}^M$. Similarity between two poses or frames $\mathbf{a}, \mathbf{b}$ is quantified by the Tanimoto coefficient:
 
 $$T(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a}\cdot\mathbf{b}}{\|\mathbf{a}\|_2^2 + \|\mathbf{b}\|_2^2 - \mathbf{a}\cdot\mathbf{b}}$$
 

@@ -2,15 +2,20 @@
 
 ## What It Does
 
-NetSolP-D predicts *E. coli* protein solubility and usability probabilities from a single amino-acid sequence using the official quantized distilled ESM-1b ONNX Runtime graphs. It also retains an offline CSV verification mode (`operation="inspect_report"`) for checking five-model ensemble averages.
+**NetSolP** (NetSolP-D) is a fast, sequence-based deep-learning predictor of *Escherichia coli* protein solubility and structural usability (likelihood of being both soluble and amenable to purification and structural studies). By distilling a large protein language model into compact quantized graphs, it delivers rapid, accurate expression triage across enzyme libraries without requiring a GPU or 3D structures.
 
+**Supported operations in ZymeKit:**
+- `operation="predict"` (default): runs quantized distilled ESM-1b ONNX Runtime inference to estimate `solubility` and `usability` probabilities.
+- `operation="inspect_report"`: performs offline verification of five-model ensemble averages in exported NetSolP CSV files.
+
+**Scientific use cases:**
 - Triaging candidate enzyme sequences for soluble expression in *E. coli*.
 - Comparing usability scores across a designed mutant panel.
 - Auditing archived five-model NetSolP CSV exports (`operation="inspect_report"`).
 
 ## How It Works
 
-Recombinant overexpression in *Escherichia coli* frequently fails due to inclusion-body formation. NetSolP distills ESM-1b representations into compact quantized ONNX models for two related targets: `solubility` and `usability` (soluble and suitable for downstream structural studies).
+Recombinant overexpression in *Escherichia coli* frequently fails due to inclusion-body formation, making *in silico* solubility triage valuable before gene synthesis. NetSolP distills high-dimensional ESM-1b evolutionary representations into compact quantized ONNX Runtime neural models that preserve predictive accuracy while dramatically reducing inference latency. Each model head scores the sequence independently for two complementary targets—`solubility` and `usability`—returning calibrated probabilities in `[0, 1]`.
 
 Each quantized ONNX ensemble head maps distilled ESM-1b features $\mathbf{e}$ to calibrated probabilities for solubility and structural usability:
 

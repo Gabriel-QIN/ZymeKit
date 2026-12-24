@@ -3,14 +3,22 @@
 Identify non-dominated Pareto fronts across multiple competing numeric objectives.
 
 ## What It Does
-- Accepts a matrix of candidates by objectives and optional maximize/minimize directions, returning Pareto front indices and non-dominated ordering. Used to shortlist enzyme designs where no single weighted scalarization captures the trade-off between stability, kinetics, and expression.
+
+Pareto ranking identifies non-dominated solutions across multiple numeric objectives simultaneously, allowing scientists to inspect true trade-offs without choosing fixed weights in advance. It is a clean, assumption-free filter for protein engineering campaigns where improving one property—such as catalytic turnover—often comes at the expense of another, such as thermostability or expression.
+
+In ZymeKit, the standalone API accepts a matrix of candidates by objectives along with optional maximize/minimize directions and returns Pareto front indices and the resulting layered ordering.
+
+**Scientific use cases:**
+- Shortlisting Pareto-optimal enzyme designs where no single scalarized score captures the trade-off between stability, kinetics, and expression.
+- Peeling successive dominance layers to build tiered experimental screening pools.
 
 ## How It Works
-After multiplying minimization columns by $-1$, candidate $i$ dominates candidate $j$ ($i \succ j$) iff:
+
+After negating any minimization columns so all objectives align with maximization, candidate $i$ dominates candidate $j$ ($i \succ j$) if and only if:
 
 $$\forall m:\; f_m(i) \ge f_m(j) \quad \text{and} \quad \exists m:\; f_m(i) > f_m(j)$$
 
-Peeling non-dominated layers assigns front index $0$ to the Pareto-optimal set, $1$ to the next layer, and so on.
+Iteratively peeling non-dominated sets assigns front index $0$ to the Pareto-optimal frontier, $1$ to the next layer, and so on until every candidate is ranked.
 
 ## Installation & Model Weights
 - On Linux x86-64, verify an existing environment with `./install.sh --check`.

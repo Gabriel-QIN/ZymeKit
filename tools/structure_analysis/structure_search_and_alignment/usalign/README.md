@@ -3,12 +3,20 @@
 Perform universal structure alignment of proteins, complexes, and nucleic acids with TM-score scoring.
 
 ## What It Does
-- Accepts two PDB/mmCIF structures (monomers or complexes).
-- Returns TM-scores, RMSD, aligned length, sequence identity, and optional superposition metadata.
-- Use cases: complex/multimer comparison, RNA/protein alignment, and unified structural benchmarking.
+
+**US-align** (Universal Structure Alignment) extends the TM-align framework into a single unified tool capable of comparing protein monomers, multimeric complexes, RNA/DNA structures, and heterogeneous protein–nucleic acid assemblies. Its key strength is assessing both individual subunit folds and overall quaternary-structure geometry using consistent TM-score scoring, making it ideal for benchmarking oligomer predictions and complex interfaces alongside single-chain alignments.
+
+**Supported operations in ZymeKit:**
+- Accepts two PDB or mmCIF structures (monomers or complexes) and returns TM-scores, RMSD, aligned length, sequence identity, and optional superposition metadata.
+
+**Scientific use cases:**
+- Comparing multimeric enzyme assemblies and homo-/hetero-oligomer predictions against reference complexes.
+- Aligning RNA/DNA structures or heterogeneous protein–nucleic acid complexes with one unified tool.
+- Reporting standardized TM-score and RMSD benchmarks across mixed structural classes.
 
 ## How It Works
-Extends TM-align's iterative superposition algorithm to multimeric protein complexes, RNA/DNA, and heterogeneous assemblies using a unified TM-score objective.
+
+US-align generalizes TM-align's secondary-structure/fragment initialization and heuristic iterative superposition to operate seamlessly across single chains, multi-chain protein complexes, and nucleic acids. For multimeric targets, it optimizes chain-pairing assignments alongside residue-level superposition to maximize a single unified TM-score objective, ensuring that both subunit fold similarity and quaternary arrangement are captured accurately.
 
 $$\text{TM-score} = \max \left[ \frac{1}{L_{\text{target}}} \sum_{i=1}^{L_{\text{ali}}} \frac{1}{1 + (d_i / d_0(L_{\text{target}}))^2} \right]$$
 

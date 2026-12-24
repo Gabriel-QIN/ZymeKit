@@ -4,18 +4,20 @@ Standalone pretrained inference wrapper and JSON coverage report auditor for **T
 
 ## What It Does
 
-This toolkit exposes the official TurNuP pipeline through a typed Python API and stdin/stdout JSON CLI:
+**TurNuP** is a machine-learning predictor for enzyme turnover numbers (`kcat`, s⁻¹) that accounts for the entire enzymatic reaction—both substrates and products—rather than modeling a single substrate in isolation. Developed to generalize better to unseen enzymes and reactions in genome-scale metabolic modeling, it provides accurate `kcat` estimates when complete reaction stoichiometry is known, making it especially useful for biocatalysis pathway design and enzyme variant screening.
 
-- `operation="predict"` (default): real pretrained model inference combining a fine-tuned ESM-1b CLS/BOS enzyme representation (1,280-dim) with a 2,048-dim RDKit difference reaction fingerprint inside the official XGBoost regressor.
-- `operation="inspect_report"`: zero-dependency audit of modeled-length coverage in archived TurNuP JSON exports.
+**Supported operations in ZymeKit:**
+- `operation="predict"` (default): runs pretrained inference combining a fine-tuned ESM-1b CLS/BOS enzyme representation (1,280-dim) with a 2,048-dim RDKit difference reaction fingerprint inside the XGBoost regressor.
+- `operation="inspect_report"`: performs a zero-dependency audit of modeled-length coverage in archived TurNuP JSON exports.
 
+**Scientific use cases:**
 - Predicting enzyme turnover numbers (`kcat`, s⁻¹) for complete substrate-to-product reactions.
 - Screening enzyme variants when reaction stoichiometry is known.
 - Auditing exported TurNuP JSON reports for sequence truncation coverage.
 
 ## How It Works
 
-Unlike substrate-only predictors, TurNuP models the complete enzymatic transformation (substrates and products) via RDKit `CreateDifferenceFingerprintForReaction` concatenated with the layer-33 CLS token of a fine-tuned ESM-1b model (`esm1b_t33_650M_UR50S`).
+Unlike substrate-only predictors, TurNuP explicitly encodes the chemical transformation between reactants and products using RDKit `CreateDifferenceFingerprintForReaction`, which captures bond changes and functional group rearrangements across the balanced reaction. On the protein side, it extracts the layer-33 CLS/BOS representation from a fine-tuned ESM-1b model (`esm1b_t33_650M_UR50S`) to summarize evolutionary and catalytic context. Concatenating the reaction difference fingerprint with the enzyme embedding yields a compact feature vector scored by a gradient-boosted decision tree (XGBoost) regressor in $\log_{10} k_{\text{cat}}$ space.
 
 The reaction difference fingerprint $\mathbf{r}_{\text{diff}}$ is formed from product and substrate fingerprints, concatenated with the fine-tuned ESM-1b CLS embedding $\mathbf{e}_{\text{CLS}}$, and mapped to $\log_{10} k_{\text{cat}}$:
 

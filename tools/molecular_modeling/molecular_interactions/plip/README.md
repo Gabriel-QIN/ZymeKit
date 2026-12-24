@@ -4,13 +4,16 @@ Count sites and interactions in a PLIP XML report for one existing PDB model.
 
 ## What It Does
 
-Count sites and interactions in a PLIP XML report for one existing PDB model.
+PLIP (Protein–Ligand Interaction Profiler) automatically detects and classifies non-covalent interactions—including hydrogen bonds, hydrophobic contacts, salt bridges, $\pi$-stacking, $\pi$-cation interactions, and metal coordination—in 3D protein–ligand complexes. It is widely used to compare binding modes across crystal structures, docked poses, and designed enzyme–substrate models.
 
-Check report metadata and totals for an existing structure.
+In ZymeKit, this standalone API runs PLIP locally on a single requested model from an existing PDB file and summarizes binding-site counts, interaction totals, and XML report metadata.
+
+**Scientific use cases:**
+- Checking binding-site counts, interaction-type totals, and report metadata for an existing protein–ligand complex model.
 
 ## How It Works
 
-The reader verifies the requested model in the input PDB, generates a local XML report with PLIP and checks the reported model number.
+The adapter first verifies that the requested model number exists in the input PDB, executes PLIP to generate a local XML interaction report, confirms the reported model identifier matches, and aggregates site and interaction counts.
 
 ### Geometric non-covalent interaction criteria
 

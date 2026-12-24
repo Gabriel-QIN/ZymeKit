@@ -3,14 +3,22 @@
 Combine multiple ranked candidate lists into a single consensus ranking using Reciprocal Rank Fusion.
 
 ## What It Does
-- Accepts multiple rankings (from heterogeneous models or assays) and smoothing constant $k$, returning the fused item order and RRF scores. Used to ensemble protein fitness predictors, docking scores, and sequence-based filters without calibrating raw score scales.
+
+Reciprocal Rank Fusion (RRF) merges multiple ranked candidate lists into a single consensus ordering using only ordinal rank positions. Because it ignores raw score magnitudes and distributions, it combines outputs from heterogeneous models or experimental assays robustly without requiring scale calibration.
+
+In ZymeKit, the standalone API accepts multiple input rankings together with a smoothing constant $k$ and returns the fused item ordering and corresponding RRF scores.
+
+**Scientific use cases:**
+- Ensembling protein fitness predictors, docking scores, inverse-folding likelihoods, and sequence-based filters into one consensus shortlist.
+- Combining multi-assay experimental rankings where raw readouts occupy incomparable units.
 
 ## How It Works
-Assigns each item $d$ the sum of reciprocal ranks across all ranking lists $r \in R$:
+
+RRF assigns each candidate $d$ the sum of reciprocal rank contributions across every list $r \in R$ in which it appears:
 
 $$\text{RRF}(d) = \sum_{r \in R} \frac{1}{k + \text{rank}_r(d)}$$
 
-where $\text{rank}_r(d)$ is the 1-based position of item $d$ in ranking $r$ and $k > 0$ dampens top-rank outliers.
+Here $\text{rank}_r(d)$ is the 1-based position of candidate $d$ in ranking $r$, and the smoothing constant $k > 0$ dampens the influence of extreme top-rank outliers.
 
 ## Installation & Model Weights
 - On Linux x86-64, verify an existing environment with `./install.sh --check`.

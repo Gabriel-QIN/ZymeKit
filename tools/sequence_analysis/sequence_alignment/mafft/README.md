@@ -4,11 +4,13 @@ Align short protein sequences with MAFFT 7 and return gapped rows in input order
 
 ## What It Does
 
-Align 2–32 short protein sequences on CPU. Use `run` for ordered rows or `align` to keep the identifiers from a FASTA file.
+MAFFT (Multiple Alignment using Fast Fourier Transform) is a fast, high-accuracy multiple sequence alignment tool that excels across both closely related families and divergent multi-domain proteins. By combining FFT-based homologous segment detection with progressive alignment and iterative refinement (`L-INS-i`, `G-INS-i`, `E-INS-i`), it consistently ranks near the top of protein alignment benchmarks.
+
+This toolkit aligns 2–32 short protein sequences on CPU, exposing `run` for ordered row arrays and `align` to preserve identifiers from a FASTA file.
 
 **Scientific use cases:**
 
-Use automatic alignment for a first comparison. Explicit pairwise strategies let you reproduce the settings of an existing alignment. The example includes two one-residue gaps.
+Generate a quick automatic alignment for homologous enzyme sequences, or select an explicit pairwise strategy, gap penalty, and iteration count to reproduce an existing alignment protocol.
 
 - **Inputs:** `rows`, `timeout`, `mode`, `threads`, `gap_open`, `maxiterate`, `gap_offset`, `blosum`.
 
@@ -16,9 +18,7 @@ Use automatic alignment for a first comparison. Explicit pairwise strategies let
 
 ## How It Works
 
-MAFFT combines pairwise comparisons, a guide tree and optional iterative refinement. The adapter forces protein scoring with `--amino`, including when all residues happen to be A, C, G or T. It uses temporary FASTA identifiers so user labels never become command arguments.
-
-MAFFT detects homologous segments via Fast Fourier Transform (FFT) of residue physicochemical properties, builds a guide tree, and optionally applies iterative refinement (`maxiterate`) to maximize the sum-of-pairs objective.
+MAFFT identifies homologous segments via Fast Fourier Transform of residue physicochemical properties, builds a guide tree, and optionally applies iterative refinement (`maxiterate`) to improve the sum-of-pairs objective. The adapter forces protein scoring (`--amino`) and uses temporary FASTA identifiers so user labels never affect command parsing.
 
 ## Installation & Model Weights
 

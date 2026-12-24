@@ -4,11 +4,13 @@ Map atoms in one supplied reaction SMILES with RXNMapper. Report the actual ALBE
 
 ## What It Does
 
-Read a single reaction SMILES and return its atom-mapped representation, mapping confidence and the execution device used by the ALBERT model. All operations run locally.
+RXNMapper is an unsupervised Transformer-based atom-mapping tool trained with masked reaction language modeling to identify which reactant atoms become which product atoms across a chemical reaction. Accurate atom-to-atom mapping is essential for detecting bond-change centers, tracking metabolic pathways, and computing reacting-fragment similarities for enzyme discovery.
+
+This toolkit runs the local ALBERT-based RXNMapper 0.4.3 model on a single reaction SMILES and returns the atom-mapped reaction string, mapping confidence score, and execution device offline.
 
 **Scientific use cases:**
 
-Inspect atom correspondence in an existing small-molecule reaction or attach reproducible map labels to an archived record. Equivalent atoms can have more than one valid assignment.
+Annotate atom correspondence in small-molecule or enzymatic reactions, identify reactive centers prior to downstream enzyme retrieval, or attach reproducible atom-map labels to reaction records. Symmetric molecules may admit multiple chemically equivalent valid mappings.
 
 - **Inputs:** `reaction`, `device`.
 
@@ -16,11 +18,11 @@ Inspect atom correspondence in an existing small-molecule reaction or attach rep
 
 ## How It Works
 
-RXNMapper combines attention from its packaged ALBERT checkpoint with an atom correspondence algorithm. Given attention weights $A_{ij}$ between reactant atom token $i$ and product atom token $j$, the product-to-reactant mapping selects the highest-weighted correspondence and scores confidence from the attention distribution:
+RXNMapper extracts atom-to-atom correspondences from the self-attention weights of its packaged ALBERT checkpoint. Given attention weights $A_{ij}$ between reactant atom token $i$ and product atom token $j$, each product atom selects the highest-weighted reactant correspondence and scores overall mapping confidence as the product of peak attentions:
 
 $$\pi(j) = \arg\max_i A_{ij}, \quad C = \prod_{j \in \mathcal{P}} \max_i A_{ij}$$
 
-Version 0.4.3 selects CUDA automatically in its constructor. This adapter selects a device before transferring the model, keeps the SDK's default checkpoint, head, layer and multiplier, and delegates tokenization and atom mapping to RXNMapper.
+Version 0.4.3 selects CUDA automatically inside its constructor, so this adapter selects the requested device before loading weights while keeping the SDK's default checkpoint, head, layer, and multiplier.
 
 Official repository: https://github.com/rxn4chemistry/rxnmapper
 

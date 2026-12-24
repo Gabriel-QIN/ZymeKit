@@ -5,16 +5,26 @@ Standalone Python API (`api.py`).
 Atomic-context message-passing neural network for designing amino-acid sequences around proteins, small-molecule ligands, nucleotides, and metal ions ([dauparas/LigandMPNN](https://github.com/dauparas/LigandMPNN)).
 
 ## What It Does
-- **Inputs**: A protein–ligand/cofactor PDB file (`pdb_path`), `chains` to design, optional `fixed_residues`, `num_sequences`, `temperature`, and `seed`.
-- **Outputs**: Designed amino-acid sequences with overall confidence and sequence recovery against the native sequence.
-- **Use cases**: (1) Active-site redesign around bound substrates or cofactors; (2) Metal-binding site engineering; (3) Optimizing protein–ligand interface packing; (4) Generating diverse enzyme libraries while fixing catalytic residues.
+
+LigandMPNN is an atomic-context-aware inverse-folding neural network that designs protein sequences explicitly around bound small-molecule ligands, cofactors, nucleotides, and metal ions. By modeling full non-protein atomic environments rather than backbone coordinates alone, it outperforms backbone-only designers in recovering native active-site chemistry and stabilizing functional pockets.
+
+In ZymeKit, the standalone API accepts a protein–ligand or cofactor PDB (`pdb_path`), `chains` to design, optional `fixed_residues`, `num_sequences`, `temperature`, and `seed`. It returns designed amino-acid sequences together with overall confidence scores and sequence recovery relative to the native input sequence.
+
+**Scientific use cases:**
+- Active-site redesign around bound substrates, inhibitors, or cofactors.
+- Metal-binding site engineering and coordination-shell tuning.
+- Optimizing protein–ligand interface packing and selectivity.
+- Generating diverse enzyme libraries while holding catalytic residues fixed.
 
 ## How It Works
-LigandMPNN extends ProteinMPNN with an additional atomic context graph encoding nearby non-protein atoms (ligands, metals, DNA/RNA) relative to each residue's local backbone frame. Sequences are decoded autoregressively over a random permutation $\pi$:
+
+LigandMPNN extends ProteinMPNN with an additional atomic context graph that encodes nearby non-protein atoms (ligands, metals, DNA/RNA) in each residue's local backbone coordinate frame. This allows message passing to couple side-chain identity choices directly with steric, electrostatic, and polar contacts from the ligand environment.
+
+Sequences are decoded autoregressively over a random permutation $\pi$:
 
 $$\log p_\theta(x \mid X, A) = \sum_{t=1}^{L} \log p_\theta\!\left(x_{\pi(t)} \mid x_{\pi(<t)}, X, A\right),$$
 
-where $X$ denotes backbone coordinates and $A$ denotes atomic context features.
+where $X$ denotes backbone coordinates and $A$ denotes the surrounding atomic context features.
 
 ## Installation & Model Weights
 - **Check environment & assets**: `bash install.sh --check`

@@ -1,14 +1,18 @@
 # CD-HIT
 
+![CD-HIT Banner](assets/banner.jpg)
+
 Cluster supplied rows with CD-HIT. Only equal-length records can share a cluster. Original repository: <https://github.com/weizhongli/cdhit>.
 
 ## What It Does
 
-Group supplied protein records with CD-HIT. The returned clusters contain zero-based positions from the input array. Every input position appears exactly once.
+CD-HIT is a fast greedy clustering tool widely used to reduce sequence redundancy and construct non-redundant protein benchmark sets. By replacing redundant all-by-all alignments with a short-word filter before banded global alignment, it clusters large protein collections rapidly at a chosen sequence-identity cutoff.
+
+This toolkit clusters supplied protein records locally with CD-HIT and returns groups of zero-based input indices, ensuring every input sequence appears in exactly one cluster.
 
 **Scientific use cases:**
 
-Check whether repeated records in a small FASTA file share a cluster. Use input indices to trace the groups back to records even when the corresponding sequences are identical.
+Deduplicate or group protein sequences by identity threshold before dataset splitting, phylogenetic sampling, or machine-learning benchmarking while keeping exact index traceability even for identical strings.
 
 - **Inputs:** `rows`, `timeout`, `threads`, `identity`.
 
@@ -16,9 +20,7 @@ Check whether repeated records in a small FASTA file share a cluster. Use input 
 
 ## How It Works
 
-CD-HIT forms groups around representatives. Here the native length ratio is fixed at one. Records of different lengths can appear in the input but cannot share a cluster. Native global identity uses the full length of the shorter sequence as the denominator.
-
-CD-HIT sorts sequences by descending length and greedily assigns each sequence to an existing cluster if its short-word filter and banded alignment identity meet or exceed the threshold $t$ (`identity`).
+CD-HIT sorts input records by descending length and greedily assigns each sequence to an existing cluster representative if it passes the short-word filter and meets the global identity threshold. Here the native length-difference ratio is fixed at 1.0, so records of differing lengths cannot merge into the same cluster.
 
 ## Installation & Model Weights
 

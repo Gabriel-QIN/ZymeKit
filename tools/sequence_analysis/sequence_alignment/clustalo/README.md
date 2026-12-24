@@ -1,14 +1,18 @@
 # Clustal Omega
 
+![Clustal Omega Banner](assets/banner.jpg)
+
 Compute an ordered protein alignment with Clustal Omega and optional iterative refinement. Original repository: <https://www.clustal.org/omega/>.
 
 ## What It Does
 
-Align a list of unaligned protein records and return equal-width rows in input order. The adapter runs Clustal Omega locally and streams FASTA through standard input and output.
+Clustal Omega is a scalable progressive multiple sequence alignment (MSA) program that pairs k-tuple/mBed guide trees with hidden Markov model (HMM) profile-profile alignment. It delivers accurate protein alignments across both small enzyme families and datasets containing thousands of sequences.
+
+This toolkit aligns a list of unaligned protein records locally with Clustal Omega and returns equal-width aligned rows in the original input order.
 
 **Scientific use cases:**
 
-Compare a small set of existing protein records. The optional refinement controls let you reproduce a previous Clustal Omega run and inspect how its gap placements depend on the chosen settings.
+Align a set of homologous protein sequences for conservation inspection or downstream tree building, and tune optional tree and HMM iteration controls to reproduce earlier Clustal Omega runs.
 
 - **Inputs:** `rows`, `timeout`, `threads`, `iterations`, `full`, `full_iter`.
 
@@ -16,9 +20,7 @@ Compare a small set of existing protein records. The optional refinement control
 
 ## How It Works
 
-Clustal Omega builds a guide tree and aligns sequences progressively. It can refine the tree and the profile hidden Markov model over additional iterations. The adapter explicitly selects protein input and FASTA output.
-
-Clustal Omega builds a guide tree using mBed embedding distances and performs progressive profile-profile alignment with HHalign (HMM-HMM alignment).
+Clustal Omega constructs a guide tree from pairwise sequence distances and progressively aligns sequences using HMM profile-profile scoring, with optional additional iterations to refine both the guide tree and profile HMM. The adapter explicitly enforces protein input mode and streams FASTA directly through standard input and output.
 
 ## Installation & Model Weights
 

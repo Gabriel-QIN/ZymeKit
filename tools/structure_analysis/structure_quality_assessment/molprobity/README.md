@@ -3,12 +3,20 @@
 Validate protein stereochemistry including Ramachandran geometry, rotamers, and steric clashes.
 
 ## What It Does
-- Accepts a PDB/mmCIF structure.
-- Returns Ramachandran favored/allowed/outlier statistics and residue-level flags.
-- Use cases: experimental structure QC, predicted-model validation, and refinement triage.
+
+**MolProbity** is the gold-standard stereochemical validation suite in structural biology for evaluating the physical quality of both experimental crystal/cryo-EM structures and predicted protein models. By checking backbone dihedral geometry, side-chain rotamers, and atomic contacts against high-resolution empirical references, it pinpoints local modeling errors and unphysical conformations prior to docking, simulation, or structural deposition.
+
+**Supported operations in ZymeKit:**
+- Accepts a PDB or mmCIF structure and returns Ramachandran favored, allowed, and outlier statistics together with residue-level geometry flags.
+
+**Scientific use cases:**
+- Performing routine stereochemical quality control on newly solved experimental structures.
+- Validating predicted enzyme models before active-site docking or molecular dynamics simulations.
+- Identifying backbone outliers for targeted refinement or loop remodeling.
 
 ## How It Works
-Evaluates backbone $(\phi, \psi)$ angles against empirical Ramachandran contours (`ramalyze`), side-chain rotamers, and all-atom contacts to summarize model geometry quality.
+
+MolProbity evaluates each residue's backbone $(\phi, \psi)$ torsion angles against smoothed, empirical Ramachandran probability contours derived from high-resolution, low-B-factor crystal structures (`ramalyze`), separating favored, allowed, and outlier conformations (with distinct contours for glycine, proline, and pre-proline residues). Together with rotamer outliers (`RO`) and steric clashscore (`CS`), these geometry metrics combine into the composite MolProbity score $S_{\text{MP}}$, where lower values indicate higher crystallographic-equivalent resolution and better stereochemical quality.
 
 $$S_{\text{MP}} = 0.426 \ln(1 + \text{CS}) + 0.33 \ln(1 + \max(0, \text{RO}-1)) + 0.25 \ln(1 + \max(0, 100 - \text{RF} - 2)) + 0.5$$
 

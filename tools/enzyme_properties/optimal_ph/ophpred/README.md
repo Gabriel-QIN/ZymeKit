@@ -2,15 +2,20 @@
 
 ## What It Does
 
-Predict enzyme optimal pH from a single protein sequence using the pretrained **OphPred** (**OptimalPh**) deployment (`esm2_t33_650M_UR50D` embeddings with official XGBoost, KNN, and k-mer regressors). Supports backward-compatible JSON export reconciliation via `operation="inspect_report"`.
+**OphPred** (**OptimalPh**) is a sequence-based predictor of continuous enzyme optimal pH that combines pretrained ESM-2 protein language model embeddings with classical gradient-boosted, nearest-neighbor, and k-mer regressors. Reporting predictions from three distinct model families side by side makes it easy to spot consensus versus model disagreement when prioritizing candidate enzymes or variants for acidic, neutral, or alkaline reaction conditions.
 
-- Predict continuous enzyme optimal pH estimates from sequence.
-- Compare XGBoost, KNN, and k-mer estimates across candidate variants.
-- Reconcile archived OptimalPh JSON exports with `operation="inspect_report"`.
+**Supported operations in ZymeKit:**
+- `operation="predict"` (default): runs pretrained ESM-2 650M feature extraction and scores the sequence with the XGBoost, KNN, and k-mer regressors.
+- `operation="inspect_report"`: reconciles archived OptimalPh JSON exports.
+
+**Scientific use cases:**
+- Predicting continuous enzyme optimal pH estimates from sequence.
+- Comparing XGBoost, KNN, and k-mer estimates across candidate variants.
+- Reconciling archived OptimalPh JSON exports with `operation="inspect_report"`.
 
 ## How It Works
 
-OphPred computes mean-pooled layer-33 ESM-2 650M embeddings (excluding BOS/EOS) and passes the 1,280-dimensional vector to the official XGBoost and KNN regressors while evaluating the sequence-based k-mer baseline directly. Following the official README, `optimal_ph` reports the XGBoost regression estimate alongside all three individual outputs.
+OphPred computes mean-pooled layer-33 representations from `esm2_t33_650M_UR50D` (excluding BOS and EOS tokens) to obtain a fixed 1,280-dimensional sequence embedding. This embedding feeds both an XGBoost regressor and a KNN regressor trained on curated optimum-pH data, while an independent k-mer frequency baseline scores the raw sequence directly. Following the published convention, `optimal_ph` reports the XGBoost regression estimate alongside all three individual model outputs for transparency.
 
 Mean-pooled ESM-2 layer-33 residue embeddings $\bar{\mathbf{e}} = \frac{1}{L}\sum_{i=1}^{L} \mathbf{e}_i \in \mathbb{R}^{1280}$ (excluding BOS/EOS tokens) feed the XGBoost and KNN regressors, with the XGBoost estimate reported as the primary optimum:
 

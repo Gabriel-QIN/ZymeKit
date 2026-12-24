@@ -5,12 +5,19 @@ Standalone Python API (`api.py`).
 Structure-aware protein language model wrapper predicting single-site mutation thermodynamic stability changes ($\Delta\Delta G$).
 
 ## What It Does
-- **Inputs**: A wild-type `sequence` (or structure-aware token sequence) and single-site `mutations`.
-- **Outputs**: Predicted $\Delta\Delta G = \Delta G_{\mathrm{mut}} - \Delta G_{\mathrm{wt}}$ values per mutation.
-- **Use cases**: (1) Prioritizing stabilizing single mutations; (2) Filtering destabilizing substitutions in enzyme engineering; (3) Comparing sequence-only vs. structure-informed stability predictions.
+
+SaProt-ddG is a structure-aware protein language model fine-tuned to predict thermodynamic stability changes ($\Delta\Delta G$) caused by single-site amino-acid substitutions. By incorporating local structural alphabet cues alongside sequence context, it captures packing and burial effects more accurately than sequence-only language models while avoiding expensive physics-based minimization.
+
+In ZymeKit, the standalone API accepts a wild-type `sequence` (or structure-aware token sequence) and a list of single-site `mutations`. It returns the predicted $\Delta\Delta G = \Delta G_{\mathrm{mut}} - \Delta G_{\mathrm{wt}}$ value for each mutation.
+
+**Scientific use cases:**
+- Prioritizing stabilizing single-point mutations for thermostability campaigns.
+- Filtering destabilizing substitutions early in enzyme engineering pipelines.
+- Comparing sequence-only predictions against structure-informed stability estimates.
 
 ## How It Works
-SaProt-ddG fine-tunes a structure-aware protein language model (using amino-acid and Foldseek 3Di tokens, or masked 3Di tokens in sequence-only mode) to regress single-point thermodynamic stability shifts:
+
+SaProt-ddG fine-tunes the SaProt structure-aware Transformer—whose vocabulary pairs each amino acid with a Foldseek 3Di structural token, or masked 3Di tokens when run in sequence-only mode—using a regression head trained on experimental stability measurements. For each substitution, it directly estimates the folding free-energy shift:
 
 $$\Delta\Delta G = \Delta G_{\mathrm{mutant}} - \Delta G_{\mathrm{wild\text{-}type}}.$$
 

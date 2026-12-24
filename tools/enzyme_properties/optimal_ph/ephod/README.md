@@ -2,15 +2,20 @@
 
 ## What It Does
 
-Predict enzyme optimal pH (`pHopt`) from a single protein amino-acid sequence using the pretrained **EpHod** model (ESM-1v embeddings paired with Residual Light Attention `RLATtr` and `SVR` regressors). Supports backward-compatible CSV report reconciliation via `operation="inspect_report"`.
+**EpHod** is a deep-learning method for predicting enzyme optimal catalytic pH (`pHopt`) directly from a single amino-acid sequence, without requiring 3D structures or experimental titration data. Trained on curated enzyme kinetics databases, it combines residue-level protein language model embeddings with attention-based and kernel regression heads to generalize across diverse enzyme families, making it well suited for discovering acidophilic or alkaliphilic biocatalysts and ranking engineered variants.
 
-- Rank enzyme candidates by predicted optimal catalytic pH.
-- Screen sequence libraries for acidic or alkaline biocatalysts.
-- Reconcile archived EpHod CSV exports containing `RLATtr`, `SVR`, and `Ensemble` columns.
+**Supported operations in ZymeKit:**
+- `operation="predict"` (default): runs pretrained EpHod inference using ESM-1v embeddings paired with the `RLATtr` and `SVR` regressors.
+- `operation="inspect_report"`: reconciles archived EpHod CSV exports containing `RLATtr`, `SVR`, and `Ensemble` columns.
+
+**Scientific use cases:**
+- Ranking enzyme candidates by predicted optimal catalytic pH.
+- Screening sequence libraries for acidic or alkaline biocatalysts.
+- Reconciling archived EpHod CSV exports containing `RLATtr`, `SVR`, and `Ensemble` columns.
 
 ## How It Works
 
-EpHod estimates the pH at which an enzyme exhibits maximum catalytic activity directly from sequence. It computes layer-33 residue representations with `esm1v_t33_650M_UR90S_1`, scores them independently with the `RLATtr` neural head and a standardized `SVR` model, and reports their arithmetic mean as `optimal_ph`.
+EpHod extracts layer-33 per-residue representations from the pretrained `esm1v_t33_650M_UR90S_1` protein language model, capturing evolutionary and physicochemical context across the active site and surface residues. Those representations are scored independently by a Residual Light Attention neural network (`RLATtr`)—which weights catalytically informative positions—and by a standardized support vector regressor (`SVR`) operating on global pooled features. Averaging the two complementary estimates yields the final `optimal_ph` prediction.
 
 Given the ESM-1v layer-33 representation $\mathbf{E}$, the residual light attention head (`RLATtr`) and standardized `SVR` model produce independent estimates $\widehat{\mathrm{pH}}_{\text{RLATtr}}$ and $\widehat{\mathrm{pH}}_{\text{SVR}}$. The reported optimal pH is their arithmetic mean:
 

@@ -4,11 +4,13 @@ Read SCOPe domain assignments by PDB ID. Original repository: <https://scop.berk
 
 ## What It Does
 
-Read SCOPe domain assignments by PDB ID.
+SCOPe (Structural Classification of Proteins — extended) organizes protein domains into a hierarchy of class, fold, superfamily, and family based on structural similarity and evolutionary origin. Consistent domain classifications help researchers group remote homologs and construct non-redundant structural benchmarks.
+
+This toolkit queries the local SCOPe `dir.cla.scope.2.08-stable.txt` classification file by PDB ID and returns the matching domain assignments offline.
 
 **Scientific use cases:**
 
-Use this operation for protein family classification when you need release, domains.
+Check the SCOPe fold, superfamily, and family assignments of solved protein structures when preparing structural datasets, comparing enzyme architectures, or verifying domain definitions against PDB entries.
 
 - **Inputs:** `pdb_id`.
 
@@ -16,7 +18,7 @@ Use this operation for protein family classification when you need release, doma
 
 ## How It Works
 
-The local snapshot supplies dir.cla.scope.2.08-stable.txt. Matches depend on the release and coverage of these files.
+The adapter filters the pinned `dir.cla.scope.2.08-stable.txt` table for entries associated with the requested PDB identifier and returns all matching domain records with the release identifier. Structures released after SCOPe 2.08-stable are not included in this local snapshot.
 
 ## Installation & Model Weights
 

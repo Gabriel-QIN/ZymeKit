@@ -2,15 +2,20 @@
 
 ## What It Does
 
-PLM-Sol predicts binary *E. coli* protein solubility (`soluble` vs `insoluble`) from a single amino-acid sequence using per-residue `Rostlab/prot_t5_xl_uniref50` embeddings fed into the official `biLSTM_TextCNN` classifier. It preserves `operation="inspect_report"` for checking exported PLM_Sol JSON reports.
+**PLM-Sol** is a sequence-based deep-learning classifier that predicts binary *E. coli* protein solubility (`soluble` vs `insoluble`) from a single amino-acid sequence. By pairing rich ProtT5-XL-UniRef50 residue embeddings with both recurrent and multi-scale convolutional layers, it captures both global sequence context and short local aggregation motifs, providing an effective second opinion alongside ESM-based solubility predictors when screening enzyme candidates.
 
+**Supported operations in ZymeKit:**
+- `operation="predict"` (default): runs frozen `Rostlab/prot_t5_xl_uniref50` embedding extraction followed by the `biLSTM_TextCNN` classifier.
+- `operation="inspect_report"`: audits exported PLM_Sol JSON reports for threshold consistency.
+
+**Scientific use cases:**
 - Screening enzyme candidates and variants for soluble expression in *E. coli*.
 - Complementing distilled ESM-1b models (e.g., NetSolP-D) with a ProtT5-XL-based classifier.
 - Auditing exported PLM_Sol JSON reports for threshold consistency (`operation="inspect_report"`).
 
 ## How It Works
 
-PLM-Sol combines frozen ProtT5-XL-UniRef50 per-residue representations (1,024 dimensions) with a bidirectional LSTM (256 units per direction) and three parallel 1D TextCNN branches (kernel sizes 9, 6, and 3; 512 channels each), max-pooled and mapped through a linear layer and sigmoid activation.
+PLM-Sol starts by computing frozen 1,024-dimensional per-residue representations with ProtT5-XL-UniRef50, preserving evolutionary and physicochemical information at every sequence position. Those representations flow through a bidirectional LSTM (256 units per direction) to model long-range sequence dependencies and then into three parallel 1D TextCNN branches (kernel sizes 9, 6, and 3; 512 channels each) designed to detect local soluble or hydrophobic motifs of varying length. Global max-pooling aggregates the strongest motif signals across the chain before a linear layer and sigmoid activation output the solubility probability.
 
 Frozen ProtT5-XL-UniRef50 embeddings $\mathbf{E} \in \mathbb{R}^{L \times 1024}$ pass through a BiLSTM and three parallel TextCNN branches ($k \in \{9, 6, 3\}$). The max-pooled concatenation $\mathbf{h}$ is mapped to a solubility probability via the sigmoid function:
 

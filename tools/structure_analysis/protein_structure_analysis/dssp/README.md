@@ -5,12 +5,20 @@
 Assign residue-level secondary structure from backbone geometry and hydrogen-bonding patterns using `mkdssp`.
 
 ## What It Does
-- Accepts a fixed-width PDB coordinate string and optional `min_pp_stretch`.
-- Returns the full classic DSSP report, residue lines, residue count, and per-code counts.
-- Use cases: secondary structure content checks, helix/sheet boundary annotation, and polyproline-II helix detection.
+
+**DSSP** (Define Secondary Structure of Proteins, executed via `mkdssp`) is the long-standing reference standard for assigning residue-level secondary structure from 3D protein backbone coordinates. By detecting canonical hydrogen-bonding patterns directly from atomic geometry, it produces reproducible 8-state annotations (`H`, `B`, `E`, `G`, `I`, `P`, `T`, `S`) used across structural biology, fold comparison, and downstream machine-learning feature pipelines.
+
+**Supported operations in ZymeKit:**
+- Accepts a fixed-width PDB coordinate string and optional `min_pp_stretch`, and returns the full classic DSSP report, per-residue annotation lines, residue count, and per-code secondary-structure counts.
+
+**Scientific use cases:**
+- Checking secondary-structure composition (alpha-helix, beta-sheet, turn, coil) of experimental or predicted enzyme models.
+- Annotating precise helix and strand boundaries for domain truncation or loop-engineering designs.
+- Detecting polyproline-II helix stretches via the configurable `min_pp_stretch` threshold.
 
 ## How It Works
-Identifies backbone amide–carbonyl hydrogen bonds via the Kabsch–Sander electrostatic energy $E$ (cutoff $-0.5\,\text{kcal/mol}$) and assigns standard 8-state secondary structure codes (`H`, `B`, `E`, `G`, `I`, `P`, `T`, `S`).
+
+DSSP locates backbone amide–carbonyl hydrogen bonds using the Kabsch–Sander electrostatic interaction energy $E$ between partial charges on the `C=O` and `N-H` groups, accepting a hydrogen bond when $E < -0.5\,\text{kcal/mol}$. Based on repeating patterns of these hydrogen bonds—such as $i \to i+4$ turns for $\alpha$-helices and parallel or antiparallel bridges for $\beta$-sheets—it assigns one of eight standard secondary-structure codes (`H`, `B`, `E`, `G`, `I`, `P`, `T`, `S`) to each residue.
 
 $$E = q_1 q_2 \left(\frac{1}{r_{ON}} + \frac{1}{r_{CH}} - \frac{1}{r_{OH}} - \frac{1}{r_{CN}}\right) \cdot f$$
 

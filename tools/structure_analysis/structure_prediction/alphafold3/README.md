@@ -6,16 +6,23 @@ Predicts all-atom biomolecular complex structures (proteins, nucleic acids, liga
 
 ## What It Does
 
+**AlphaFold 3** is a unified all-atom deep-learning framework that jointly predicts 3D structures of biomolecular complexes containing proteins, DNA, RNA, small-molecule ligands, post-translational modifications, and metal ions. By moving beyond protein-only frames to direct all-atom coordinate generation, it substantially improves accuracy on protein–ligand and protein–nucleic acid interfaces, making it well suited for modeling enzyme–substrate, cofactor, and multimer assemblies.
+
+**Supported operations in ZymeKit:**
+- `operation='predict'`: runs AlphaFold 3 from a single sequence, AF3 dialect `sequences` list, or `input_json_path`, returning the predicted mmCIF structure and `summary_confidences`.
+- `operation='confidence'`: summarizes per-atom `atom_plddts` (with optional `atom_chain_ids`) into official AF3 confidence bands (`high`, `medium`, `low`, `disordered`) and per-chain means.
+
+**Scientific use cases:**
+1. Joint modeling of enzyme–substrate, protein–DNA/RNA, and protein–ion complexes.
+2. Offline ranking and domain-level confidence auditing of predicted mmCIF complexes.
+3. Comparing per-chain stability across multimeric assemblies using official AF3 pLDDT bands (≥90, 70–90, 50–70, <50).
+
 - **Inputs**: A single sequence, AF3 dialect `sequences` list, or `input_json_path` for `operation='predict'`; or `atom_plddts` with optional `atom_chain_ids` for `operation='confidence'`.
 - **Outputs**: Predicted mmCIF structure (`cif_path`), `summary_confidences`, or official AF3 confidence category counts (`high`, `medium`, `low`, `disordered`) and per-chain means.
-- **Scientific use cases**:
-  1. Joint modeling of enzyme–substrate, protein–DNA/RNA, and protein–ion complexes.
-  2. Offline ranking and domain-level confidence auditing of predicted mmCIF complexes.
-  3. Comparing per-chain stability across multimeric assemblies using official AF3 pLDDT bands (≥90, 70–90, 50–70, <50).
 
 ## How It Works
 
-AlphaFold 3 replaces the Evoformer MSA-heavy trunk with a lightweight **Pairformer** stack feeding a direct all-atom **diffusion module** that denoises atomic coordinates from isotropic Gaussian noise. Per-atom confidence is summarized by mean pLDDT and partitioned into four official bands:
+AlphaFold 3 replaces AlphaFold 2's MSA-heavy Evoformer with a streamlined **Pairformer** stack that focuses computation on pairwise chemical and structural relationships across all molecular entities. Those representations condition an all-atom **diffusion module** that iteratively denoises atomic coordinates directly from isotropic Gaussian noise, naturally handling arbitrary ligands, ions, and covalent modifications without hand-crafted torsion parameterizations. Confidence is reported as per-atom pLDDT, summarized via its mean and partitioned into the four official AF3 bands:
 
 $$
 \overline{\mathrm{pLDDT}} = \frac{1}{N_{\mathrm{atoms}}} \sum_{a=1}^{N_{\mathrm{atoms}}} \mathrm{pLDDT}_a

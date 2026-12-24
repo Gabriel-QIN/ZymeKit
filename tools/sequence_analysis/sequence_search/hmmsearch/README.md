@@ -4,11 +4,13 @@ Score supplied targets against a temporary profile built from an existing alignm
 
 ## What It Does
 
-Score supplied targets against a temporary profile built from an existing alignment.
+HMMER (`hmmsearch`) builds probabilistic profile hidden Markov models (profile HMMs) from multiple sequence alignments and searches protein target sequences for remote homologs with far greater sensitivity than pairwise methods. Position-specific match, insertion, and deletion probabilities allow profile HMMs to capture conserved catalytic motifs and family signatures across divergent lineages.
+
+This toolkit constructs a temporary profile HMM from a supplied protein alignment and scores a list of inline target sequences against it, returning whole-sequence scores and domain counts offline.
 
 **Scientific use cases:**
 
-Check a small collection against an existing example alignment.
+Screen a small collection of candidate enzyme sequences against a curated family alignment, detect remote homologs with conserved motifs, or compare bit scores across related target sets.
 
 - **Inputs:** `rows`, `targets`, `evalue`, `threads`, `timeout`.
 
@@ -16,13 +18,7 @@ Check a small collection against an existing example alignment.
 
 ## How It Works
 
-hmmbuild constructs a profile HMM. hmmsearch reports whole-sequence scores and domain counts through --tblout.
-
-HMMER converts the input multiple sequence alignment into a profile Hidden Markov Model and scores each target sequence using the log-odds Forward/Viterbi ratio:
-
-$$S = \log_2 \frac{P(x \mid \mathcal{M})}{P(x \mid \mathcal{R})}$$
-
-comparing the profile model $\mathcal{M}$ against a random null model $\mathcal{R}$.
+The adapter runs `hmmbuild` to convert the input alignment into a temporary profile HMM and then executes `hmmsearch` against the supplied targets, parsing whole-sequence scores and domain counts from `--tblout`. Statistical significance reflects how much better the profile model explains a target than a random null sequence model.
 
 ## Installation & Model Weights
 

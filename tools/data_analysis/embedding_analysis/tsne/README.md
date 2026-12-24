@@ -3,10 +3,18 @@
 Compute a non-linear 2D/3D embedding preserving local neighborhoods with t-distributed Stochastic Neighbor Embedding.
 
 ## What It Does
-- Accepts a numeric matrix and perplexity/optimization parameters and returns low-dimensional coordinates. Used to visualize local clusters in enzyme embedding spaces, inspect variant neighborhoods, and compare sequence-function groupings.
+
+t-SNE (t-distributed Stochastic Neighbor Embedding) is a non-linear dimensionality-reduction method optimized to preserve local neighborhood relationships when embedding high-dimensional representations into two or three dimensions. Its heavy-tailed low-dimensional kernel helps separate tight local subclusters that linear projections such as PCA often overlap.
+
+In ZymeKit, the standalone API accepts a numeric matrix together with perplexity and optimization parameters, returning low-dimensional embedding coordinates for visualization and qualitative analysis.
+
+**Scientific use cases:**
+- Visualizing fine-grained local clusters in protein language model embedding spaces.
+- Inspecting immediate variant neighborhoods and comparing sequence–function groupings.
 
 ## How It Works
-Matches conditional Gaussian affinities $p_{j|i}$ in high-dimensional space with heavy-tailed Student-$t$ affinities $q_{ij}$ in low-dimensional space by minimizing the Kullback–Leibler divergence:
+
+t-SNE converts pairwise distances in high-dimensional space into conditional Gaussian probabilities $p_{j|i}$ scaled by perplexity, and represents low-dimensional coordinates using a heavy-tailed Student-$t$ distribution $q_{ij}$. It optimizes the embedding coordinates $y_i$ to minimize the Kullback–Leibler divergence between the two distributions:
 
 $$\text{KL}(P \| Q) = \sum_{i \neq j} p_{ij} \log \frac{p_{ij}}{q_{ij}}, \qquad q_{ij} = \frac{(1 + \|y_i - y_j\|_2^2)^{-1}}{\sum_{k \neq l}(1 + \|y_k - y_l\|_2^2)^{-1}}$$
 

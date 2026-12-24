@@ -3,10 +3,18 @@
 Score and rank alternatives using a weighted linear combination of normalized criteria.
 
 ## What It Does
-- Accepts a numeric criteria matrix, nonnegative weights, and optional directions, returning ranked item indices and composite scores. Used for fast, interpretable multi-objective triage of enzyme variants and virtual screening hits.
+
+Weighted Sum scoring is a fast, transparent multi-criteria ranking method that aggregates normalized objective columns into a single composite score using user-specified weights. Because every contribution is additive and directly inspectable, it is widely used for first-pass triage of large candidate tables before more nuanced Pareto or diversity-aware selection.
+
+In ZymeKit, the standalone API accepts a numeric criteria matrix, nonnegative weights, and optional optimization directions, returning ranked item indices and composite weighted scores.
+
+**Scientific use cases:**
+- Fast, interpretable multi-objective triage of enzyme variants and virtual screening hits.
+- Testing sensitivity of candidate rankings to different priority weights across experimental metrics.
 
 ## How It Works
-Normalizes each criterion column (aligned to maximization) and computes the weighted linear score:
+
+Each criterion column is aligned to maximization and normalized to a comparable scale $\tilde{x}_{ij}$. The composite score for candidate $i$ is then the weighted linear combination under normalized weights $\tilde{w}_j$:
 
 $$S_i = \sum_{j=1}^{M} \tilde{w}_j \, \tilde{x}_{ij}, \qquad \tilde{w}_j = \frac{w_j}{\sum_{m=1}^{M} w_m}$$
 

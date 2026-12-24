@@ -3,12 +3,17 @@
 Perform ultra-fast protein structure search and pairwise alignment using the 3Di structural alphabet. and [Foldseek Web Server](https://search.foldseek.com).
 
 ## What It Does
+
+**Foldseek** is an ultra-fast protein structure search and alignment engine that searches massive structure databases (such as PDB and AlphaFold DB) orders of magnitude faster than traditional aligners like Dali or TM-align while maintaining high fold-retrieval sensitivity. By discretizing local 3D geometry into the compact 3Di alphabet, it makes large-scale remote-homology discovery, structural annotation of uncharacterized enzymes, and hit retrieval practical within seconds.
+
+**Supported operations in ZymeKit:**
 - **`operation="web_search"`** (default when no local pair is supplied): submits a query PDB to `https://search.foldseek.com/api/ticket`, polls ticket status until `COMPLETE`, and returns ranked structural hits with E-values, scores, sequence identity, alignment coordinates, and extracted `target_id` values.
 - **`operation="fetch_pdbs"`**: downloads hit PDB/mmCIF files in parallel via `ThreadPoolExecutor` from RCSB PDB (`files.rcsb.org`) and AlphaFold DB (`alphafold.ebi.ac.uk`), with retries, atomic writes, and optional Biotite chain extraction.
 - **`operation="local_search"`**: compares two inline PDB structures using a locally installed `foldseek` binary (`easy-search --exhaustive-search 1 --alignment-type 2`).
 
 ## How It Works
-Converts 3D coordinates to discrete 3Di state sequences and runs MMseqs2-style k-mer prefiltering followed by combined 3Di/amino-acid local alignment.
+
+Foldseek encodes each residue's 3D tertiary interaction environment into a discrete 20-state 3Di structural sequence, turning complex geometric search into high-speed sequence search. It applies MMseqs2-style k-mer prefiltering to rapidly narrow millions of candidate structures down to plausible matches, followed by local Smith–Waterman alignment scored with a weighted combination of 3Di structural substitution scores ($S_{\text{3Di}}$) and amino-acid substitution scores ($S_{\text{AA}}$). This hybrid scoring preserves high sensitivity across low-sequence-identity folds at near-sequence-search speed.
 
 $$S_{\text{total}} = w_{\text{3Di}} S_{3\text{Di}} + w_{\text{AA}} S_{\text{AA}}$$
 

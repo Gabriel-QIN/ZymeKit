@@ -6,11 +6,13 @@ Classify a supplied protein record with the local DISCODE cofactor classifier. R
 
 ## What It Does
 
-Read one supplied sequence and return two independent whole-record decisions for NAD and NADP using the local DISCODE classifier.
+DISCODE is a deep-learning classifier that predicts NAD and NADP cofactor binding directly from protein amino acid sequences using a fine-tuned pretrained protein language model backbone. Cofactor specificity is critical for distinguishing oxidoreductase subfamilies and guiding enzyme engineering toward alternative redox partners.
+
+This toolkit runs the local DISCODE 1.0.1 model on a single supplied sequence and returns two independent whole-record binary predictions (`nad_positive`, `nadp_positive`) alongside the execution device and evidence metadata.
 
 **Scientific use cases:**
 
-Annotate an existing oxidoreductase record within the scope of the original cofactor model. The two labels are model predictions. Neither is experimental evidence.
+Rapidly annotate candidate oxidoreductase sequences for putative NAD or NADP preference during enzyme discovery, library triage, or specificity-switch design. Both returned labels are computational model predictions rather than experimental binding measurements.
 
 - **Inputs:** `sequence`, `device`.
 
@@ -18,9 +20,9 @@ Annotate an existing oxidoreductase record within the scope of the original cofa
 
 ## How It Works
 
-The ESM-2 35M encoder supplies final-layer residue states, excluding the start and end tokens. The installed DISCODE 1.0.1 classifier applies its trained transformer and independent sigmoid outputs. Each decision uses the original threshold of 0.5.
+The ESM-2 35M encoder generates final-layer per-residue hidden states for the input sequence after removing start and end tokens. The installed DISCODE 1.0.1 classifier passes those representations through its trained transformer head and applies two independent sigmoid outputs corresponding to NAD and NADP binding.
 
-DISCODE classifies NAD/NADP cofactor binding directly from amino acid sequence using a fine-tuned pretrained protein language model backbone.
+Each binary call applies the model's original 0.5 probability threshold, so a single sequence may be predicted positive for neither, one, or both cofactors.
 
 ## Installation & Model Weights
 

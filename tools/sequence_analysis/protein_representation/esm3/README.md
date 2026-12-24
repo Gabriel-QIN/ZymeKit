@@ -6,21 +6,19 @@ Tokenize a supplied sequence with the ESM3 SDK or compare observed differences i
 
 ## What It Does
 
-Compare two existing sequences using a local ESM3 Open Small snapshot. The local MCP release exposes `tokenize`, `differences` and `alignment_summary`. The Open Small checkpoint was unavailable during review. Embedding and similarity are unverified Python operations. Use `task="tokenize"` with the local SDK alone. Literal comparisons require only Python.
+ESM3 is a frontier multimodal generative protein language model jointly trained across sequence, 3D structure, and functional annotation tracks. Its sequence-track hidden representations map amino acid strings into a shared latent space that complements purely sequence-trained language models.
 
-Choose `task="embedding"` for a single pooled vector or `task="differences"` for changes already present in two equal-length inputs. Use `task="alignment_summary"` for a supplied alignment with gaps. Both `embedding` and the default `similarity` task report the device that produced the result.
+This toolkit targets a local ESM3 Open Small snapshot for sequence-track tokenization, literal comparison, and alignment summaries, as well as pooled embedding and similarity tasks when the checkpoint is installed. In the local MCP release, `tokenize`, `differences`, and `alignment_summary` are verified; `embedding` and `similarity` depend on having the Open Small checkpoint available locally.
 
 **Scientific use cases:**
 
-Compare two supplied records in one checkpoint's representation space. The adapter accepts no structural or functional annotations.
+Inspect ESM3 tokenization, audit literal sequence or alignment differences, or compare two protein sequences in the ESM3 Open Small sequence-track embedding space when the checkpoint is present.
 
 - **Inputs:** `sequence_a`, `sequence_b`, `pooling`, `task`, `device`.
 
 ## How It Works
 
-The adapter reads only the sequence track and pools the SDK's final representations without the start and end tokens. It reports two global distances and a count of literal differences when the records have equal lengths.
-
-ESM3 is a multimodal generative protein language model trained over sequence, structure, and function tracks. Embeddings are pooled from the hidden representations of the sequence track.
+The adapter reads only the sequence track (no structural or functional prompts are supplied), strips start and end tokens, and pools the final hidden states into a fixed-length vector for pairwise cosine and Euclidean distance calculations.
 
 ## Installation & Model Weights
 

@@ -4,13 +4,15 @@ Summarize relative evolutionary rates from a supplied alignment.
 
 ## What It Does
 
-Summarize relative evolutionary rates from a supplied alignment.
+Rate4Site computes maximum-likelihood and empirical-Bayes estimates of amino acid substitution rates at individual alignment positions over a phylogenetic tree, distinguishing evolutionarily conserved active-site cores from rapidly evolving surface loops. It is widely used as the statistical conservation engine underlying structural mapping workflows such as ConSurf.
 
-Inspect a statistical summary of an existing teaching alignment.
+This toolkit runs Rate4Site on a supplied protein alignment and summarizes the resulting relative site-specific evolutionary rates.
+
+Inspect per-site conservation profiles for a supplied alignment or compare standardized rate summaries across small protein families.
 
 ## How It Works
 
-The adapter uses empirical Bayes (-ib) with fixed branch lengths (-bn) on a tree estimated by Rate4Site.
+The adapter invokes Rate4Site with empirical Bayes estimation (`-ib`) and fixed branch lengths (`-bn`) on a phylogenetic tree estimated directly by Rate4Site from the supplied alignment.
 
 ### Site-specific evolutionary rate estimation
 

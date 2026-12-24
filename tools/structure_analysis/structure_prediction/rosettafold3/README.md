@@ -6,16 +6,23 @@ Verifies RoseTTAFold3 (RF3) assets or predicts the fixed 5VHT dimer benchmark in
 
 ## What It Does
 
+**RoseTTAFold3** (RF3, from RosettaCommons Foundry) is an open-source all-atom biomolecular structure prediction model built on AtomWorks tokenization and diffusion-based coordinate generation. It is designed to model proteins, complexes, and non-protein entities within a unified framework, and in this toolkit it provides reproducible asset verification and reference benchmarking on the 5VHT homodimer with and without MSAs across CPU and CUDA environments.
+
+**Supported operations in ZymeKit:**
+- `mode='verify'`: checks integrity of local RF3 checkpoint and benchmark input assets.
+- `mode='single'` / `mode='batch'`: runs the fixed 5VHT dimer benchmark (`with_msa` or `without_msa`) on `cpu`, `cuda`, or `auto`, returning `ptm`, `iptm`, `overall_plddt`, `ranking_score`, `ca_counts`, and `meets_reference`.
+
+**Scientific use cases:**
+1. Verifying integrity of local RF3 checkpoint and benchmark input assets before large runs.
+2. Reproducing the 5VHT homodimer reference benchmark with and without MSAs.
+3. Validating CPU versus CUDA numerical consistency in Foundry/AtomWorks deployments.
+
 - **Inputs**: `mode` (`verify`, `single`, or `batch`), optional `case` (`with_msa` or `without_msa` when `mode='single'`), and `device` (`cpu`, `cuda`, `auto`).
 - **Outputs**: Verified asset list (`verify`), or per-case `ptm`, `iptm`, `overall_plddt`, `ranking_score`, `ca_counts`, and `meets_reference` (`single`/`batch`).
-- **Scientific use cases**:
-  1. Verifying integrity of local RF3 checkpoint and benchmark input assets before large runs.
-  2. Reproducing the 5VHT homodimer reference benchmark with and without MSAs.
-  3. Validating CPU vs CUDA numerical consistency in Foundry/AtomWorks deployments.
 
 ## How It Works
 
-RoseTTAFold3 (RF3) within RosettaCommons Foundry uses AtomWorks biomolecular tokenization and an all-atom diffusion architecture. Benchmark cases are scored by pTM, ipTM, overall pLDDT, and a composite ranking score:
+RoseTTAFold3 (RF3) within RosettaCommons Foundry represents biomolecular complexes via AtomWorks tokenization and generates all-atom 3D coordinates through a conditioned diffusion architecture. Each benchmark evaluation tracks chain-level and interface confidence metrics—pTM, ipTM, and overall pLDDT—along with the standard composite ranking score weighting interface accuracy heavily for multimeric assemblies:
 
 $$
 S_{\mathrm{rank}} = 0.8 \cdot \mathrm{ipTM} + 0.2 \cdot \mathrm{pTM}

@@ -5,12 +5,20 @@
 Detect and characterize protein tunnels and channels leading from a buried active site to the solvent.
 
 ## What It Does
-- Accepts a PDB structure and starting-point coordinates/residues.
-- Returns detected tunnel geometry, bottleneck radius, length, curvature, and priority scores.
-- Use cases: enzyme access-tunnel discovery, bottleneck mutation design, and substrate/product egress analysis.
+
+**CAVER** is a widely used geometric analysis tool for detecting and characterizing internal tunnels and channels that connect buried enzyme active sites to the bulk solvent. In biocatalysis and enzyme engineering, access tunnels strongly govern substrate entry, product release, cofactor transport, and solvent exclusion, so identifying narrow bottlenecks provides actionable targets for mutagenesis to alter activity, selectivity, or stability.
+
+**Supported operations in ZymeKit:**
+- Accepts a PDB structure together with starting-point coordinates or residue selections inside the active site, and returns detected tunnel geometries, bottleneck radii, lengths, curvatures, and priority scores.
+
+**Scientific use cases:**
+- Discovering substrate and product access tunnels leading from a buried catalytic center to the protein surface.
+- Pinpointing bottleneck-lining residues for rational mutagenesis and tunnel-widening libraries.
+- Comparing tunnel dimensions and curvature across homologous enzymes or conformational states.
 
 ## How It Works
-Constructs a Voronoi diagram of the protein atoms and searches for minimum-cost paths from a user-defined starting point to the outer boundary. Tunnel cost penalizes narrow bottlenecks along the path radius $r(s)$.
+
+CAVER approximates protein atoms as hard spheres and builds a 3D Voronoi diagram whose edges represent the maximal-clearance pathways winding through empty space inside the protein interior. Starting from the user-specified active-site origin, it runs a shortest-path search outward to the solvent boundary using an edge cost that heavily penalizes narrow constrictions along the path radius $r(s)$. Paths are then clustered and ranked by priority score, bottleneck radius, length, and curvature.
 
 $$c(p) = \int_p \frac{ds}{r(s)^n}$$
 

@@ -3,12 +3,20 @@
 Assign secondary structure to protein coordinates using hydrogen-bond energy and backbone torsion-angle propensities.
 
 ## What It Does
-- Accepts a PDB coordinate string.
-- Returns the native STRIDE assignment report and residue-level secondary structure counts.
-- Use cases: cross-checking DSSP secondary structure assignments and torsion-aware helix/strand annotation.
+
+**STRIDE** (Structural Identification) is an established secondary-structure assignment tool that combines hydrogen-bond energetics with backbone $(\phi, \psi)$ torsion-angle propensities. While broadly concordant with DSSP, its explicit inclusion of dihedral-angle preferences often gives cleaner boundary assignments in low-resolution crystal structures or slightly distorted predicted models, making it a valuable cross-check for secondary-structure annotation.
+
+**Supported operations in ZymeKit:**
+- Accepts a PDB coordinate string and returns the native STRIDE assignment report together with residue-level secondary-structure counts.
+
+**Scientific use cases:**
+- Cross-checking DSSP secondary-structure assignments on experimental or predicted enzyme models.
+- Annotating torsion-aware helix and $\beta$-strand boundaries in lower-resolution structures.
+- Summarizing secondary-structure content for structural quality control or comparative profiling.
 
 ## How It Works
-Combines empirically parameterized hydrogen-bond energies (radial and angular terms $E_r, E_\theta, E_\phi$) with statistically derived $(\phi, \psi)$ dihedral-angle probabilities to assign secondary structure states.
+
+STRIDE calculates backbone hydrogen-bond energies $E_{\text{HB}}$ using an empirically parameterized function of donor–acceptor distance and bond angles ($E_r, E_\theta, E_\phi$), calibrated against known protein structures. Rather than relying on hydrogen bonds alone, it combines these energies with statistically derived $(\phi, \psi)$ Ramachandran torsion-angle probabilities to resolve helix and strand ends consistently across varying coordinate quality.
 
 $$E_{\text{HB}} = E_r \cdot E_\theta \cdot E_\phi$$
 

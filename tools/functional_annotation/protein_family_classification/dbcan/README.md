@@ -4,11 +4,13 @@ Run real dbCAN CAZyme annotation on protein FASTA or summarize an existing overv
 
 ## What It Does
 
-Count normalized family calls from an existing dbCAN overview table. Only the report reader is integrated.
+dbCAN integrates complementary annotation methods (such as HMMER profile searches, DIAMOND homology, and dbCAN_sub) to classify carbohydrate-active enzymes (CAZymes) into standardized CAZy families. Comparing consensus calls across multiple tools helps researchers distinguish high-confidence family assignments from marginal hits.
+
+This toolkit parses and summarizes an existing dbCAN overview table, counting normalized family calls and gene-level agreement across evidence columns. Only the report reader is integrated; de novo dbCAN inference is not executed.
 
 **Scientific use cases:**
 
-Inspect agreement and report coverage across completed runs.
+Audit consensus family coverage across completed dbCAN runs, filter genes by the minimum number of agreeing annotation tools, and inspect normalized family distributions before downstream enzyme selection.
 
 - **Inputs:** `fasta`, `report`, `operation`, `min_tools`, `methods`, `threads`.
 
@@ -16,7 +18,9 @@ Inspect agreement and report coverage across completed runs.
 
 ## How It Works
 
-The reader splits each evidence column on `+` and removes coordinate suffixes starting at `(`. Empty fields and a lone dash represent missing evidence. A gene contributes once per distinct family across its three evidence columns, even if a family occurs at several positions.
+The reader splits each evidence column on `+` and strips coordinate suffixes beginning at `(`, treating empty cells and lone hyphens as missing evidence. Each gene is counted once per distinct family across its three evidence columns even when the same family matches multiple domains or positions.
+
+Genes meeting the `min_tools` threshold across the selected `methods` are tallied into `family_counts` while explicitly recording `inference_executed: false`.
 
 ## Installation & Model Weights
 

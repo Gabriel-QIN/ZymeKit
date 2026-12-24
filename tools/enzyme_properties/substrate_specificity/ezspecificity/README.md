@@ -2,13 +2,20 @@
 
 ## What It Does
 
-Predict pairwise enzyme-substrate specificity logits using the pretrained EZSpecificity `structure_sequence` model (3-layer EGNN + cross-attention checkpoint) on author-prepared docked structure, ESM, and GROVER LMDB features, or audit an exported EZSpecificity logit report with `operation="inspect_report"`.
+**EZSpecificity** is a structure-and-sequence deep-learning model for predicting pairwise enzyme–substrate specificity by explicitly modeling the 3D active-site pocket around a docked substrate. By combining equivariant geometric reasoning with pretrained protein and molecular representations, it excels at fine-grained discrimination between closely related enzyme variants or regioisomeric substrates when precomputed docking and feature stores are available.
 
-Score enzyme-substrate pairs from author-prepared docked complex feature sets, compare docking poses for the same enzyme-substrate pair, or audit archived EZSpecificity logit exports for repeated indices.
+**Supported operations in ZymeKit:**
+- `operation="predict"` (default): runs pretrained EZSpecificity `structure_sequence` inference (3-layer EGNN + cross-attention) on author-prepared docked structure, ESM, and GROVER LMDB feature stores referenced by `prepared_config` (or `"bundled"` for the bundled example).
+- `operation="inspect_report"`: audits exported EZSpecificity logit reports for repeated indices.
+
+**Scientific use cases:**
+- Scoring enzyme–substrate pairs from prepared docked complex feature sets.
+- Comparing alternative docking poses for the same enzyme–substrate pair.
+- Auditing archived EZSpecificity logit exports for repeated indices.
 
 ## How It Works
 
-EZSpecificity jointly models enzyme-substrate complex structures and sequence/molecular representations using an equivariant graph neural network (`egnn`, 3 layers, hidden dimension 128) paired with multi-head cross-attention. Because the model requires precomputed docked complex pockets, ESM enzyme embeddings, and GROVER atom/fingerprint features, inference takes a `prepared_config` YAML referencing those feature stores (or `"bundled"` to run the bundled verification example).
+EZSpecificity encodes each docked enzyme–substrate pocket as a 3D geometric graph processed by a 3-layer equivariant graph neural network (`egnn`, hidden dimension 128), ensuring predictions remain invariant to global rotation and translation of the complex. In parallel, it ingests pretrained ESM residue embeddings and GROVER atom/fingerprint molecular representations, aligning pocket geometry with evolutionary and chemical context through multi-head cross-attention. Because inference requires precomputed pocket, ESM, and GROVER LMDB stores, requests supply a `prepared_config` YAML (or `"bundled"` to run the verification fixture).
 
 The 3-layer equivariant GNN (`egnn`) updates node features $\mathbf{h}_i^{(l)}$ and 3D coordinates $\mathbf{x}_i^{(l)}$ using relative squared distances $d_{ij}^2 = \|\mathbf{x}_i^{(l)} - \mathbf{x}_j^{(l)}\|_2^2$, followed by cross-attention pooling and a sigmoid probability head:
 
