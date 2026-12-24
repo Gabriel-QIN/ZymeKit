@@ -18,6 +18,7 @@ Use it in four ways:
 - **Command Line** (`python zymekit.py run <tool_key> ...`) — adaptive `--device auto` and `--batch-size auto` support with dynamic schema flags.
 - **Jupyter Notebooks** (`example.ipynb`) — every toolkit ships a runnable walkthrough with environment setup, real single/batch outputs, and publication-ready PyMOL structure figures.
 - **MCP Server** (`server.py`) — expose the catalog to Claude, Cursor, Antigravity, or any Model Context Protocol client.
+- **Data I/O Utilities** (`utils.py`) — shared helpers for FASTA I/O, RCSB/AlphaFold retrieval (`fetch_pdb`, `fetch_cif`), structure parsing & conversion (`gemmi`, `Bio.PDB`, `biotite`, `cif_to_pdb`), sequence identity, and atom distances.
 
 > [!NOTE]
 > Looking for contributor conventions, acceptance logs, or migration notes? See [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
