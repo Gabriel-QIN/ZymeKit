@@ -1,5 +1,7 @@
 # BioEmu2 trajectory file reader
 
+![BioEmu2 Banner](assets/banner.jpg)
+
 Inspect an existing [PDBx/mmCIF topology](examples/topology.cif) and [binary XTC trajectory](examples/samples.xtc).
 
 ![overview asset](assets/emu.png)
