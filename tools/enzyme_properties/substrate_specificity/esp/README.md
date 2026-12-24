@@ -2,13 +2,20 @@
 
 ## What It Does
 
-Predict enzyme-substrate compatibility probabilities using Alexander Kroll's ESP pipeline (molecular GNN + task-specific 33-layer ESM-1b + XGBoost), or audit an exported ESP JSON report with `operation="inspect_report"`.
+**ESP** (Enzyme-Substrate Prediction, Kroll et al., *Nature Communications* 2023) is a widely benchmarked machine-learning model that predicts whether a given enzyme will accept a specific small-molecule substrate directly from protein sequence and chemical structure. Trained on broad experimental enzyme–substrate pairs with chemically realistic negative sampling, it achieves high generalization across diverse enzyme families and is commonly used for substrate screening, enzyme discovery, and functional annotation of orphan proteins.
 
-Score candidate enzyme-substrate pairs from amino-acid sequences and substrate SMILES/InChI strings (or local KEGG IDs), screen enzymes against a target substrate, or validate archived ESP JSON exports.
+**Supported operations in ZymeKit:**
+- `operation="predict"` (default): scores candidate enzyme–substrate pairs from amino-acid sequences and substrate SMILES/InChI strings (or local KEGG IDs) using the molecular GNN, fine-tuned ESM-1b encoder, and XGBoost classifier.
+- `operation="inspect_report"`: audits archived ESP JSON prediction exports.
+
+**Scientific use cases:**
+- Screening candidate enzymes against a target small-molecule substrate prior to wet-lab assays.
+- Annotating putative natural or promiscuous substrates for uncharacterized enzyme sequences.
+- Validating archived ESP JSON exports for consistency.
 
 ## How It Works
 
-ESP combines a 100-dimensional pretrained molecular graph neural network (GNN) representation (70-node padded RDKit graph) with a 1,280-dimensional CLS embedding from a task-specific 33-layer ESM-1b encoder. The concatenated 1,380-dimensional feature vector is scored by a pretrained XGBoost classifier trained on enzyme-substrate pairs from the Kroll et al. (2023) Nature Communications study.
+ESP pairs a 100-dimensional substrate representation from a pretrained molecular graph neural network (GNN, operating on padded 70-node RDKit molecular graphs) with a 1,280-dimensional CLS embedding extracted from a task-specific 33-layer ESM-1b protein language model. Because the protein encoder is fine-tuned specifically for enzyme–substrate interaction recognition, the fused 1,380-dimensional representation captures active-site specificity cues alongside substrate chemistry. A pretrained XGBoost classifier scores the pair and outputs an interaction probability via the logistic sigmoid.
 
 ESP concatenates the 100-D pretrained GNN substrate vector $\mathbf{s}_{\text{GNN}}$ with the 1,280-D fine-tuned ESM-1b CLS vector $\mathbf{e}_{\text{CLS}}$, and converts the XGBoost margin $z$ to an interaction probability via the logistic sigmoid:
 

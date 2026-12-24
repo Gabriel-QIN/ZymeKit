@@ -4,11 +4,13 @@ Compute a binary DRFP reaction fingerprint with selectable width, radius, ring, 
 
 ## What It Does
 
-Compute one binary differential reaction fingerprint. Choose the vector width and which molecular neighborhoods contribute features.
+DRFP (Differential Reaction Fingerprint) is a fast, atom-mapping-free reaction representation that captures the chemical transformation between reactants and products using circular molecular substructures. Because it encodes the symmetric difference of fragment sets across both sides of a reaction, it is widely used for reaction similarity search, enzyme-reaction modeling, and biocatalysis classification.
+
+This toolkit computes a binary differential reaction fingerprint for a supplied reaction SMILES using DRFP 0.3.6, allowing control over fingerprint bit length, circular radius, ring inclusion, and explicit hydrogens.
 
 **Scientific use cases:**
 
-Compare representations of one recorded reaction across encoder settings. An unchanged reaction can legitimately produce an all-zero fingerprint.
+Generate fixed-length reaction vectors for similarity screening, clustering, or machine-learning features across biochemical reactions, or compare how encoder settings affect the resulting bit pattern. An unchanged reaction legitimately yields an all-zero vector.
 
 - **Inputs:** `reaction`, `bits`, `radius`, `min_radius`, `rings`, `root_central_atom`, `include_hydrogens`.
 
@@ -16,11 +18,7 @@ Compare representations of one recorded reaction across encoder settings. An unc
 
 ## How It Works
 
-DRFP 0.3.6 maps each side of a reaction to a set of molecular fragments. The encoder hashes features present on only one side and folds them into a bit vector. A hash collision can merge two features.
-
-DRFP (Differential Reaction Fingerprint) encodes chemical reactions as the symmetric difference of circular substructure sets around reactants and products, folded into a fixed-length binary vector:
-
-$$\mathrm{DRFP}(r) = \mathcal{H}\big(S_{\text{products}} \triangle S_{\text{reactants}}\big)$$
+DRFP 0.3.6 extracts circular molecular substructures (and optionally rings) from the reactant side and product side separately, takes their symmetric difference to isolate features that change during the reaction, and hashes those features into a fixed-width binary bit vector. Increasing `bits` reduces the chance of hash collisions merging distinct substructures.
 
 ## Installation & Model Weights
 

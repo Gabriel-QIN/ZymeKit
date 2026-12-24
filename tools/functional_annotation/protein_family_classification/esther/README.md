@@ -4,11 +4,13 @@ ESTHER family names by prefix. Original repository: <https://bioweb.supagro.inra
 
 ## What It Does
 
-ESTHER family names by prefix.
+ESTHER is a specialized database of alpha/beta-hydrolase fold proteins, covering esterases, lipases, cholinesterases, and related catalytic families widely used in biocatalysis and plastic or lipid degradation. Prefix-based lookup provides a concise view of related subfamilies within this large enzyme superfamily.
+
+This toolkit searches the local `esther.json` snapshot by family name prefix and returns the matching family records offline.
 
 **Scientific use cases:**
 
-Use this operation for protein family classification when you need source, families.
+Enumerate ESTHER family names sharing a common prefix when navigating alpha/beta-hydrolase classification hierarchies, checking spelling conventions, or annotating hydrolase screening panels.
 
 - **Inputs:** `prefix`.
 
@@ -16,7 +18,7 @@ Use this operation for protein family classification when you need source, famil
 
 ## How It Works
 
-The local snapshot supplies esther.json. Matches depend on the release and coverage of these files.
+The adapter scans the local `esther.json` dictionary and collects all family entries whose names match the supplied prefix. Output completeness and naming reflect the exact release of the bundled JSON snapshot.
 
 ## Installation & Model Weights
 

@@ -2,13 +2,20 @@
 
 ## What It Does
 
-Predict enzyme-substrate cosine similarity and binary interaction decisions using FusionESP-1280 (ESM-2 650M + MoLFormer-XL-both-10pct + contrastive projection head), or audit an exported FusionESP JSON report with `operation="inspect_report"`.
+**FusionESP** (FusionESP-1280) is a contrastive multimodal framework that predicts enzyme–substrate compatibility by projecting protein sequences and small-molecule substrates into a shared embedding space. Because compatibility is evaluated via cosine similarity on the unit hypersphere, it is fast and scalable for all-against-all virtual screening of candidate substrates against enzyme libraries without requiring 3D structures or docking.
 
-Score enzyme-substrate pairs from sequence and SMILES strings, screen candidate substrates against an enzyme sequence, or validate threshold/label consistency in archived FusionESP exports.
+**Supported operations in ZymeKit:**
+- `operation="predict"` (default): computes ESM-2 650M and MoLFormer-XL-both-10pct embeddings, projects them through the contrastive head, and returns cosine similarity and binary interaction decisions.
+- `operation="inspect_report"`: validates threshold and label consistency in archived FusionESP JSON exports.
+
+**Scientific use cases:**
+- Scoring enzyme–substrate pairs directly from protein sequence and SMILES strings.
+- Screening candidate substrate panels against a target enzyme sequence.
+- Validating threshold/label consistency in archived FusionESP exports.
 
 ## How It Works
 
-FusionESP-1280 encodes the protein sequence with `esm2_t33_650M_UR50D` (mean-pooled layer-33 residue embeddings, 1,280-D) and the RDKit-canonicalized substrate SMILES with `MoLFormer-XL-both-10pct` (pooler output, 768-D). A contrastive projection head with a shared 128-D BatchNorm layer maps both modalities onto the unit hypersphere, and scores enzyme-substrate compatibility by cosine similarity against the published threshold `0.5`.
+FusionESP-1280 encodes each enzyme sequence using mean-pooled layer-33 representations from `esm2_t33_650M_UR50D` (1,280 dimensions) and encodes each RDKit-canonicalized substrate SMILES using the pooler output of `MoLFormer-XL-both-10pct` (768 dimensions). A contrastive projection head with a shared 128-dimensional BatchNorm layer maps both modalities onto the unit hypersphere so compatible enzyme–substrate pairs align closely. Compatibility is scored by cosine similarity and thresholded at the published cutoff of `0.5` to produce a binary interaction call.
 
 Both projected embeddings $\mathbf{u}$ (ESM-2 protein) and $\mathbf{v}$ (MoLFormer-XL substrate) are $\ell_2$-normalized onto the unit hypersphere. Compatibility is measured by cosine similarity and compared against the threshold $\tau = 0.5$:
 

@@ -4,11 +4,13 @@ MEROPS family and subfamily examples. Original repository: <https://www.ebi.ac.u
 
 ## What It Does
 
-MEROPS family and subfamily examples.
+MEROPS is a curated reference database for peptidases (proteases) and their protein inhibitors, organizing enzymes hierarchically into clans, families, and subfamilies based on catalytic mechanism and evolutionary relatedness. It is a standard resource for protease discovery, substrate profiling, and comparative genomics.
+
+This toolkit looks up a MEROPS family identifier in the local `merops.json` snapshot and returns its archived family and subfamily example record offline.
 
 **Scientific use cases:**
 
-Use this operation for protein family classification when you need source, record.
+Confirm a protease family code and inspect representative subfamily metadata when annotating proteolytic enzymes, validating classification labels, or building curated family dictionaries.
 
 - **Inputs:** `family`.
 
@@ -16,7 +18,7 @@ Use this operation for protein family classification when you need source, recor
 
 ## How It Works
 
-The local snapshot supplies merops.json. Matches depend on the release and coverage of these files.
+The adapter performs a direct key lookup against the bundled `merops.json` snapshot and returns the matching family record verbatim. Matches depend strictly on the coverage and release version of the local file.
 
 ## Installation & Model Weights
 

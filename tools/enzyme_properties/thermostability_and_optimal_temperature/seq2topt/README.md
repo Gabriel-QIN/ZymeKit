@@ -2,15 +2,20 @@
 
 ## What It Does
 
-Seq2Topt predicts enzyme optimum catalytic temperature ($T_{\mathrm{opt}}$) and, via the companion Seq2Tm checkpoint, protein melting temperature ($T_m$) in degrees Celsius from a single amino-acid sequence. The toolkit wraps pretrained ESM-2 (`esm2_t6_8M_UR50D`) embeddings paired with the official multi-attention residual 1D-CNN heads, and preserves an offline benchmark CSV scoring mode via `operation="inspect_report"`.
+**Seq2Topt** is a lightweight, sequence-based deep-learning predictor of enzyme optimum catalytic temperature ($T_{\mathrm{opt}}$) and, via its companion **Seq2Tm** checkpoint, protein melting temperature ($T_m$) in degrees Celsius. Because it builds on a compact 8M-parameter ESM-2 encoder, it scales efficiently to large ortholog or mutant libraries, helping researchers discover thermophilic biocatalysts and prioritize high-$T_m$ scaffolds prior to differential scanning fluorimetry (DSF) or DSC assays.
 
+**Supported operations in ZymeKit:**
+- `operation="predict"` (default): runs pretrained Seq2Topt / Seq2Tm inference using ESM-2 (`esm2_t6_8M_UR50D`) embeddings and multi-attention residual 1D-CNN heads.
+- `operation="inspect_report"`: scores historical temperature benchmark CSV exports offline.
+
+**Scientific use cases:**
 - Screening enzyme orthologs and variants for thermophilic or mesophilic optimum temperatures.
 - Prioritizing high-$T_m$ scaffolds prior to differential scanning fluorimetry (DSF) or DSC assays.
 - Scoring historical temperature benchmark CSV exports (`operation="inspect_report"`).
 
 ## How It Works
 
-Thermal optima and melting temperatures govern enzyme activity windows and formulation stability. Seq2Topt and Seq2Tm encode residue sequences with the compact 8M-parameter ESM-2 protein language model (layer 6 representations, 320 dimensions) and aggregate local motifs through a multi-head convolutional attention module followed by four residual dense blocks.
+Thermal optima and melting temperatures determine both an enzyme's active operating window and its stability during expression, storage, and catalysis. Seq2Topt and Seq2Tm encode each sequence with the fast, compact 8M-parameter ESM-2 protein language model (layer-6 representations, 320 dimensions), capturing evolutionary thermoadaptation signals without heavy compute requirements. A multi-head convolutional attention module aggregates local sequence motifs across the chain, and four residual dense blocks regress the scalar temperature endpoint in degrees Celsius.
 
 Multi-head convolutional attention aggregates local motif vectors from ESM-2 layer-6 embeddings $\mathbf{E} \in \mathbb{R}^{L \times 320}$, and four residual dense blocks regress the scalar temperature endpoint:
 

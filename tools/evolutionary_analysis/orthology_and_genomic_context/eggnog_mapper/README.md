@@ -4,13 +4,15 @@ Measure field completeness in an existing eggNOG-mapper annotations file.
 
 ## What It Does
 
-Measure field completeness in an existing eggNOG-mapper annotations file. Only the report reader is integrated.
+eggNOG-mapper performs fast orthology-based functional annotation by mapping protein sequences against precomputed eggNOG orthologous groups, transferring Gene Ontology (GO) terms, EC numbers, KEGG pathways, and COG categories. Auditing the completeness of exported annotation columns is a routine quality-control step before downstream enrichment or comparative analysis.
 
-Compare completeness across exported fields.
+This toolkit measures per-field completeness across an existing eggNOG-mapper annotations file. Only the report reader is integrated; de novo annotation inference is not executed.
+
+Compare missing-value rates across exported annotation fields or verify that an archived eggNOG-mapper output contains the expected columns and coverage.
 
 ## How It Works
 
-The installed SDK supplies the expected column order. Blank values and hyphens count as missing.
+The installed eggNOG-mapper SDK supplies the expected annotation column order. As the reader scans each row, empty values and lone hyphens (`-`) are counted as missing while populated entries contribute to column completeness totals.
 
 ## Installation & Model Weights
 

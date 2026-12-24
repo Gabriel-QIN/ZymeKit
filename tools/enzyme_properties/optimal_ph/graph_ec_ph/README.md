@@ -2,15 +2,20 @@
 
 ## What It Does
 
-Classify enzyme optimum pH into **acidic** (`pH < 5`), **neutral** (`5 <= pH <= 9`), or **alkaline** (`pH > 9`) using the five-fold **GraphEC-pH** geometric graph neural network ensemble. Supports backward-compatible JSON export validation via `operation="inspect_report"`.
+**GraphEC-pH** is a structure-aware geometric graph neural network that classifies enzymes into **acidic** (`pH < 5`), **neutral** (`5 <= pH <= 9`), or **alkaline** (`pH > 9`) optimum-pH regimes. By modeling the 3D spatial neighborhood around residues alongside evolutionary embeddings and secondary structure, it complements purely sequence-based pH regressors and provides calibrated five-fold ensemble probabilities for identifying extremophilic enzyme candidates.
 
-- Classify enzymes into acidic, neutral, or alkaline optimum-pH regimes.
-- Inspect fold-level ensemble agreement and class probabilities.
-- Validate archived GraphEC-pH exports via `operation="inspect_report"`.
+**Supported operations in ZymeKit:**
+- `operation="predict"` (default): runs five-fold ensemble inference using backbone coordinates, ProtT5-XL-UniRef50 embeddings, and DSSP features.
+- `operation="inspect_report"`: validates archived GraphEC-pH JSON exports for ensemble consistency.
+
+**Scientific use cases:**
+- Classifying enzymes into acidic, neutral, or alkaline optimum-pH regimes.
+- Inspecting fold-level ensemble agreement and class probabilities before wet-lab assays.
+- Validating archived GraphEC-pH exports via `operation="inspect_report"`.
 
 ## How It Works
 
-GraphEC-pH builds a 15-Angstrom residue contact graph using backbone coordinates, ProtT5-XL-UniRef50 embeddings, and 9-dimensional DSSP features, then averages softmax probabilities from five official fold checkpoints. Unlike regression tools, it outputs three-class probabilities rather than a continuous pH value.
+GraphEC-pH represents each enzyme as a 3D residue contact graph in which edges connect residues whose backbone atoms lie within 15 Å, encoding spatial interactions that strongly influence active-site $\mathrm{p}K_a$ shifts and surface charge distribution. Node features combine ProtT5-XL-UniRef50 evolutionary embeddings with 9-dimensional DSSP secondary-structure descriptors, while message passing propagates local structural context across the fold. Softmax class probabilities from five trained fold checkpoints are averaged to produce robust three-class optimum-pH predictions rather than a single continuous pH estimate.
 
 Edges connect residues whose backbone distance satisfies $d_{ij} \le 15\,\text{\AA}$. Five fold checkpoints produce class logits $\mathbf{z}^{(m)} \in \mathbb{R}^{3}$, which are converted via softmax and averaged:
 

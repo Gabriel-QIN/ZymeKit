@@ -4,11 +4,13 @@ Calculate molecular formula and average mass with RDKit from one inline SMILES o
 
 ## What It Does
 
-Compute molecular formula and average molecular mass for one inline SMILES string or a single SD record. Optionally report exact mass and show isotope labels in the formula.
+RDKit is the standard open-source cheminformatics toolkit for parsing, sanitizing, and computing physicochemical descriptors of small-molecule structures. Accurate formula and molecular-mass calculations are foundational for validating substrate/product stoichiometry, mass-spectrometry workflows, and biochemical reaction databases.
+
+This toolkit parses a single inline SMILES string or SD record with RDKit and returns its molecular formula and average molecular mass, with options for exact monoisotopic mass and isotope-labeled formulas.
 
 **Scientific use cases:**
 
-Check whether two representations give the same formula and mass, or inspect the effect of a labeled isotope. Molecules can share these descriptors even when their connectivity differs.
+Verify whether two chemical representations correspond to the same molecular formula and mass, compute exact masses for MS annotation, or inspect how isotopic labeling alters the reported formula and weight. Distinct constitutional isomers can share identical formula and mass values.
 
 - **Inputs:** `smiles`, `sdf`, `separate_isotopes`, `include_exact_mass`.
 
@@ -16,7 +18,7 @@ Check whether two representations give the same formula and mass, or inspect the
 
 ## How It Works
 
-RDKit parses and sanitizes the molecular graph using `MolFromSmiles` or `ForwardSDMolSupplier`. `CalcMolFormula` counts the atoms and inferred hydrogens. `MolWt` uses average atomic weights for unspecified isotopes. `CalcExactMolWt` uses exact masses. These are calculated values in daltons.
+RDKit parses and sanitizes the molecular graph using `MolFromSmiles` or `ForwardSDMolSupplier`, then computes `CalcMolFormula` over explicit atoms and inferred hydrogens. Average molecular mass (`MolWt`) uses standard atomic weights for unspecified isotopes, whereas `CalcExactMolWt` sums exact monoisotopic masses.
 
 ## Installation & Model Weights
 

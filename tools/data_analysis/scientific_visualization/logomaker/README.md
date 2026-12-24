@@ -3,10 +3,18 @@
 Plot per-column sequence logos from aligned residue strings using Logomaker.
 
 ## What It Does
-- Accepts aligned amino acid or nucleotide strings and optional labels and stacking order, exporting sequence logo figure artifacts. Used to visualize conserved binding motifs, catalytic triads, and position-specific residue preferences.
+
+Logomaker is a Python library for generating clean, customizable sequence logos from multiple sequence alignments, probability matrices, or information-content matrices. Sequence logos provide an intuitive visual summary of positional conservation, motif specificity, and residue preferences across protein and nucleic-acid families.
+
+In ZymeKit, the standalone API accepts aligned amino-acid or nucleotide strings along with optional labels and glyph stacking order, exporting sequence logo figure artifacts.
+
+**Scientific use cases:**
+- Visualizing conserved substrate-binding motifs, catalytic triads, and active-site signatures.
+- Inspecting position-specific amino-acid enrichment across evolved variant libraries.
 
 ## How It Works
-Counts observed residue frequencies $f_{c, a}$ at each alignment column $c$ (excluding gap characters `-`, which contribute zero height) and stacks glyphs according to `stack_order` (`big_on_top`, `small_on_top`, or `fixed`).
+
+The adapter tallies observed residue frequencies $f_{c, a}$ at each alignment column $c$—ignoring gap characters `-`, which contribute zero height—and arranges character glyphs according to the selected `stack_order` (`big_on_top`, `small_on_top`, or `fixed`). It then renders the resulting matrix via Logomaker into the requested static figure artifact.
 
 ## Installation & Model Weights
 - On Linux x86-64, verify an existing environment with `./install.sh --check`.

@@ -4,18 +4,20 @@ Standalone pretrained inference wrapper and JSON report auditor for **UniKP** (u
 
 ## What It Does
 
-This toolkit exposes the official UniKP pipeline through a typed Python API and stdin/stdout JSON CLI:
+**UniKP** is a unified machine-learning framework for predicting all three core enzyme kinetic constants—turnover number (`kcat`, s⁻¹), Michaelis constant (`Km`, mM), and catalytic efficiency (`kcat_Km`, s⁻¹ mM⁻¹)—from enzyme sequences and substrate SMILES strings. By pairing pretrained protein and chemical language models with tree-based regression, it offers fast, structure-free kinetic screening across diverse enzyme–substrate pairs to guide rational engineering and metabolic modeling.
 
-- `operation="predict"` (default): real pretrained model inference concatenating ProtT5-XL-UniRef50 protein embeddings and SMILES Transformer embeddings into the official `ExtraTreesRegressor` checkpoints.
-- `operation="inspect_report"`: zero-dependency check of archived UniKP JSON exports for unit and log10/linear consistency.
+**Supported operations in ZymeKit:**
+- `operation="predict"` (default): runs pretrained inference concatenating ProtT5-XL-UniRef50 protein embeddings and SMILES Transformer embeddings into the `ExtraTreesRegressor` checkpoints.
+- `operation="inspect_report"`: performs a zero-dependency check of archived UniKP JSON exports for unit and log10/linear consistency.
 
+**Scientific use cases:**
 - Predicting turnover number (`kcat`, s⁻¹), Michaelis constant (`Km`, mM), and catalytic efficiency (`kcat_Km`, s⁻¹ mM⁻¹).
 - Screening enzyme–substrate pairs prior to wet-lab kinetics assays.
 - Auditing exported UniKP JSON reports for unit and scale mismatches.
 
 ## How It Works
 
-UniKP fuses a 1,024-dimensional mean-pooled ProtT5-XL-UniRef50 enzyme embedding with a 1,024-dimensional SMILES Transformer substrate embedding and predicts log10 kinetic constants using pretrained `ExtraTreesRegressor` models. Legacy sklearn 0.24.2 tree pickles are rebuilt safely in memory by the official deployment wrapper.
+UniKP encodes each enzyme sequence into a 1,024-dimensional mean-pooled ProtT5-XL-UniRef50 representation and each substrate into a 1,024-dimensional SMILES Transformer representation, avoiding manual descriptor engineering or 3D docking. The concatenated 2,048-dimensional vector is passed to pretrained `ExtraTreesRegressor` ensembles that average predictions across randomized decision trees in $\log_{10}$ space before back-transforming to linear kinetic units. Legacy scikit-learn 0.24.2 tree pickles are reconstructed safely in memory by the deployment wrapper.
 
 The concatenated enzyme-substrate vector is $\mathbf{x} = [\mathbf{e}_{\text{ProtT5}};\, \mathbf{s}_{\text{SMILES}}] \in \mathbb{R}^{2048}$. An `ExtraTreesRegressor` ensemble of $T$ randomized trees predicts the $\log_{10}$ kinetic constant and maps it back to linear units:
 

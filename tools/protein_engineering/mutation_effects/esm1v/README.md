@@ -5,16 +5,23 @@ Standalone Python API (`api.py`).
 Zero-shot protein language model (`esm1v_t33_650M_UR90S_1`) for scoring single-site mutation effects via log-likelihood ratios ([facebookresearch/esm](https://github.com/facebookresearch/esm)).
 
 ## What It Does
-- **Inputs**: A wild-type amino-acid `sequence` and a list of single-site `mutations` (e.g., `["M1A", "Q2K"]`).
-- **Outputs**: Per-mutation log-likelihood ratio (LLR) scores comparing mutant vs. wild-type amino-acid probabilities.
-- **Use cases**: (1) Zero-shot ranking of deep mutational scanning (DMS) libraries; (2) Filtering deleterious mutations prior to lab synthesis; (3) Prioritizing conserved vs. tolerant positions in an enzyme.
+
+ESM-1v (`esm1v_t33_650M_UR90S_1`) is a 650M-parameter protein language model developed specifically for zero-shot prediction of mutation effects on protein function without requiring task-specific experimental training data. Because it learns evolutionary constraints directly from UniRef90, it correlates strongly with deep mutational scanning (DMS) phenotypes across diverse enzymes and binding proteins.
+
+In ZymeKit, the standalone API accepts a wild-type amino-acid `sequence` and a list of single-site `mutations` (for example, `["M1A", "Q2K"]`). It returns per-mutation log-likelihood ratio (LLR) scores comparing the mutant residue probability against the wild-type residue probability at each queried site.
+
+**Scientific use cases:**
+- Zero-shot ranking of deep mutational scanning (DMS) libraries and single-variant panels.
+- Filtering evolutionarily deleterious substitutions prior to gene synthesis and assay screening.
+- Prioritizing conserved functional positions versus mutation-tolerant loops in an enzyme.
 
 ## How It Works
-ESM-1v is a 650M-parameter Transformer trained with masked language modeling on UniRef90. For a substitution $x_i \to y_i$ at position $i$, the masked-marginal score is:
+
+ESM-1v is a 33-layer Transformer trained with a masked language modeling objective on UniRef90 sequences. For a single-site substitution $x_i \to y_i$ at position $i$, the masked-marginal log-likelihood ratio is computed as:
 
 $$\mathrm{LLR}(x_i \to y_i) = \log p_\theta(y_i \mid x_{\setminus i}) - \log p_\theta(x_i \mid x_{\setminus i}).$$
 
-Positive values indicate mutations favored by evolutionary context; negative values indicate likely deleterious substitutions.
+Positive scores indicate substitutions favored by the learned evolutionary context, whereas negative scores indicate likely deleterious mutations.
 
 ## Installation & Model Weights
 - **Check environment & assets**: `bash install.sh --check`

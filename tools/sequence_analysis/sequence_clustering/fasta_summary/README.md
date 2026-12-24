@@ -2,11 +2,13 @@
 
 ## Overview
 
-Summarize a supplied unaligned ASCII FASTA document in memory.
+FASTA is the standard plain-text interchange format for protein and nucleotide sequences across bioinformatics pipelines. Before aligning, clustering, or submitting sequences to downstream models, researchers routinely check record counts, sequence-length distributions, and formatting consistency.
+
+This toolkit parses a supplied unaligned ASCII FASTA document entirely in memory and returns compact summary statistics without writing files or launching external programs.
 
 ## Background
 
-The parser follows the legacy unaligned protein alphabet. It treats the first whitespace-delimited header token as the ID, joins wrapped lines and ignores blank lines. The checksum covers the exact original ASCII bytes before normalization.
+The adapter validates record boundaries and header formatting using standard Python parsing, accumulating total record counts, residue lengths, and sequence summary statistics directly from the in-memory text buffer.
 
 ## Applications
 

@@ -5,16 +5,23 @@ Standalone Python API (`api.py`).
 Fast one-shot graph neural network for backbone-conditioned protein inverse folding ([A4Bio/PiFold](https://github.com/A4Bio/PiFold)).
 
 ## What It Does
-- **Inputs**: A protein backbone PDB file (`pdb_path`), target `chain`, and compute `device`.
-- **Outputs**: Predicted one-shot amino-acid sequence, native sequence, sequence recovery, and per-residue probabilities/scores.
-- **Use cases**: (1) Rapid baseline sequence recovery benchmarking; (2) High-throughput inverse folding on large backbone libraries; (3) Generating initial sequences before autoregressive refinement.
+
+PiFold is a high-speed, one-shot graph neural network for backbone-conditioned protein inverse folding. Instead of generating residues sequentially, it predicts the entire amino-acid sequence in parallel, achieving competitive sequence recovery on standard benchmarks with orders-of-magnitude faster inference than autoregressive models.
+
+In ZymeKit, the standalone API accepts a protein backbone PDB (`pdb_path`), target `chain`, and compute `device`. It returns the predicted one-shot amino-acid sequence, the native reference sequence, overall sequence recovery, and per-residue probability scores.
+
+**Scientific use cases:**
+- Rapid baseline sequence recovery benchmarking across structural test sets.
+- High-throughput inverse folding on large de novo or homologous backbone libraries.
+- Generating fast initial sequence seeds prior to autoregressive redesign or energy refinement.
 
 ## How It Works
-PiFold replaces autoregressive decoding with a parallel **one-shot PiGNN** encoder that uses virtual atoms and learnable node/edge/global attention to predict all residue identities simultaneously:
+
+PiFold replaces autoregressive decoding with a parallel **one-shot PiGNN** encoder augmented with learnable virtual atoms and node, edge, and global attention layers. Because each residue embedding integrates multi-scale geometric context simultaneously, all residue identities are predicted independently in a single forward pass:
 
 $$p_\theta(x \mid X) = \prod_{i=1}^{L} p_\theta(x_i \mid X).$$
 
-This yields orders-of-magnitude faster inference than autoregressive decoders.
+Eliminating sequential token generation dramatically reduces wall-clock latency while maintaining strong backbone-to-sequence recovery.
 
 ## Installation & Model Weights
 - **Check environment & assets**: `bash install.sh --check`

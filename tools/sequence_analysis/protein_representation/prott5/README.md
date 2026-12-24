@@ -1,22 +1,24 @@
 # ProtT5-XL-UniRef50
 
+![ProtT5 Banner](assets/banner.jpg)
+
 Compute a whole-record ProtT5-XL-UniRef50 embedding or pair similarity. The differences task compares existing equal-length records without a model. Inspect local vocabulary IDs with tokenize without running the model. Use alignment_summary on two aligned rows with - marking one gap. Original repository: <https://github.com/agemagician/ProtTrans>.
 
 ## What It Does
 
-Compare two supplied sequences and count the rare letters normalized by the ProtTrans tokenizer.
+ProtT5-XL is a T5 encoder-decoder protein language model from the ProtTrans project pretrained on BFD and UniRef50, known for producing strong per-residue and global sequence embeddings for secondary-structure, localization, and enzyme-function prediction. Unlike BERT-style models, its tokenizer operates on space-separated uppercase amino acids and maps rare residues (`U`, `Z`, `O`, `B`) to `X`.
 
-Choose `task="tokenize"` to inspect IDs without inference, `task="embedding"` for a single pooled vector or `task="differences"` for changes already present in two equal-length inputs. Use `task="alignment_summary"` for a supplied alignment with gaps. Both `embedding` and the default `similarity` task report the device that produced the result.
+This toolkit extracts pooled ProtT5 encoder embeddings (`task="embedding"`), compares two sequences (`task="similarity"`) while counting rare-residue normalizations, and provides lightweight `tokenize`, `differences`, and `alignment_summary` utilities.
 
 **Scientific use cases:**
 
-Check input normalization and compare global encoder representations without a decoder.
+Generate global protein representations using a T5 encoder backbone, measure pairwise embedding similarity between enzyme variants, or verify how rare amino acid symbols are normalized prior to inference.
 
 - **Inputs:** `sequence_a`, `sequence_b`, `rare_residues`, `task`, `device`.
 
 ## How It Works
 
-The encoder reads space-separated residues. Mean pooling excludes the end token and padding, then combines the residue states into one vector.
+The ProtT5 encoder processes space-separated amino acid tokens without invoking the decoder. After excluding padding and the end-of-sequence token, per-residue hidden states from the final encoder layer are mean-pooled into a single fixed-length vector.
 
 ### Mathematical formulation
 

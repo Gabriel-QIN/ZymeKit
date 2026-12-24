@@ -6,19 +6,19 @@ Compute a whole-record ESM-2 embedding or pair similarity. The differences task 
 
 ## What It Does
 
-Compare two amino acid strings with the local ESM-2 encoder. Return global cosine similarity, Euclidean distance and an optional count of literal differences.
+ESM-2 is a family of Transformer protein language models pretrained with masked language modeling on UniRef50 that captures evolutionary, structural, and functional properties directly from single amino acid sequences. Pooled ESM-2 embeddings are widely used as general-purpose sequence features for remote homology detection, function prediction, and enzyme engineering.
 
-Choose `task="tokenize"` to inspect IDs without inference, `task="embedding"` for a single pooled vector or `task="differences"` for changes already present in two equal-length inputs. Use `task="alignment_summary"` for a supplied alignment with gaps. Both `embedding` and the default `similarity` task report the device that produced the result.
+This toolkit computes local ESM-2 pooled embeddings (`task="embedding"`) and pairwise cosine/Euclidean similarity (`task="similarity"`), alongside lightweight inspection tasks (`tokenize`, `differences`, and `alignment_summary`) that require no model forward pass.
 
 **Scientific use cases:**
 
-Check whether two records have similar global representations. Short examples demonstrate the interface and have no biological interpretation.
+Compare global sequence representations of enzyme variants or homologs, extract fixed-length embeddings for downstream modeling, or inspect tokenization and literal residue differences before running inference.
 
 - **Inputs:** `sequence_a`, `sequence_b`, `pooling`, `task`, `device`, `checkpoint`.
 
 ## How It Works
 
-The last hidden layer yields one vector per residue. Both padding and special tokens are removed before reduction.
+The final Transformer hidden layer produces one contextualized vector per amino acid residue. Padding and special start/end tokens are stripped before pooling (mean or other configured reduction) to yield a fixed-length sequence representation.
 
 ### Mathematical formulation
 

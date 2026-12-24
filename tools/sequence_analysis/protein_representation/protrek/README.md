@@ -4,19 +4,19 @@ Compute a whole-record ProTrek embedding or pair similarity. The differences tas
 
 ## What It Does
 
-Compare two existing protein records with the trained ProTrek sequence branch. Return cosine similarity and an optional temperature-scaled score.
+ProTrek is a tri-modal protein language model that aligns protein sequence, 3D structure, and natural-language function encoders into a shared unit-normalized embedding space via contrastive learning. Its sequence branch enables fast representation-based homology comparison and cross-modal retrieval without running costly alignments or external servers.
 
-Choose `task="tokenize"` to inspect IDs without inference, `task="embedding"` for a single pooled vector or `task="differences"` for changes already present in two equal-length inputs. Use `task="alignment_summary"` for a supplied alignment with gaps. Both `embedding` and the default `similarity` task report the device that produced the result.
+This toolkit compares two protein sequences using the trained ProTrek sequence branch—returning cosine similarity and an optional temperature-scaled score—and also supports `embedding`, `tokenize`, `differences`, and `alignment_summary`.
 
 **Scientific use cases:**
 
-Reproduce pairwise comparisons without building a retrieval index or starting the original service.
+Evaluate pairwise similarity between protein records in ProTrek's contrastive sequence space, extract 1024-dimensional unit-normalized embeddings, or inspect tokenization and literal sequence differences locally.
 
 - **Inputs:** `sequence_a`, `sequence_b`, `scale_by_temperature`, `task`, `device`, `checkpoint`.
 
 ## How It Works
 
-The first token of the final encoder layer passes through the checkpoint’s trained linear projection. L2 normalization yields two 1024-dimensional vectors. Their dot product is the unscaled cosine.
+The first token of the final encoder layer passes through the checkpoint's trained linear projection and L2 normalization to produce a 1024-dimensional unit vector. The dot product of two normalized embeddings yields the unscaled cosine similarity, which can optionally be scaled by the model's learned temperature.
 
 ### Mathematical formulation
 

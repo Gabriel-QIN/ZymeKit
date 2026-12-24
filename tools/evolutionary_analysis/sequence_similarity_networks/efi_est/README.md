@@ -4,13 +4,15 @@ Compute the density of an existing undirected network from its node and edge cou
 
 ## What It Does
 
-Compute the density of an existing undirected network from its node and edge counts.
+The Enzyme Function Initiative Enzyme Similarity Tool (EFI-EST) generates sequence similarity networks (SSNs) from all-by-all pairwise sequence comparisons, allowing researchers to separate large protein superfamilies into putative isofunctional clusters. Network density (convergence ratio) summarizes how tightly connected a graph is at a given alignment-score threshold.
 
-Compare graph summaries with the same edge definition. A network with four nodes and three unique edges contains half the possible pairs.
+This toolkit computes the density of an existing undirected network directly from its node and edge counts using the pinned `pyEFI` statistics module.
+
+Compare graph connectivity across SSN thresholds or verify that summary statistics follow the same edge-counting convention; for example, a four-node graph with three unique edges has density 0.5.
 
 ## How It Works
 
-EFI calls this statistic the convergence ratio. The denominator is the number of unordered pairs of distinct nodes, including isolated nodes. The API imports the pinned pyEFI statistics module directly from the local source installation.
+EFI calls network density the convergence ratio, defined as the observed edge count divided by the number of unordered pairs of distinct nodes (including isolated nodes). The Python API imports and executes the pinned `pyEFI` statistics module directly from the local installation.
 
 ### Alignment-score thresholding for SSNs
 

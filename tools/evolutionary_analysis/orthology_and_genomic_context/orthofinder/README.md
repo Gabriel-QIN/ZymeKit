@@ -4,13 +4,15 @@ Validate group totals and summarize an existing OrthoFinder GeneCount table.
 
 ## What It Does
 
-Validate group totals and summarize an existing OrthoFinder GeneCount table. Only the report reader is integrated.
+OrthoFinder infers phylogenetic orthogroups, rooted gene trees, and species trees across multiple proteomes by correcting reciprocal sequence-similarity scores for gene-length bias before clustering with MCL. Its `GeneCount` summary table provides a compact matrix of gene copy numbers per orthogroup across sampled species.
 
-Check count-table integrity and report species representation.
+This toolkit validates group totals and summarizes an existing OrthoFinder `GeneCount` table. Only the report reader is integrated; full orthogroup inference is not executed.
+
+Audit count-table integrity, measure species occupancy across orthogroups, and identify strict single-copy orthologs suitable for species-tree reconstruction or phylogenomic benchmarks.
 
 ## How It Works
 
-An occupied species has a positive count. Strict single-copy groups contain exactly one gene per species.
+The reader validates each orthogroup's declared total against the sum of its per-species columns. A species is counted as occupied whenever it has a positive count, and strict single-copy orthogroups are those containing exactly one gene in every species.
 
 ### Length-normalized sequence similarity for orthogroups
 

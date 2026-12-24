@@ -4,11 +4,13 @@ Count distinct reaction IDs per EC in EnzymeMap v2 derived from BRENDA 2023. Ori
 
 ## What It Does
 
-Count distinct reaction IDs per EC in EnzymeMap v2 derived from BRENDA 2023.
+BRENDA is one of the most comprehensive curated repositories of enzyme functional, biochemical, and kinetic data drawn from the primary literature. The EnzymeMap v2 dataset harmonizes BRENDA reaction records into standardized, atom-mapped chemical transformations annotated with Enzyme Commission (EC) numbers.
+
+This toolkit counts the distinct reaction identifiers (`rxn_idx`) associated with a single EC number in the local `enzymemap-v2-brenda2023.csv.gz` snapshot, providing a fast offline measure of reaction diversity without network requests.
 
 **Scientific use cases:**
 
-Count distinct archived reaction IDs for a single EC number. An absent EC gives a count of zero.
+Quantify how many distinct archived reactions are cataloged under an EC number when prioritizing enzyme classes for benchmark construction, substrate-scope surveys, or coverage audits. An EC number absent from the snapshot returns a count of zero.
 
 - **Inputs:** `ec`.
 
@@ -16,9 +18,9 @@ Count distinct archived reaction IDs for a single EC number. An absent EC gives 
 
 ## How It Works
 
-The example EC `1.1.1.1` occurs in 3,552 rows. Repeated organism and protein entries share identifiers, leaving 1,800 distinct `rxn_idx` values.
+The lookup scans the local `enzymemap-v2-brenda2023.csv.gz` table, matches rows by exact EC number, and deduplicates `rxn_idx` values across repeated organism and protein entries. For example, EC `1.1.1.1` appears in 3,552 rows that collapse to 1,800 distinct reactions.
 
-The regression tests use `enzymemap-v2-brenda2023.csv.gz` with SHA-256 `0a70759a7cec5720b6aeb2d63c887a670b9ac2a6ada7c0a1ef3c1740ee3cc2cf`. Other snapshots may yield different results.
+Because reaction counts reflect a pinned local snapshot (SHA-256 `0a70759a7cec5720b6aeb2d63c887a670b9ac2a6ada7c0a1ef3c1740ee3cc2cf`), other EnzymeMap or BRENDA releases may yield different totals.
 
 ## Installation & Model Weights
 

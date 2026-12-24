@@ -4,11 +4,13 @@ Local Swiss-Prot header by accession only. Original repository: <https://www.uni
 
 ## What It Does
 
-Local Swiss-Prot header by accession only.
+UniProtKB/Swiss-Prot provides manually reviewed protein sequences paired with concise descriptive headers containing protein names, source organisms, and gene symbols. Fast offline lookup of Swiss-Prot accessions is useful for validating enzyme identifiers and enriching annotation tables in reproducible local pipelines.
+
+This toolkit retrieves the raw FASTA header for a supplied Swiss-Prot accession from the local `swissprot_full_search.fasta` snapshot without performing sequence alignment or network queries.
 
 **Scientific use cases:**
 
-Use this operation for cofactor prediction & annotation when you need source, header.
+Verify whether an accession exists in the bundled Swiss-Prot reference file and pull its reviewed description line when labeling cofactor annotations, enzyme candidate lists, or archived hits.
 
 - **Inputs:** `accession`.
 
@@ -16,7 +18,7 @@ Use this operation for cofactor prediction & annotation when you need source, he
 
 ## How It Works
 
-The local snapshot supplies swissprot_full_search.fasta. Matches depend on the release and coverage of these files.
+The adapter scans or indexes the local `swissprot_full_search.fasta` snapshot by accession identifier and returns the matching FASTA header string verbatim. Because no external API is queried, match availability and description wording depend strictly on the release and coverage of the local snapshot.
 
 ## Installation & Model Weights
 

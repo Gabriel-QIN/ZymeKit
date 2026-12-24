@@ -3,12 +3,20 @@
 Predict pairwise TM-scores directly from protein sequences using protein language model embeddings.
 
 ## What It Does
-- Accepts protein sequences in FASTA format.
-- Returns predicted pairwise TM-scores or nearest structural neighbors.
-- Use cases: remote homology search from sequence alone, fast pre-filtering before 3D alignment, and annotation of unmodeled proteins.
+
+**TM-Vec** is a deep-learning method for predicting pairwise structural similarity (TM-score) directly from primary amino-acid sequences—without requiring 3D structure prediction or geometric alignment. By embedding sequences into a metric space trained to mirror true structural distances, it enables rapid remote-homology discovery and large-scale pre-filtering of unmodeled enzyme candidates at orders of magnitude higher throughput than 3D aligners.
+
+**Supported operations in ZymeKit:**
+- Accepts protein sequences in FASTA format and returns predicted pairwise TM-scores or nearest structural neighbors.
+
+**Scientific use cases:**
+- Detecting remote structural homology directly from sequence before running 3D folding.
+- Fast pre-filtering of large metagenomic enzyme libraries prior to Foldseek, Dali, or TM-align verification.
+- Annotating unmodeled or low-sequence-identity proteins against structurally characterized families.
 
 ## How It Works
-Encodes protein sequences with a pretrained language model (ProtT5) into fixed-size structural vectors $\mathbf{z}$ trained so that cosine similarity matches ground-truth TM-scores.
+
+TM-Vec encodes each amino-acid sequence using the pretrained ProtT5 protein language model and projects its representations through a neural pooling head trained with pairs of structures and their ground-truth TM-scores. Because the resulting fixed-size vectors $\mathbf{z}$ are learned so that their cosine similarity approximates the true pairwise TM-score, comparing two proteins reduces to a single fast vector dot product. This enables near-instant all-against-all structural triage across large sequence collections.
 
 $$\widehat{\text{TM}}(q, t) = \frac{\mathbf{z}_q^\top \mathbf{z}_t}{\|\mathbf{z}_q\|_2 \|\mathbf{z}_t\|_2}$$
 

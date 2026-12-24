@@ -4,13 +4,15 @@ Cluster a supplied undirected graph by its edge weights.
 
 ## What It Does
 
-Cluster a supplied undirected graph by its edge weights. The result uses the row order of the original matrix.
+The Markov Cluster Algorithm (MCL) is a fast, scalable unsupervised graph-clustering method widely used to partition sequence similarity networks and homology graphs into cohesive protein families. By simulating random walks across a weighted graph, MCL naturally amplifies dense intra-family clusters while pruning sparse inter-cluster bridges.
 
-Describe the groups of an existing weighted network or check whether disconnected components stay separate. A node has the same index on both axes.
+This toolkit clusters a supplied undirected weighted adjacency matrix with MCL and returns cluster assignments mapped back to the original input row order.
+
+Partition weighted similarity graphs into putative protein families, explore how inflation parameters affect cluster granularity, or verify that disconnected components remain separated.
 
 ## How It Works
 
-Markov clustering alternates expansion of transition probabilities with inflation and renormalization. The installed Python library identifies groups from the rows of attractors in the resulting matrix.
+MCL alternates expansion (squaring or powering the column-stochastic transition matrix to let random walks traverse longer paths) with inflation (elementwise exponentiation followed by column renormalization to sharpen cluster boundaries). The installed Python library extracts discrete clusters from the attractors of the converged matrix.
 
 ### Markov Cluster (MCL) iteration
 

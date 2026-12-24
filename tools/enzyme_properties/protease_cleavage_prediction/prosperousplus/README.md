@@ -2,15 +2,20 @@
 
 ## What It Does
 
-ProsperousPlus predicts protease-specific cleavage sites across protein sequences using the 110 pretrained MEROPS protease models (PyCaret/scikit-learn classifiers and AODE models) over 8-mer P4–P4' sliding windows. It also preserves `operation="inspect_report"` for checking duplicate or conflicting rows in exported `results.csv` files.
+**ProsperousPlus** is a machine-learning toolkit for predicting protease-specific cleavage sites across protein sequences by integrating 110 pretrained MEROPS protease models. By combining diverse sequence encodings with automated feature selection and classification over 8-mer P4–P4' substrate windows, it helps researchers flag proteolysis liabilities in therapeutic or industrial enzymes and compare cleavage specificity across protease families.
 
+**Supported operations in ZymeKit:**
+- `operation="predict"` (default): scores candidate cleavage sites using the 110 pretrained MEROPS protease models (PyCaret/scikit-learn classifiers and AODE models).
+- `operation="inspect_report"`: checks exported `results.csv` files for duplicate or conflicting cleavage-site rows.
+
+**Scientific use cases:**
 - Screening enzyme substrates for putative protease cleavage liabilities.
 - Comparing cleavage profiles across MEROPS protease families (e.g., `A01.001`, `C14.003`).
 - Auditing exported ProsperousPlus `results.csv` tables for duplicate or conflicting labels.
 
 ## How It Works
 
-ProsperousPlus (Li et al., *Bioinformatics* 2023) integrates multiple sequence encoding schemes (`WLS`, `IC50`, `AAF`, `PWM`, `PPM`, `NNS`, `KNN`, `BSI`, `PAM`) with automated machine-learning feature selection and classification to predict substrate cleavage sites.
+ProsperousPlus (Li et al., *Bioinformatics* 2023) extracts sliding 8-mer (P4–P4') windows around each potential scissile bond and encodes them using nine complementary sequence-based feature schemes (`WLS`, `IC50`, `AAF`, `PWM`, `PPM`, `NNS`, `KNN`, `BSI`, and `PAM`). Automated machine-learning feature selection isolates the most discriminative physicochemical and positional signals for each individual MEROPS protease. The selected features are then scored by each protease's trained classifier to output a calibrated cleavage probability.
 
 ProsperousPlus concatenates multi-scheme sequence encodings $\mathbf{x} = [\mathbf{x}_{\text{WLS}};\, \mathbf{x}_{\text{IC50}};\, \dots;\, \mathbf{x}_{\text{PAM}}]$, applies automated feature selection $\mathcal{S}$, and outputs the cleavage-site probability:
 

@@ -3,10 +3,18 @@
 Generate an interactive HTML multiple sequence alignment (MSA) chart using Dash Bio AlignmentChart.
 
 ## What It Does
-- Accepts aligned residue strings (and optional labels/styling options) and exports an interactive alignment view artifact. Useful for inspecting conserved catalytic residues, gap distributions, and pairwise sequence variation in enzyme families.
+
+Dash Bio AlignmentChart renders interactive, browser-ready multiple sequence alignment (MSA) views with scrolling, conservation tracks, and customizable residue color schemes. It makes dense alignments easier to explore during sequence curation and active-site inspection than plain text FASTA files.
+
+In ZymeKit, the standalone API accepts aligned residue strings (plus optional labels and styling settings) and exports an interactive HTML alignment chart artifact.
+
+**Scientific use cases:**
+- Visually inspecting conserved catalytic residues, gap distributions, and pairwise sequence variation across homologous enzyme families.
+- Sharing interactive alignment views directly inside notebooks, reports, or web dashboards.
 
 ## How It Works
-Formats the input MSA rows of uniform length $L$ into a FASTA-style payload and renders a Dash Bio `AlignmentChart` specification with per-column conservation and optional color schemes.
+
+The adapter validates that all input MSA rows share uniform length $L$, serializes them with their sequence labels into a FASTA-style payload, and embeds them into a Dash Bio `AlignmentChart` specification configured with per-column conservation and the requested color scheme.
 
 ## Installation & Model Weights
 - On Linux x86-64, verify an existing environment with `./install.sh --check`.

@@ -3,10 +3,18 @@
 Partition embedding vectors into $k$ clusters by minimizing within-cluster squared Euclidean distance.
 
 ## What It Does
-- Accepts a numeric matrix and cluster count `n_clusters` and returns per-row cluster assignments (plus inertia/centroids where configured). Used to select diverse enzyme library representatives, quantize PLM embeddings, and stratify large variant pools before experimental screening.
+
+K-Means is a fast, widely used partitioning algorithm that groups observations into $k$ compact clusters around learned centroids. It excels at coarse-grained stratification, representative selection, and vector quantization across large numerical embedding tables.
+
+In ZymeKit, the standalone API accepts a numeric matrix and target cluster count `n_clusters`, returning per-row cluster assignments (along with centroids or inertia where configured).
+
+**Scientific use cases:**
+- Selecting diverse enzyme library representatives across sequence or structure embedding spaces.
+- Quantizing high-dimensional PLM embeddings and stratifying large variant pools before experimental screening.
 
 ## How It Works
-Alternates between assigning each point $x_i$ to its nearest centroid $\mu_c$ and updating centroids to cluster means to minimize the within-cluster sum of squares (WCSS):
+
+Starting from initialized centroids $\mu_c$, K-Means alternates between assigning every observation $x_i$ to its nearest centroid and recomputing each centroid as the mean of its assigned points. These steps monotonically decrease the within-cluster sum of squares (WCSS):
 
 $$\mathcal{J} = \sum_{c=1}^{k} \sum_{x_i \in C_c} \|x_i - \mu_c\|_2^2$$
 

@@ -5,12 +5,20 @@
 Detect and summarize ligand-binding cavities in protein structures using Voronoi tessellation and alpha spheres.
 
 ## What It Does
-- Accepts a single-model PDB coordinate string and minimum $\alpha$-sphere threshold.
-- Returns atom count, pocket count, total $\alpha$-sphere count, and mean pocket volume ($\text{\AA}^3$).
-- Use cases: rapid cavity counting, druggability triage, and comparative pocket volume surveys.
+
+**fpocket** is a fast, geometry-based cavity-detection package for identifying and summarizing potential ligand-binding pockets across protein 3D structures. Because it operates purely on atomic geometry without requiring known ligands or training labels, it has become a standard first-pass tool for rapid pocket counting, comparative volume surveys across conformational ensembles, and druggability triage in enzyme and target characterization.
+
+**Supported operations in ZymeKit:**
+- Accepts a single-model PDB coordinate string and a minimum $\alpha$-sphere threshold, and returns the atom count, detected pocket count, total $\alpha$-sphere count, and mean pocket volume ($\text{\AA}^3$).
+
+**Scientific use cases:**
+- Rapidly counting and sizing ligand-binding cavities in experimental or predicted enzyme structures.
+- Surveying pocket volume changes across apo/holo pairs, mutants, or molecular dynamics snapshots.
+- Triaging candidate cavities before running docking or machine-learning binding-site scorers.
 
 ## How It Works
-Computes a Voronoi tessellation of protein atoms to generate $\alpha$-spheres touching four atoms with no interior atoms, filters by radius $r_{\min} \le r \le r_{\max}$, and clusters neighboring spheres into candidate pockets scored by volume and physicochemical descriptors $\mathbf{f}(P)$.
+
+fpocket computes a Voronoi tessellation of the protein's atomic coordinates to construct $\alpha$-spheres—empty spheres that are tangent to four protein atoms and contain no interior atoms. Spheres outside the radius window $r_{\min} \le r \le r_{\max}$ are discarded to reject overly tight cracks and flat open surfaces, and the remaining spheres are clustered spatially into candidate pockets. Each pocket is characterized by geometric and physicochemical descriptors $\mathbf{f}(P)$ (including volume and apolar density) to estimate druggability and summarize cavity size.
 
 $$D(P) = \sigma\!\left(\mathbf{w}^\top \mathbf{f}(P) + b\right) \in [0, 1]$$
 

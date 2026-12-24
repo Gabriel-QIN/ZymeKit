@@ -4,16 +4,18 @@ Generates conformational ensembles of intrinsically disordered proteins (IDPs) a
 
 ## What It Does
 
-- **Inputs**: Amino acid `sequence` (`:`-separated for multimers when `load_multimer=true`), `name`, `nsamples`, `max_batch_length`, `device`, and `seed`.
-- **Outputs**: Multi-model PDB ensemble string (`pdb`), `sequence_length`, `num_models`, `ca_atom_count`, and resolved `device`.
-- **Scientific use cases**:
-  1. Sampling diverse conformational ensembles of intrinsically disordered regions (IDRs) and linkers.
-  2. Generating starting structures for disordered enzyme tails or fuzzy complexes prior to MD simulation.
-  3. Modeling disordered multimers using `load_multimer=true`.
+IDPFold2 is a generative conformational ensemble model designed for intrinsically disordered proteins (IDPs), disordered linkers, and disordered multimers—regions that resist single-structure prediction because they populate broad, dynamic ensembles in solution. By pairing protein language model representations with $\mathbb{R}^3$ flow matching, it rapidly samples realistic backbone ensembles directly from sequence without requiring expensive enhanced-sampling molecular dynamics.
+
+In ZymeKit, the standalone API accepts an amino-acid `sequence` (`:`-separated for multimers when `load_multimer=true`), `name`, `nsamples`, `max_batch_length`, `device`, and `seed`. It returns a multi-model PDB ensemble string (`pdb`) along with `sequence_length`, `num_models`, `ca_atom_count`, and resolved `device`.
+
+**Scientific use cases:**
+- Sampling diverse conformational ensembles of intrinsically disordered regions (IDRs) and flexible enzyme linkers.
+- Generating initial starting structures for disordered enzyme tails or fuzzy complexes prior to MD simulation.
+- Modeling disordered multimeric assemblies using `load_multimer=true`.
 
 ## How It Works
 
-IDPFold2 combines **ESM-2** sequence embeddings with an AlphaFold-3-style **ProteinTransformer** trained via **$\mathbb{R}^3$ flow matching** to transport Gaussian noise $x_0$ along a learned velocity field $v_\theta(x_t, t)$ to realistic IDP backbone ensembles $x_1$:
+IDPFold2 combines **ESM-2** sequence embeddings with an AlphaFold-3-style **ProteinTransformer** trained via **$\mathbb{R}^3$ flow matching**. Rather than simulating equilibrium trajectories step by step, the model integrates a learned velocity field $v_\theta(x_t, t, \mathbf{h}_{\mathrm{ESM2}})$ that transports Gaussian noise $x_0$ to realistic IDP backbone coordinates $x_1$:
 
 $$
 \frac{\mathrm{d}x_t}{\mathrm{d}t} = v_\theta(x_t, t, \mathbf{h}_{\mathrm{ESM2}}), \quad t \in [0, 1]

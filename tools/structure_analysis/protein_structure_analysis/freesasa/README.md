@@ -3,12 +3,20 @@
 Compute solvent-accessible surface area (SASA) of protein structures using the Shrake–Rupley or Lee–Richards algorithms.
 
 ## What It Does
-- Accepts a PDB coordinate block and optional probe radius.
-- Returns total, polar, and apolar SASA values (and per-residue/chain breakdown if requested).
-- Use cases: buried surface area estimation, hydrophobic patch inspection, and surface-exposure filtering for mutagenesis.
+
+**FreeSASA** is a fast, open-source C library and CLI for calculating the solvent-accessible surface area (SASA) of proteins and other biomolecules from 3D atomic coordinates. It accurately decomposes total surface exposure into polar and apolar contributions, providing essential quantitative readouts for buried interface analysis, hydrophobic patch detection, and selecting surface-exposed residues for solubility or stability mutagenesis.
+
+**Supported operations in ZymeKit:**
+- Accepts a PDB coordinate block and optional solvent probe radius, and returns total, polar, and apolar SASA values (along with optional per-residue or per-chain breakdowns).
+
+**Scientific use cases:**
+- Estimating buried surface area upon oligomerization or ligand/substrate binding.
+- Inspecting polar versus apolar surface ratios to evaluate hydrophobic patch exposure.
+- Filtering buried core versus solvent-exposed residues prior to rational surface engineering.
 
 ## How It Works
-Approximates the solvent-accessible surface around each atom of radius $r_i$ expanded by probe radius $r_p$ (default $1.4\,\text{\AA}$) and sums the exposed fraction over all atoms, grouped into polar and apolar contributions.
+
+FreeSASA models each atom $i$ as a sphere whose van der Waals radius $r_i$ is expanded by the solvent probe radius $r_p$ (default $1.4\,\text{\AA}$ for water). Using either the Shrake–Rupley test-point algorithm or the Lee–Richards slice-integration algorithm, it computes the fraction of each expanded sphere that is not occluded by neighboring atoms. Summing the exposed surface areas across all atoms—and partitioning by atom polarity—yields total, polar, and apolar SASA values.
 
 $$\text{SASA} = \sum_{i=1}^{N} 4\pi (r_i + r_p)^2 \frac{n_i^{\text{exposed}}}{n_i^{\text{total}}}$$
 

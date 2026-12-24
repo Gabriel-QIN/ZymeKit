@@ -4,17 +4,21 @@ Inspect the built-in GNINA atom type or term table.
 
 ## What It Does
 
-Inspect the built-in GNINA atom type or term table. Optionally select a name prefix.
+GNINA is a deep-learning molecular docking framework that extends AutoDock Vina with 3D convolutional neural network (CNN) scoring functions to improve pose selection and virtual screening enrichment. By evaluating spatial grids of receptor and ligand atoms, it captures non-linear binding-pocket complementarity beyond classical empirical terms.
 
-Audit the definitions supplied by a local build without a receptor, ligand or GPU.
+In ZymeKit, this standalone API provides a read-only inspection utility for a local GNINA build: it returns the built-in atom-type table or empirical term-name table, optionally filtered by a name prefix, without requiring a receptor, ligand, or GPU.
+
+**Scientific use cases:**
+- Auditing available atom types and scoring-term names compiled into a local GNINA binary.
+- Verifying build metadata and term definitions offline prior to configuring docking workflows.
 
 ## How It Works
 
-GNINA publishes built-in atom definitions and term names through two read-only flags. Each table uses a different text format.
+The adapter invokes GNINA's two read-only definition flags to retrieve its built-in atom-type definitions and scoring-term names, parsing each table's native text layout and applying any requested prefix filter.
 
 ### Empirical and CNN docking scoring
 
-GNINA combines a physics-inspired empirical docking energy (AutoDock Vina term) with a 3D convolutional neural network (CNN) pose score. For a pose $\mathbf{x}$ with predicted binding probability $p_{\mathrm{CNN}}(\mathbf{x})$, the CNN affinity score is reported alongside the empirical binding score:
+For reference, GNINA combines a physics-inspired empirical docking energy (AutoDock Vina term) with a 3D convolutional neural network (CNN) pose score. For a pose $\mathbf{x}$ with predicted binding probability $p_{\mathrm{CNN}}(\mathbf{x})$, the CNN affinity score is reported alongside the empirical binding score:
 
 $$\Delta G_{\mathrm{Vina}}(\mathbf{x}) = \sum_{k} w_k\, f_k(\mathbf{x}), \qquad \mathrm{CNNscore}(\mathbf{x}) = p_{\mathrm{CNN}}(\mathbf{x}) \in [0, 1]$$
 

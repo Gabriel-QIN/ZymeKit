@@ -4,15 +4,22 @@ Predict protein metal-binding sites across 14 metal ions using probe-based deep 
 
 ## What It Does
 
+**PRIME** is a probe-based deep-learning predictor for identifying protein metal-binding sites across 14 biologically and catalytically important metal ions (`CA`, `CD`, `CO`, `CU`, `CU1`, `FE`, `FE2`, `HG`, `K`, `MG`, `MN`, `NA`, `NI`, and `ZN`). Because metalloenzymes rely on precisely coordinated ions for both catalysis and structural stability, PRIME predicts exact 3D ion-binding coordinates directly from experimental or predicted protein structures—including *apo* models lacking bound metals—to support active-site annotation and metalloprotein engineering.
+
+**Supported operations in ZymeKit:**
+- Predicts binding coordinates for a specified target metal ion on a `PDB` or `mmCIF` structure and chain ID.
+- `operation="predict_all"`: screens a protein structure across all 14 supported metal ions in a single workflow.
+
+**Scientific use cases:**
+- Identifying catalytic or structural Zn²⁺, Ca²⁺, Mg²⁺, Fe²⁺, or Cu²⁺ sites directly from experimental or predicted structures.
+- Screening an uncharacterized enzyme across all 14 supported metal ions with `operation="predict_all"`.
+
 - **Inputs**: A protein structure (`PDB` or `mmCIF`), chain ID, and target metal ion (`CA`, `CD`, `CO`, `CU`, `CU1`, `FE`, `FE2`, `HG`, `K`, `MG`, `MN`, `NA`, `NI`, `ZN`) or `predict_all`.
 - **Outputs**: Predicted metal-ion coordinates written as `<name>-prime-<metal>.pdb`.
-- **Use cases**:
-  1. Identify catalytic or structural Zn²⁺ / Ca²⁺ / Mg²⁺ / Fe²⁺ / Cu²⁺ sites directly from experimental or predicted structures.
-  2. Screen a new enzyme across all 14 supported metal ions with `operation="predict_all"`.
 
 ## How It Works
 
-PRIME probes candidate spatial positions around the protein structure using pretrained sequence/structure representations and a ResNet-152 probe classifier trained per metal ion with hard mining / false-positive penalty objectives:
+PRIME evaluates candidate 3D probe coordinates distributed around the protein structure rather than classifying individual residues in isolation. At each probe position $\mathbf{x}$, it encodes the surrounding structural and sequence environment $\mathcal{S}$ using pretrained representations and scores it with a metal-specific ResNet-152 classifier trained with hard mining and false-positive penalties to suppress spurious surface contacts. High-scoring spatial peaks are exported as predicted ion coordinates in PDB format.
 
 $$s_m(\mathbf{x}) = P_\theta(\text{metal } m \text{ binds at } \mathbf{x} \mid \mathcal{S})$$
 

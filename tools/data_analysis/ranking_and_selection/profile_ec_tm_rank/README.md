@@ -1,12 +1,12 @@
 # Profile EC and Tm ranking
 
-## Overview
+## What It Does
 
-**PENDING** · Migration record for `profile_ec_tm_rank`. The catalog describes a historical ranking operation involving enzyme classifications and temperature records.
+**PENDING** · This directory preserves a migration record for `profile_ec_tm_rank`, a historical ranking registration that combined enzyme classification (EC) annotations with melting-temperature ($T_m$) records. No executable ranking API is currently published here.
 
-## Background
+## How It Works
 
-The registered category is candidate filtering. The script name and the catalog source location refer to ranking. Both labels identify this single registration. The recorded version label is `clean-top1-4-to-3-tm25-35-1`.
+Although the registered category refers to candidate filtering while the script name and source location refer to ranking, both labels point to this single archived registration (`clean-top1-4-to-3-tm25-35-1`). Maintaining this record prevents double-counting when auditing legacy selection pipelines.
 
 ## Applications
 

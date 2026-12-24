@@ -2,15 +2,20 @@
 
 ## What It Does
 
-Predict enzyme optimal pH from a single protein sequence using the pretrained **OpHReda** model (ESM-2 150M combined with multi-scale convolutions, retrieved embedding data augmentation, and a Transformer calibrator). Supports backward-compatible retrieval-report inspection via `operation="inspect_report"`.
+**OpHReda** is a retrieval-augmented deep-learning model for predicting continuous enzyme optimal pH directly from a single protein sequence. Its distinguishing strength is pairing a compact protein language model with explicit nearest-neighbor retrieval against a large training embedding database, returning both the predicted optimum pH and the similarity of the closest known neighbors so users can judge out-of-distribution risk during enzyme mining.
 
-- Predict continuous enzyme optimal pH with transparent retrieval neighbor indices.
-- Inspect similarity to the training embedding database for out-of-distribution awareness.
-- Audit archived OpHReda JSON exports via `operation="inspect_report"`.
+**Supported operations in ZymeKit:**
+- `operation="predict"` (default): runs pretrained OpHReda inference with ESM-2 150M embeddings, top-3 cosine database retrieval, and the Transformer calibrator.
+- `operation="inspect_report"`: audits archived OpHReda JSON retrieval reports.
+
+**Scientific use cases:**
+- Predicting continuous enzyme optimal pH with transparent retrieval neighbor indices.
+- Inspecting similarity to the training embedding database for out-of-distribution awareness.
+- Auditing archived OpHReda JSON exports via `operation="inspect_report"`.
 
 ## How It Works
 
-OpHReda encodes a protein sequence with `esm2_t30_150M_UR50D` (padded/truncated to 1,000 tokens), retrieves the top-3 cosine neighbors from the 95,871-row training embedding database, fuses retrieved class frequencies with learned logits, and applies a Transformer calibrator to output a continuous `optimal_ph` estimate.
+OpHReda encodes each input sequence with `esm2_t30_150M_UR50D` (padded or truncated to 1,000 tokens) and processes the representation through multi-scale convolutional layers to capture local sequence motifs. Simultaneously, it queries a 95,871-row training embedding database to retrieve the top-3 nearest neighbors by cosine similarity. Fusing the retrieved pH class frequencies with the learned sequence logits through a Transformer calibrator anchors predictions in experimentally characterized homologs while remaining responsive to sequence variation.
 
 Given query embedding $\mathbf{q}$ from `esm2_t30_150M_UR50D`, OpHReda retrieves the top-$k$ ($k=3$) database neighbors maximizing cosine similarity:
 

@@ -4,11 +4,13 @@ Search an inline protein FASTA collection with one supplied protein query. Origi
 
 ## What It Does
 
-Search an inline protein FASTA collection with one supplied protein query.
+MMseqs2 (Many-against-Many sequence searching) is an ultra-fast, sensitive sequence search and clustering suite designed to scale homology detection to massive protein and metagenomic datasets. Its multi-stage prefilter combines $k$-mer matching, ungapped diagonal scoring, and banded Smith-Waterman alignment to achieve BLAST-like sensitivity at orders-of-magnitude higher speed.
+
+This toolkit searches a single inline protein query against an inline target FASTA collection using `mmseqs easy-search` locally and returns tabular local alignment hits.
 
 **Scientific use cases:**
 
-Check a small supplied set for local similarities.
+Rapidly screen a small supplied protein library for local homologs, filter matches by E-value and minimum sequence identity, or adjust sensitivity parameters during homology benchmarking.
 
 - **Inputs:** `query`, `targets`, `evalue`, `min_identity`, `sensitivity`, `threads`, `timeout`.
 
@@ -16,9 +18,7 @@ Check a small supplied set for local similarities.
 
 ## How It Works
 
-MMseqs2 easy-search prefilters candidates and reports local alignments. Identity is expressed as a percentage in the result.
-
-MMseqs2 accelerates homology search through three stages: $k$-mer prefiltering, ungapped diagonal scoring, and banded Smith-Waterman alignment. Sequence identity is evaluated alongside the E-value threshold.
+The adapter invokes `mmseqs easy-search` on temporary query and target FASTA files created for the request, applying the configured E-value, minimum identity, and sensitivity thresholds. Local alignments are parsed from the tabular output with sequence identity reported as a percentage.
 
 ## Installation & Model Weights
 

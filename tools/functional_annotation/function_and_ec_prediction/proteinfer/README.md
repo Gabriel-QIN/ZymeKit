@@ -4,11 +4,13 @@ Tally annotation types in an existing ProteInfer export. File inspection only. N
 
 ## What It Does
 
-Tally annotation types in an existing ProteInfer export. File inspection only. No model inference.
+ProteInfer is a deep dilated convolutional neural network trained to predict Gene Ontology (GO) terms, Enzyme Commission (EC) numbers, and Pfam family labels directly from unaligned amino acid sequences. Its exported tab-separated tables capture per-sequence predictions alongside confidence scores and human-readable descriptions.
+
+This toolkit parses and tallies annotation namespaces in an existing ProteInfer TSV export. Only the report reader is integrated; no model inference is executed.
 
 **Scientific use cases:**
 
-Check exported files before importing them into a report. Only GO, EC and Pfam prefixes are classified. Description coverage counts nonempty cells.
+Audit exported ProteInfer prediction files before importing them into downstream reports or pipelines, quantifying how many predictions fall under GO, EC, or Pfam namespaces and how many rows carry nonempty descriptions.
 
 - **Inputs:** `report`, `strict_namespace`.
 
@@ -16,7 +18,7 @@ Check exported files before importing them into a report. Only GO, EC and Pfam p
 
 ## How It Works
 
-The reader follows the format in `proteinfer.py` in the [original project](https://github.com/google-research/proteinfer). A tab-separated export with sequence_name, predicted_label, confidence and description columns.
+The reader follows the tab-separated export schema defined by `proteinfer.py` (`sequence_name`, `predicted_label`, `confidence`, and `description`). It classifies recognized GO, EC, and Pfam label prefixes into `by_namespace`, counts unique sequences, and tallies nonempty description cells while recording `inference_executed: false`.
 
 ## Installation & Model Weights
 

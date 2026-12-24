@@ -4,11 +4,13 @@ Count match locations by analysis in a protein TSV export. Original repository: 
 
 ## What It Does
 
-Count match locations by analysis in a protein TSV export. Only the report reader is integrated.
+InterProScan combines signature predictions from multiple member databases—including Pfam, PANTHER, SUPERFAMILY, and PRINTS—to assign protein domains, families, and functional sites in a unified TSV format. Reviewing per-database hit counts helps researchers assess annotation breadth and signature redundancy across large protein sets.
+
+This toolkit summarizes match locations from an existing InterProScan protein TSV export, grouping hits by member analysis and deduplicating sequence IDs and integrated InterPro entries. Only the report reader is integrated; InterProScan itself is not invoked.
 
 **Scientific use cases:**
 
-Review how much each member database contributes to an existing export.
+Measure how strongly each member database contributes to a completed InterProScan run, isolate hits linked to integrated InterPro entries, and audit match counts before importing annotations into downstream pipelines.
 
 - **Inputs:** `report`, `analysis`, `integrated_only`.
 
@@ -16,7 +18,7 @@ Review how much each member database contributes to an existing export.
 
 ## How It Works
 
-Each signature location counts separately. Sequence identifiers and integrated entry accessions are deduplicated after filtering.
+The reader filters rows by optional `analysis` name and `integrated_only` flag, counting each individual signature match location separately in `matches` and `by_analysis`. After filtering, unique protein identifiers and integrated InterPro entry accessions are deduplicated to compute `sequence_count` and `entry_count`.
 
 ## Installation & Model Weights
 

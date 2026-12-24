@@ -2,7 +2,7 @@
 
 ## Overview
 
-Read the measured melting-temperature column of an archived CSV and report missingness, distinct values, mean and standard deviation in degrees Celsius. The reader computes no temperature predictions or prediction errors.
+**Seq2Tm measurement quality** is a lightweight, zero-dependency CSV auditing utility for checking experimental melting-temperature ($T_m$) columns in archived benchmark tables. It parses the `measured_melting_temperature_c` field (and optional `unit`/`units` column) and summarizes missingness, distinct values, arithmetic mean, and sample or population standard deviation in degrees Celsius. This reader performs data-quality verification only and does not run temperature prediction models or compute prediction errors.
 
 ## Background
 

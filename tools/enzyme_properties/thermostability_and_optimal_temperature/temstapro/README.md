@@ -2,15 +2,20 @@
 
 ## What It Does
 
-TemStaPro predicts protein thermostability probabilities across nine temperature thresholds (40 °C to 80 °C in 5 °C steps) using mean-pooled `Rostlab/prot_t5_xl_uniref50` embeddings and the 45 official MLP classifiers (5 seeds per threshold). It also preserves `operation="inspect_report"` for checking exported threshold grids and optional clash-code verification against `results.py`.
+**TemStaPro** is a protein language model framework that predicts enzyme thermostability as calibrated probabilities across nine discrete temperature thresholds from 40 °C to 80 °C (in 5 °C steps). Rather than compressing stability into a single noisy $T_m$ number, this multi-threshold profile reveals the specific temperature window where a candidate transitions from stable to unfolded, making it practical for classifying mesophilic, thermophilic, and hyperthermophilic enzymes and evaluating mutant series.
 
+**Supported operations in ZymeKit:**
+- `operation="predict"` (default): extracts mean-pooled `Rostlab/prot_t5_xl_uniref50` embeddings and runs the 45 MLP classifiers (5 seeds per threshold across 40–80 °C).
+- `operation="inspect_report"`: checks exported TemStaPro threshold grids for monotonicity clashes and optional clash-code verification against `results.py`.
+
+**Scientific use cases:**
 - Classifying enzyme candidates as mesophilic, thermophilic, or hyperthermophilic.
 - Identifying temperature thresholds where stability drops across a mutant series.
 - Auditing exported TemStaPro JSON reports for monotonicity clashes (`operation="inspect_report"`).
 
 ## How It Works
 
-Thermostability screening often requires calibrated probability estimates across multiple operating temperatures rather than a single scalar $T_m$. TemStaPro trains separate 5-seed MLP ensembles at 40, 45, 50, 55, 60, 65, 70, 75, and 80 °C on top of frozen ProtT5-XL-UniRef50 embeddings, then derives left-hand and right-hand stability ranges and a clash flag when rounded predictions are non-monotone.
+Thermostability screening in biocatalysis often requires knowing whether an enzyme remains stable above a target process temperature rather than predicting an exact calorimetric melting point. TemStaPro encodes each sequence once using frozen, mean-pooled ProtT5-XL-UniRef50 embeddings and feeds that vector into nine separate 5-seed MLP classifier ensembles calibrated at 40, 45, 50, 55, 60, 65, 70, 75, and 80 °C. It then derives left-hand and right-hand stability ranges and raises a clash flag whenever rounded threshold predictions behave non-monotonically with temperature.
 
 For each threshold temperature $T \in \{40, 45, \dots, 80\}\,^{\circ}\text{C}$, a 5-seed MLP ensemble outputs the mean stability probability:
 

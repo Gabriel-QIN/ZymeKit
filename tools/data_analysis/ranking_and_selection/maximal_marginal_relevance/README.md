@@ -3,12 +3,22 @@
 Select a subset of candidates that balances relevance score against pairwise diversity.
 
 ## What It Does
-- Accepts candidate relevance scores, feature vectors (or similarity matrix), selection size $k$, and trade-off parameter $\lambda$, returning the selected indices in greedy order. Used to assemble diverse yet high-scoring enzyme mutant panels for experimental screening.
+
+Maximal Marginal Relevance (MMR) is a greedy subset-selection algorithm that balances candidate quality against pairwise diversity, preventing top-ranked shortlists from collapsing onto near-identical variants. It is especially useful when experimental screening budgets are small and covering distinct sequence or structural regions improves hit rates.
+
+In ZymeKit, the standalone API accepts candidate relevance scores, feature vectors (or a precomputed similarity matrix), target selection size $k$, and trade-off parameter $\lambda$. It returns the selected candidate indices in greedy selection order.
+
+**Scientific use cases:**
+- Assembling diverse yet high-scoring enzyme mutant panels for wet-lab screening.
+- Selecting representative candidates from densely clustered computational design pools.
 
 ## How It Works
-Greedily selects at each step the unselected item $i \notin S$ maximizing the MMR objective:
+
+Starting from the highest-scoring item, MMR iteratively picks the unselected candidate $i \notin S$ that maximizes the weighted combination of relevance and minimum dissimilarity to the already selected set $S$:
 
 $$i^* = \arg\max_{i \notin S} \left[ \lambda \cdot \text{rel}(i) - (1 - \lambda) \max_{j \in S} \text{sim}(i, j) \right]$$
+
+Higher $\lambda$ values emphasize raw score, while lower values enforce stronger diversity across the shortlist.
 
 ## Installation & Model Weights
 - On Linux x86-64, verify an existing environment with `./install.sh --check`.

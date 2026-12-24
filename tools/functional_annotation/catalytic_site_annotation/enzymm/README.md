@@ -6,11 +6,13 @@ Search a single PDB structure against M-CSA catalytic site templates with EnzyMM
 
 ## What It Does
 
-Search a single protein PDB structure against M-CSA catalytic site templates using EnzyMM 0.5.0 (PyJess 0.10.1) in a pinned Singularity container and return ranked catalytic motif residue assignments alongside aggregate report counts.
+EnzyMM (Enzyme Motif Matcher) identifies conserved 3D catalytic site geometries by scanning protein structures against curated templates from the Mechanism and Catalytic Site Atlas (M-CSA). It builds on geometric subgraph matching (PyJess) paired with structural and functional scoring to pinpoint putative active-site residues even when overall sequence identity is low.
+
+This toolkit searches a single protein PDB structure against M-CSA catalytic site templates using EnzyMM 0.5.0 (PyJess 0.10.1) inside a pinned Singularity container, returning ranked catalytic motif residue assignments alongside aggregate report counts.
 
 **Scientific use cases:**
 
-Annotate putative catalytic residues in enzyme structures, validate predicted folds for conserved active-site geometry, or verify whether a local protein model contains known M-CSA catalytic motifs.
+Annotate putative catalytic residues in solved or predicted enzyme structures, check whether structural models preserve conserved active-site geometry, or screen candidate folds for known M-CSA catalytic motifs.
 
 - **Inputs:** `pdb`, `jobs`, `timeout`, `max_matches`, `only_predicted_correct`.
 
@@ -18,9 +20,9 @@ Annotate putative catalytic residues in enzyme structures, validate predicted fo
 
 ## How It Works
 
-EnzyMM matches 3D geometric templates derived from the Mechanism and Catalytic Site Atlas (M-CSA) against a query protein structure using PyJess. Each hit identifies the template PDB ID, M-CSA entry, EC numbers, CATH annotations, RMSD, log E-value, completeness, predicted correctness, and the exact matched query residues.
+EnzyMM matches 3D geometric templates derived from M-CSA against the query PDB structure using PyJess subgraph matching, evaluating candidate superpositions by RMSD, template completeness, and log E-value. Each reported hit records the template PDB ID, M-CSA entry, EC numbers, CATH annotations, predicted correctness score, and the exact matched query residues.
 
-EnzyMM searches a query protein 3D structure against curated catalytic motif templates from M-CSA using geometric subgraph matching (Jess) and scores matches by RMSD and structural/functional classifiers.
+The adapter runs the pinned container image on the supplied structure file, parses the resulting match table, and summarizes both aggregate hit counts and the top ranked catalytic motif assignments.
 
 ## Installation & Model Weights
 

@@ -3,16 +3,27 @@
 Perform exact or approximate nearest-neighbor search over dense embedding matrices using FAISS.
 
 ## What It Does
-- Accepts a reference matrix and a query matrix (plus optional index/metric settings) and returns the top-$k$ neighbor indices and distances for each query. Commonly used to retrieve homologous enzyme embeddings, identify sequence-space neighbors, and deduplicate large protein libraries.
+
+FAISS (Facebook AI Similarity Search) is a high-performance library for exact and approximate nearest-neighbor retrieval over dense high-dimensional vector collections. In protein and enzyme engineering, it scales similarity search over protein language model (PLM) embeddings to retrieve homologs, detect near-duplicate variants, and query large functional libraries efficiently.
+
+In ZymeKit, the standalone API accepts a reference embedding matrix and a query matrix (along with optional index and distance-metric settings) and returns the top-$k$ neighbor indices and distances for each query row.
+
+**Scientific use cases:**
+- Retrieving nearest homologous enzyme embeddings from a reference database.
+- Identifying sequence-space neighbors around active hits during directed evolution.
+- Deduplicating large protein or variant libraries prior to screening.
 
 ## How It Works
-Builds a FAISS index over reference vectors $X \in \mathbb{R}^{n \times d}$ and retrieves the $k$ closest vectors to each query $q \in \mathbb{R}^{d}$. For Euclidean (`L2`) search:
+
+FAISS builds a search index over reference vectors $X \in \mathbb{R}^{n \times d}$ and retrieves the $k$ closest vectors to each query $q \in \mathbb{R}^{d}$. Depending on the configured metric, it evaluates squared Euclidean (`L2`) distance:
 
 $$d_{\text{L2}}(q, x_i) = \|q - x_i\|_2^2$$
 
-and for inner-product (`IP`) / cosine similarity search (with L2-normalized vectors):
+or inner-product (`IP`) / cosine similarity (for L2-normalized embeddings):
 
 $$s_{\text{cos}}(q, x_i) = \frac{q^\top x_i}{\|q\|_2 \|x_i\|_2}$$
+
+Indexing accelerates repeated batch queries compared with ad hoc Python distance loops while preserving exact or configurable approximate recall.
 
 ## Installation & Model Weights
 - On Linux x86-64, verify an existing environment with `./install.sh --check`.

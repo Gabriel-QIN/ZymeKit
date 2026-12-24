@@ -6,16 +6,22 @@ Reduces saved ESMFold2 50-bin atom-level pLDDT confidence logits to atom- and to
 
 ## What It Does
 
+**ESMFold2** is the next-generation all-atom structure prediction confidence and folding model distributed through the ESM SDK, emitting fine-grained 50-bin predicted-LDDT (pLDDT) logits at the individual atom level. Reducing those raw distributions cleanly to masked atom- and token-level confidence summaries helps researchers triage predicted models, exclude padded or unresolved atoms, and compare confidence consistency across structural ensembles.
+
+**Supported operations in ZymeKit:**
+- Reduces saved ESMFold2 50-bin `plddt_logits` (with `atom_to_token` mapping, optional boolean `atom_mask`, and `device`) into `atoms`, `tokens`, `atom_mean`, `token_mean`, and `masked_atoms`.
+
+**Scientific use cases:**
+1. Aggregating all-atom ESMFold2 confidence outputs to residue/token scores.
+2. Excluding padding or unresolved atoms cleanly via `atom_mask`.
+3. Comparing confidence consistency across ensembles of predicted protein models.
+
 - **Inputs**: `plddt_logits` (shape $N_{\mathrm{atoms}} \times 50$), `atom_to_token` index mapping, optional boolean `atom_mask`, and `device`.
 - **Outputs**: `atoms`, `tokens`, `atom_mean`, `token_mean`, `masked_atoms`, and resolved `device`.
-- **Scientific use cases**:
-  1. Aggregating all-atom ESMFold2 confidence outputs to residue/token scores.
-  2. Excluding padding or unresolved atoms cleanly via `atom_mask`.
-  3. Comparing confidence consistency across ensembles of predicted protein models.
 
 ## How It Works
 
-ESMFold2 outputs 50-bin pLDDT logits per atom alongside an `atom_to_token` scatter map. Atom confidences $c_a \in [0, 1]$ are computed via softmax expectation, then pooled per token $t$:
+ESMFold2 outputs a 50-bin discrete pLDDT logit distribution for every predicted atom alongside an `atom_to_token` scatter index map linking each atom back to its parent residue or token. Softmax expectation converts each atom's logits into a continuous confidence score $c_a \in [0, 1]$, and masked scatter-mean pooling aggregates only valid unmasked atoms ($m_a = 1$) into per-token scores $c_t$:
 
 $$
 c_t = \frac{\sum_{a: \pi(a)=t} m_a c_a}{\sum_{a: \pi(a)=t} m_a}

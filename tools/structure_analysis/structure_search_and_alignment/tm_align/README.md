@@ -3,12 +3,20 @@
 Align two protein structures and compute the length-independent TM-score and RMSD.
 
 ## What It Does
-- Accepts two protein structures (PDB/mmCIF).
-- Returns TM-scores normalized to both chains, RMSD, aligned length, and sequence identity.
-- Use cases: fold similarity assessment, predicted-vs-crystal model evaluation, and structural benchmarking.
+
+**TM-align** is the standard sequence-independent pairwise structure alignment tool for comparing two protein folds and quantifying global similarity with the length-normalized **TM-score** (0 to 1). Unlike RMSD, which grows with protein size and is easily skewed by a single flexible loop, the TM-score directly indicates whether two proteins share the same fold (typically ≥ 0.5), making it essential for model evaluation, fold classification, and benchmarking predicted enzyme structures against crystal references.
+
+**Supported operations in ZymeKit:**
+- Accepts two protein structures (PDB or mmCIF) and returns TM-scores normalized to both chains, RMSD, aligned residue length, and sequence identity.
+
+**Scientific use cases:**
+- Evaluating predicted protein models (e.g., AlphaFold, Boltz, ESMFold) against experimental crystal structures.
+- Assessing global fold similarity and domain conservation between enzyme homologs.
+- Reporting length-independent structural benchmarks alongside aligned RMSD and coverage.
 
 ## How It Works
-Uses dynamic programming with secondary-structure and fragment initializations followed by heuristic iterative superposition to maximize the TM-score with length-dependent scale $d_0(L) = 1.24\sqrt[3]{L - 15} - 1.8$.
+
+TM-align initializes candidate alignments from secondary-structure matching and gapless fragment threading, then alternates between Kabsch rigid-body superposition and dynamic programming to iteratively maximize the TM-score. Because the distance-scaling factor $d_0(L) = 1.24\sqrt[3]{L - 15} - 1.8$ accounts for protein chain length and down-weights distant outliers, the resulting score remains sensitive to the conserved structural core even when flexible termini or loops diverge. It reports TM-scores normalized to both the query and target chain lengths for unambiguous comparison.
 
 $$\text{TM-score} = \max \left[ \frac{1}{L_{\text{target}}} \sum_{i=1}^{L_{\text{ali}}} \frac{1}{1 + (d_i / d_0(L_{\text{target}}))^2} \right]$$
 

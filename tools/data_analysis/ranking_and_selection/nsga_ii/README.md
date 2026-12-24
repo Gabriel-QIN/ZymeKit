@@ -3,10 +3,18 @@
 Rank multi-objective candidates using non-dominated sorting and crowding distance (NSGA-II).
 
 ## What It Does
-- Accepts a matrix of candidate objective values (plus optimization directions) and returns Pareto front ranks, crowding distances, and a combined ordering. Used to prioritize enzyme variants balancing competing objectives such as activity, thermostability, and solubility.
+
+NSGA-II (Non-dominated Sorting Genetic Algorithm II) ranking organizes candidates across multiple competing objectives by pairing Pareto dominance layers with crowding-distance tie-breaking. Rather than collapsing incompatible metrics into a single arbitrary sum, it promotes both optimality and broad coverage along each trade-off front.
+
+In ZymeKit, the standalone API accepts a matrix of candidate objective values together with per-column optimization directions and returns Pareto front ranks, crowding distances, and a combined sorted ordering.
+
+**Scientific use cases:**
+- Prioritizing enzyme variants that balance competing properties such as catalytic activity, thermostability, and solubility.
+- Preserving diverse trade-off solutions when exploring multi-objective design landscapes.
 
 ## How It Works
-Partitions candidates into non-dominated fronts $F_1, F_2, \dots$ where $x$ dominates $y$ iff $f_m(x) \ge f_m(y)$ for all $m$ (after aligning directions to maximize) with strict inequality for at least one $m$. Within each front, ties are broken by normalized crowding distance:
+
+After aligning all objective columns to maximization, the algorithm partitions candidates into non-dominated fronts $F_1, F_2, \dots$ where $x$ dominates $y$ if $f_m(x) \ge f_m(y)$ for all $m$ with strict inequality for at least one objective. Within each front, ties are broken by normalized crowding distance so isolated boundary and spread-out trade-off points rank higher:
 
 $$d_i = \sum_{m=1}^{M} \frac{f_m^{(i+1)} - f_m^{(i-1)}}{f_m^{\max} - f_m^{\min}}$$
 

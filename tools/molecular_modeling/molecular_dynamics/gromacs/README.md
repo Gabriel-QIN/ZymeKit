@@ -4,17 +4,20 @@ Read GROMACS frame counts for an existing PDB or GRO file with gmx check.
 
 ## What It Does
 
-Read GROMACS frame counts for an existing PDB or GRO file with gmx check.
+GROMACS is a high-performance, open-source molecular dynamics (MD) package widely used to simulate proteins, enzymes, membranes, and ligand complexes across nanosecond-to-microsecond timescales. Its optimized force-field kernels and rich command-line toolkit support both production simulation and systematic trajectory quality control.
 
-Check whether a transferred trajectory still contains the expected number of coordinate and box records.
+In ZymeKit, this standalone API wraps `gmx check` to read and summarize frame counts for an existing PDB or GRO coordinate file. It checks coordinate and box record integrity without launching an MD simulation.
+
+**Scientific use cases:**
+- Confirming that a transferred or converted PDB/GRO file still contains the expected number of frames, coordinates, and periodic box records before further analysis.
 
 ## How It Works
 
-The reader checks frame records before calling `gmx check -f`. The returned table omits temporary paths and program banners.
+The adapter validates the presence of frame records in the supplied file before invoking `gmx check -f`, then parses the output table while stripping temporary filesystem paths and startup banners.
 
 ### Classical MD integration
 
-GROMACS propagates atomic coordinates $\mathbf{r}$ using the leap-frog integrator derived from the force field gradient $\mathbf{F}_i(t) = -\nabla_{\mathbf{r}_i} U(\mathbf{r}(t))$:
+For reference, GROMACS propagates atomic coordinates $\mathbf{r}$ using the leap-frog integrator derived from the force field gradient $\mathbf{F}_i(t) = -\nabla_{\mathbf{r}_i} U(\mathbf{r}(t))$:
 
 $$\mathbf{v}_i\!\left(t + \tfrac{\Delta t}{2}\right) = \mathbf{v}_i\!\left(t - \tfrac{\Delta t}{2}\right) + \frac{\mathbf{F}_i(t)}{m_i}\,\Delta t, \qquad \mathbf{r}_i(t + \Delta t) = \mathbf{r}_i(t) + \mathbf{v}_i\!\left(t + \tfrac{\Delta t}{2}\right)\Delta t$$
 

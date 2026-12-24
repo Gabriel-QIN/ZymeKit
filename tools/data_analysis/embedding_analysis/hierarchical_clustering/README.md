@@ -3,14 +3,22 @@
 Build an agglomerative clustering hierarchy over embedding vectors and assign flat cluster labels.
 
 ## What It Does
-- Accepts a numeric matrix and linkage parameters and returns cluster assignments (and linkage metadata where supported). Ideal for organizing enzyme variant families, comparing functional motifs across homologs, and exploring multi-scale similarity trees.
+
+Agglomerative hierarchical clustering organizes observations into a nested tree of similarity groups, allowing researchers to inspect structure at multiple granularities before cutting the hierarchy into flat clusters. Unlike partitioning methods that assume fixed-radius balls, configurable linkage criteria accommodate both compact clusters and elongated family manifolds.
+
+In ZymeKit, the standalone API accepts a numeric feature or embedding matrix together with linkage parameters and returns flat cluster assignments (and linkage metadata where supported).
+
+**Scientific use cases:**
+- Organizing homologous enzyme variant families into multi-scale similarity trees.
+- Comparing functional motifs and sequence neighborhoods across different cluster-cut thresholds.
 
 ## How It Works
-Starts with each observation $x_i$ as a singleton cluster and iteratively merges the pair $(A, B)$ minimizing linkage distance $D(A, B)$. For Ward linkage:
+
+The algorithm initializes every observation $x_i$ as a singleton cluster and iteratively merges the closest pair $(A, B)$ according to the chosen linkage distance $D(A, B)$. For Ward linkage, merges minimize the increase in within-cluster variance:
 
 $$D_{\text{Ward}}(A, B) = \frac{|A|\,|B|}{|A| + |B|} \|\mu_A - \mu_B\|_2^2$$
 
-For average linkage, $D(A, B) = \frac{1}{|A||B|} \sum_{a \in A, b \in B} d(a, b)$.
+For average linkage, cluster proximity is defined as the mean pairwise distance $D(A, B) = \frac{1}{|A||B|} \sum_{a \in A, b \in B} d(a, b)$.
 
 ## Installation & Model Weights
 - On Linux x86-64, verify an existing environment with `./install.sh --check`.

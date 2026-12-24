@@ -4,17 +4,21 @@ Check all models of an existing PDB trajectory with MDAnalysis.
 
 ## What It Does
 
-Check all models of an existing PDB trajectory with MDAnalysis. Return coordinate bounds for a frame slice.
+MDAnalysis is a leading Python library for reading, slicing, and analyzing molecular dynamics trajectories across a wide range of simulation formats. It provides standardized coordinate access and atom-selection tools used for RMSD/RMSF calculations, distance tracking, and conformational clustering.
 
-Compare the number of complete frames with the number retained by a slice.
+In ZymeKit, this standalone API validates all models of an existing PDB trajectory with MDAnalysis and returns per-axis coordinate bounds over a requested frame slice.
+
+**Scientific use cases:**
+- Auditing multi-model PDB trajectories to verify complete frame counts and compare total frames against the subset retained by a frame slice.
+- Checking spatial bounding boxes across selected trajectory frames before downstream alignment or analysis.
 
 ## How It Works
 
-The reader checks every coordinate frame and reduces only the selected positions to per-axis minima and maxima.
+The reader iterates through every coordinate frame in the input PDB trajectory to confirm integrity, then reduces only the positions within the requested slice to per-axis minimum and maximum Cartesian bounds.
 
 ### Trajectory RMSD and RMSF
 
-Given coordinates $\mathbf{r}_i(t)$ aligned to a reference frame $\mathbf{r}_i^{\mathrm{ref}}$ over $N$ selected atoms, MDAnalysis computes root-mean-square deviation (RMSD) and fluctuation (RMSF):
+For reference, given coordinates $\mathbf{r}_i(t)$ aligned to a reference frame $\mathbf{r}_i^{\mathrm{ref}}$ over $N$ selected atoms, MDAnalysis computes root-mean-square deviation (RMSD) and fluctuation (RMSF):
 
 $$\mathrm{RMSD}(t) = \sqrt{\frac{1}{N}\sum_{i=1}^{N}\bigl\|\mathbf{r}_i(t) - \mathbf{r}_i^{\mathrm{ref}}\bigr\|_2^2}, \qquad \mathrm{RMSF}_i = \sqrt{\frac{1}{T}\sum_{t=1}^{T}\bigl\|\mathbf{r}_i(t) - \bar{\mathbf{r}}_i\bigr\|_2^2}$$
 

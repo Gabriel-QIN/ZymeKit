@@ -6,11 +6,13 @@ Pairwise BLASTp on two supplied strings, no external database. Original reposito
 
 ## What It Does
 
-Compare the query and subject in two supplied protein records. The result contains the tabular statistics for each local alignment reported by BLASTp.
+BLASTp (Basic Local Alignment Search Tool for proteins) is the standard heuristic algorithm for detecting local regions of amino acid sequence similarity between proteins, balancing high sensitivity with rapid execution. By reporting expect values (E-values), bit scores, and percent identity over aligned segments, it underpins homology detection and functional transfer across bioinformatics.
+
+This toolkit compares a single query protein sequence against a single subject protein sequence using BLASTp locally and returns the tabular alignment statistics for each reported high-scoring segment pair (HSP). No external sequence database is queried.
 
 **Scientific use cases:**
 
-Inspect a supplied pair or compare the returned fields with a saved BLAST+ tabular report. This operation uses no external sequence collection.
+Inspect pairwise local similarity between two supplied protein records, check domain-level conservation, or verify parsed fields against a saved BLAST+ tabular report.
 
 - **Inputs:** `first`, `second`, `timeout`, `evalue`.
 
@@ -18,13 +20,7 @@ Inspect a supplied pair or compare the returned fields with a saved BLAST+ tabul
 
 ## How It Works
 
-BLAST+ reports high-scoring segment pairs. One subject can contribute zero, one or several rows. Identity describes the aligned segment, so it can reach 100% even when other positions in the two records differ.
-
-BLASTp seeds local ungapped alignments from high-scoring word hits and extends them into high-scoring segment pairs (HSPs). Statistical significance is reported via the expect value:
-
-$$E = K \cdot m \cdot n \cdot e^{-\lambda S}$$
-
-where $S$ is the raw alignment score and $m, n$ are the effective query and database lengths.
+BLASTp seeds local ungapped alignments from high-scoring word hits and extends them into gapped high-scoring segment pairs (HSPs). A single subject may produce zero, one, or multiple HSP rows, and percent identity reflects only the aligned segment rather than the full sequence length.
 
 ## Installation & Model Weights
 
