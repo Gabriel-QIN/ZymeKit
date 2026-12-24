@@ -1,5 +1,7 @@
 # GROMACS
 
+![GROMACS Banner](assets/banner.jpg)
+
 Read GROMACS frame counts for an existing PDB or GRO file with gmx check.
 
 GROMACS is a high-performance, open-source molecular dynamics (MD) package widely used to simulate proteins, enzymes, membranes, and ligand complexes across nanosecond-to-microsecond timescales. Its optimized force-field kernels and rich command-line toolkit support both production simulation and systematic trajectory quality control.

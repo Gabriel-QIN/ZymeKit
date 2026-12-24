@@ -1,5 +1,7 @@
 # MDAnalysis
 
+![MDAnalysis Banner](assets/banner.jpg)
+
 Check all models of an existing PDB trajectory with MDAnalysis.
 
 MDAnalysis is a leading Python library for reading, slicing, and analyzing molecular dynamics trajectories across a wide range of simulation formats. It provides standardized coordinate access and atom-selection tools used for RMSD/RMSF calculations, distance tracking, and conformational clustering.

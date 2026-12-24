@@ -1,5 +1,7 @@
 # OpenMM
 
+![OpenMM Banner](assets/banner.jpg)
+
 Read PDB or mmCIF topology and one model’s coordinate bounds in OpenMM.
 
 OpenMM is a flexible, GPU-accelerated molecular simulation library commonly used for biomolecular system preparation, energy minimization, and custom classical or hybrid MD workflows. Its clean Python topology model also makes it reliable for validating macromolecular structure representations across standard file formats.
