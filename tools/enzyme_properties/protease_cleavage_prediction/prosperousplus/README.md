@@ -1,5 +1,7 @@
 # ProsperousPlus
 
+![ProsperousPlus Banner](assets/banner.jpg)
+
 **ProsperousPlus** is a machine-learning toolkit for predicting protease-specific cleavage sites across protein sequences by integrating 110 pretrained MEROPS protease models. By combining diverse sequence encodings with automated feature selection and classification over 8-mer P4–P4' substrate windows, it helps researchers flag proteolysis liabilities in therapeutic or industrial enzymes and compare cleavage specificity across protease families.
 
 **Supported operations in ZymeKit:**
