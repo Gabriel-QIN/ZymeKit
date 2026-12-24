@@ -1,5 +1,7 @@
 # CAZy
 
+![cazy Banner](assets/banner.jpg)
+
 **CAZy** (Carbohydrate-Active enZYmes Database) is an expert-curated resource that classifies enzymes involved in the synthesis, modification, and breakdown of complex carbohydrates and glycoconjugates. Based on amino acid sequence similarity and structural folds, it groups catalytic modules into Glycoside Hydrolases (GH), GlycosylTransferases (GT), Polysaccharide Lyases (PL), Carbohydrate Esterases (CE), Auxiliary Activities (AA), and associated Carbohydrate-Binding Modules (CBMs).
 
 ## Installation & Model Weights

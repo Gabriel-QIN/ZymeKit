@@ -1,5 +1,7 @@
 # ProteInfer file inspection
 
+![proteinfer Banner](assets/banner.jpg)
+
 **ProteInfer** is a deep learning framework that uses dilated convolutional neural networks to predict protein functional properties directly from unaligned amino acid sequences. Capable of accurately inferring Enzyme Commission (EC) numbers and Gene Ontology (GO) terms at high speed, it also provides per-residue attribution maps that highlight the specific sequence regions driving each functional prediction.
 
 ## Installation & Model Weights

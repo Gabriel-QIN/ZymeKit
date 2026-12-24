@@ -1,5 +1,7 @@
 # DRFP
 
+![drfp Banner](assets/banner.jpg)
+
 **DRFP** (Differential Reaction Fingerprint) is an alignment-free, binary molecular fingerprint representation designed specifically for chemical reactions. By computing the symmetric difference between circular molecular substructures (shingles) of reactants and products and hashing the resulting set into a fixed-length bit vector, DRFP enables fast and competitive performance in reaction classification, similarity searching, and yield prediction.
 
 ## Installation & Model Weights
