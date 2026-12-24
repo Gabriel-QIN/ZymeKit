@@ -1,5 +1,7 @@
 # RXNMapper
 
+![rxnmapper Banner](assets/banner.jpg)
+
 **RXNMapper** is an unsupervised deep learning tool for automated atom-to-atom mapping of chemical reactions from reaction SMILES strings. Built on a Transformer language model, it extracts chemical grammar directly from self-attention weights without requiring manually labeled atom-mapping training data, delivering fast, accurate atom correspondence for reaction analysis and template extraction.
 
 ## Installation & Model Weights
