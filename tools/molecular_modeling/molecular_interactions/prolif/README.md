@@ -1,5 +1,7 @@
 # ProLIF
 
+![ProLIF Banner](assets/banner.jpg)
+
 Count ProLIF contacts between two supplied MOL2 or SDF molecules sharing one coordinate frame.
 
 ProLIF (Protein–Ligand Interaction Fingerprints) encodes non-covalent contacts between molecules into structured residue-pair interaction fingerprints suitable for comparing docked poses, crystal complexes, and molecular dynamics frames. Built on RDKit and MDAnalysis, it supports reproducible geometric detection of hydrogen bonds, hydrophobic contacts, and electrostatic interactions across chemical formats.
