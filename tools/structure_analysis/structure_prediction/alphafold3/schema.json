@@ -1,0 +1,234 @@
+{
+  "description": "Predict biomolecular structures with AlphaFold 3 (operation='predict') or group existing atom confidence values by official category and chain (operation='confidence').",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": [
+          "predict",
+          "confidence"
+        ],
+        "default": "predict",
+        "description": "Operation to run: 'predict' for AlphaFold 3 structure prediction, or 'confidence' for atom pLDDT category counting."
+      },
+      "sequence": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Single protein chain amino acid sequence (for operation='predict')."
+      },
+      "sequences": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        },
+        "minItems": 1,
+        "description": "AlphaFold 3 dialect sequences list (for operation='predict')."
+      },
+      "input_json_path": {
+        "type": "string",
+        "description": "Path to an existing AlphaFold 3 input JSON file (for operation='predict')."
+      },
+      "name": {
+        "type": "string",
+        "default": "af3_prediction",
+        "description": "Job name for prediction outputs."
+      },
+      "model_seeds": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        },
+        "minItems": 1,
+        "description": "Random seeds for AlphaFold 3 inference (default [1])."
+      },
+      "output_dir": {
+        "type": "string",
+        "description": "Optional directory to write AlphaFold 3 prediction files."
+      },
+      "run_data_pipeline": {
+        "type": "boolean",
+        "default": false,
+        "description": "Run MSA/template search pipeline (requires configured databases). Defaults to false for offline inference."
+      },
+      "model_dir": {
+        "type": "string",
+        "description": "Directory containing af3.bin model weights."
+      },
+      "db_dir": {
+        "type": "string",
+        "description": "Directory containing AlphaFold 3 genetic databases."
+      },
+      "runner_path": {
+        "type": "string",
+        "description": "Path to run_alphafold.py."
+      },
+      "flash_attention_implementation": {
+        "type": "string",
+        "enum": [
+          "triton",
+          "cudnn",
+          "xla"
+        ],
+        "default": "xla"
+      },
+      "atom_plddts": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "minItems": 1,
+        "maxItems": 100000
+      },
+      "atom_chain_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "minItems": 1,
+        "maxItems": 100000
+      },
+      "by_chain": {
+        "type": "boolean",
+        "default": true
+      },
+      "device": {
+        "type": "string",
+        "enum": [
+          "cpu",
+          "cuda",
+          "auto"
+        ],
+        "default": "auto",
+        "description": "Device for inference or confidence reductions."
+      }
+    },
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "operation": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "run_data_pipeline": {
+        "type": "boolean"
+      },
+      "model_dir": {
+        "type": "string"
+      },
+      "output_dir": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "cif_path": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "cif_length": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "summary_confidences": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "atoms": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "mean_plddt": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 100
+      },
+      "categories": {
+        "type": "object",
+        "properties": {
+          "high": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "medium": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "low": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "disordered": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "high",
+          "medium",
+          "low",
+          "disordered"
+        ],
+        "additionalProperties": false
+      },
+      "chains": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "atoms": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mean_plddt": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "id",
+            "atoms",
+            "mean_plddt"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 0,
+        "maxItems": 100000
+      },
+      "device": {
+        "type": "string",
+        "enum": [
+          "cpu",
+          "cuda",
+          "auto"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "assets": [
+    "af3.bin"
+  ]
+}

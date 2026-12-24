@@ -1,0 +1,154 @@
+{
+  "description": "Compare one selected chain from each of two supplied PDB or mmCIF records with US-align. Return TM-scores, model lengths, fitted RMSD and identity.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "first": {
+        "type": "string",
+        "maxLength": 120000,
+        "description": "ASCII coordinates in PDB or mmCIF format.",
+        "minLength": 1,
+        "pattern": "^[\\x01-\\x7f]+$"
+      },
+      "second": {
+        "type": "string",
+        "maxLength": 120000,
+        "description": "ASCII coordinates in PDB or mmCIF format.",
+        "minLength": 1,
+        "pattern": "^[\\x01-\\x7f]+$"
+      },
+      "timeout": {
+        "type": "integer",
+        "default": 60,
+        "description": "Maximum seconds per native command.",
+        "minimum": 1,
+        "maximum": 600
+      },
+      "chain1": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "pattern": "^[A-Za-z0-9_]{1,16}$",
+        "description": "One optional chain ID for -chain1. Use one character for PDB and _ for an unnamed chain."
+      },
+      "chain2": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "pattern": "^[A-Za-z0-9_]{1,16}$",
+        "description": "One optional chain ID for -chain2. Use one character for PDB and _ for an unnamed chain."
+      },
+      "model1": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "default": null,
+        "minimum": 1,
+        "maximum": 9999,
+        "description": "Optional positive model identifier for -model1."
+      },
+      "model2": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "default": null,
+        "minimum": 1,
+        "maximum": 9999,
+        "description": "Optional positive model identifier for -model2."
+      },
+      "molecule": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "prot",
+          "RNA"
+        ],
+        "default": "auto",
+        "description": "Native -mol setting for automatic detection, protein, or nucleic acid."
+      },
+      "fast": {
+        "type": "boolean",
+        "default": false,
+        "description": "Enable approximate -fast mode."
+      }
+    },
+    "required": [
+      "first",
+      "second"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "report",
+      "tm_scores",
+      "chain_lengths",
+      "aligned_length",
+      "rmsd_angstrom",
+      "identity_fraction",
+      "warnings"
+    ],
+    "properties": {
+      "report": {
+        "description": "Native text report",
+        "type": "string"
+      },
+      "tm_scores": {
+        "description": "TM-scores normalized by each chain length in input order.",
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "chain_lengths": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "description": "Selected chain lengths in residues."
+      },
+      "aligned_length": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Number of aligned residue pairs."
+      },
+      "rmsd_angstrom": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Root mean square deviation in angstroms as reported by US-align."
+      },
+      "identity_fraction": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Fraction of aligned pairs with identical residues."
+      },
+      "warnings": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Native standard error lines from a successful run."
+      }
+    },
+    "additionalProperties": false
+  },
+  "binaries": [
+    "USalign"
+  ]
+}

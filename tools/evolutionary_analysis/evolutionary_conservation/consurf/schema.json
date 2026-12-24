@@ -1,0 +1,62 @@
+{
+  "description": "Summarize alignment columns with the ConSurf MSA parser. Counts describe the input and do not estimate evolutionary rates.",
+  "inputs": {
+    "additionalProperties": false,
+    "properties": {
+      "rows": {
+        "description": "Equal-width aligned proteins. Uppercase standard residues and hyphens only. The first row has no gaps.",
+        "items": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "pattern": "^[ACDEFGHIKLMNPQRSTVWY-]+$",
+          "type": "string"
+        },
+        "maxItems": 64,
+        "minItems": 2,
+        "title": "Rows",
+        "type": "array"
+      }
+    },
+    "required": [
+      "rows"
+    ],
+    "title": "Input",
+    "type": "object"
+  },
+  "outputs": {
+    "additionalProperties": false,
+    "properties": {
+      "rows": {
+        "minimum": 2,
+        "title": "Rows",
+        "type": "integer"
+      },
+      "columns": {
+        "minimum": 1,
+        "title": "Columns",
+        "type": "integer"
+      },
+      "invariant_columns": {
+        "description": "Columns containing one residue type and no gaps. Count only, no preferred direction.",
+        "minimum": 0,
+        "title": "Invariant Columns",
+        "type": "integer"
+      },
+      "gapped_columns": {
+        "description": "Columns containing at least one gap.",
+        "minimum": 0,
+        "title": "Gapped Columns",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "rows",
+      "columns",
+      "invariant_columns",
+      "gapped_columns"
+    ],
+    "title": "Output",
+    "type": "object"
+  },
+  "assets": []
+}

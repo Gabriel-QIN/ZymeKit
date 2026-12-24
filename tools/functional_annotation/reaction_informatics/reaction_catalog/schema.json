@@ -1,0 +1,57 @@
+{
+  "description": "Group the record IDs in one small-molecule TSV table by their supplied text labels. Preserve first-seen order.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "tsv": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 65536,
+        "pattern": "^record_id\\tlabel\\treaction\\r?\\n",
+        "description": "Header and 1 to 128 unquoted data lines with unique record IDs, labels and reaction strings."
+      },
+      "case_sensitive": {
+        "type": "boolean",
+        "default": true,
+        "description": "Use exact label spelling. False applies Unicode case folding to labels only."
+      }
+    },
+    "required": ["tsv"],
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "record_count": {"type": "integer", "minimum": 1, "maximum": 128},
+      "label_count": {"type": "integer", "minimum": 1, "maximum": 128},
+      "labels": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 128,
+        "items": {
+          "type": "object",
+          "properties": {
+            "label": {"type": "string", "minLength": 1, "maxLength": 100},
+            "record_ids": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 128,
+              "uniqueItems": true,
+              "items": {"type": "string", "pattern": "^[A-Za-z0-9_.-]{1,64}$"}
+            }
+          },
+          "required": ["label", "record_ids"],
+          "additionalProperties": false
+        }
+      },
+      "case_sensitive": {"type": "boolean"},
+      "group_by": {"type": "string"},
+      "query": {"type": ["string", "null"]},
+      "ec_prefix": {"type": ["string", "null"]},
+      "input_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+    },
+    "required": ["record_count", "label_count", "labels", "case_sensitive", "input_sha256"],
+    "additionalProperties": false
+  },
+  "assets": []
+}

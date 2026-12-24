@@ -1,0 +1,79 @@
+{
+  "description": "Run GNINA 1.3.3 CNN scoring, local minimization, or docking on inline receptor and ligand PDBQT files, or inspect built-in atom_types/terms tables with operation='query_table'.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["score_only", "minimize", "dock", "query_table"],
+        "default": "score_only"
+      },
+      "receptor": {"type": ["string", "null"], "minLength": 1, "maxLength": 5000000},
+      "ligand": {"type": ["string", "null"], "minLength": 1, "maxLength": 5000000},
+      "center": {
+        "type": ["array", "null"],
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {"type": "number"}
+      },
+      "size": {
+        "type": ["array", "null"],
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {"type": "number"},
+        "default": null
+      },
+      "exhaustiveness": {"type": "integer", "minimum": 1, "maximum": 64, "default": 2},
+      "num_modes": {"type": "integer", "minimum": 1, "maximum": 20, "default": 3},
+      "seed": {"type": "integer", "default": 42},
+      "device": {"type": "string", "enum": ["cpu", "auto", "cuda"], "default": "cpu"},
+      "table": {"type": "string", "enum": ["atom_types", "terms"], "default": "atom_types"},
+      "prefix": {"type": "string", "default": ""},
+      "timeout": {"type": "integer", "minimum": 1, "maximum": 300, "default": 120}
+    }
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "model",
+          "inference_executed",
+          "device",
+          "affinity_kcal_mol",
+          "cnn_score",
+          "cnn_affinity",
+          "poses"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "enum": ["score_only", "minimize", "dock"]},
+          "model": {"type": "string", "const": "GNINA 1.3.3"},
+          "inference_executed": {"type": "boolean", "const": true},
+          "device": {"type": "string", "enum": ["cpu", "cuda"]},
+          "affinity_kcal_mol": {"type": ["number", "null"]},
+          "cnn_score": {"type": ["number", "null"]},
+          "cnn_affinity": {"type": ["number", "null"]},
+          "poses": {"type": "array"}
+        }
+      },
+      {
+        "type": "object",
+        "required": ["operation", "table", "available", "matched", "rows"],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "query_table"},
+          "table": {"type": "string"},
+          "available": {"type": "integer"},
+          "matched": {"type": "integer"},
+          "rows": {"type": "array"}
+        }
+      }
+    ]
+  },
+  "assets": [],
+  "binaries": ["gnina"]
+}

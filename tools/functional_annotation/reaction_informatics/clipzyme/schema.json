@@ -1,0 +1,132 @@
+{
+  "description": "Encode an atom-mapped biochemical reaction with pretrained CLIPZyme and rank candidate enzymes from the screening index by cosine similarity.",
+  "inputs": {
+    "type": "object",
+    "required": [
+      "reaction"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "reaction": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 8192,
+        "description": "Atom-mapped reaction SMILES in 'reactants>>products' format with unique nonzero atom map numbers identical on both sides."
+      },
+      "operation": {
+        "type": "string",
+        "enum": [
+          "predict",
+          "encode_reaction"
+        ],
+        "default": "predict",
+        "description": "Screen enzymes against the local CLIPZyme screening set ('predict') or return only the 1280-dim reaction embedding ('encode_reaction')."
+      },
+      "top_k": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000,
+        "default": 10,
+        "description": "Maximum number of ranked enzyme hits to return when operation='predict'."
+      },
+      "device": {
+        "type": "string",
+        "enum": [
+          "cpu",
+          "auto",
+          "cuda"
+        ],
+        "default": "cpu",
+        "description": "Compute device for CLIPZyme inference. Explicit 'cuda' fails if unavailable; 'auto' falls back to CPU."
+      },
+      "include_embedding": {
+        "type": "boolean",
+        "default": false,
+        "description": "When operation='predict', also include the 1280-dim normalized reaction embedding."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "operation",
+      "model",
+      "inference_executed",
+      "device",
+      "score_type",
+      "embedding_dim",
+      "embedding_norm",
+      "screening_size",
+      "predictions"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": [
+          "predict",
+          "encode_reaction"
+        ]
+      },
+      "model": {
+        "type": "string",
+        "const": "CLIPZyme"
+      },
+      "inference_executed": {
+        "type": "boolean",
+        "const": true
+      },
+      "device": {
+        "type": "string",
+        "enum": [
+          "cpu",
+          "cuda"
+        ]
+      },
+      "score_type": {
+        "type": "string",
+        "const": "cosine_similarity"
+      },
+      "embedding_dim": {
+        "type": "integer",
+        "const": 1280
+      },
+      "embedding_norm": {
+        "type": "number"
+      },
+      "screening_size": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "predictions": {
+        "type": "array",
+        "maxItems": 1000,
+        "items": {
+          "type": "object",
+          "required": [
+            "protein_id",
+            "score"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "protein_id": {
+              "type": "string"
+            },
+            "score": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "reaction_embedding": {
+        "type": "array",
+        "minItems": 1280,
+        "maxItems": 1280,
+        "items": {
+          "type": "number"
+        }
+      }
+    }
+  },
+  "assets": []
+}

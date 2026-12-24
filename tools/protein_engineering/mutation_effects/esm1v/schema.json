@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Score single-site protein mutations using ESM-1v (esm1v_t33_650M_UR90S_1) zero-shot log-likelihood ratios.",
+  "inputs": {
+    "type": "object",
+    "required": ["sequence", "mutations"],
+    "additionalProperties": false,
+    "properties": {
+      "sequence": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048,
+        "description": "Wild-type protein sequence using the 20 standard amino acids (max 1,022 residues after whitespace removal)."
+      },
+      "mutations": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 200,
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Za-z][1-9][0-9]*[A-Za-z]$"
+        },
+        "description": "List of single-site substitutions in standard format (e.g., 'L8A', 'I44A')."
+      },
+      "scoring_mode": {
+        "type": "string",
+        "enum": ["wt_marginal", "masked_marginal"],
+        "default": "wt_marginal",
+        "description": "Zero-shot scoring strategy: 'wt_marginal' (single forward pass) or 'masked_marginal' (one masked pass per position)."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "Compute device for ESM-1v inference. Explicit 'cuda' fails if unavailable; 'auto' falls back to CPU."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "model",
+      "inference_executed",
+      "device",
+      "scoring_mode",
+      "sequence_length",
+      "predictions",
+      "score_semantics"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "model": {"type": "string", "const": "ESM-1v (esm1v_t33_650M_UR90S_1)"},
+      "inference_executed": {"type": "boolean", "const": true},
+      "device": {"type": "string", "enum": ["cpu", "cuda"]},
+      "scoring_mode": {"type": "string", "enum": ["wt_marginal", "masked_marginal"]},
+      "sequence_length": {"type": "integer", "minimum": 1, "maximum": 1022},
+      "predictions": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["mutation", "position", "wild_type", "mutant", "score"],
+          "additionalProperties": false,
+          "properties": {
+            "mutation": {"type": "string"},
+            "position": {"type": "integer", "minimum": 1},
+            "wild_type": {"type": "string"},
+            "mutant": {"type": "string"},
+            "score": {"type": "number"}
+          }
+        }
+      },
+      "score_semantics": {"type": "string"}
+    }
+  },
+  "assets": []
+}

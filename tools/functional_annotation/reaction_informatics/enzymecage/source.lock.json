@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "tool": "enzymecage",
+  "repository": "https://github.com/GENTEL-lab/EnzymeCAGE",
+  "commit": "84997aab938d1c93fee21501ddc5325b5a15402d",
+  "mode": "local-only",
+  "files": {
+    "LICENSE": "df6d79be77dd149487f61a939853f25b4655ca5c",
+    "README.md": "5bf2649584a0d1a4379651925beefaea80d241a9"
+  }
+}

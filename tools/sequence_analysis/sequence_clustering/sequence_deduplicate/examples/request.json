@@ -1,0 +1,16 @@
+{
+  "candidates": [
+    {
+      "candidate_id": "A",
+      "sequence": "ACDE"
+    },
+    {
+      "candidate_id": "B",
+      "sequence": "ACDF"
+    },
+    {
+      "candidate_id": "C",
+      "sequence": "acde"
+    }
+  ]
+}

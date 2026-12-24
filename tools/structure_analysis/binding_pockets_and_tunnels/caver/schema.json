@@ -1,0 +1,127 @@
+{
+  "description": "Compute and rank protein tunnel profiles for one PDB frame using CAVER 3.0.3 with configurable starting point and probe geometry.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "pdb": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500000
+      },
+      "include_hetero": {
+        "type": "boolean",
+        "default": true
+      },
+      "starting_point_coordinates": {
+        "type": ["array", "null"],
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {"type": "number"},
+        "default": null,
+        "description": "Optional [x, y, z] starting coordinates in Angstroms. Defaults to ATOM centroid."
+      },
+      "probe_radius": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 5.0,
+        "default": 0.9
+      },
+      "shell_radius": {
+        "type": "number",
+        "minimum": 0.5,
+        "maximum": 20.0,
+        "default": 3.0
+      },
+      "shell_depth": {
+        "type": "number",
+        "minimum": 0.5,
+        "maximum": 20.0,
+        "default": 4.0
+      },
+      "timeout": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 300,
+        "default": 120
+      }
+    },
+    "required": [
+      "pdb"
+    ],
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "record_count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "retained_tunnels": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "clusters": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "mean_length_a": {
+        "type": ["number", "null"],
+        "minimum": 0
+      },
+      "include_hetero": {
+        "type": "boolean"
+      },
+      "starting_point_coordinates": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {"type": "number"}
+      },
+      "tunnels": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "cluster",
+            "length_a",
+            "bottleneck_radius_a",
+            "curvature",
+            "throughput",
+            "cost"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "cluster": {"type": "integer", "minimum": 1},
+            "length_a": {"type": "number", "minimum": 0},
+            "bottleneck_radius_a": {"type": ["number", "null"]},
+            "curvature": {"type": ["number", "null"]},
+            "throughput": {"type": ["number", "null"]},
+            "cost": {"type": ["number", "null"]}
+          }
+        }
+      }
+    },
+    "required": [
+      "record_count",
+      "retained_tunnels",
+      "clusters",
+      "mean_length_a",
+      "include_hetero",
+      "starting_point_coordinates",
+      "tunnels"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [
+    "caver.jar",
+    "lib/AllPaths.jar"
+  ],
+  "binaries": [
+    "java"
+  ],
+  "asset_subdirectories": [
+    "bin",
+    "lib"
+  ]
+}

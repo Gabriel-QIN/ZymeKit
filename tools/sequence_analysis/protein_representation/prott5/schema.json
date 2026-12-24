@@ -1,0 +1,479 @@
+{
+  "description": "Compute a whole-record ProtT5-XL-UniRef50 embedding or pair similarity. The differences task compares existing equal-length records without a model. Inspect local vocabulary IDs with tokenize without running the model. Use alignment_summary on two aligned rows with - marking one gap.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "sequence_a": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 511,
+        "pattern": "^[ACDEFGHIKLMNPQRSTVWYXUZOB-]+$",
+        "not": {
+          "pattern": "[^ACDEFGHIKLMNPQRSTVWYXUZOB-]"
+        }
+      },
+      "sequence_b": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 1,
+        "maxLength": 511,
+        "pattern": "^[ACDEFGHIKLMNPQRSTVWYXUZOB-]+$",
+        "not": {
+          "pattern": "[^ACDEFGHIKLMNPQRSTVWYXUZOB-]",
+          "type": "string"
+        },
+        "default": null
+      },
+      "rare_residues": {
+        "type": "string",
+        "enum": [
+          "map_to_x",
+          "reject"
+        ],
+        "default": "map_to_x"
+      },
+      "task": {
+        "type": "string",
+        "enum": [
+          "similarity",
+          "embedding",
+          "differences",
+          "tokenize",
+          "alignment_summary"
+        ],
+        "default": "similarity",
+        "description": "Use one record for tokenize or embedding. Use two records for similarity or differences. Use alignment_summary for two rows of equal width. A gap is -."
+      },
+      "device": {
+        "type": "string",
+        "enum": [
+          "cpu",
+          "cuda",
+          "auto"
+        ],
+        "default": "cpu",
+        "description": "Choose the encoder device for embedding or similarity. Leave cpu for all other tasks."
+      }
+    },
+    "required": [
+      "sequence_a"
+    ],
+    "additionalProperties": false,
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "task": {
+              "enum": [
+                "embedding",
+                "tokenize"
+              ]
+            }
+          },
+          "required": [
+            "task"
+          ]
+        },
+        "then": {
+          "properties": {
+            "sequence_b": {
+              "type": "null"
+            }
+          }
+        },
+        "else": {
+          "required": [
+            "sequence_b"
+          ],
+          "properties": {
+            "sequence_b": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "required": [
+            "task"
+          ],
+          "properties": {
+            "task": {
+              "enum": [
+                "differences",
+                "tokenize",
+                "alignment_summary"
+              ]
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "device": {
+              "const": "cpu"
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "required": [
+            "task"
+          ],
+          "properties": {
+            "task": {
+              "const": "alignment_summary"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "sequence_a": {
+              "not": {
+                "type": "string",
+                "pattern": "-"
+              }
+            },
+            "sequence_b": {
+              "not": {
+                "type": "string",
+                "pattern": "-"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "lengths": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "mapped_counts": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "mismatches": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "cosine": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "euclidean_distance": {
+            "type": "number",
+            "minimum": 0
+          },
+          "device": {
+            "type": "string",
+            "enum": [
+              "cpu",
+              "cuda"
+            ],
+            "description": "Device used for the pair comparison."
+          },
+          "operation": {
+            "const": "similarity"
+          },
+          "inference_executed": {
+            "const": true
+          }
+        },
+        "required": [
+          "lengths",
+          "mapped_counts",
+          "mismatches",
+          "cosine",
+          "euclidean_distance",
+          "device",
+          "operation",
+          "inference_executed"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 511
+          },
+          "embedding": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1024,
+            "maxItems": 1024
+          },
+          "mapped_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 511
+          },
+          "operation": {
+            "const": "embedding"
+          },
+          "inference_executed": {
+            "const": true
+          },
+          "device": {
+            "type": "string",
+            "enum": [
+              "cpu",
+              "cuda"
+            ],
+            "description": "Device that produced the returned vector."
+          }
+        },
+        "required": [
+          "length",
+          "embedding",
+          "mapped_count",
+          "operation",
+          "inference_executed",
+          "device"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 511
+          },
+          "identity_fraction": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "substitutions": {
+            "type": "array",
+            "maxItems": 511,
+            "items": {
+              "type": "object",
+              "properties": {
+                "position": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 511
+                },
+                "a": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1,
+                  "pattern": "^[ACDEFGHIKLMNPQRSTVWYBXOUZ]$"
+                },
+                "b": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1,
+                  "pattern": "^[ACDEFGHIKLMNPQRSTVWYBXOUZ]$"
+                }
+              },
+              "required": [
+                "position",
+                "a",
+                "b"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "mapped_counts": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "normalized_mismatches": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 511
+          },
+          "operation": {
+            "const": "differences"
+          },
+          "inference_executed": {
+            "const": false
+          }
+        },
+        "required": [
+          "length",
+          "identity_fraction",
+          "substitutions",
+          "mapped_counts",
+          "normalized_mismatches",
+          "operation",
+          "inference_executed"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "const": "tokenize"
+          },
+          "inference_executed": {
+            "const": false
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 511
+          },
+          "token_count": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 512
+          },
+          "token_ids": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 512,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "mapped_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 511
+          }
+        },
+        "required": [
+          "operation",
+          "inference_executed",
+          "length",
+          "token_count",
+          "token_ids",
+          "mapped_count"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "const": "alignment_summary"
+          },
+          "inference_executed": {
+            "const": false
+          },
+          "alignment_length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 511
+          },
+          "paired_columns": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 511
+          },
+          "insertion_columns": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 510,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 511
+            },
+            "description": "One-based columns containing a gap in A and a residue in B."
+          },
+          "deletion_columns": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 510,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 511
+            },
+            "description": "One-based columns containing a residue in A and a gap in B."
+          },
+          "substitution_columns": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 511,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 511
+            },
+            "description": "One-based columns with two unequal residue letters."
+          },
+          "identity_fraction": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Equal residue pairs divided by the number of paired columns."
+          },
+          "mapped_counts": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "normalized_mismatches": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 511
+          }
+        },
+        "required": [
+          "operation",
+          "inference_executed",
+          "alignment_length",
+          "paired_columns",
+          "insertion_columns",
+          "deletion_columns",
+          "substitution_columns",
+          "identity_fraction",
+          "mapped_counts",
+          "normalized_mismatches"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
+  "assets": [
+    "config.json",
+    "pytorch_model.bin",
+    "tokenizer_config.json",
+    "special_tokens_map.json",
+    "spiece.model"
+  ]
+}

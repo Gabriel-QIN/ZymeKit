@@ -1,0 +1,76 @@
+{
+  "description": "Export a labeled alignment in PNG, SVG and PDF.",
+  "inputs": {
+    "type": "object",
+    "required": [
+      "rows"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "rows": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 40,
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Z-]{2,240}$"
+        }
+      },
+      "labels": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]{1,30}$"
+        }
+      },
+      "wrap_length": {
+        "type": "integer",
+        "default": 60,
+        "description": "MsaViz wrap_length in columns",
+        "minimum": 1,
+        "maximum": 240
+      },
+      "show_consensus": {
+        "type": "boolean",
+        "default": true,
+        "description": "Draw the consensus track"
+      },
+      "show_count": {
+        "type": "boolean",
+        "default": true,
+        "description": "Display residue counts"
+      },
+      "show_grid": {
+        "type": "boolean",
+        "default": false,
+        "description": "Outline cells"
+      }
+    }
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "files",
+      "columns",
+      "row_count"
+    ],
+    "properties": {
+      "files": {
+        "description": "Created artifact paths",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "columns": {
+        "description": "Alignment width",
+        "type": "integer"
+      },
+      "row_count": {
+        "description": "Number of displayed records",
+        "type": "integer"
+      }
+    }
+  }
+}

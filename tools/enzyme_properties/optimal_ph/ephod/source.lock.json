@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "tool": "ephod",
+  "repository": "https://github.com/jafetgado/EpHod",
+  "commit": "e823cd2f1172258dc1e81cc00326e6975f22d10a",
+  "mode": "selected",
+  "files": {
+    "LICENSE": "1de50e6ef9faada14bdf8002da33268b8521028b",
+    "README.rst": "3bce7d898023ec433875818d5024e5accf48378c",
+    "env.yml": "b0c8fae8192ccb7ae8a6fb641e368d936ec0d29f"
+  },
+  "sha256": {
+    "LICENSE": "7088340822ab1d59337486f42582157f21e9c01d631a72378ef2b0f5df35bf47",
+    "README.rst": "8f20109be8d078549478fc9d78391bf1c5688b283ba9c71d6de9c3393cfb3d8e",
+    "env.yml": "7f96c08d7f0847c56eb304c995d8039352ce2dc551821dc217b6fc090cb37b9f"
+  }
+}

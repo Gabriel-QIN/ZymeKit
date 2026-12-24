@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "tool": "protsolm",
+  "repository": "https://github.com/tyang816/ProtSolM",
+  "commit": "3ae6593826851a3c2642023e03d22a3ecc72c727",
+  "mode": "selected",
+  "files": {
+    "LICENSE": "93ca885b5128de608950460e9f02431047af161f",
+    "README.md": "8ad4ad31b8ac32900ed3a744f33e3688bd4f9309",
+    "environment.yml": "493d21b67ad928bfef5592b427152afd8f634419",
+    "img/architecture.png": "a9ed611ef7eff907004b970457b3108632eaa337",
+    "img/result.png": "5816c77fdc54c12aebcd9cd4c2b8658d1dd6ec5a",
+    "requirements.txt": "864855658bd92f01c6034fbc2103051ed9d3d51f",
+    "src/utils/data_utils.py": "7c667e2c695342bea5406390b0c9156a8f6662ee"
+  },
+  "sha256": {
+    "LICENSE": "2041baa50c3d0f068b03c30d5fb28704faab1f42e7c6fd49f3abe9d4e231fee8",
+    "README.md": "9d43b1b34697de89be68068b32f8c691622a11a1420aa4e5b6716e9ee4094cbf",
+    "environment.yml": "76b8d72538e7b8537dd8b5170ac607f6b5df2ae6c7748284281badebf781ee52",
+    "img/architecture.png": "35327a00d31ee586737955eb174473e028d2365c80e873fa73e7197baa4a45d0",
+    "img/result.png": "ba06f66dc6fb65f7816634cf3e1deb6d298bcbe2faba0f0841bc5376c2765261",
+    "requirements.txt": "89a2b3582f58c59db3af5e3114845a772fcf2e1d522b725bd044a1d7115fe49b",
+    "src/utils/data_utils.py": "45cd65cb02f425ad590cc7398f0c1badda6aa386397f6f1c184184ca9020f6ed"
+  }
+}

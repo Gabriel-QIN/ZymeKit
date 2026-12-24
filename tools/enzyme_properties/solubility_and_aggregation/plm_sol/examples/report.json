@@ -1,0 +1,24 @@
+{
+  "predictions": {
+    "one": {
+      "soluble_probability": 0.5,
+      "decision_threshold": 0.5,
+      "class_index": 1,
+      "solubility": "soluble",
+      "label_mapping": {
+        "0": "insoluble",
+        "1": "soluble"
+      }
+    },
+    "two": {
+      "soluble_probability": 0.4,
+      "decision_threshold": 0.5,
+      "class_index": 1,
+      "solubility": "insoluble",
+      "label_mapping": {
+        "0": "insoluble",
+        "1": "soluble"
+      }
+    }
+  }
+}

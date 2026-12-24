@@ -1,0 +1,177 @@
+{
+  "description": "Predict GO terms (CC, BP, MF) or EC numbers from a protein sequence (DeepCNN) or C-alpha structure (GraphConv) using DeepFRI pretrained models, run the fixed public reference benchmark, or inspect an exported CSV report.",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "predict_reference", "inspect_report"],
+        "default": "predict",
+        "description": "Run DeepFRI inference on provided sequence/PDB ('predict'), evaluate the bundled public reference ('predict_reference'), or validate a CSV report ('inspect_report')."
+      },
+      "sequence": {
+        "type": ["string", "null"],
+        "default": null,
+        "minLength": 1,
+        "maxLength": 20000,
+        "description": "Amino-acid sequence for operation='predict' with variant='sequence'."
+      },
+      "pdb": {
+        "type": ["string", "null"],
+        "default": null,
+        "minLength": 1,
+        "maxLength": 5000000,
+        "description": "PDB coordinate text for operation='predict' with variant='structure'."
+      },
+      "chain_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4,
+        "default": "A",
+        "description": "Chain identifier to read from pdb when variant='structure'."
+      },
+      "variant": {
+        "type": "string",
+        "enum": ["sequence", "structure"],
+        "default": "sequence",
+        "description": "Select the DeepCNN sequence model or GraphConv structure model."
+      },
+      "ontology": {
+        "type": "string",
+        "enum": ["cc", "bp", "mf", "ec"],
+        "default": "cc",
+        "description": "Target ontology or Enzyme Commission label set."
+      },
+      "min_score": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.1,
+        "description": "Minimum per-term probability threshold to return."
+      },
+      "top_k": {
+        "type": ["integer", "null"],
+        "minimum": 1,
+        "maximum": 3500,
+        "default": null,
+        "description": "Optional limit on returned top-scoring terms after thresholding."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "Compute device for PyTorch inference. Explicit 'cuda' fails if unavailable."
+      },
+      "report": {
+        "type": ["string", "null"],
+        "default": null,
+        "minLength": 1,
+        "maxLength": 1000000,
+        "description": "For operation='inspect_report': a four-column DeepFRI CSV with an optional banner."
+      },
+      "require_names": {
+        "type": "boolean",
+        "default": false,
+        "description": "For operation='inspect_report': reject blank term descriptions if enabled."
+      }
+    }
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "model",
+          "inference_executed",
+          "variant",
+          "ontology",
+          "framework",
+          "device",
+          "sequence_length",
+          "labels_evaluated",
+          "min_score",
+          "terms",
+          "score_semantics"
+        ],
+        "properties": {
+          "operation": {"const": "predict"},
+          "model": {"type": "string"},
+          "inference_executed": {"const": true},
+          "variant": {"enum": ["sequence", "structure"]},
+          "ontology": {"enum": ["cc", "bp", "mf", "ec"]},
+          "framework": {"const": "pytorch"},
+          "device": {"enum": ["cuda", "cpu"]},
+          "torch_device": {"type": "string"},
+          "sequence_length": {"type": "integer", "minimum": 1},
+          "labels_evaluated": {"type": "integer", "minimum": 1},
+          "min_score": {"type": "number", "minimum": 0, "maximum": 1},
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "score"],
+              "properties": {
+                "id": {"type": "string"},
+                "name": {"type": "string"},
+                "score": {"type": "number", "minimum": 0, "maximum": 1}
+              }
+            }
+          },
+          "score_semantics": {"type": "string"}
+        }
+      },
+      {
+        "type": "object",
+        "properties": {
+          "operation": {"const": "inspect_report"},
+          "inference_executed": {"const": false},
+          "proteins": {"type": "integer"},
+          "annotations": {"type": "integer"},
+          "unnamed": {"type": "integer"}
+        },
+        "required": ["operation", "inference_executed", "proteins", "annotations", "unnamed"],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "enum": [
+              "predict_reference_cc",
+              "predict_reference_bp",
+              "predict_reference_mf",
+              "predict_reference_ec"
+            ]
+          },
+          "inference_executed": {"const": true},
+          "device": {"enum": ["cuda", "cpu"]},
+          "reference": {"enum": ["1S3P-A", "1UBI-A"]},
+          "labels_evaluated": {"type": "integer", "minimum": 1},
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "score"],
+              "properties": {
+                "id": {"type": "string"},
+                "score": {"type": "number", "minimum": 0, "maximum": 1}
+              }
+            }
+          }
+        },
+        "required": [
+          "operation",
+          "inference_executed",
+          "device",
+          "reference",
+          "labels_evaluated",
+          "terms"
+        ]
+      }
+    ]
+  },
+  "assets": []
+}

@@ -1,0 +1,5 @@
+{
+  "prepared_config": "bundled",
+  "batch_size": 1,
+  "device": "cpu"
+}

@@ -1,0 +1,121 @@
+{
+  "description": "Run real OrthoFinder orthogroup inference on species FASTA proteomes or inspect an existing GeneCount table.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "proteomes": {
+        "type": ["object", "null"],
+        "minProperties": 2,
+        "maxProperties": 20,
+        "additionalProperties": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": "Mapping of species name to protein FASTA text for infer_orthogroups."
+      },
+      "report": {
+        "type": "string",
+        "maxLength": 1000000,
+        "default": "",
+        "description": "Orthogroups.GeneCount.tsv text when operation is inspect_report."
+      },
+      "operation": {
+        "type": "string",
+        "enum": ["infer_orthogroups", "inspect_report"],
+        "default": "infer_orthogroups",
+        "description": "Run OrthoFinder inference (default) or validate an existing GeneCount TSV."
+      },
+      "min_species": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1,
+        "description": "Minimum occupied species, from 1 to the number of species."
+      },
+      "include_occupancy": {
+        "type": "boolean",
+        "default": false,
+        "description": "Count all input groups by number of occupied species before filtering."
+      },
+      "threads": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 64,
+        "default": 2,
+        "description": "Parallel search and analysis threads for OrthoFinder."
+      }
+    }
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "operation",
+      "inference_executed",
+      "orthogroups",
+      "retained",
+      "single_copy",
+      "genes_by_species"
+    ],
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["infer_orthogroups", "inspect_report"]
+      },
+      "inference_executed": {
+        "type": "boolean"
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "cuda"]
+      },
+      "species": {
+        "type": "array",
+        "items": {"type": "string"}
+      },
+      "orthogroup_list": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["orthogroup", "members"],
+          "properties": {
+            "orthogroup": {"type": "string"},
+            "members": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {"type": "string"}
+              }
+            }
+          }
+        }
+      },
+      "orthogroups": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "retained": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "single_copy": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "occupancy": {
+        "type": "array",
+        "minItems": 2,
+        "items": {"type": "integer", "minimum": 0},
+        "description": "Element i counts groups with exactly i occupied species."
+      },
+      "genes_by_species": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "additionalProperties": false
+  }
+}

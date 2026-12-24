@@ -1,0 +1,84 @@
+{
+  "description": "Compute a global pairwise protein alignment and native score using Biotite.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "first": {
+        "type": "string",
+        "pattern": "^[ACDEFGHIKLMNPQRSTVWY]{1,1000}$",
+        "not": {
+          "pattern": "[^ACDEFGHIKLMNPQRSTVWY]"
+        },
+        "description": "Ungapped first protein record."
+      },
+      "second": {
+        "type": "string",
+        "pattern": "^[ACDEFGHIKLMNPQRSTVWY]{1,1000}$",
+        "not": {
+          "pattern": "[^ACDEFGHIKLMNPQRSTVWY]"
+        },
+        "description": "Ungapped second protein record."
+      },
+      "gap_open": {
+        "type": "integer",
+        "default": -10,
+        "description": "gap_penalty opening score",
+        "minimum": -100,
+        "maximum": -1
+      },
+      "gap_extend": {
+        "type": "integer",
+        "default": -1,
+        "description": "gap_penalty extension score",
+        "minimum": -100,
+        "maximum": -1
+      },
+      "matrix": {
+        "type": "string",
+        "enum": [
+          "BLOSUM45",
+          "BLOSUM62",
+          "BLOSUM80",
+          "PAM250"
+        ],
+        "default": "BLOSUM62",
+        "description": "Name of the bundled Biotite substitution matrix."
+      },
+      "terminal_penalty": {
+        "type": "boolean",
+        "default": true,
+        "description": "Apply the affine gap cost to leading and trailing gaps."
+      }
+    },
+    "required": [
+      "first",
+      "second"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "score",
+      "rows"
+    ],
+    "properties": {
+      "score": {
+        "description": "Native alignment score",
+        "type": "integer"
+      },
+      "rows": {
+        "description": "Aligned strings in input order",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[ACDEFGHIKLMNPQRSTVWY-]+$"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "additionalProperties": false
+  }
+}

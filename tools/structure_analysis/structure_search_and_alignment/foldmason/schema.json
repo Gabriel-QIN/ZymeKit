@@ -1,0 +1,56 @@
+{
+  "description": "Align two inline PDB or mmCIF structures and return amino acid FASTA.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "first": {
+        "type": "string",
+        "maxLength": 120000,
+        "minLength": 1,
+        "description": "Inline PDB or mmCIF coordinates"
+      },
+      "second": {
+        "type": "string",
+        "maxLength": 120000,
+        "minLength": 1,
+        "description": "Inline PDB or mmCIF coordinates"
+      },
+      "timeout": {
+        "type": "integer",
+        "default": 60,
+        "description": "Maximum seconds per native command.",
+        "minimum": 1,
+        "maximum": 600
+      },
+      "threads": {
+        "type": "integer",
+        "default": 1,
+        "description": "--threads worker count",
+        "minimum": 1,
+        "maximum": 32
+      }
+    },
+    "required": [
+      "first",
+      "second"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "alignment_fasta"
+    ],
+    "properties": {
+      "alignment_fasta": {
+        "description": "Aligned amino acid FASTA text",
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "binaries": [
+    "foldmason"
+  ]
+}

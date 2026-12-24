@@ -1,0 +1,129 @@
+{
+  "description": "Predict ligand-binding pockets from an inline PDB or mmCIF structure using P2Rank 2.5.1, or validate an existing predictions CSV with operation='inspect_report'.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "inspect_report"],
+        "default": "predict",
+        "description": "Run P2Rank pocket prediction ('predict') or validate a CSV report ('inspect_report')."
+      },
+      "structure": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 5000000,
+        "description": "Inline ASCII PDB or mmCIF structure text for operation='predict'."
+      },
+      "structure_format": {
+        "type": "string",
+        "enum": ["pdb", "cif"],
+        "default": "pdb",
+        "description": "Format of the inline structure."
+      },
+      "timeout": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 300,
+        "default": 120,
+        "description": "Subprocess timeout in seconds."
+      },
+      "report": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 1000000,
+        "description": "CSV text containing rank, score and probability columns for operation='inspect_report'."
+      },
+      "check_order": {
+        "type": "boolean",
+        "default": true,
+        "description": "For operation='inspect_report': require consecutive ranks from 1 and nonincreasing scores."
+      }
+    }
+  },
+  "assets": [],
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "model",
+          "inference_executed",
+          "device",
+          "pocket_count",
+          "pockets"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "predict"},
+          "model": {"type": "string", "const": "P2Rank 2.5.1"},
+          "inference_executed": {"type": "boolean", "const": true},
+          "device": {"type": "string", "const": "cpu"},
+          "pocket_count": {"type": "integer", "minimum": 0},
+          "pockets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "rank",
+                "score",
+                "probability",
+                "sas_points",
+                "surf_atoms",
+                "center",
+                "residue_ids"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {"type": "string"},
+                "rank": {"type": "integer", "minimum": 1},
+                "score": {"type": "number"},
+                "probability": {"type": "number", "minimum": 0, "maximum": 1},
+                "sas_points": {"type": "integer", "minimum": 0},
+                "surf_atoms": {"type": "integer", "minimum": 0},
+                "center": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {"type": "number"}
+                },
+                "residue_ids": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "inference_executed",
+          "rows",
+          "score_range",
+          "probability_range"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "inspect_report"},
+          "inference_executed": {"type": "boolean", "const": false},
+          "rows": {"type": "integer"},
+          "score_range": {
+            "type": ["array", "null"],
+            "items": {"type": "number"}
+          },
+          "probability_range": {
+            "type": ["array", "null"],
+            "items": {"type": "number"}
+          }
+        }
+      }
+    ]
+  }
+}

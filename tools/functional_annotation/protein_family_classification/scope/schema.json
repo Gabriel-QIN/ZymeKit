@@ -1,0 +1,36 @@
+{
+  "description": "Read SCOPe domain assignments by PDB ID.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "pdb_id": {
+        "type": "string",
+        "pattern": "^[0-9][A-Za-z0-9]{3}$"
+      }
+    },
+    "required": [
+      "pdb_id"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [
+    "dir.cla.scope.2.08-stable.txt"
+  ],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "release",
+      "domains"
+    ],
+    "properties": {
+      "release": {
+        "description": "Database release",
+        "type": "string"
+      },
+      "domains": {
+        "description": "Domain classifications",
+        "type": "array"
+      }
+    }
+  }
+}

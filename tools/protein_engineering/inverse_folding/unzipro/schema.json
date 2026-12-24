@@ -1,0 +1,42 @@
+{
+  "description": "Predict amino-acid sequence probabilities and recovery from a protein PDB structure using unZipro.",
+  "inputs": {
+    "type": "object",
+    "required": ["pdb_path"],
+    "additionalProperties": false,
+    "properties": {
+      "pdb_path": {"type": "string", "minLength": 1, "description": "Path to an input PDB structure file."},
+      "temperature": {"type": "number", "minimum": 0.05, "maximum": 5.0, "default": 1.0, "description": "Softmax temperature for confidence scoring."},
+      "device": {"type": "string", "enum": ["cpu", "auto", "cuda"], "default": "cpu", "description": "Compute device for inference. Explicit 'cuda' fails if unavailable; 'auto' falls back to CPU."}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "model",
+      "inference_executed",
+      "device",
+      "sequence_length",
+      "temperature",
+      "loss",
+      "native_sequence",
+      "designed_sequence",
+      "seq_recovery",
+      "mean_confidence"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "model": {"type": "string", "const": "unZipro (pretrained)"},
+      "inference_executed": {"type": "boolean", "const": true},
+      "device": {"type": "string", "enum": ["cpu", "cuda"]},
+      "sequence_length": {"type": "integer", "minimum": 1},
+      "temperature": {"type": "number"},
+      "loss": {"type": "number"},
+      "native_sequence": {"type": "string"},
+      "designed_sequence": {"type": "string"},
+      "seq_recovery": {"type": "number", "minimum": 0, "maximum": 1},
+      "mean_confidence": {"type": "number", "minimum": 0, "maximum": 1}
+    }
+  },
+  "assets": []
+}

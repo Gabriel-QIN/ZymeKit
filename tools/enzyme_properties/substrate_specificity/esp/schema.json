@@ -1,0 +1,109 @@
+{
+  "description": "Predict enzyme-substrate compatibility probability with Alexander Kroll ESP (molecular GNN + task-specific 33-layer ESM-1b + XGBoost), or audit an exported ESP JSON report with operation='inspect_report'.",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "inspect_report"],
+        "default": "predict",
+        "description": "Run pretrained ESP inference ('predict') or audit an exported report ('inspect_report')."
+      },
+      "sequence": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20000,
+        "description": "Protein amino-acid sequence (truncated to 1,022 residues for ESM-1b encoding)."
+      },
+      "substrate": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048,
+        "description": "Substrate SMILES, InChI, or local KEGG molecule ID (1-69 atoms)."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "Compute device for the ESM-1b encoder. Explicit 'cuda' fails if unavailable; 'auto' falls back to CPU."
+      },
+      "report": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000000,
+        "description": "For operation='inspect_report': JSON export with model 'ESP' and score_type 'substrate_probability'."
+      },
+      "check_lengths": {
+        "type": "boolean",
+        "default": true,
+        "description": "For operation='inspect_report': require positive encoded/original lengths and a truncation flag."
+      }
+    }
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "model",
+          "score_type",
+          "inference_executed",
+          "device",
+          "resource_devices",
+          "substrate",
+          "score",
+          "sequence_length",
+          "encoded_length",
+          "truncated"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "predict"},
+          "model": {"type": "string", "const": "ESP"},
+          "score_type": {"type": "string", "const": "substrate_probability"},
+          "inference_executed": {"type": "boolean", "const": true},
+          "device": {"type": "string", "enum": ["cpu", "cuda"]},
+          "resource_devices": {
+            "type": "object",
+            "required": ["protein_encoder", "molecular_gnn", "classifier"],
+            "additionalProperties": false,
+            "properties": {
+              "protein_encoder": {"type": "string"},
+              "molecular_gnn": {"type": "string"},
+              "classifier": {"type": "string"}
+            }
+          },
+          "substrate": {"type": "string"},
+          "score": {"type": "number", "minimum": 0, "maximum": 1},
+          "sequence_length": {"type": "integer", "minimum": 1},
+          "encoded_length": {"type": "integer", "minimum": 1, "maximum": 1022},
+          "truncated": {"type": "boolean"}
+        }
+      },
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "inference_executed",
+          "records",
+          "mean_binary_entropy_bits",
+          "length_checks",
+          "flag_disagreements"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "inspect_report"},
+          "inference_executed": {"type": "boolean", "const": false},
+          "records": {"type": "integer", "minimum": 1},
+          "mean_binary_entropy_bits": {"type": "number", "minimum": 0, "maximum": 1},
+          "length_checks": {"type": "integer", "minimum": 0},
+          "flag_disagreements": {"type": ["integer", "null"], "minimum": 0}
+        }
+      }
+    ]
+  },
+  "assets": []
+}

@@ -1,0 +1,39 @@
+{
+  "description": "M-CSA ID to EC number via the EnzyMM cross-reference only.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "mcsa_id": {
+        "type": "string",
+        "pattern": "^[0-9]{1,8}$"
+      }
+    },
+    "required": [
+      "mcsa_id"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [
+    "MCSA_EC_mapping.json"
+  ],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "source",
+      "ec"
+    ],
+    "properties": {
+      "source": {
+        "description": "Snapshot provenance",
+        "type": "string"
+      },
+      "ec": {
+        "description": "Ec",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "description": "Predict enzyme turnover number (kcat, s^-1) from protein sequence and complete substrate-to-product reaction SMILES using TurNuP (ESM-1b + difference reaction fingerprint + XGBoost), or audit modeled-length coverage in an exported JSON report with operation='inspect_report'.",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "inspect_report"],
+        "default": "predict",
+        "description": "Run pretrained TurNuP inference ('predict') or audit modeled-length coverage ('inspect_report')."
+      },
+      "sequence": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10000,
+        "description": "Enzyme amino-acid sequence (truncated to 1,022 residues by the official ESM-1b pipeline)."
+      },
+      "substrate_smiles": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096,
+        "description": "Semicolon-separated substrate SMILES, InChI, or KEGG IDs."
+      },
+      "product_smiles": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096,
+        "description": "Semicolon-separated product SMILES, InChI, or KEGG IDs (required for operation='predict')."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "Compute device for ESM-1b embedding. Explicit 'cuda' fails if unavailable; 'auto' falls back to CPU."
+      },
+      "report": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000000,
+        "description": "For operation='inspect_report': JSON predictions mapping for task kcat with sequence_length and modeled_sequence_length."
+      },
+      "require_full_length": {
+        "type": "boolean",
+        "default": false,
+        "description": "For operation='inspect_report': reject reports containing any truncated record."
+      }
+    }
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "model",
+          "inference_executed",
+          "device",
+          "task",
+          "unit",
+          "sequence_length",
+          "modeled_sequence_length",
+          "substrates",
+          "products",
+          "kcat",
+          "prediction_log10_kcat"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"const": "predict"},
+          "model": {"const": "TurNuP"},
+          "inference_executed": {"const": true},
+          "device": {"type": "string", "enum": ["cpu", "cuda"]},
+          "task": {"const": "kcat"},
+          "unit": {"const": "s^-1"},
+          "sequence_length": {"type": "integer", "minimum": 1},
+          "modeled_sequence_length": {"type": "integer", "minimum": 1, "maximum": 1022},
+          "substrates": {"type": "string"},
+          "products": {"type": "string"},
+          "kcat": {"type": "number", "exclusiveMinimum": 0},
+          "prediction_log10_kcat": {"type": "number"}
+        }
+      },
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "inference_executed",
+          "records",
+          "truncated_records",
+          "omitted_residues",
+          "mean_coverage",
+          "weighted_coverage"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"const": "inspect_report"},
+          "inference_executed": {"const": false},
+          "records": {"type": "integer", "minimum": 1},
+          "truncated_records": {"type": "integer", "minimum": 0},
+          "omitted_residues": {"type": "integer", "minimum": 0},
+          "mean_coverage": {"type": "number", "minimum": 0, "maximum": 1},
+          "weighted_coverage": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    ]
+  },
+  "assets": []
+}

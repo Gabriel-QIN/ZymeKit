@@ -1,0 +1,4 @@
+### Predictions made by DeepFRI.
+Protein,GO_term/EC_number,Score,GO_term/EC_number name
+sample_A,GO:0005488,0.75000,binding
+sample_B,GO:0003674,0.50000,

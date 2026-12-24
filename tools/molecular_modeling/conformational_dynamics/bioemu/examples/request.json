@@ -1,0 +1,4 @@
+{
+  "fasta": ">one sample\nAC\nDE\n>two\nGHT\n",
+  "wrap": 3
+}

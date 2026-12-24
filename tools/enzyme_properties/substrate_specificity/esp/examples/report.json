@@ -1,0 +1,18 @@
+{
+  "model": "ESP",
+  "score_type": "substrate_probability",
+  "predictions": [
+    {
+      "score": 0.5,
+      "sequence_length": 4,
+      "encoded_length": 4,
+      "truncated": false
+    },
+    {
+      "score": 1,
+      "sequence_length": 6,
+      "encoded_length": 4,
+      "truncated": false
+    }
+  ]
+}

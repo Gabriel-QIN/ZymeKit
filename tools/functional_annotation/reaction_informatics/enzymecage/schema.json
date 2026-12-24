@@ -1,0 +1,82 @@
+{
+  "description": "Score enzyme-reaction compatibility pairs using pretrained EnzymeCAGE (GVP geometric pocket + ESM-C 600M + DRFP features).",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "reaction_smiles": {
+        "type": ["string", "null"],
+        "minLength": 3,
+        "maxLength": 4096,
+        "default": null,
+        "description": "Optional reaction SMILES filter present in the precomputed feature bundle."
+      },
+      "enzyme_ids": {
+        "type": ["array", "null"],
+        "items": {"type": "string", "minLength": 1},
+        "minItems": 1,
+        "default": null,
+        "description": "Optional list of UniProt IDs to score from the precomputed feature bundle."
+      },
+      "feature_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional directory containing mining.csv and feature/ subdirectories. Defaults to the bundled demo feature set."
+      },
+      "checkpoint": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional checkpoint path (absolute or relative to ENZYMECAGE_DATA). Defaults to checkpoints/pretrain/seed_42/epoch_19.pth."
+      },
+      "batch_size": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 256,
+        "default": 16,
+        "description": "Batch size for PyTorch Geometric inference."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "Compute device for EnzymeCAGE inference. Explicit 'cuda' fails if unavailable; 'auto' falls back to CPU."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "model",
+      "inference_executed",
+      "device",
+      "score_type",
+      "num_pairs",
+      "predictions"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "model": {"type": "string", "const": "EnzymeCAGE (pretrain/seed_42/epoch_19)"},
+      "inference_executed": {"type": "boolean", "const": true},
+      "device": {"type": "string", "enum": ["cpu", "cuda"]},
+      "score_type": {"type": "string", "const": "compatibility_probability"},
+      "num_pairs": {"type": "integer", "minimum": 1},
+      "predictions": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["uniprot_id", "reaction_smiles", "score", "sequence_length"],
+          "additionalProperties": false,
+          "properties": {
+            "uniprot_id": {"type": "string"},
+            "reaction_smiles": {"type": "string"},
+            "score": {"type": "number", "minimum": 0, "maximum": 1},
+            "sequence_length": {"type": "integer", "minimum": 1}
+          }
+        }
+      }
+    }
+  },
+  "assets": []
+}

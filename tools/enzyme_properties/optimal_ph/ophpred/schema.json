@@ -1,0 +1,101 @@
+{
+  "description": "Predict enzyme optimal pH from a single protein sequence using OphPred (OptimalPh: ESM-2 650M with XGBoost, KNN, and k-mer regressors), or reconcile an exported JSON report with operation='inspect_report'.",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "inspect_report"],
+        "default": "predict",
+        "description": "Run OphPred model inference ('predict') or reconcile an existing JSON export ('inspect_report')."
+      },
+      "sequence": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048,
+        "description": "Single protein amino-acid sequence (up to 1,022 residues after whitespace removal)."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "Compute device for ESM-2 embedding inference. Explicit 'cuda' fails if unavailable; 'auto' falls back to CPU."
+      },
+      "report": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000000,
+        "description": "For operation='inspect_report': JSON export containing a predictions map."
+      },
+      "tolerance": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 1e-06,
+        "description": "For operation='inspect_report': absolute tolerance in pH units."
+      }
+    }
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "model",
+          "inference_executed",
+          "device",
+          "sequence_length",
+          "optimal_ph",
+          "predictions",
+          "embedding_device",
+          "regression_device"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "predict"},
+          "model": {"type": "string", "const": "OphPred"},
+          "inference_executed": {"type": "boolean", "const": true},
+          "device": {"type": "string", "enum": ["cpu", "cuda"]},
+          "sequence_length": {"type": "integer", "minimum": 1, "maximum": 1022},
+          "optimal_ph": {"type": "number"},
+          "predictions": {
+            "type": "object",
+            "required": ["xgboost", "knn", "kmers"],
+            "additionalProperties": false,
+            "properties": {
+              "xgboost": {"type": "number"},
+              "knn": {"type": "number"},
+              "kmers": {"type": "number"}
+            }
+          },
+          "embedding_device": {"type": "string"},
+          "regression_device": {"type": "string"}
+        }
+      },
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "inference_executed",
+          "records",
+          "primary_disagreements",
+          "missing_kmer",
+          "mean_regressor_span"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "inspect_report"},
+          "inference_executed": {"type": "boolean", "const": false},
+          "records": {"type": "integer"},
+          "primary_disagreements": {"type": "integer"},
+          "missing_kmer": {"type": "integer"},
+          "mean_regressor_span": {"type": "number"}
+        }
+      }
+    ]
+  },
+  "assets": []
+}

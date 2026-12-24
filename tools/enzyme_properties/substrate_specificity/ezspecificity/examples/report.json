@@ -1,0 +1,24 @@
+{
+  "model": "EZSpecificity",
+  "score_type": "logit",
+  "predictions": [
+    {
+      "Enzyme Index": 1,
+      "Substrate Index": 2,
+      "Dock Index": 0,
+      "score": -0.1
+    },
+    {
+      "Enzyme Index": 1,
+      "Substrate Index": 2,
+      "Dock Index": 1,
+      "score": -0.1
+    },
+    {
+      "Enzyme Index": 1,
+      "Substrate Index": 2,
+      "Dock Index": 1,
+      "score": -0.1
+    }
+  ]
+}

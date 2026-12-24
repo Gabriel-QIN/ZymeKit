@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "tool": "deepsig",
+  "repository": "https://github.com/BolognaBiocomp/deepsig",
+  "commit": "727941b1b0caad580de47c17caabcf0354afcc84",
+  "mode": "selected",
+  "files": {
+    "LICENSE": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+    "README.md": "fe896d5a78787294d4236720f99d67ce41060c1e",
+    "README.pypi.md": "8b4e31352bf91116b73ce0e1318a9cafff976ae9",
+    "deepsig/deepsigconfig.py": "c125f0e52d906279d64bd40ad6edf98a38278eb7",
+    "environment.yml": "3e5002ad55b33b8606ff3a465c7a06e387371511",
+    "requirements.txt": "a685242e17cf6adfda17b89838c5e2399f1a32d7"
+  },
+  "sha256": {
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "README.md": "3444181ec61ad9f756c0df9b35ec0bbd9fbf209891754fcea1509a560df40dd9",
+    "README.pypi.md": "eb2e82816acb9e0ed991d353be5b5a61683a7b29dea10f59c175275e263b544d",
+    "deepsig/deepsigconfig.py": "668b7b6c3202d7bd2666b829bcb98a863027f86ed5e2a67e973bbca4fc7cf4d5",
+    "environment.yml": "7255b16c16ed9ba7e7e8a46048d4207cbe220fbcf224f85bab6ab0ad6dd61375",
+    "requirements.txt": "e18f58e3418805a138c8ab40842043c63f96d5e0a4128e957af108c73c505028"
+  }
+}

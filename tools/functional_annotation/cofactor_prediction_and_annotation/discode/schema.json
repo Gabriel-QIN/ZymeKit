@@ -1,0 +1,64 @@
+{
+  "description": "Classify a supplied protein record with the local DISCODE cofactor classifier. Return only the two independent NAD and NADP decisions.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "sequence": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1022,
+        "pattern": "^[ACDEFGHIKLMNPQRSTVWY]+$",
+        "not": {
+          "pattern": "[^ACDEFGHIKLMNPQRSTVWY]"
+        }
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "cuda", "auto"],
+        "default": "cpu",
+        "description": "Device for both the encoder and the classifier. Auto selects visible CUDA when available."
+      }
+    },
+    "required": [
+      "sequence"
+    ],
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "length": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1022
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "cuda"],
+        "description": "Actual device of the DISCODE classifier output."
+      },
+      "nad_positive": {
+        "type": "boolean"
+      },
+      "nadp_positive": {
+        "type": "boolean"
+      },
+      "evidence": {
+        "const": "prediction"
+      }
+    },
+    "required": [
+      "length",
+      "device",
+      "nad_positive",
+      "nadp_positive",
+      "evidence"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [
+    "sources/SBML-Kimlab--DISCODE/weights/weights.pt",
+    "DISCODE/torch/hub/checkpoints/esm2_t12_35M_UR50D.pt",
+    "DISCODE/torch/hub/checkpoints/esm2_t12_35M_UR50D-contact-regression.pt"
+  ]
+}

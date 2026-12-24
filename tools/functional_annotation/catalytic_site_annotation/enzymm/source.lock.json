@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "tool": "enzymm",
+  "repository": "https://github.com/RayHackett/enzymm",
+  "commit": "9d1e44251f9ef2b385b7ce7ccbaeedc4d0c3192a",
+  "mode": "selected",
+  "files": {
+    "CITATION.cff": "8d513f0997b2529909c92ad48ec8e6427e3e5b07",
+    "LICENSE": "41934b3ceabba330795fda94cb65ddf84b36e064",
+    "README.md": "613aa68de64dd285d46f990ecbc3515dd2a4bd24",
+    "docs/guide/images/enzymm-abstract.png": "67a586ba713eb6b6263cc9e77d1c9763ef187c8e",
+    "enzymm/output.py": "a3ef190b378163272905bed058d4f6da4ed32c93",
+    "enzymm/utils.py": "bc5f84b5922d6df8c7ef98f5acbb89ee69b8726a",
+    "pyproject.toml": "f47f19fad4f85629fb1c8b43881f56243d50b352"
+  },
+  "sha256": {
+    "CITATION.cff": "42766ed3deaa9cad3906a6315d5483f24999525fda2642cf982194cd91f9df54",
+    "LICENSE": "8bb56c8750b8d676ec4184d5fb800691caf568c2c1d699b35eb61c156657036e",
+    "README.md": "550a65e4155eb510c5dd640bdc1507145bab505d1143b4d79cf5628ca88c3128",
+    "docs/guide/images/enzymm-abstract.png": "002d95f862b55ba7c2bcd537cf65ec8678f21e13ecdc66b9b8075ba89ef41eac",
+    "enzymm/output.py": "40eaa42a03c8be3b816871c93cf737216310bac279fdd4a9224ab648e45683e3",
+    "enzymm/utils.py": "cfbe83b5dbc13b24297817cb9e5d556272a836305aec3a2cedee723e0928941a",
+    "pyproject.toml": "9d8f17618bc253706795b2e11f95b56a4118e7f3daa39c529157dc52d50a329e"
+  }
+}

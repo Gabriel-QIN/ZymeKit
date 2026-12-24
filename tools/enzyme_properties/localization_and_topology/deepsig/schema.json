@@ -1,0 +1,123 @@
+{
+  "description": "Predict signal peptides and cleavage sites from a single protein sequence using DeepSig v1.2.5 (CPU-only 20-CNN + 20-CRF ensemble), or audit interval coverage in an exported feature report.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "inspect_report"],
+        "default": "predict",
+        "description": "Run DeepSig inference ('predict') or validate an existing feature export ('inspect_report')."
+      },
+      "sequence": {
+        "type": ["string", "null"],
+        "default": null,
+        "minLength": 10,
+        "maxLength": 20000,
+        "description": "Single protein amino-acid sequence (at least 10 residues)."
+      },
+      "organism": {
+        "type": "string",
+        "enum": ["euk", "gramn", "gramp"],
+        "default": "euk",
+        "description": "Source organism model set: eukaryotic (euk), Gram-negative (gramn), or Gram-positive (gramp)."
+      },
+      "threads": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 32,
+        "default": 2,
+        "description": "CPU thread count for TensorFlow and biocrf-static."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "DeepSig is CPU-only; explicit 'cuda' returns an error, 'auto' selects CPU."
+      },
+      "report": {
+        "type": ["string", "null"],
+        "default": null,
+        "minLength": 1,
+        "maxLength": 1000000,
+        "description": "For operation='inspect_report': JSON array with sequence.length and features."
+      },
+      "require_partition": {
+        "type": "boolean",
+        "default": false,
+        "description": "For operation='inspect_report': require features to cover every offset exactly once."
+      }
+    }
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "model",
+          "inference_executed",
+          "device",
+          "organism",
+          "sequence_length",
+          "prediction_class",
+          "probabilities",
+          "cleavage_after",
+          "features",
+          "score_semantics"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"const": "predict"},
+          "model": {"type": "string"},
+          "inference_executed": {"const": true},
+          "device": {"const": "cpu"},
+          "organism": {"enum": ["euk", "gramn", "gramp"]},
+          "sequence_length": {"type": "integer", "minimum": 10},
+          "prediction_class": {"enum": ["SignalPeptide", "Transmembrane", "Other"]},
+          "probabilities": {
+            "type": "object",
+            "required": ["SignalPeptide", "Transmembrane", "Other"],
+            "additionalProperties": false,
+            "properties": {
+              "SignalPeptide": {"type": "number", "minimum": 0, "maximum": 1},
+              "Transmembrane": {"type": "number", "minimum": 0, "maximum": 1},
+              "Other": {"type": "number", "minimum": 0, "maximum": 1}
+            }
+          },
+          "cleavage_after": {"type": ["integer", "null"], "minimum": 1},
+          "features": {"type": "array"},
+          "score_semantics": {"type": "string"}
+        }
+      },
+      {
+        "type": "object",
+        "properties": {
+          "operation": {"const": "inspect_report"},
+          "inference_executed": {"const": false},
+          "records": {"type": "integer", "minimum": 1},
+          "intervals": {"type": "integer", "minimum": 0},
+          "coverage": {"type": "number", "minimum": 0, "maximum": 1},
+          "uncovered_positions": {"type": "integer", "minimum": 0},
+          "overlapping_positions": {"type": "integer", "minimum": 0},
+          "records_with_gaps": {"type": "integer", "minimum": 0},
+          "records_with_overlaps": {"type": "integer", "minimum": 0}
+        },
+        "required": [
+          "operation",
+          "inference_executed",
+          "records",
+          "intervals",
+          "coverage",
+          "uncovered_positions",
+          "overlapping_positions",
+          "records_with_gaps",
+          "records_with_overlaps"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
+  "assets": []
+}

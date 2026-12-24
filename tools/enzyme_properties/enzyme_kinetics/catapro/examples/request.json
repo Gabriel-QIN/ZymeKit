@@ -1,0 +1,7 @@
+{
+  "operation": "predict",
+  "sequence": "MKTIIALSYIFCLVFADYKDDDDK",
+  "substrate_smiles": "CCO",
+  "task": "kcat",
+  "device": "cpu"
+}

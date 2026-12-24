@@ -1,0 +1,112 @@
+{
+  "description": "Predict single-chain protein 3D structure from an amino-acid sequence using ESMFold v1 (Meta AI / Hugging Face), or summarize B-factor pLDDT values from an existing PDB file with operation='summarize_confidence'.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "summarize_confidence"],
+        "default": "predict",
+        "description": "Run standalone ESMFold v1 folding ('predict') or summarize a saved PDB ('summarize_confidence')."
+      },
+      "sequence": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 1000,
+        "default": null,
+        "description": "Single-chain protein sequence (1 to 400 standard amino acids) for operation='predict'."
+      },
+      "num_recycles": {
+        "type": ["integer", "null"],
+        "minimum": 0,
+        "maximum": 4,
+        "default": null,
+        "description": "Optional number of ESMFold trunk recycles (0-4). Null uses model default."
+      },
+      "pdb": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 2000000,
+        "default": null,
+        "description": "ASCII PDB text for operation='summarize_confidence'."
+      },
+      "atom_selection": {
+        "type": "string",
+        "enum": ["ca", "all"],
+        "default": "ca",
+        "description": "For operation='summarize_confidence': average over CA atoms or all atoms."
+      },
+      "scale": {
+        "type": "string",
+        "enum": ["fraction", "percent"],
+        "default": "fraction",
+        "description": "For operation='summarize_confidence': B-factor scale in the input PDB."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "cuda", "auto"],
+        "default": "cpu",
+        "description": "Compute device. Explicit 'cuda' fails if unavailable; 'auto' selects CUDA when available."
+      }
+    }
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "model",
+          "inference_executed",
+          "device",
+          "sequence_length",
+          "mean_plddt",
+          "per_residue_plddt",
+          "ptm",
+          "pdb"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "predict"},
+          "model": {"type": "string", "const": "ESMFold v1"},
+          "inference_executed": {"type": "boolean", "const": true},
+          "device": {"type": "string", "enum": ["cpu", "cuda"]},
+          "sequence_length": {"type": "integer", "minimum": 1, "maximum": 400},
+          "mean_plddt": {"type": "number", "minimum": 0, "maximum": 100},
+          "per_residue_plddt": {
+            "type": "array",
+            "items": {"type": "number", "minimum": 0, "maximum": 100}
+          },
+          "ptm": {"type": "number", "minimum": 0, "maximum": 1},
+          "pdb": {"type": "string", "minLength": 1}
+        }
+      },
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "inference_executed",
+          "device",
+          "residues",
+          "atoms",
+          "atom_mean_plddt",
+          "residue_mean_plddt",
+          "atom_selection"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "summarize_confidence"},
+          "inference_executed": {"type": "boolean", "const": false},
+          "device": {"type": "string", "enum": ["cpu", "cuda"]},
+          "residues": {"type": "integer", "minimum": 0},
+          "atoms": {"type": "integer", "minimum": 0},
+          "atom_mean_plddt": {"type": "number", "minimum": 0, "maximum": 100},
+          "residue_mean_plddt": {"type": "number", "minimum": 0, "maximum": 100},
+          "atom_selection": {"type": "string", "enum": ["ca", "all"]}
+        }
+      }
+    ]
+  },
+  "assets": []
+}

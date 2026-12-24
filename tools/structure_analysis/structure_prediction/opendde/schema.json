@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Predict all-atom biomolecular structures with OpenDDE v1.2.0 (Apache-2.0, opendde_v1).",
+  "assets": [],
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "inspect_manifest"],
+        "default": "predict",
+        "description": "Operation to execute: run structure prediction ('predict') or inspect the local OpenDDE v1 model manifest ('inspect_manifest')."
+      },
+      "sequence": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Single protein amino acid sequence (convenience input for single-chain prediction)."
+      },
+      "name": {
+        "type": "string",
+        "default": "opendde_job",
+        "description": "Job identifier used in output filenames and metadata."
+      },
+      "checkpoint": {
+        "type": "string",
+        "enum": ["opendde.pt", "opendde_abag.pt"],
+        "default": "opendde.pt",
+        "description": "OpenDDE v1 Apache-2.0 checkpoint filename under OPENDDE_DATA/checkpoint/."
+      },
+      "n_cycle": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20,
+        "default": 1,
+        "description": "Number of recycling iterations in the Pairformer trunk."
+      },
+      "n_step": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 400,
+        "default": 20,
+        "description": "Number of diffusion denoising steps."
+      },
+      "n_sample": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20,
+        "default": 1,
+        "description": "Number of diffusion samples to generate."
+      },
+      "seed": {
+        "type": "integer",
+        "default": 42,
+        "description": "Random seed for reproducible structure prediction."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "Execution device ('cpu', 'cuda', or 'auto')."
+      },
+      "use_msa": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether to enable MSA features (requires precomputed MSA or search databases)."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["ok", "tool", "operation", "model", "license"],
+    "properties": {
+      "ok": { "type": "boolean" },
+      "tool": { "type": "string" },
+      "operation": { "type": "string" },
+      "model": { "type": "string" },
+      "license": { "type": "string" },
+      "device": { "type": "string" },
+      "inference_executed": { "type": "boolean" },
+      "name": { "type": "string" },
+      "checkpoint": { "type": "string" },
+      "sequence_length": { "type": "integer" },
+      "cif_text": { "type": "string" },
+      "num_atoms": { "type": "integer" },
+      "confidence": { "type": "object" },
+      "manifest": { "type": "object" },
+      "elapsed_seconds": { "type": "number" },
+      "error": { "type": "string" }
+    }
+  }
+}

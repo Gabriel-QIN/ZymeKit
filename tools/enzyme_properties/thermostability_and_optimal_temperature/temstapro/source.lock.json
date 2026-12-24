@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "tool": "temstapro",
+  "repository": "https://github.com/ievapudz/TemStaPro",
+  "commit": "25d5b69df8d017a6e914402f4554d1b637c106f7",
+  "mode": "selected",
+  "files": {
+    "LICENCE.md": "89caaed03c2bba0eda8081489e8c63e3b3adc1ff",
+    "README.md": "4ab2df19defabde238abae849062c5abb52cec90",
+    "environment_CPU.yml": "8c9a5f3f5efd666c0cad2fea6521778b94f18461",
+    "environment_GPU.yml": "70fd2d73c8f21a217168ca778ba1336ec2505397",
+    "results.py": "1f4ff347b82764f8054524d679e215cc0b8e316c"
+  },
+  "sha256": {
+    "LICENCE.md": "1ce1407cd44dc08bf1e9a4bc99d094ac7c0807161fc1934272aa594deaa619db",
+    "README.md": "24c2dfd92673474dbcc257dff3976af48589c0fa86f1e207c3718326fe462c1b",
+    "environment_CPU.yml": "2e4e2029e8e6f0c8972187d9ea3580a2bd8952372981f4a0bda2d7683bf427d9",
+    "environment_GPU.yml": "441c75ce550898526e0373d80e10dfc76eef0b918d527d174a872a76044e0fd0",
+    "results.py": "cc138992fcb182e7599c17d38ee937678c46be2a0e18b79ea8559d87c48106ee"
+  }
+}

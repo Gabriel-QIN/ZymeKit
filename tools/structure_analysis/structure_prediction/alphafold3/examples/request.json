@@ -1,0 +1,9 @@
+{
+  "operation": "predict",
+  "name": "smoke_short_peptide",
+  "sequence": "MVLSPADKTNVKAAWGKVGAHAGEYGAEALERMFLSFPTTKTYFPHFDLSH",
+  "model_seeds": [1],
+  "run_data_pipeline": false,
+  "flash_attention_implementation": "xla",
+  "device": "auto"
+}

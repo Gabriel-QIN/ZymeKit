@@ -1,0 +1,16 @@
+{
+  "predictions": {
+    "one": {
+      "task": "Km",
+      "unit": "mM",
+      "prediction": 10,
+      "prediction_log10": 1.001
+    },
+    "two": {
+      "task": "kcat",
+      "unit": "mM",
+      "prediction": 1,
+      "prediction_log10": 0
+    }
+  }
+}

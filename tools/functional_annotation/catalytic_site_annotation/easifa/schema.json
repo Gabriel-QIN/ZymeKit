@@ -1,0 +1,28 @@
+{
+  "description": "Reconcile counts, identifiers and optional array lengths in an archived EasIFA batch report. Only aggregate counts are returned. No model execution.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "report": {"type": "string", "minLength": 1, "maxLength": 1000000, "description": "Inline batch_results.json with batch_results, failed_ids, total, successful and failed."},
+      "require_arrays": {"type": "boolean", "default": false, "description": "Require labels and probabilities for all successful records. If present, both array lengths are always checked."}
+    },
+    "required": ["report"]
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "operation": {"const": "inspect_report"},
+      "inference_executed": {"const": false},
+      "total": {"type": "integer", "minimum": 0},
+      "successful": {"type": "integer", "minimum": 0},
+      "failed": {"type": "integer", "minimum": 0},
+      "reported_residues": {"type": "integer", "minimum": 0},
+      "records_with_arrays": {"type": "integer", "minimum": 0},
+      "records_without_arrays": {"type": "integer", "minimum": 0}
+    },
+    "required": ["operation", "inference_executed", "total", "successful", "failed", "reported_residues", "records_with_arrays", "records_without_arrays"]
+  },
+  "assets": []
+}

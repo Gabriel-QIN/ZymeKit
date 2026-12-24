@@ -1,0 +1,12 @@
+{
+  "predictions": {
+    "one": {
+      "optimal_ph": 6.01,
+      "predictions": {
+        "xgboost": 6,
+        "knn": 7,
+        "kmers": -1
+      }
+    }
+  }
+}

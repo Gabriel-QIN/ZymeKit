@@ -1,0 +1,20 @@
+{
+  "predictions": {
+    "one": {
+      "logits": {
+        "insoluble": 1.0,
+        "soluble": 1.0
+      },
+      "class_index": 0,
+      "solubility": "insoluble"
+    },
+    "two": {
+      "logits": {
+        "insoluble": 0.5,
+        "soluble": 0.75
+      },
+      "class_index": 0,
+      "solubility": "insoluble"
+    }
+  }
+}

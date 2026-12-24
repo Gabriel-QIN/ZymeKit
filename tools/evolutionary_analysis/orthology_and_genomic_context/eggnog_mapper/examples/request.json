@@ -1,0 +1,3 @@
+{
+  "report": "#query\tseed_ortholog\tevalue\tscore\teggNOG_OGs\tmax_annot_lvl\tCOG_category\tDescription\tPreferred_name\tGOs\tEC\tKEGG_ko\tKEGG_Pathway\tKEGG_Module\tKEGG_Reaction\tKEGG_rclass\tBRITE\tKEGG_TC\tCAZy\tBiGG_Reaction\tPFAMs\nq1\t-\t0\t0\t-\t-\t-\texample\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\nq2\t-\t0\t0\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\t-\n"
+}

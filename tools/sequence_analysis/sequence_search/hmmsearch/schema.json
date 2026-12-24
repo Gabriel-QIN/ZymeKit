@@ -1,0 +1,121 @@
+{
+  "description": "Score supplied targets against a temporary profile built from an existing alignment.",
+  "inputs": {
+    "type": "object",
+    "required": [
+      "rows",
+      "targets"
+    ],
+    "properties": {
+      "rows": {
+        "description": "Aligned FASTA for hmmbuild --amino, 2 to 32 equal-length uppercase standard protein rows of 20 to 1000 columns with optional gaps.",
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 32,
+        "items": {
+          "type": "string",
+          "pattern": "^[ACDEFGHIKLMNPQRSTVWY-]{20,1000}$",
+          "not": {
+            "pattern": "[^ACDEFGHIKLMNPQRSTVWY-]"
+          },
+          "allOf": [
+            {
+              "pattern": "[ACDEFGHIKLMNPQRSTVWY]"
+            }
+          ]
+        }
+      },
+      "targets": {
+        "description": "One to 32 uppercase standard protein strings, 20 to 1000 characters each. Written to the target FASTA.",
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 32,
+        "items": {
+          "type": "string",
+          "pattern": "^[ACDEFGHIKLMNPQRSTVWY]{20,1000}$",
+          "not": {
+            "pattern": "[^ACDEFGHIKLMNPQRSTVWY]"
+          }
+        }
+      },
+      "evalue": {
+        "description": "Full-sequence reporting threshold via hmmsearch -E.",
+        "type": "number",
+        "default": 10.0,
+        "minimum": 1e-100,
+        "maximum": 1000
+      },
+      "threads": {
+        "description": "Workers via --cpu for both commands.",
+        "type": "integer",
+        "default": 1,
+        "minimum": 1,
+        "maximum": 8
+      },
+      "timeout": {
+        "description": "Maximum seconds per command, passed to subprocess.run.",
+        "type": "integer",
+        "default": 60,
+        "minimum": 1,
+        "maximum": 300
+      }
+    },
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "hits"
+    ],
+    "properties": {
+      "hits": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "target_index",
+            "evalue",
+            "bits",
+            "bias",
+            "reported_domains"
+          ],
+          "properties": {
+            "target_index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 31,
+              "description": "Zero-based input target position."
+            },
+            "evalue": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Reported expectation value for this hit."
+            },
+            "bits": {
+              "type": "number",
+              "description": "Native score in bits."
+            },
+            "bias": {
+              "type": "number",
+              "description": "Whole-target composition bias in bits."
+            },
+            "reported_domains": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Domain count from the rep column of HMMER tblout."
+            }
+          },
+          "additionalProperties": false
+        },
+        "maxItems": 32,
+        "description": "Whole-target hits in report order. Empty if no target was reported."
+      }
+    },
+    "additionalProperties": false
+  },
+  "binaries": [
+    "hmmbuild",
+    "hmmsearch"
+  ]
+}

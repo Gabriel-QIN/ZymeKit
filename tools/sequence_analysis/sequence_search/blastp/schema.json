@@ -1,0 +1,92 @@
+{
+  "description": "Pairwise BLASTp on two supplied strings, no external database.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "first": {
+        "type": "string",
+        "pattern": "^[ACDEFGHIKLMNPQRSTVWY]{1,1000}$",
+        "description": "Query string written to the FASTA record supplied to -query.",
+        "not": {
+          "pattern": "[^ACDEFGHIKLMNPQRSTVWY]"
+        }
+      },
+      "second": {
+        "type": "string",
+        "pattern": "^[ACDEFGHIKLMNPQRSTVWY]{1,1000}$",
+        "description": "Subject string written to the FASTA record supplied to -subject.",
+        "not": {
+          "pattern": "[^ACDEFGHIKLMNPQRSTVWY]"
+        }
+      },
+      "timeout": {
+        "type": "integer",
+        "default": 60,
+        "description": "Maximum seconds per native command.",
+        "minimum": 1,
+        "maximum": 600
+      },
+      "evalue": {
+        "type": "number",
+        "default": 10.0,
+        "description": "-evalue reporting cutoff",
+        "minimum": 1e-100,
+        "maximum": 1000
+      }
+    },
+    "required": [
+      "first",
+      "second"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "hits"
+    ],
+    "properties": {
+      "hits": {
+        "description": "Local segments in report order. Empty if BLASTp reported no segment.",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "identity_percent",
+            "length",
+            "evalue",
+            "bit_score"
+          ],
+          "properties": {
+            "identity_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Native identity percentage for this local alignment."
+            },
+            "length": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Number of aligned positions, including gaps."
+            },
+            "evalue": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Reported expectation value for this hit."
+            },
+            "bit_score": {
+              "type": "number",
+              "description": "Native score in bits."
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "binaries": [
+    "blastp"
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "description": "Search protein structures via Foldseek Web API (default), download hit PDB/mmCIF files in parallel from RCSB/AlphaFold DB, or run local pairwise Foldseek easy-search.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "operation": {
+        "description": "Execution mode. Defaults to 'web_search' when no local pair ('first' + 'second') or 'identifiers' list is supplied.",
+        "type": "string",
+        "enum": [
+          "web_search",
+          "fetch_pdbs",
+          "local_search"
+        ],
+        "default": "web_search"
+      },
+      "query_pdb": {
+        "description": "Inline ASCII PDB text for web_search.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500000
+      },
+      "query_path": {
+        "description": "Path to a local PDB file for web_search.",
+        "type": "string"
+      },
+      "databases": {
+        "description": "Foldseek Web API target databases (database[]).",
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": [
+          "afdb50",
+          "pdb100"
+        ]
+      },
+      "mode": {
+        "description": "Foldseek Web API search mode.",
+        "type": "string",
+        "enum": [
+          "3diaa",
+          "tmalign"
+        ],
+        "default": "3diaa"
+      },
+      "max_hits": {
+        "description": "Maximum ranked hits to return from web_search.",
+        "type": "integer",
+        "default": 50,
+        "minimum": 1,
+        "maximum": 1000
+      },
+      "poll_interval": {
+        "description": "Seconds between ticket status polls for web_search.",
+        "type": "number",
+        "default": 2.0,
+        "exclusiveMinimum": 0,
+        "maximum": 60
+      },
+      "include_coords": {
+        "description": "Include raw target CA coordinate strings (tCa) in web_search hits.",
+        "type": "boolean",
+        "default": false
+      },
+      "api_base": {
+        "description": "Base URL for Foldseek Web API.",
+        "type": "string",
+        "default": "https://search.foldseek.com/api"
+      },
+      "proxy": {
+        "description": "Optional HTTP/HTTPS proxy URL. Inherits HTTP_PROXY/HTTPS_PROXY when omitted.",
+        "type": "string"
+      },
+      "identifiers": {
+        "description": "PDB IDs (optionally with author chain, e.g. '1ubi', '6vpcF') or UniProt/AFDB accessions for fetch_pdbs.",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "output_dir": {
+        "description": "Destination directory for fetch_pdbs downloads.",
+        "type": "string"
+      },
+      "fmt": {
+        "description": "Preferred file format for fetch_pdbs ('auto', 'pdb', or 'cif').",
+        "type": "string",
+        "enum": [
+          "auto",
+          "pdb",
+          "cif"
+        ],
+        "default": "auto"
+      },
+      "max_workers": {
+        "description": "Maximum ThreadPoolExecutor workers for fetch_pdbs.",
+        "type": "integer",
+        "default": 8,
+        "minimum": 1,
+        "maximum": 32
+      },
+      "retries": {
+        "description": "Retry attempts for transient HTTP errors during fetch_pdbs.",
+        "type": "integer",
+        "default": 3,
+        "minimum": 0
+      },
+      "extract_chain": {
+        "description": "If true and biotite is installed, extract the requested chain from RCSB downloads as a single-chain PDB.",
+        "type": "boolean",
+        "default": false
+      },
+      "first": {
+        "description": "Inline ASCII PDB text up to 120000 characters for local_search query (or fallback query_pdb for web_search).",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120000
+      },
+      "second": {
+        "description": "Inline ASCII PDB text up to 120000 characters for local_search target.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120000
+      },
+      "evalue": {
+        "description": "Maximum expected hits by chance via -e for local_search.",
+        "type": "number",
+        "default": 0.01,
+        "minimum": 1e-100,
+        "maximum": 1000
+      },
+      "threads": {
+        "description": "CPU workers via --threads for local_search.",
+        "type": "integer",
+        "default": 1,
+        "minimum": 1,
+        "maximum": 8
+      },
+      "timeout": {
+        "description": "Timeout in seconds (defaults: 180 for web_search, 60 for fetch_pdbs/local_search).",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 900
+      }
+    },
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "operation"
+    ],
+    "properties": {
+      "operation": {
+        "type": "string"
+      },
+      "ticket_id": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "download_url": {
+        "type": "string"
+      },
+      "hits": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "files": {
+        "type": "object"
+      },
+      "failures": {
+        "type": "object"
+      }
+    }
+  },
+  "binaries": [
+    "foldseek"
+  ]
+}

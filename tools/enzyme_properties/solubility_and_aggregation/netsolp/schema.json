@@ -1,0 +1,100 @@
+{
+  "description": "Predict E. coli protein solubility and usability probabilities using the official quantized NetSolP-D ONNX models (ESM-1b distilled), or verify exported five-model CSV averages with operation='inspect_report'.",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "inspect_report"],
+        "default": "predict",
+        "description": "Run pretrained NetSolP-D ONNX inference ('predict') or validate an exported CSV ('inspect_report')."
+      },
+      "sequence": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10000,
+        "description": "Protein amino-acid sequence for operation='predict'. Sequences longer than 1,022 residues are truncated."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "Execution device for ONNX Runtime. Explicit 'cuda' requires CUDAExecutionProvider; 'auto' falls back to CPU."
+      },
+      "report": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000000,
+        "description": "For operation='inspect_report': NetSolP CSV containing predicted_<endpoint> and five model split columns."
+      },
+      "endpoint": {
+        "type": "string",
+        "enum": ["solubility", "usability"],
+        "default": "solubility",
+        "description": "For operation='inspect_report': endpoint column to verify."
+      },
+      "tolerance": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 1e-6,
+        "description": "For operation='inspect_report': maximum allowed deviation from the five-model arithmetic mean."
+      }
+    }
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "model",
+          "inference_executed",
+          "device",
+          "sequence_length",
+          "modeled_length",
+          "truncated",
+          "solubility",
+          "soluble",
+          "usability",
+          "usable"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "predict"},
+          "model": {"type": "string"},
+          "inference_executed": {"type": "boolean", "const": true},
+          "device": {"type": "string", "enum": ["cpu", "cuda"]},
+          "sequence_length": {"type": "integer", "minimum": 1},
+          "modeled_length": {"type": "integer", "minimum": 1, "maximum": 1022},
+          "truncated": {"type": "boolean"},
+          "solubility": {"type": "number", "minimum": 0, "maximum": 1},
+          "soluble": {"type": "boolean"},
+          "usability": {"type": "number", "minimum": 0, "maximum": 1},
+          "usable": {"type": "boolean"}
+        }
+      },
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "inference_executed",
+          "rows",
+          "ensemble_disagreements",
+          "max_absolute_error"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "inspect_report"},
+          "inference_executed": {"type": "boolean", "const": false},
+          "rows": {"type": "integer", "minimum": 1},
+          "ensemble_disagreements": {"type": "integer", "minimum": 0},
+          "max_absolute_error": {"type": "number", "minimum": 0}
+        }
+      }
+    ]
+  },
+  "assets": []
+}

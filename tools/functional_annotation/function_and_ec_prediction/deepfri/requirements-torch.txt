@@ -1,0 +1,5 @@
+# Linux x86_64, Python 3.11. Select the CPU or compatible CUDA build of PyTorch.
+torch==2.11.0
+numpy==1.26.4
+h5py==3.16.0
+biopython==1.88

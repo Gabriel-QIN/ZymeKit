@@ -1,0 +1,125 @@
+{
+  "description": "Predict protease cleavage sites from a single protein sequence using pretrained ProsperousPlus models (CPU-only PyCaret/scikit-learn/AODE), or detect duplicate/conflicting rows in an exported results.csv.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "inspect_report"],
+        "default": "predict",
+        "description": "Run ProsperousPlus cleavage prediction ('predict') or validate an exported CSV ('inspect_report')."
+      },
+      "sequence": {
+        "type": ["string", "null"],
+        "default": null,
+        "minLength": 8,
+        "maxLength": 5000,
+        "description": "Single protein amino-acid sequence (minimum 8 residues)."
+      },
+      "protease": {
+        "type": "string",
+        "default": "A01.001",
+        "description": "MEROPS protease identifier matching a directory under finalModels/ (e.g., 'A01.001')."
+      },
+      "top_k": {
+        "type": ["integer", "null"],
+        "minimum": 1,
+        "maximum": 5000,
+        "default": 10,
+        "description": "Maximum number of highest-scoring candidate cleavage sites to return."
+      },
+      "threshold": {
+        "type": ["number", "null"],
+        "minimum": 0,
+        "maximum": 1,
+        "default": null,
+        "description": "Optional minimum cleavage probability threshold filter."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "ProsperousPlus is CPU-only; explicit 'cuda' raises an error, 'auto' selects CPU."
+      },
+      "report": {
+        "type": ["string", "null"],
+        "default": null,
+        "minLength": 1,
+        "maxLength": 1000000,
+        "description": "For operation='inspect_report': CSV with protease, sequence_id, position, prediction, and pro."
+      },
+      "reject_conflicts": {
+        "type": "boolean",
+        "default": false,
+        "description": "For operation='inspect_report': fail when a composite key has conflicting labels."
+      }
+    }
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "model",
+          "inference_executed",
+          "device",
+          "protease",
+          "sequence_length",
+          "positions_evaluated",
+          "positive_sites",
+          "sites",
+          "score_semantics"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"const": "predict"},
+          "model": {"type": "string"},
+          "inference_executed": {"const": true},
+          "device": {"const": "cpu"},
+          "protease": {"type": "string"},
+          "sequence_length": {"type": "integer", "minimum": 8},
+          "positions_evaluated": {"type": "integer", "minimum": 1},
+          "positive_sites": {"type": "integer", "minimum": 0},
+          "sites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["position", "peptide", "prediction", "score"],
+              "additionalProperties": false,
+              "properties": {
+                "position": {"type": "integer", "minimum": 1},
+                "peptide": {"type": "string"},
+                "prediction": {"type": "integer", "enum": [0, 1]},
+                "score": {"type": "number", "minimum": 0, "maximum": 1}
+              }
+            }
+          },
+          "score_semantics": {"type": "string"}
+        }
+      },
+      {
+        "type": "object",
+        "properties": {
+          "operation": {"const": "inspect_report"},
+          "inference_executed": {"const": false},
+          "rows": {"type": "integer", "minimum": 1},
+          "sequence_ids": {"type": "integer", "minimum": 1},
+          "repeated_rows": {"type": "integer", "minimum": 0},
+          "conflicting_keys": {"type": "integer", "minimum": 0}
+        },
+        "required": [
+          "operation",
+          "inference_executed",
+          "rows",
+          "sequence_ids",
+          "repeated_rows",
+          "conflicting_keys"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
+  "assets": []
+}

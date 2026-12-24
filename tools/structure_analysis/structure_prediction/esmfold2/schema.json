@@ -1,0 +1,105 @@
+{
+  "description": "Reduce saved ESMFold2 confidence logits by atom and token with the installed SDK.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "plddt_logits": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1e+30,
+            "maximum": 1e+30
+          },
+          "minItems": 50,
+          "maxItems": 50
+        },
+        "minItems": 1,
+        "maxItems": 20000
+      },
+      "atom_to_token": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "minItems": 1,
+        "maxItems": 20000
+      },
+      "atom_mask": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": "boolean"
+        },
+        "minItems": 1,
+        "maxItems": 20000,
+        "default": null
+      },
+      "device": {
+        "type": "string",
+        "enum": [
+          "cpu",
+          "cuda",
+          "auto"
+        ],
+        "default": "cpu",
+        "description": "PyTorch device for atom and token confidence. Auto prefers visible CUDA. Explicit cuda requires an available GPU."
+      }
+    },
+    "required": [
+      "plddt_logits",
+      "atom_to_token"
+    ],
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "atoms": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "tokens": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "atom_mean": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "token_mean": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "masked_atoms": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "device": {
+        "type": "string",
+        "enum": [
+          "cpu",
+          "cuda"
+        ],
+        "description": "Device that computed the atom and token confidence."
+      }
+    },
+    "required": [
+      "atoms",
+      "tokens",
+      "atom_mean",
+      "token_mean",
+      "masked_atoms",
+      "device"
+    ],
+    "additionalProperties": false
+  },
+  "assets": []
+}

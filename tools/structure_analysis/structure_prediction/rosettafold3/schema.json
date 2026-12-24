@@ -1,0 +1,46 @@
+{
+  "description": "Verify RF3 assets by default or predict the fixed 5VHT dimer in single or batch mode on CPU or CUDA.",
+  "assets": ["rf3_foundry_01_24_latest_remapped.ckpt", "5vht_from_json.json", "5vht_A.a3m"],
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "device": {"type":"string","enum":["cpu","cuda","auto"],"default":"cpu"},
+      "mode": {"type":"string","enum":["verify","single","batch"],"default":"verify"},
+      "case": {"enum":[null,"with_msa","without_msa"],"default":null}
+    },
+    "if":{"required":["case"],"properties":{"case":{"type":"string"}}},
+    "then":{"required":["mode"],"properties":{"mode":{"const":"single"}}},
+    "additionalProperties":false
+  },
+  "outputs": {
+    "type":"object",
+    "properties":{
+      "reference":{"const":"5VHT"},
+      "device":{"enum":["cpu","cuda"]},
+      "inference_executed":{"type":"boolean"},
+      "verified_files":{"type":"array","items":{"type":"string"},"minItems":3,"maxItems":3,"uniqueItems":true},
+      "passed":{"type":"boolean"},
+      "items":{"type":"array","minItems":1,"maxItems":2,"items":{
+        "type":"object",
+        "properties":{
+          "case":{"enum":["with_msa","without_msa"]},
+          "ptm":{"type":"number","minimum":0,"maximum":1},
+          "iptm":{"type":"number","minimum":0,"maximum":1},
+          "overall_plddt":{"type":"number","minimum":0,"maximum":1},
+          "ranking_score":{"type":"number","minimum":0,"maximum":1},
+          "ca_counts":{"const":{"A":99,"B":99}},
+          "meets_reference":{"type":"boolean"},
+          "model":{"type":"string","minLength":1},
+          "summary":{"type":"string","minLength":1}
+        },
+        "required":["case","ptm","iptm","overall_plddt","ranking_score","ca_counts","meets_reference","model","summary"],
+        "additionalProperties":false
+      }}
+    },
+    "required":["reference","device","inference_executed"],
+    "if":{"properties":{"inference_executed":{"const":true}}},
+    "then":{"required":["passed","items"],"properties":{"verified_files":false}},
+    "else":{"required":["verified_files"],"properties":{"passed":false,"items":false}},
+    "additionalProperties":false
+  }
+}

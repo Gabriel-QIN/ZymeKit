@@ -1,0 +1,88 @@
+{
+  "description": "Summarize a supplied unaligned ASCII FASTA document in memory.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "fasta": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000000
+      },
+      "expected_sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "required": [
+      "fasta"
+    ],
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "schema_version": {
+        "type": "string"
+      },
+      "format": {
+        "type": "string"
+      },
+      "alphabet_policy": {
+        "type": "string"
+      },
+      "input_sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "record_count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "total_residues": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "min_length": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "max_length": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "records": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "length": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "id",
+            "length"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "schema_version",
+      "format",
+      "alphabet_policy",
+      "input_sha256",
+      "record_count",
+      "total_residues",
+      "min_length",
+      "max_length",
+      "records"
+    ],
+    "additionalProperties": false
+  },
+  "assets": []
+}

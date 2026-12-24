@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pifold unavailable-backend observation",
+  "type": "object",
+  "required": [
+    "tool_key",
+    "isError",
+    "structuredContent"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "tool_key": {
+      "const": "pifold"
+    },
+    "isError": {
+      "const": true
+    },
+    "structuredContent": {
+      "type": "object",
+      "required": [
+        "ok",
+        "code",
+        "error",
+        "field",
+        "retryable"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ok": {
+          "const": false
+        },
+        "code": {
+          "const": "BACKEND_UNAVAILABLE"
+        },
+        "error": {
+          "type": "string",
+          "minLength": 1
+        },
+        "field": {
+          "const": "tool_key"
+        },
+        "retryable": {
+          "const": false
+        }
+      }
+    }
+  }
+}

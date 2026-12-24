@@ -1,0 +1,6 @@
+{
+  "operation": "predict",
+  "sequence": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG",
+  "endpoint": "topt",
+  "device": "cpu"
+}

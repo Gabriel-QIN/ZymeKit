@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Predict single-site mutation ΔΔG (ΔG_mutant - ΔG_wild_type) using SaProt-ddG with sequence-only masked structure tokens ('#').",
+  "inputs": {
+    "type": "object",
+    "required": ["sequence", "mutation"],
+    "additionalProperties": false,
+    "properties": {
+      "sequence": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048,
+        "description": "Wild-type protein sequence using the 20 standard amino acids (max 1,022 residues after whitespace removal)."
+      },
+      "mutation": {
+        "type": "string",
+        "pattern": "^[A-Za-z][1-9][0-9]*[A-Za-z]$",
+        "description": "Single-site substitution in standard format (e.g., 'L8A')."
+      },
+      "ensemble": {
+        "type": "boolean",
+        "default": false,
+        "description": "Average all 3 augmented LoRA checkpoints when true; otherwise use the first checkpoint."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "Compute device for SaProt-ddG inference. Explicit 'cuda' fails if unavailable; 'auto' falls back to CPU."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "model",
+      "inference_executed",
+      "device",
+      "mode",
+      "sequence_length",
+      "mutation",
+      "ddg_definition",
+      "units",
+      "dg_wild_type",
+      "dg_mutant",
+      "ddg",
+      "ensemble_size",
+      "wild_type_members",
+      "mutant_members"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "model": {"type": "string", "const": "SaProt-ddG"},
+      "inference_executed": {"type": "boolean", "const": true},
+      "device": {"type": "string", "enum": ["cpu", "cuda"]},
+      "mode": {"type": "string", "const": "sequence_only_masked_structure"},
+      "sequence_length": {"type": "integer", "minimum": 1, "maximum": 1022},
+      "mutation": {"type": "string"},
+      "ddg_definition": {"type": "string"},
+      "units": {"type": "string"},
+      "dg_wild_type": {"type": "number"},
+      "dg_mutant": {"type": "number"},
+      "ddg": {"type": "number"},
+      "ensemble_size": {"type": "integer", "minimum": 1},
+      "wild_type_members": {"type": "array", "items": {"type": "number"}},
+      "mutant_members": {"type": "array", "items": {"type": "number"}}
+    }
+  },
+  "assets": []
+}

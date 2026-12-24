@@ -1,0 +1,75 @@
+{
+  "description": "Count atoms, chains and residues from one PDB model using ProDy chain and atom filters.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "pdb": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120000,
+        "description": "Inline PDB text."
+      },
+      "model": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "One-based model index for parsePDBStream.",
+        "default": 1
+      },
+      "chain": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 1,
+        "maxLength": 62,
+        "pattern": "^[A-Za-z0-9]+$",
+        "default": null,
+        "description": "Distinct single-character chain IDs concatenated without separators. Omit for all."
+      },
+      "subset": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "ca",
+          "bb",
+          null
+        ],
+        "default": null,
+        "description": "Select alpha carbons or backbone atoms with ProDy. Omit for all atoms."
+      }
+    },
+    "required": [
+      "pdb"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "atoms",
+      "chains",
+      "residues"
+    ],
+    "properties": {
+      "atoms": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Selected atoms."
+      },
+      "chains": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "ProDy chains in the selected rows."
+      },
+      "residues": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "ProDy residues in the selected rows."
+      }
+    },
+    "additionalProperties": false
+  }
+}

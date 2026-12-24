@@ -1,0 +1,148 @@
+{
+  "description": "Calculate solvent-accessible area and atom counts from PDB or mmCIF text with FreeSASA. The default calculation uses the first model and excludes HETATM records and hydrogens.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "pdb": {
+        "type": "string",
+        "maxLength": 120000,
+        "description": "Inline PDB or mmCIF text with Cartesian coordinates in angstroms. Use file_format to specify the format.",
+        "minLength": 1,
+        "pattern": "^[\\x01-\\x7f]+$"
+      },
+      "timeout": {
+        "type": "integer",
+        "default": 60,
+        "description": "Maximum seconds per native command.",
+        "minimum": 1,
+        "maximum": 600
+      },
+      "threads": {
+        "type": "integer",
+        "default": 1,
+        "description": "Worker count passed to --n-threads.",
+        "minimum": 1,
+        "maximum": 16
+      },
+      "file_format": {
+        "type": "string",
+        "enum": [
+          "pdb",
+          "mmcif"
+        ],
+        "default": "pdb",
+        "description": "Write native PDB input or pass --cif for mmCIF input."
+      },
+      "algorithm": {
+        "type": "string",
+        "enum": [
+          "lee-richards",
+          "shrake-rupley"
+        ],
+        "default": "lee-richards",
+        "description": "Choose --lee-richards or --shrake-rupley."
+      },
+      "probe_radius": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 10,
+        "default": 1.4,
+        "description": "Solvent probe radius in angstroms for --probe-radius."
+      },
+      "resolution": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 1,
+        "maximum": 10000,
+        "default": null,
+        "description": "Override --resolution in slices or test points per atom. Null retains 20 slices or 100 points."
+      },
+      "radii": {
+        "type": "string",
+        "enum": [
+          "protor",
+          "naccess"
+        ],
+        "default": "protor",
+        "description": "Atomic radii and class definitions for --radii."
+      },
+      "include_hetero": {
+        "type": "boolean",
+        "default": false,
+        "description": "Include HETATM records with --hetatm."
+      },
+      "include_hydrogen": {
+        "type": "boolean",
+        "default": false,
+        "description": "Include existing hydrogen atoms with --hydrogen."
+      },
+      "unknown": {
+        "type": "string",
+        "enum": [
+          "guess",
+          "skip",
+          "halt"
+        ],
+        "default": "guess",
+        "description": "Treatment of unrecognized atoms for --unknown."
+      },
+      "separate_models": {
+        "type": "boolean",
+        "default": false,
+        "description": "Use --separate-models to process each model in report order."
+      }
+    },
+    "required": [
+      "pdb"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "report",
+      "area_angstrom2",
+      "atom_counts",
+      "warnings"
+    ],
+    "properties": {
+      "report": {
+        "description": "Native text report",
+        "type": "string",
+        "minLength": 1
+      },
+      "area_angstrom2": {
+        "description": "Total solvent-accessible area in square angstroms per native result block.",
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minItems": 1
+      },
+      "atom_counts": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "description": "Included atoms in each reported model, in report order."
+      },
+      "warnings": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Native stderr lines from successful calculations."
+      }
+    },
+    "additionalProperties": false
+  },
+  "binaries": [
+    "freesasa"
+  ]
+}

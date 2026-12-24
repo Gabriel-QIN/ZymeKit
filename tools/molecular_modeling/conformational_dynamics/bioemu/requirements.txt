@@ -1,0 +1,4 @@
+# Conda package specifications for the FASTA reader.
+python=3.11
+biopython=1.87
+pip

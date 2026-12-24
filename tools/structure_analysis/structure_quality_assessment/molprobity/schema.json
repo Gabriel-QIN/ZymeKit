@@ -1,0 +1,57 @@
+{
+  "description": "MolProbity geometry only, no overall score.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "pdb": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120000
+      },
+      "timeout": {
+        "type": "integer",
+        "default": 60,
+        "description": "Maximum seconds per native command.",
+        "minimum": 1,
+        "maximum": 600
+      }
+    },
+    "required": [
+      "pdb"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "scope",
+      "summaries"
+    ],
+    "properties": {
+      "scope": {
+        "description": "Scope",
+        "type": "string",
+        "const": "geometry_only"
+      },
+      "summaries": {
+        "description": "Geometry counts by check and model",
+        "type": "object",
+        "required": [
+          "ramalyze",
+          "cbetadev",
+          "omegalyze"
+        ],
+        "additionalProperties": {
+          "type": "object",
+          "minProperties": 1
+        }
+      }
+    }
+  },
+  "binaries": [
+    "molprobity.ramalyze",
+    "molprobity.cbetadev",
+    "molprobity.omegalyze"
+  ]
+}

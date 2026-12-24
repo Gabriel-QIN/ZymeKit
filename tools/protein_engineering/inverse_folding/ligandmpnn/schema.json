@@ -1,0 +1,48 @@
+{
+  "description": "Design amino-acid sequences conditioned on a protein backbone and ligand/HETATM atomic context using LigandMPNN (v_32_010_25).",
+  "inputs": {
+    "type": "object",
+    "required": ["pdb_path"],
+    "additionalProperties": false,
+    "properties": {
+      "pdb_path": {"type": "string", "minLength": 1, "description": "Path to an input PDB structure file."},
+      "chains": {"type": ["array", "null"], "items": {"type": "string", "minLength": 1}, "default": null, "description": "Optional list of chain IDs to design (e.g. ['C']). Defaults to all chains."},
+      "num_sequences": {"type": "integer", "minimum": 1, "maximum": 32, "default": 2, "description": "Number of sequences to sample."},
+      "temperature": {"type": "number", "minimum": 0.01, "maximum": 2.0, "default": 0.1, "description": "Sampling temperature."},
+      "seed": {"type": "integer", "minimum": 0, "default": 111, "description": "Random seed for reproducible sampling."},
+      "fixed_residues": {"type": ["array", "null"], "items": {"type": "string", "minLength": 1}, "default": null, "description": "Optional list of residue IDs to keep fixed (e.g. ['C1', 'C2'])."},
+      "device": {"type": "string", "enum": ["cpu", "auto", "cuda"], "default": "cpu", "description": "Compute device for inference. Explicit 'cuda' fails if unavailable; 'auto' falls back to CPU."}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["model", "inference_executed", "device", "chains", "native_sequence", "sequence_length", "temperature", "seed", "designs"],
+    "additionalProperties": false,
+    "properties": {
+      "model": {"type": "string", "const": "LigandMPNN v_32_010_25"},
+      "inference_executed": {"type": "boolean", "const": true},
+      "device": {"type": "string", "enum": ["cpu", "cuda"]},
+      "chains": {"type": "array", "items": {"type": "string"}},
+      "native_sequence": {"type": "string"},
+      "sequence_length": {"type": "integer", "minimum": 1},
+      "temperature": {"type": "number"},
+      "seed": {"type": "integer"},
+      "designs": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["id", "sequence", "overall_confidence", "seq_recovery"],
+          "additionalProperties": false,
+          "properties": {
+            "id": {"type": "integer", "minimum": 1},
+            "sequence": {"type": "string"},
+            "overall_confidence": {"type": "number", "minimum": 0, "maximum": 1},
+            "seq_recovery": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        }
+      }
+    }
+  },
+  "assets": []
+}

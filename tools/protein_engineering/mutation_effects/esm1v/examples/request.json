@@ -1,0 +1,6 @@
+{
+  "sequence": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG",
+  "mutations": ["L8A", "I44A", "K48R"],
+  "scoring_mode": "wt_marginal",
+  "device": "cpu"
+}

@@ -1,0 +1,75 @@
+{
+  "description": "Count sites and interactions in a PLIP XML report for one existing PDB model.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "pdb": {
+        "type": "string",
+        "maxLength": 120000,
+        "minLength": 1,
+        "description": "Inline ASCII PDB text. Multiple models must have distinct numbers."
+      },
+      "timeout": {
+        "type": "integer",
+        "default": 60,
+        "description": "Maximum seconds per native command.",
+        "minimum": 1,
+        "maximum": 600
+      },
+      "model": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9999,
+        "default": 1,
+        "description": "PDB model serial passed to --model. A file without MODEL blocks contains model 1."
+      },
+      "max_threads": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8,
+        "default": 1,
+        "description": "Maximum concurrent site analyses passed to --maxthreads."
+      }
+    },
+    "required": [
+      "pdb"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "version",
+      "model",
+      "binding_sites",
+      "interaction_count"
+    ],
+    "properties": {
+      "version": {
+        "description": "PLIP version string in the XML report.",
+        "type": "string",
+        "minLength": 1
+      },
+      "model": {
+        "description": "PDB model serial recorded by PLIP.",
+        "type": "string",
+        "pattern": "^[1-9][0-9]{0,3}$"
+      },
+      "binding_sites": {
+        "description": "Number of bindingsite elements.",
+        "type": "integer",
+        "minimum": 0
+      },
+      "interaction_count": {
+        "description": "Number of interaction records across all reported sites.",
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "additionalProperties": false
+  },
+  "binaries": [
+    "plip"
+  ]
+}

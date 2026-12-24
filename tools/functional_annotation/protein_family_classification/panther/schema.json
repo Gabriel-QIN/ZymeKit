@@ -1,0 +1,52 @@
+{
+  "description": "PAINT annotations for three local PANTHER families only.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "family": {
+        "type": "string",
+        "enum": [
+          "PTHR11589",
+          "PTHR11707",
+          "PTHR23076"
+        ]
+      }
+    },
+    "required": [
+      "family"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [
+    "PTHR11589.json",
+    "PTHR11707.json",
+    "PTHR23076.json"
+  ],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "release",
+      "family",
+      "nodes",
+      "root"
+    ],
+    "properties": {
+      "release": {
+        "description": "Database release",
+        "type": "string"
+      },
+      "family": {
+        "description": "Family",
+        "type": "string"
+      },
+      "nodes": {
+        "description": "Nodes",
+        "type": "integer"
+      },
+      "root": {
+        "description": "Root",
+        "type": "array"
+      }
+    }
+  }
+}

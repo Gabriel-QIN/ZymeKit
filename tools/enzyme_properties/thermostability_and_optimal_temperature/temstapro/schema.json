@@ -1,0 +1,116 @@
+{
+  "description": "Predict protein thermostability across nine temperature thresholds (40-80 °C) using TemStaPro (ProtT5-XL-UniRef50 embeddings plus 45 ensemble MLP classifiers), or inspect an exported JSON report with operation='inspect_report'.",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "inspect_report"],
+        "default": "predict",
+        "description": "Run pretrained TemStaPro inference ('predict') or validate an exported report ('inspect_report')."
+      },
+      "sequence": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10000,
+        "description": "Protein amino-acid sequence for operation='predict'. Whitespace and gaps ('-') are stripped; U, Z, and O are mapped to X."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "Compute device for TemStaPro inference. Explicit 'cuda' fails if unavailable; 'auto' falls back to CPU."
+      },
+      "report": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000000,
+        "description": "For operation='inspect_report': exported JSON array containing threshold_predictions entries."
+      },
+      "require_complete": {
+        "type": "boolean",
+        "default": true,
+        "description": "For operation='inspect_report': require all nine release thresholds (40 to 80 °C in 5 °C steps)."
+      },
+      "verify_reference": {
+        "type": "boolean",
+        "default": false,
+        "description": "For operation='inspect_report': cross-check clash detection against the reviewed upstream results.py module."
+      }
+    }
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "model",
+          "inference_executed",
+          "device",
+          "sequence_length",
+          "threshold_predictions",
+          "left_hand_range",
+          "right_hand_range",
+          "clash",
+          "thermophilicity"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "predict"},
+          "model": {"type": "string"},
+          "inference_executed": {"type": "boolean", "const": true},
+          "device": {"type": "string", "enum": ["cpu", "cuda"]},
+          "sequence_length": {"type": "integer", "minimum": 1},
+          "threshold_predictions": {
+            "type": "array",
+            "minItems": 9,
+            "maxItems": 9,
+            "items": {
+              "type": "object",
+              "required": ["temperature_c", "score", "stable"],
+              "additionalProperties": false,
+              "properties": {
+                "temperature_c": {"type": "integer"},
+                "score": {"type": "number", "minimum": 0, "maximum": 1},
+                "stable": {"type": "boolean"}
+              }
+            }
+          },
+          "left_hand_range": {"type": "string"},
+          "right_hand_range": {"type": "string"},
+          "clash": {"type": "boolean"},
+          "thermophilicity": {
+            "type": "string",
+            "enum": ["mesophilic", "thermophilic", "hyperthermophilic", "undetermined"]
+          }
+        }
+      },
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "inference_executed",
+          "records",
+          "reference_checked",
+          "incomplete_grids",
+          "nonmonotone_records",
+          "flag_disagreements"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "inspect_report"},
+          "inference_executed": {"type": "boolean", "const": false},
+          "records": {"type": "integer", "minimum": 1},
+          "reference_checked": {"type": "boolean"},
+          "incomplete_grids": {"type": "integer", "minimum": 0},
+          "nonmonotone_records": {"type": "integer", "minimum": 0},
+          "flag_disagreements": {"type": "integer", "minimum": 0}
+        }
+      }
+    ]
+  },
+  "assets": []
+}

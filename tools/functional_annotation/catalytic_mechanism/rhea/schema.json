@@ -1,0 +1,56 @@
+{
+  "description": "Look up one exact ID in a local Rhea TSV. A blank EC column is preserved. The reviewed snapshot has no populated EC entries.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "rhea_id": {
+        "type": "string",
+        "pattern": "^[0-9]{1,8}$",
+        "maxLength": 8,
+        "minLength": 1,
+        "description": "Numeric part of a Rhea identifier.",
+        "not": {
+          "pattern": "[^0-9]"
+        }
+      }
+    },
+    "required": [
+      "rhea_id"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [
+    "rhea.tsv"
+  ],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "record"
+    ],
+    "properties": {
+      "record": {
+        "description": "Matching metadata or null",
+        "type": [
+          "object",
+          "null"
+        ],
+        "required": [
+          "rhea_id",
+          "ec_numbers"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "rhea_id": {
+            "type": "string",
+            "pattern": "^[0-9]{1,8}$"
+          },
+          "ec_numbers": {
+            "type": "string",
+            "description": "Unmodified field from the file. An empty string means no annotation was supplied."
+          }
+        }
+      }
+    },
+    "additionalProperties": false
+  }
+}

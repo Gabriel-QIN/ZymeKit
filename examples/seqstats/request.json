@@ -1,0 +1,16 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "run_tool",
+    "arguments": {
+      "tool_key": "seqstats-length",
+      "inputs": {
+        "sequence": "ACDE"
+      },
+      "config": {},
+      "run_on": "local"
+    }
+  }
+}

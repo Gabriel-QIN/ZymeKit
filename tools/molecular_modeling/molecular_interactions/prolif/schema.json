@@ -1,0 +1,63 @@
+{
+  "description": "Count ProLIF contacts between two supplied MOL2 or SDF molecules sharing one coordinate frame.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "first": {
+        "type": "string",
+        "maxLength": 30000,
+        "minLength": 1,
+        "description": "One complete ASCII molecule record with finite 3D coordinates in angstroms."
+      },
+      "second": {
+        "type": "string",
+        "maxLength": 30000,
+        "minLength": 1,
+        "description": "One complete ASCII molecule record with finite 3D coordinates in angstroms."
+      },
+      "file_format": {
+        "type": "string",
+        "enum": [
+          "mol2",
+          "sdf"
+        ],
+        "default": "mol2",
+        "description": "Apply the same RDKit file reader to both records."
+      },
+      "count": {
+        "type": "boolean",
+        "default": true,
+        "description": "ProLIF Fingerprint count flag. False keeps one event per type for each residue pair."
+      }
+    },
+    "required": [
+      "first",
+      "second"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "counts",
+      "pairs"
+    ],
+    "properties": {
+      "counts": {
+        "description": "Contact counts by ProLIF interaction type. Empty when no contacts are reported.",
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "pairs": {
+        "description": "Number of residue pairs with at least one reported event.",
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "additionalProperties": false
+  }
+}

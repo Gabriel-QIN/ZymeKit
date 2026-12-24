@@ -1,0 +1,12 @@
+{
+  "predictions": [
+    {
+      "protein_id": "row_A",
+      "score": 0.25
+    },
+    {
+      "protein_id": "row_A",
+      "score": 0.75
+    }
+  ]
+}

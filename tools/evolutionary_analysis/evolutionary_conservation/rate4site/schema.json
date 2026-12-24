@@ -1,0 +1,63 @@
+{
+  "description": "Summarize relative evolutionary rates from a supplied alignment.",
+  "inputs": {
+    "type": "object",
+    "required": [
+      "rows"
+    ],
+    "properties": {
+      "rows": {
+        "description": "FASTA input via -s. Use 4 to 32 equal-width aligned proteins with 20 to 240 columns, standard uppercase residues or gaps, and no gaps in the first row.",
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 32,
+        "items": {
+          "type": "string",
+          "pattern": "^[ACDEFGHIKLMNPQRSTVWY-]{20,240}$"
+        }
+      },
+      "model": {
+        "description": "Substitution matrix (-Mj or -Mw).",
+        "type": "string",
+        "default": "JTT",
+        "enum": [
+          "JTT",
+          "WAG"
+        ]
+      },
+      "categories": {
+        "description": "Discrete rate categories via -k.",
+        "type": "integer",
+        "default": 16,
+        "minimum": 4,
+        "maximum": 32
+      },
+      "timeout": {
+        "description": "Maximum seconds per command, passed to subprocess.run.",
+        "type": "integer",
+        "default": 60,
+        "minimum": 1,
+        "maximum": 300
+      }
+    },
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "sites"
+    ],
+    "properties": {
+      "sites": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "binaries": [
+    "rate4site"
+  ]
+}

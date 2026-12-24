@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "tool": "catapro",
+  "repository": "https://github.com/zchwang/CataPro",
+  "commit": "cc89b2c81768665cf6fd76dfda607ce88691f601",
+  "mode": "selected",
+  "files": {
+    "LICENSE": "e41fba8b38d91d34783bff440766c4a584e34876",
+    "README.md": "843520eec2fffc7c534799c2076772a4f31bbb85",
+    "models/catapro.png": "72b18238709f0e9cfb7f42e11c4e84a76ced232e",
+    "models/logo.png": "0fee2e733c0665ae17f78f96d2e37624f1c7e1ae"
+  },
+  "sha256": {
+    "LICENSE": "da9a3db7a92c9b107463fca79932896cc0e7e903ca0f50faa9930be0a702736a",
+    "README.md": "630334338c39569cf8ce82a24a89c0002213dce9d4435cf96660287d950a18b5",
+    "models/catapro.png": "d21f1dd022b722ca1db02a7d8abed756160a95f8c7a6382884012db0847b1d75",
+    "models/logo.png": "c0935e3db6106070a23d05c6f4c3fca4d676e1040cd7c83fc08d4d972c36df2a"
+  }
+}

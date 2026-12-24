@@ -1,0 +1,108 @@
+{
+  "description": "Predict protein, DNA/RNA, ion, ligand, and lipid binding interfaces from an inline PDB structure using PeSTo-i_v4_1, or compute evaluation metrics with operation='evaluate_report'.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "evaluate_report"],
+        "default": "predict"
+      },
+      "pdb": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 5000000,
+        "description": "Inline ASCII PDB structure text for operation='predict'."
+      },
+      "top_k": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "default": 10
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu"
+      },
+      "observed": {
+        "type": ["array", "null"],
+        "minItems": 2,
+        "maxItems": 100000,
+        "items": {"type": "integer", "enum": [0, 1]}
+      },
+      "probabilities": {
+        "type": ["array", "null"],
+        "minItems": 2,
+        "maxItems": 100000,
+        "items": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "include_auc": {
+        "type": "boolean",
+        "default": true
+      }
+    }
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "model",
+          "inference_executed",
+          "device",
+          "residue_count",
+          "classes",
+          "top_sites"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "predict"},
+          "model": {"type": "string", "const": "PeSTo-i_v4_1"},
+          "inference_executed": {"type": "boolean", "const": true},
+          "device": {"type": "string", "enum": ["cpu", "cuda"]},
+          "residue_count": {"type": "integer", "minimum": 1},
+          "classes": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "top_sites": {
+            "type": "object"
+          }
+        }
+      },
+      {
+        "type": "object",
+        "required": [
+          "device",
+          "operation",
+          "inference_executed",
+          "observations",
+          "correct",
+          "accuracy",
+          "mcc",
+          "mcc_reason",
+          "auc",
+          "auc_reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "device": {"type": "string", "enum": ["cpu", "cuda"]},
+          "operation": {"type": "string", "const": "evaluate_report"},
+          "inference_executed": {"type": "boolean", "const": false},
+          "observations": {"type": "integer"},
+          "correct": {"type": "integer"},
+          "accuracy": {"type": "number"},
+          "mcc": {"type": ["number", "null"]},
+          "mcc_reason": {"type": ["string", "null"]},
+          "auc": {"type": ["number", "null"]},
+          "auc_reason": {"type": ["string", "null"]}
+        }
+      }
+    ]
+  },
+  "assets": []
+}

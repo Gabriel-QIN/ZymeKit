@@ -1,0 +1,17 @@
+[
+  {
+    "sequence": {
+      "length": 10
+    },
+    "features": [
+      {
+        "begin": 1,
+        "end": 6
+      },
+      {
+        "begin": 6,
+        "end": 9
+      }
+    ]
+  }
+]

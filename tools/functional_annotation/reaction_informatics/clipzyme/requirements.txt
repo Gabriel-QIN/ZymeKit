@@ -1,0 +1,4 @@
+numpy==1.26.4
+rdkit==2026.3.6
+rxn-chem-utils==1.5.0
+rxn-utils==2.0.0

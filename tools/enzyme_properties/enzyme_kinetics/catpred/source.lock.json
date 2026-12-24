@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "tool": "catpred",
+  "repository": "https://github.com/maranasgroup/CatPred",
+  "commit": "b314a28a84d388755237de90d9f336f951b291b3",
+  "mode": "selected",
+  "files": {
+    "LICENSE": "434f65786bffb925974c725f6037e31c981850da",
+    "LICENSE.txt": "3314d2c11c06382f62e98cf4b05bd1cc59eccb2f",
+    "README.md": "dc4c3f4c8e9367e8e346b1ec0892644dc5ed22df",
+    "catpred/constants.py": "922cec3c983e361dd32d2158aa1d1487c0d12aae",
+    "catpred/data/scaler.py": "a5d769d14652b3514d2e34188b9785abed36e546",
+    "catpred/inference/types.py": "ca0b3f9f8275a5bd8ea62241691b88ea5ebdb9ab",
+    "catpred/multitask_utils.py": "a1bf14d8f9b0bbfc4533ce5294800b95eab0030b",
+    "environment.yml": "890460c1695a423905a997d8b1621377af8a628c",
+    "requirements.txt": "621e861a6f038141928da2e539eb713e8fe059ab"
+  },
+  "sha256": {
+    "LICENSE": "a07ff0e94555454197cf3c5d86fe4b42dc35a828eadfa6c542149139a19fbe65",
+    "LICENSE.txt": "a98ae105ba00c8daa6ae069b28e970222b975174358efe36fda750e5bc250761",
+    "README.md": "c69af234295182d7f18e1f7a3f488ccd22a29c72396d5681aa39ab52a17b3393",
+    "catpred/constants.py": "9de6af10e6fdb83cae85c825137bbc9f8336f661efd5f6fb853a17a3ccad4b3f",
+    "catpred/data/scaler.py": "fcf4795326d0d1a23c4dc8b2ca27c1c21b9290e072dfb5cad827429b9c29d5d9",
+    "catpred/inference/types.py": "c55f55db60237f8c0d6f7758325fa2423e35f573a990ea8f8f76724277a549dc",
+    "catpred/multitask_utils.py": "2f3c7822f72d0b40f44f23c7cbbe5397250045a99bb6639e917f15fef78a074e",
+    "environment.yml": "7f868d6ad533a9c0c25a1f1a8f5b666cd6d3a28d41c15d97aaa8957d22036e7c",
+    "requirements.txt": "2cf34abff459fe6fe3f206f6c903034a8bfc4c89f7fb1bdf66a39db54a35b7e6"
+  }
+}

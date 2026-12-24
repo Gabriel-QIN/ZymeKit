@@ -1,0 +1,77 @@
+{
+  "description": "Cluster supplied rows with CD-HIT. Only equal-length records can share a cluster.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "rows": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 32,
+        "items": {
+          "type": "string",
+          "pattern": "^[ACDEFGHIKLMNPQRSTVWY]{11,1000}$",
+          "not": {
+            "pattern": "[^ACDEFGHIKLMNPQRSTVWY]"
+          }
+        },
+        "description": "Input records in original order, with one row per FASTA record."
+      },
+      "timeout": {
+        "type": "integer",
+        "default": 60,
+        "description": "Maximum seconds per native command.",
+        "minimum": 1,
+        "maximum": 600
+      },
+      "threads": {
+        "type": "integer",
+        "default": 1,
+        "description": "-T worker count",
+        "minimum": 1,
+        "maximum": 32
+      },
+      "identity": {
+        "type": "number",
+        "default": 1.0,
+        "description": "-c identity threshold with word size 5",
+        "minimum": 0.7,
+        "maximum": 1.0
+      }
+    },
+    "required": [
+      "rows"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "clusters"
+    ],
+    "properties": {
+      "clusters": {
+        "description": "Groups of zero-based input indices",
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 31
+          },
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "minItems": 1,
+        "maxItems": 32,
+        "uniqueItems": true
+      }
+    },
+    "additionalProperties": false
+  },
+  "binaries": [
+    "cd-hit"
+  ]
+}

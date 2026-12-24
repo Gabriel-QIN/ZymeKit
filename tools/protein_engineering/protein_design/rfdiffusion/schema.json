@@ -1,0 +1,88 @@
+{
+  "description": "Generate de novo protein backbones using RFdiffusion (scripts/run_inference.py with Base_ckpt.pt) inside an isolated temporary directory.",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "contigs": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "default": "20-20",
+        "description": "RFdiffusion contigmap.contigs specification, e.g. '20-20' for an unconditional 20-residue backbone."
+      },
+      "num_designs": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 1,
+        "description": "Number of backbone designs to generate."
+      },
+      "timesteps": {
+        "type": "integer",
+        "minimum": 15,
+        "maximum": 200,
+        "default": 15,
+        "description": "Number of reverse diffusion timesteps (diffuser.T, minimum 15)."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "Compute device. Explicit 'cuda' fails if unavailable; 'auto' falls back to CPU."
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000,
+        "default": 0,
+        "description": "Starting design index and deterministic random seed."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "model",
+      "checkpoint",
+      "inference_executed",
+      "device",
+      "contigs",
+      "num_designs",
+      "timesteps",
+      "seed",
+      "residue_count",
+      "pdb",
+      "designs"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "model": {"type": "string", "const": "RFdiffusion (Base_ckpt.pt)"},
+      "checkpoint": {"type": "string", "const": "Base_ckpt.pt"},
+      "inference_executed": {"type": "boolean", "const": true},
+      "device": {"type": "string", "enum": ["cpu", "cuda"]},
+      "contigs": {"type": "string"},
+      "num_designs": {"type": "integer", "minimum": 1, "maximum": 10},
+      "timesteps": {"type": "integer", "minimum": 15, "maximum": 200},
+      "seed": {"type": "integer", "minimum": 0},
+      "residue_count": {"type": "integer", "minimum": 1},
+      "pdb": {"type": "string", "minLength": 1},
+      "designs": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["index", "pdb", "residue_count"],
+          "additionalProperties": false,
+          "properties": {
+            "index": {"type": "integer", "minimum": 0},
+            "pdb": {"type": "string", "minLength": 1},
+            "residue_count": {"type": "integer", "minimum": 1}
+          }
+        }
+      }
+    }
+  },
+  "assets": []
+}

@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "tool": "ophpred",
+  "repository": "https://github.com/i-Molecule/optimalPh",
+  "commit": "e838ee46589996240ecad2e3ebee11ab9bdd0b1e",
+  "mode": "local-only",
+  "files": {
+    "README.md": "d5c1f9171bf6b61e002c57feb151112595ab9ced",
+    "pixi.toml": "08037adb4dba341fcca8605c819426b794623cea"
+  }
+}

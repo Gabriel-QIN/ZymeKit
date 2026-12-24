@@ -1,0 +1,23 @@
+{
+  "predictions": {
+    "one": {
+      "truncated_to_model_limit": true,
+      "retrieval_neighbors": [
+        {
+          "rank": 1,
+          "database_index": 42,
+          "cosine_similarity": 0.9
+        },
+        {
+          "rank": 2,
+          "database_index": 42,
+          "cosine_similarity": 0.8
+        }
+      ]
+    },
+    "two": {
+      "truncated_to_model_limit": false,
+      "retrieval_neighbors": []
+    }
+  }
+}

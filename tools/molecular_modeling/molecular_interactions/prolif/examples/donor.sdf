@@ -1,0 +1,14 @@
+donor
+     RDKit          3D
+Converted by enzyme-tools from ProLIF 2.2.1 MOL2 to SDF with RDKit (Apache-2.0).
+  3  2  0  0  0  0  0  0  0  0999 V2000
+   -0.7180    0.2230   -0.5970 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0820   -1.1820    0.0440 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0000   -0.0000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+  1  3  1  0
+  2  3  1  0
+M  END
+>  <_TriposChargeType>  (1)
+USER_CHARGES
+
+$$$$

@@ -1,0 +1,4 @@
+protease,sequence_id,position,prediction,pro
+example,record,1,0,0.4
+example,record,1,1,0.6
+second,record,1,1,0.8

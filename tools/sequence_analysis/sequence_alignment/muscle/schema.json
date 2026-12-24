@@ -1,0 +1,89 @@
+{
+  "description": "Align short protein records with MUSCLE 5 and restore input order after a single replicate.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "rows": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 32,
+        "items": {
+          "type": "string",
+          "pattern": "^[ACDEFGHIKLMNPQRSTVWY]{1,1000}$",
+          "not": {
+            "pattern": "[^ACDEFGHIKLMNPQRSTVWY]"
+          }
+        },
+        "description": "Ungapped protein sequences in the desired output order."
+      },
+      "timeout": {
+        "type": "integer",
+        "default": 60,
+        "description": "Maximum seconds per native command.",
+        "minimum": 1,
+        "maximum": 600
+      },
+      "threads": {
+        "type": "integer",
+        "default": 1,
+        "description": "-threads worker count",
+        "minimum": 1,
+        "maximum": 32
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "align",
+          "super5"
+        ],
+        "default": "align",
+        "description": "Single-alignment algorithm (-align or -super5)."
+      },
+      "perm": {
+        "type": "string",
+        "enum": [
+          "none",
+          "abc",
+          "acb",
+          "bca"
+        ],
+        "default": "none",
+        "description": "Guide tree permutation (-perm)."
+      },
+      "perturb": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2147483647,
+        "default": 0,
+        "description": "Perturbation seed (-perturb). Zero disables perturbation."
+      }
+    },
+    "required": [
+      "rows"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "rows"
+    ],
+    "properties": {
+      "rows": {
+        "description": "Aligned strings in input order",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[ACDEFGHIKLMNPQRSTVWY-]+$"
+        },
+        "minItems": 2,
+        "maxItems": 32
+      }
+    },
+    "additionalProperties": false
+  },
+  "binaries": [
+    "muscle"
+  ]
+}

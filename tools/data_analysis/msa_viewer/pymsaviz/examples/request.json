@@ -1,0 +1,14 @@
+{
+  "rows": [
+    "ACDEFGHIKLMN",
+    "AC-EFGHIKLMN",
+    "ACDEFG-IKLMN",
+    "ACDEYGHIKL-N"
+  ],
+  "labels": [
+    "sample_1",
+    "sample_2",
+    "sample_3",
+    "sample_4"
+  ]
+}

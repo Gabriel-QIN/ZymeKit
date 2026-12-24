@@ -1,0 +1,44 @@
+{
+  "description": "Count distinct reaction IDs per EC in EnzymeMap v2 derived from BRENDA 2023.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "ec": {
+        "type": "string",
+        "pattern": "^[0-9]+(\\.[0-9]+){3}$",
+        "maxLength": 32,
+        "description": "Four numeric EC levels, for example 1.1.1.1.",
+        "not": {
+          "pattern": "[^0-9.]"
+        }
+      }
+    },
+    "required": [
+      "ec"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [
+    "enzymemap-v2-brenda2023.csv.gz"
+  ],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "source",
+      "reaction_count"
+    ],
+    "properties": {
+      "source": {
+        "description": "Snapshot provenance",
+        "type": "string",
+        "const": "EnzymeMap v2 / BRENDA 2023"
+      },
+      "reaction_count": {
+        "description": "Distinct reaction count",
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "additionalProperties": false
+  }
+}

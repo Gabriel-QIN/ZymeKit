@@ -1,0 +1,159 @@
+{
+  "description": "Predict Gene Ontology (GO) terms (CC, BP, MF) from a protein chain PDB structure and optional InterPro domain accessions using the pretrained DPFunc 3-fold ensemble (ESM-2 t33 + GCN + domain-guided attention), run the fixed 1UBI-A reference benchmark, or validate a DPFunc manifest.",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "predict_reference", "inspect_manifest"],
+        "default": "predict",
+        "description": "Run DPFunc inference on provided PDB ('predict'), evaluate the bundled 1UBI-A reference ('predict_reference'), or validate a manifest ('inspect_manifest')."
+      },
+      "pdb": {
+        "type": ["string", "null"],
+        "default": null,
+        "minLength": 1,
+        "maxLength": 5000000,
+        "description": "PDB coordinate text containing a single chain with C-alpha atoms (up to 1,022 residues)."
+      },
+      "chain_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4,
+        "default": "A",
+        "description": "Chain identifier to read from pdb."
+      },
+      "interpro_terms": {
+        "type": ["string", "array", "null"],
+        "default": null,
+        "items": {"type": "string"},
+        "description": "Optional InterPro accessions (semicolon/comma/whitespace-separated string or list of strings)."
+      },
+      "ontology": {
+        "type": "string",
+        "enum": ["cc", "bp", "mf"],
+        "default": "cc",
+        "description": "Target GO namespace."
+      },
+      "min_score": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.0,
+        "description": "Minimum mean sigmoid score threshold to return."
+      },
+      "top_k": {
+        "type": ["integer", "null"],
+        "minimum": 1,
+        "maximum": 20000,
+        "default": null,
+        "description": "Optional maximum number of top-scoring GO terms to return after thresholding."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "Compute device for PyTorch inference. Explicit 'cuda' fails if unavailable."
+      },
+      "manifest": {
+        "type": ["string", "null"],
+        "default": null,
+        "minLength": 1,
+        "maxLength": 1000000,
+        "description": "For operation='inspect_manifest': a DPFunc manifest with protein_id, split, pdb_file and interpro_terms."
+      },
+      "delimiter": {
+        "type": "string",
+        "default": "tab",
+        "enum": ["tab", "comma"],
+        "description": "For operation='inspect_manifest': select tab for TSV or comma for CSV."
+      }
+    }
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "model",
+          "ontology",
+          "inference_executed",
+          "framework",
+          "device",
+          "sequence_length",
+          "interpro_terms_used",
+          "interpro_terms_unknown",
+          "labels_evaluated",
+          "min_score",
+          "terms",
+          "score_semantics"
+        ],
+        "properties": {
+          "operation": {"const": "predict"},
+          "model": {"type": "string"},
+          "ontology": {"enum": ["cc", "bp", "mf"]},
+          "inference_executed": {"const": true},
+          "framework": {"const": "pytorch"},
+          "device": {"enum": ["cuda", "cpu"]},
+          "torch_device": {"type": "string"},
+          "sequence_length": {"type": "integer", "minimum": 1, "maximum": 1022},
+          "interpro_terms_used": {"type": "array", "items": {"type": "string"}},
+          "interpro_terms_unknown": {"type": "array", "items": {"type": "string"}},
+          "labels_evaluated": {"type": "integer", "minimum": 1},
+          "min_score": {"type": "number", "minimum": 0, "maximum": 1},
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "score"],
+              "properties": {
+                "id": {"type": "string"},
+                "score": {"type": "number", "minimum": 0, "maximum": 1}
+              }
+            }
+          },
+          "score_semantics": {"type": "string"}
+        }
+      },
+      {
+        "type": "object",
+        "properties": {
+          "operation": {"const": "inspect_manifest"},
+          "inference_executed": {"const": false},
+          "records": {"type": "integer"},
+          "splits": {"type": "object"},
+          "with_interpro": {"type": "integer"},
+          "compressed": {"type": "integer"}
+        },
+        "required": ["operation", "inference_executed", "records", "splits", "with_interpro", "compressed"],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "operation": {"enum": ["predict_reference_cc", "predict_reference_bp", "predict_reference_mf"]},
+          "inference_executed": {"const": true},
+          "device": {"enum": ["cuda", "cpu"]},
+          "reference": {"enum": ["1UBI-A"]},
+          "labels_evaluated": {"type": "integer", "minimum": 1},
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "score"],
+              "properties": {
+                "id": {"type": "string"},
+                "score": {"type": "number", "minimum": 0, "maximum": 1}
+              }
+            }
+          }
+        },
+        "required": ["operation", "inference_executed", "device", "reference", "labels_evaluated", "terms"]
+      }
+    ]
+  },
+  "assets": []
+}

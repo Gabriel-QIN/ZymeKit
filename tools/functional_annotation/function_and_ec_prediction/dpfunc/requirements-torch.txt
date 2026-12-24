@@ -1,0 +1,8 @@
+# Optional fixed 1UBI regressions. Python 3.11, Linux x86_64.
+torch==2.11.0
+fair-esm==2.0.0
+biopython==1.84
+numpy==1.26.4
+joblib==1.6.0
+scikit-learn==1.6.1
+scipy==1.15.2

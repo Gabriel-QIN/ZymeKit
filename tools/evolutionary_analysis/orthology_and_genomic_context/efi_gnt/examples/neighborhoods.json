@@ -1,0 +1,13 @@
+[
+  {
+    "item_id": "A",
+    "neighbors": [
+      "B",
+      "C"
+    ]
+  },
+  {
+    "item_id": "D",
+    "neighbors": []
+  }
+]

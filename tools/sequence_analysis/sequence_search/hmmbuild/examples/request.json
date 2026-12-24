@@ -1,0 +1,7 @@
+{
+  "alignment": ">seq1\nMKTLLLTLVVVTIVCLDLGYT\n>seq2\nMKTLLLTLVVVTIVCLDLGYS\n>seq3\nMKTLLFTLVVVTIVCLDLGYT\n",
+  "alignment_format": "fasta",
+  "name": "signal_pep",
+  "threads": 1,
+  "timeout": 30
+}

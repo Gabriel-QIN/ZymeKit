@@ -1,0 +1,14 @@
+{
+  "1UBI.cif": {
+    "url": "https://files.rcsb.org/download/1UBI.cif",
+    "retrieved_at": "2026-12-18T11:20:42+00:00",
+    "last_modified": "Mon, 22 Sep 2025 00:38:57 GMT",
+    "sha256": "a6718e01bfc2a7e67acf8016df905644fb064300a2f9cb3407f78db2b9761438"
+  },
+  "1UBI.pdb": {
+    "url": "https://files.rcsb.org/download/1UBI.pdb",
+    "retrieved_at": "2026-12-18T11:20:43+00:00",
+    "last_modified": "Mon, 22 Sep 2025 01:51:15 GMT",
+    "sha256": "2cf69ce2c9b3dc74747c4b367191db3b1ae84072f088370a5d087be5ab28c353"
+  }
+}

@@ -1,0 +1,6 @@
+# Runtime dependencies for standalone TurNuP inference
+# Tested with prediction-restored (Python 3.11, PyTorch 2.11+cu128, RDKit, XGBoost 2.0.3).
+numpy>=1.24,<2.0
+torch>=2.0
+rdkit>=2023.03
+xgboost>=2.0

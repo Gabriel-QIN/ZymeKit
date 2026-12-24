@@ -1,0 +1,6 @@
+{
+  "operation": "predict",
+  "sequence": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG",
+  "pdb_path": "examples/1ubi_a.pdb",
+  "device": "cpu"
+}

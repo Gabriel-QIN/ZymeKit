@@ -1,0 +1,39 @@
+{
+  "description": "Evaluate protein sequences for length, canonical amino-acid alphabet, and model-specific caps (ESM-1b/CLEAN 1022, HIT-EC 1023), or reconcile archived evaluation states.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "entries": {"type": ["array", "null"], "maxItems": 4096},
+      "sequences": {
+        "type": ["array", "null"],
+        "maxItems": 10000,
+        "items": {
+          "type": "object",
+          "required": ["candidate_id", "sequence"],
+          "properties": {
+            "candidate_id": {"type": "string", "minLength": 1},
+            "sequence": {"type": "string"}
+          }
+        }
+      },
+      "models": {
+        "type": ["array", "null"],
+        "items": {"type": "string", "enum": ["esm1b", "clean", "hit_ec", "esm2", "creed", "catpred"]}
+      },
+      "min_length": {"type": "integer", "minimum": 1, "default": 10},
+      "max_length": {"type": "integer", "minimum": 1, "default": 2000},
+      "allow_ambiguous": {"type": "boolean", "default": false},
+      "operation": {"type": "string", "enum": ["auto", "evaluate_sequences", "reconcile_archive"], "default": "auto"}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["operation", "inference_executed"],
+    "properties": {
+      "operation": {"type": "string", "enum": ["evaluate_sequences", "reconcile_archive"]},
+      "inference_executed": {"type": "boolean", "const": false}
+    }
+  },
+  "assets": []
+}

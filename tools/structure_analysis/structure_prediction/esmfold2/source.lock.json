@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "tool": "esmfold2",
+  "repository": "https://github.com/biohub/esm",
+  "commit": "0e49787c701f63416d39b0007a2ee4269e740620",
+  "mode": "selected",
+  "files": {
+    "LICENSE.md": "d6021558652f83cd373d2273f16d9cf402134287",
+    "README.md": "9cf860e2ad1f017dba3ece37810e431bda6925bf",
+    "THIRD_PARTY_NOTICE.md": "56d8280e67083eb023fda21b0091f61ea6bdab33",
+    "_assets/esmfold2_folding.png": "1b4b134495d213d90589f17d4bc99cff9e5e5c53",
+    "esm/models/esmfold2/output.py": "3aae7210b52fd955b1aa5d0852ceb7eb3117cff7",
+    "pyproject.toml": "6beba50a2144d1404641edece0f9f39ea260378e"
+  },
+  "sha256": {
+    "LICENSE.md": "b63df9ca1dd96b3b21eec226b51b236d0bd152ac20eafc43aad46bf832b48d8a",
+    "README.md": "a5ada1961185a9b06bae2d896cb5907e206d14c39c8851983c409f4ebde53084",
+    "THIRD_PARTY_NOTICE.md": "5bff8515ba4e0f53abdc43714c180b79c5b606160497d98de741a369cb9b6a23",
+    "_assets/esmfold2_folding.png": "be49d5ecb6d526a100548dc6fca42bbde9fe19cf5e0b39a6c462dda156902c49",
+    "esm/models/esmfold2/output.py": "c3f0b3c8c3b7b304ce0d004a7a231c392bdf41f6e9eec299701d280705cca634",
+    "pyproject.toml": "3915fcecce3d66a2d914afa011f5cc04c185ec458dd770bae349e5fbf0053059"
+  }
+}

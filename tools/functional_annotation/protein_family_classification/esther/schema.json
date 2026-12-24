@@ -1,0 +1,37 @@
+{
+  "description": "ESTHER family names by prefix.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "prefix": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      }
+    },
+    "required": [
+      "prefix"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [
+    "esther.json"
+  ],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "source",
+      "families"
+    ],
+    "properties": {
+      "source": {
+        "description": "Snapshot provenance",
+        "type": "string"
+      },
+      "families": {
+        "description": "Families",
+        "type": "array"
+      }
+    }
+  }
+}

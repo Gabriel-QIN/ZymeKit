@@ -1,0 +1,2 @@
+# Constraint for an authorized local SDK wheel. No model parameters are included.
+alphafold3==3.0.0

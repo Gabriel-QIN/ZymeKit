@@ -1,0 +1,9 @@
+{
+  "operation": "predict",
+  "variant": "sequence",
+  "ontology": "cc",
+  "sequence": "SMTDLLSAEDIKKAIGAFTAADSFDHKKFFQMVGLKKKSADDVKKVFHILDKDKDGFIDEDELGSILKGFSSDARDLSAKETKTLMAAGDKDGDGKIGVEEFSTLVAES",
+  "min_score": 0.1,
+  "top_k": 5,
+  "device": "cpu"
+}

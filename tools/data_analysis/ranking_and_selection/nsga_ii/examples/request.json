@@ -1,0 +1,15 @@
+{
+  "problem": "linear",
+  "coefficients": [
+    [
+      1,
+      1
+    ],
+    [
+      -1,
+      -1
+    ]
+  ],
+  "population": 8,
+  "generations": 5
+}

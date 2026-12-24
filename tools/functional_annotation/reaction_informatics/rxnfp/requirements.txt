@@ -1,0 +1,9 @@
+# Python 3.8 on Linux x86_64. RXNFP imports pkg_resources and RDKit.
+# install.sh selects the matching CPU or CUDA PyTorch wheel.
+rxnfp==0.1.0
+torch==2.2.2
+transformers==4.30.2
+tokenizers==0.13.3
+numpy==1.21.6
+rdkit==2023.9.6
+setuptools<81
