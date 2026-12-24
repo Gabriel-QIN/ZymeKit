@@ -1,5 +1,7 @@
 # PLIP
 
+![PLIP Banner](assets/banner.jpg)
+
 Count sites and interactions in a PLIP XML report for one existing PDB model.
 
 PLIP (Protein–Ligand Interaction Profiler) automatically detects and classifies non-covalent interactions—including hydrogen bonds, hydrophobic contacts, salt bridges, $\pi$-stacking, $\pi$-cation interactions, and metal coordination—in 3D protein–ligand complexes. It is widely used to compare binding modes across crystal structures, docked poses, and designed enzyme–substrate models.
