@@ -1,12 +1,8 @@
 # Ordered record subset
 
-## What It Does
-
 Ordered record subset is a lightweight, deterministic JSON selection utility for extracting an exact list of candidate entries from a structured table while preserving caller-specified order and nested metadata. It avoids silent drops or accidental reordering when passing shortlisted enzyme variants between analysis stages.
 
 In ZymeKit, the standalone API indexes supplied JSON records by `candidate_id`, copies the requested entries in the exact requested order, and fails the entire request if any requested ID is missing.
-
-## How It Works
 
 The implementation constructs an in-memory lookup dictionary keyed by `candidate_id` over the provided JSON record list, then iterates through the requested ID list to return detached deep copies of each matched record. Any missing identifier triggers an explicit error so downstream pipelines never silently proceed on an incomplete subset.
 

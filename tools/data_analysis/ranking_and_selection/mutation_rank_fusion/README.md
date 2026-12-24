@@ -1,12 +1,8 @@
 # Mutation rank fusion
 
-## What It Does
-
 `mutation_rank_fusion` is a standalone Python standard-library tool that combines multiple ranked enzyme mutation candidate lists into a single consensus ranking using weighted Reciprocal Rank Fusion (RRF). It is designed for enzyme engineering workflows where predictions from diverse models must be aggregated cleanly without distorting incompatible raw score scales or imputing missing values.
 
 In ZymeKit, the API accepts multiple per-method ranked mutation lists with optional weights and smoothing parameter `k`, returning a fused shortlist that explicitly retains each method's original rank, raw score, and `null` missingness.
-
-## How It Works
 
 For each mutation candidate, weighted Reciprocal Rank Fusion sums $\sum_m w_m / (k + r_m)$ across all ranking methods $m$ in which the candidate appears, where $r_m$ is its 1-based rank and $k$ dampens extreme top-rank variance. Absent entries remain explicitly marked as `null` rather than being imputed as zero, preserving full provenance for downstream review.
 

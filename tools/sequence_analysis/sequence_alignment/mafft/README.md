@@ -2,8 +2,6 @@
 
 Align short protein sequences with MAFFT 7 and return gapped rows in input order. Original repository: <https://mafft.cbrc.jp/alignment/software/manual/manual.html>.
 
-## What It Does
-
 MAFFT (Multiple Alignment using Fast Fourier Transform) is a fast, high-accuracy multiple sequence alignment tool that excels across both closely related families and divergent multi-domain proteins. By combining FFT-based homologous segment detection with progressive alignment and iterative refinement (`L-INS-i`, `G-INS-i`, `E-INS-i`), it consistently ranks near the top of protein alignment benchmarks.
 
 This toolkit aligns 2–32 short protein sequences on CPU, exposing `run` for ordered row arrays and `align` to preserve identifiers from a FASTA file.
@@ -15,8 +13,6 @@ Generate a quick automatic alignment for homologous enzyme sequences, or select 
 - **Inputs:** `rows`, `timeout`, `mode`, `threads`, `gap_open`, `maxiterate`, `gap_offset`, `blosum`.
 
 - **Outputs:** `rows`.
-
-## How It Works
 
 MAFFT identifies homologous segments via Fast Fourier Transform of residue physicochemical properties, builds a guide tree, and optionally applies iterative refinement (`maxiterate`) to improve the sum-of-pairs objective. The adapter forces protein scoring (`--amino`) and uses temporary FASTA identifiers so user labels never affect command parsing.
 

@@ -4,8 +4,6 @@
 
 Predict ligand-binding pockets on protein surfaces using a random-forest classifier over local chemical/geometric features.
 
-## What It Does
-
 **P2Rank** is a fast, machine-learning ligand-binding site predictor that scores local chemical and geometric neighborhoods directly on a protein's solvent-accessible surface. Unlike purely geometric cavity finders that can struggle on shallow or open *apo* pockets, P2Rank consistently ranks true binding sites near the top across standard benchmarks, making it well suited for blind docking box placement, *apo*-structure pocket discovery, and enzyme cofactor site prediction.
 
 **Supported operations in ZymeKit:**
@@ -15,8 +13,6 @@ Predict ligand-binding pockets on protein surfaces using a random-forest classif
 - Setting accurate blind-docking box coordinates when no co-crystallized ligand is available.
 - Discovering cryptic or *apo*-state small-molecule and cofactor binding pockets on enzyme structures.
 - Prioritizing pocket-lining residues for focused mutagenesis or active-site comparison.
-
-## How It Works
 
 P2Rank distributes sample points evenly across the protein's solvent-accessible surface (SAS) and computes a local physicochemical and geometric feature vector $\mathbf{x}_s$ describing the nearby atomic environment (such as hydrophobicity, aromaticity, hydrogen-bond donors/acceptors, and local protrusion). A trained random-forest ensemble of $T$ decision trees predicts the ligandability probability of each surface point. High-scoring points are then clustered into coherent binding pockets and ranked by aggregated score to yield center coordinates and lining residues.
 

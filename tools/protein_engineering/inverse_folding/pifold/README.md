@@ -4,8 +4,6 @@ Standalone Python API (`api.py`).
 
 Fast one-shot graph neural network for backbone-conditioned protein inverse folding ([A4Bio/PiFold](https://github.com/A4Bio/PiFold)).
 
-## What It Does
-
 PiFold is a high-speed, one-shot graph neural network for backbone-conditioned protein inverse folding. Instead of generating residues sequentially, it predicts the entire amino-acid sequence in parallel, achieving competitive sequence recovery on standard benchmarks with orders-of-magnitude faster inference than autoregressive models.
 
 In ZymeKit, the standalone API accepts a protein backbone PDB (`pdb_path`), target `chain`, and compute `device`. It returns the predicted one-shot amino-acid sequence, the native reference sequence, overall sequence recovery, and per-residue probability scores.
@@ -14,8 +12,6 @@ In ZymeKit, the standalone API accepts a protein backbone PDB (`pdb_path`), targ
 - Rapid baseline sequence recovery benchmarking across structural test sets.
 - High-throughput inverse folding on large de novo or homologous backbone libraries.
 - Generating fast initial sequence seeds prior to autoregressive redesign or energy refinement.
-
-## How It Works
 
 PiFold replaces autoregressive decoding with a parallel **one-shot PiGNN** encoder augmented with learnable virtual atoms and node, edge, and global attention layers. Because each residue embedding integrates multi-scale geometric context simultaneously, all residue identities are predicted independently in a single forward pass:
 

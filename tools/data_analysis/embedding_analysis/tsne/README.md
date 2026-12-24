@@ -2,8 +2,6 @@
 
 Compute a non-linear 2D/3D embedding preserving local neighborhoods with t-distributed Stochastic Neighbor Embedding.
 
-## What It Does
-
 t-SNE (t-distributed Stochastic Neighbor Embedding) is a non-linear dimensionality-reduction method optimized to preserve local neighborhood relationships when embedding high-dimensional representations into two or three dimensions. Its heavy-tailed low-dimensional kernel helps separate tight local subclusters that linear projections such as PCA often overlap.
 
 In ZymeKit, the standalone API accepts a numeric matrix together with perplexity and optimization parameters, returning low-dimensional embedding coordinates for visualization and qualitative analysis.
@@ -11,8 +9,6 @@ In ZymeKit, the standalone API accepts a numeric matrix together with perplexity
 **Scientific use cases:**
 - Visualizing fine-grained local clusters in protein language model embedding spaces.
 - Inspecting immediate variant neighborhoods and comparing sequence–function groupings.
-
-## How It Works
 
 t-SNE converts pairwise distances in high-dimensional space into conditional Gaussian probabilities $p_{j|i}$ scaled by perplexity, and represents low-dimensional coordinates using a heavy-tailed Student-$t$ distribution $q_{ij}$. It optimizes the embedding coordinates $y_i$ to minimize the Kullback–Leibler divergence between the two distributions:
 

@@ -2,15 +2,11 @@
 
 Count invariant and gapped columns in a supplied protein alignment.
 
-## What It Does
-
 ConSurf estimates site-specific evolutionary conservation across a multiple sequence alignment (MSA) mapped onto a phylogenetic tree, helping researchers pinpoint functionally important catalytic, binding, and structural residues. Slow-evolving sites are typically conserved under purifying selection, while variable sites tolerate greater substitution diversity.
 
 This toolkit currently exposes an MSA column-summary operation that counts invariant and gapped columns in a supplied aligned protein FASTA file and reports descriptive site statistics.
 
 Check the width, residue occupancy, and gap frequency of an existing alignment, or verify column counts across different exports before running full conservation scoring.
-
-## How It Works
 
 The ConSurf MSA parser reads an aligned FASTA file and accumulates residue types and non-gap totals at each reference position. An ungapped first row ensures that the reference positions cover every column in the alignment.
 

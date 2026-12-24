@@ -4,8 +4,6 @@
 
 Split a supplied PDBQT ensemble using AutoDock Vina's vina_split utility.
 
-## What It Does
-
 AutoDock Vina is one of the most widely used open-source molecular docking engines for predicting small-molecule binding poses and estimating binding free energies in protein and enzyme active sites. It achieves fast, accurate pose generation across virtual screening campaigns using a multi-threaded empirical scoring function and iterated local search.
 
 In ZymeKit, this standalone API wraps AutoDock Vina's `vina_split` utility to split an existing PDBQT ensemble file into individual pose records and audit atom counts per model. It does not run docking searches directly.
@@ -13,8 +11,6 @@ In ZymeKit, this standalone API wraps AutoDock Vina's `vina_split` utility to sp
 **Scientific use cases:**
 - Extracting individual docked ligand poses or flexible-residue records from a multi-model PDBQT output file.
 - Auditing atom counts across split PDBQT models before downstream rescoring, interaction profiling, or visualization.
-
-## How It Works
 
 The adapter invokes the `vina_split` executable distributed with AutoDock Vina to separate `MODEL` blocks and flexible-residue entries from a saved PDBQT file while tracking original model numbers independently from generated output filenames.
 

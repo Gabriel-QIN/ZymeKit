@@ -2,8 +2,6 @@
 
 Predict level-4 EC numbers from a single protein sequence using HIT-EC v2.0.0 (hierarchical Transformer, max 1,023 residues), or inspect an exported trace with operation='inspect_report'. Original repository: <https://github.com/datax-lab/HIT-EC>.
 
-## What It Does
-
 Predict level-4 Enzyme Commission (EC) numbers from a single protein sequence using the official HIT-EC v2.0.0 hierarchical Transformer checkpoint, or validate an exported trace with `operation="inspect_report"`.
 
 **Scientific use cases:**
@@ -11,8 +9,6 @@ Predict level-4 Enzyme Commission (EC) numbers from a single protein sequence us
 Assign ranked candidate level-4 EC numbers to enzyme sequences up to 1,023 residues, filter predictions by a raw sigmoid score threshold, or audit legacy four-level HIT-EC trace exports.
 
 - **Inputs:** `operation`, `sequence`, `top_k`, `threshold`, `device`, `report`, `require_complete`.
-
-## How It Works
 
 HIT-EC (Hierarchical Interpretable Transformer for EC prediction) fuses four hierarchical linear heads (dimensions `[7, 72, 268, 4255]`) with a global head (`beta=0.59`) over a 1024-dimensional, 4-block Transformer encoder trained on enzyme sequences. Given the sequence representation $\mathbf{h} \in \mathbb{R}^{1024}$, the global logits $\mathbf{g} = W_g \mathbf{h} + \mathbf{b}_g$ and the concatenated hierarchical level logits $\mathbf{l} = [\mathbf{l}_1, \mathbf{l}_2, \mathbf{l}_3, \mathbf{l}_4]$ are fused via:
 

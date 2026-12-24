@@ -4,8 +4,6 @@ Verifies RoseTTAFold3 (RF3) assets or predicts the fixed 5VHT dimer benchmark in
 
 ![RoseTTAFold3 Banner](assets/banner.jpg)
 
-## What It Does
-
 **RoseTTAFold3** (RF3, from RosettaCommons Foundry) is an open-source all-atom biomolecular structure prediction model built on AtomWorks tokenization and diffusion-based coordinate generation. It is designed to model proteins, complexes, and non-protein entities within a unified framework, and in this toolkit it provides reproducible asset verification and reference benchmarking on the 5VHT homodimer with and without MSAs across CPU and CUDA environments.
 
 **Supported operations in ZymeKit:**
@@ -19,8 +17,6 @@ Verifies RoseTTAFold3 (RF3) assets or predicts the fixed 5VHT dimer benchmark in
 
 - **Inputs**: `mode` (`verify`, `single`, or `batch`), optional `case` (`with_msa` or `without_msa` when `mode='single'`), and `device` (`cpu`, `cuda`, `auto`).
 - **Outputs**: Verified asset list (`verify`), or per-case `ptm`, `iptm`, `overall_plddt`, `ranking_score`, `ca_counts`, and `meets_reference` (`single`/`batch`).
-
-## How It Works
 
 RoseTTAFold3 (RF3) within RosettaCommons Foundry represents biomolecular complexes via AtomWorks tokenization and generates all-atom 3D coordinates through a conditioned diffusion architecture. Each benchmark evaluation tracks chain-level and interface confidence metrics—pTM, ipTM, and overall pLDDT—along with the standard composite ranking score weighting interface accuracy heavily for multimeric assemblies:
 

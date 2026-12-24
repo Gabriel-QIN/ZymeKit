@@ -2,8 +2,6 @@
 
 Compute a binary DRFP reaction fingerprint with selectable width, radius, ring, rooting and hydrogen options. Original repository: <https://github.com/reymond-group/drfp>.
 
-## What It Does
-
 DRFP (Differential Reaction Fingerprint) is a fast, atom-mapping-free reaction representation that captures the chemical transformation between reactants and products using circular molecular substructures. Because it encodes the symmetric difference of fragment sets across both sides of a reaction, it is widely used for reaction similarity search, enzyme-reaction modeling, and biocatalysis classification.
 
 This toolkit computes a binary differential reaction fingerprint for a supplied reaction SMILES using DRFP 0.3.6, allowing control over fingerprint bit length, circular radius, ring inclusion, and explicit hydrogens.
@@ -15,8 +13,6 @@ Generate fixed-length reaction vectors for similarity screening, clustering, or 
 - **Inputs:** `reaction`, `bits`, `radius`, `min_radius`, `rings`, `root_central_atom`, `include_hydrogens`.
 
 - **Outputs:** `fingerprint`.
-
-## How It Works
 
 DRFP 0.3.6 extracts circular molecular substructures (and optionally rings) from the reactant side and product side separately, takes their symmetric difference to isolate features that change during the reaction, and hashes those features into a fixed-width binary bit vector. Increasing `bits` reduces the chance of hash collisions merging distinct substructures.
 

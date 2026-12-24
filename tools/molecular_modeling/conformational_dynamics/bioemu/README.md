@@ -4,8 +4,6 @@ Read plain protein FASTA text, report each record's ID and length, and rewrap th
 
 ![overview asset](assets/emu.png)
 
-## What It Does
-
 BioEmu is a generative equilibrium ensemble model that samples thousands of statistically independent protein conformations from a single amino-acid sequence, trained on both AlphaFold predictions and large-scale molecular dynamics simulations. In protein engineering, conformational ensembles help capture cryptic pockets, loop flexibility, and alternative catalytic states that static crystal structures miss.
 
 In ZymeKit, this standalone API provides the BioEmu FASTA sequence I/O utility only: it parses plain protein FASTA text, reports each record's identifier and residue length, and rewraps sequence lines to a requested width. It performs no BioEmu inference and produces no 3D structures or ensembles.
@@ -13,8 +11,6 @@ In ZymeKit, this standalone API provides the BioEmu FASTA sequence I/O utility o
 **Scientific use cases:**
 - Validating that sequence copying or line-width rewrapping preserves record order, unique identifiers, and residue counts before downstream modeling.
 - Inspecting rewrapped protein FASTA text in memory without writing intermediate files.
-
-## How It Works
 
 The pinned BioEmu [sequence I/O module](https://github.com/microsoft/bioemu/blob/28d6bac7bb102ee2948a816da2ca280aa2c6ce6b/src/bioemu/seq_io.py) reads and writes FASTA records using Biopython. The local [API](api.py) applies `Bio.SeqIO.parse` and `FastaWriter` directly to in-memory text, enforcing the 20-letter standard protein alphabet and requiring nonempty records with unique IDs.
 

@@ -4,8 +4,6 @@ Predicts single-chain protein 3D structures directly from sequence without MSAs 
 
 ![ESMFold Banner](assets/banner.jpg)
 
-## What It Does
-
 **ESMFold v1** is an ultra-fast, single-sequence protein structure predictor that generates 3D atomic coordinates directly from a primary amino-acid sequence without constructing multiple sequence alignments (MSAs). By replacing database homology searches with a large pretrained protein language model, it runs orders of magnitude faster than MSA-based pipelines—making it ideal for high-throughput screening of *de novo* designs, metagenomic orphan enzymes, and mutant libraries.
 
 **Supported operations in ZymeKit:**
@@ -19,8 +17,6 @@ Predicts single-chain protein 3D structures directly from sequence without MSAs 
 
 - **Inputs**: Single-chain amino acid sequence (`1–400` residues) for `operation='predict'`, or ASCII PDB text with `atom_selection` (`ca` / `all`) and `scale` (`fraction` / `percent`) for `operation='summarize_confidence'`.
 - **Outputs**: Predicted PDB string, `mean_plddt`, `per_residue_plddt`, and `ptm` for `predict`; or `residues`, `atoms`, `atom_mean_plddt`, and `residue_mean_plddt` for `summarize_confidence`.
-
-## How It Works
 
 ESMFold v1 uses the 3B-parameter **ESM-2** protein language model to infer evolutionary and structural patterns directly from a single input sequence, eliminating external MSA generation entirely. Those learned residue and attention representations pass straight into a compact AlphaFold-2-style folding trunk and equivariant structure module to produce full-atom 3D coordinates and confidence metrics in a single forward pass. For existing PDB files, `summarize_confidence` aggregates atom- and residue-level B-factor pLDDT scores directly:
 

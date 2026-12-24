@@ -2,8 +2,6 @@
 
 Map atoms in one supplied reaction SMILES with RXNMapper. Report the actual ALBERT device. Original repository: <https://github.com/rxn4chemistry/rxnmapper>.
 
-## What It Does
-
 RXNMapper is an unsupervised Transformer-based atom-mapping tool trained with masked reaction language modeling to identify which reactant atoms become which product atoms across a chemical reaction. Accurate atom-to-atom mapping is essential for detecting bond-change centers, tracking metabolic pathways, and computing reacting-fragment similarities for enzyme discovery.
 
 This toolkit runs the local ALBERT-based RXNMapper 0.4.3 model on a single reaction SMILES and returns the atom-mapped reaction string, mapping confidence score, and execution device offline.
@@ -15,8 +13,6 @@ Annotate atom correspondence in small-molecule or enzymatic reactions, identify 
 - **Inputs:** `reaction`, `device`.
 
 - **Outputs:** `mapped_rxn`, `confidence`, `device`.
-
-## How It Works
 
 RXNMapper extracts atom-to-atom correspondences from the self-attention weights of its packaged ALBERT checkpoint. Given attention weights $A_{ij}$ between reactant atom token $i$ and product atom token $j$, each product atom selects the highest-weighted reactant correspondence and scores overall mapping confidence as the product of peak attentions:
 

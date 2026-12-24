@@ -1,10 +1,6 @@
 # Structure evidence filter
 
-## What It Does
-
 **PENDING** · This directory preserves a migration record for `structure_filter`, a legacy dispatcher entry that recorded candidate filtering decisions tied to structural evidence. No executable structure-filtering API is currently published here.
-
-## How It Works
 
 The archived record carries the version label `evidence-threshold-2` under a generic filtering category, without specifying individual structural evidence fields in the catalog. It is kept distinct from named structure-quality assessment methods so historical decision logs remain traceable.
 

@@ -4,8 +4,6 @@ Standalone Python API (`api.py`).
 
 Structure-conditioned inverse-folding model predicting amino-acid sequence probabilities and recovery from a protein PDB structure.
 
-## What It Does
-
 unZipro is a structure-conditioned inverse-folding model that predicts amino-acid probability distributions and sequence recovery directly from a protein 3D backbone structure. It provides an independent, lightweight sequence–structure compatibility evaluator that complements graph- and Transformer-based inverse folders such as ProteinMPNN and ESM-IF1.
 
 In ZymeKit, the standalone API accepts a protein backbone PDB (`pdb_path`), optional target `chain`, and compute `device`. It returns the predicted sequence, per-residue probability and confidence metrics, and native sequence recovery.
@@ -13,8 +11,6 @@ In ZymeKit, the standalone API accepts a protein backbone PDB (`pdb_path`), opti
 **Scientific use cases:**
 - Running an independent inverse-folding consensus check alongside ProteinMPNN or ESM-IF1.
 - Rapidly evaluating sequence recovery and residue confidence on designed protein backbones.
-
-## How It Works
 
 unZipro encodes protein backbone geometry into learned residue-level structural representations conditioned on local coordinates and neighboring context. From those representations, it predicts per-position amino-acid probability distributions $p_\theta(x_i \mid X)$ over the 20 standard residues, enabling fast estimation of structure-compatible sequences and recovery metrics.
 

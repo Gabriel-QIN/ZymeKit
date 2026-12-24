@@ -1,10 +1,6 @@
 # Catalytic site filter
 
-## What It Does
-
 **PENDING** · This directory preserves a migration record for `catalytic_site_filter`, a legacy filtering registration whose original dispatcher evaluated decisions based on mapped catalytic-site evidence. No active inference or filtering API is currently published here.
-
-## How It Works
 
 The archived catalog records a distinct version label (`mapped-catalytic-geometry-1`) and lists a separate geometry annotation entry alongside this filtering key. Keeping the historical record separate ensures archived decision lists are not conflated with direct geometric active-site measurements.
 

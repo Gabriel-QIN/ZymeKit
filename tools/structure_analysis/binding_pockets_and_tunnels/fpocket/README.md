@@ -4,8 +4,6 @@
 
 Detect and summarize ligand-binding cavities in protein structures using Voronoi tessellation and alpha spheres.
 
-## What It Does
-
 **fpocket** is a fast, geometry-based cavity-detection package for identifying and summarizing potential ligand-binding pockets across protein 3D structures. Because it operates purely on atomic geometry without requiring known ligands or training labels, it has become a standard first-pass tool for rapid pocket counting, comparative volume surveys across conformational ensembles, and druggability triage in enzyme and target characterization.
 
 **Supported operations in ZymeKit:**
@@ -15,8 +13,6 @@ Detect and summarize ligand-binding cavities in protein structures using Voronoi
 - Rapidly counting and sizing ligand-binding cavities in experimental or predicted enzyme structures.
 - Surveying pocket volume changes across apo/holo pairs, mutants, or molecular dynamics snapshots.
 - Triaging candidate cavities before running docking or machine-learning binding-site scorers.
-
-## How It Works
 
 fpocket computes a Voronoi tessellation of the protein's atomic coordinates to construct $\alpha$-spheres—empty spheres that are tangent to four protein atoms and contain no interior atoms. Spheres outside the radius window $r_{\min} \le r \le r_{\max}$ are discarded to reject overly tight cracks and flat open surfaces, and the remaining spheres are clustered spatially into candidate pockets. Each pocket is characterized by geometric and physicochemical descriptors $\mathbf{f}(P)$ (including volume and apolar density) to estimate druggability and summarize cavity size.
 

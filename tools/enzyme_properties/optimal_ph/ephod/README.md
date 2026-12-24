@@ -1,7 +1,5 @@
 # EpHod
 
-## What It Does
-
 **EpHod** is a deep-learning method for predicting enzyme optimal catalytic pH (`pHopt`) directly from a single amino-acid sequence, without requiring 3D structures or experimental titration data. Trained on curated enzyme kinetics databases, it combines residue-level protein language model embeddings with attention-based and kernel regression heads to generalize across diverse enzyme families, making it well suited for discovering acidophilic or alkaliphilic biocatalysts and ranking engineered variants.
 
 **Supported operations in ZymeKit:**
@@ -12,8 +10,6 @@
 - Ranking enzyme candidates by predicted optimal catalytic pH.
 - Screening sequence libraries for acidic or alkaline biocatalysts.
 - Reconciling archived EpHod CSV exports containing `RLATtr`, `SVR`, and `Ensemble` columns.
-
-## How It Works
 
 EpHod extracts layer-33 per-residue representations from the pretrained `esm1v_t33_650M_UR90S_1` protein language model, capturing evolutionary and physicochemical context across the active site and surface residues. Those representations are scored independently by a Residual Light Attention neural network (`RLATtr`)—which weights catalytically informative positions—and by a standardized support vector regressor (`SVR`) operating on global pooled features. Averaging the two complementary estimates yields the final `optimal_ph` prediction.
 

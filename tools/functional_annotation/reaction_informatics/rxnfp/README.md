@@ -2,8 +2,6 @@
 
 Compute a 256-element RXNFP fingerprint by default or classify one reaction SMILES with task=classify. The classifier returns ranked numeric class IDs and softmax scores over 50 outputs. Original repository: <https://github.com/rxn4chemistry/rxnfp>.
 
-## What It Does
-
 RXNFP (Reaction Fingerprint) uses a BERT Transformer pretrained on chemical reaction SMILES to map reactions into continuous 256-dimensional embeddings without requiring atom mapping or hand-crafted fragment rules. It is widely used for reaction classification, clustering, and similarity retrieval across organic and enzymatic transformations.
 
 This toolkit runs RXNFP 0.1.0 locally on a single reaction SMILES to either return the 256-dimensional reaction fingerprint (default) or predict top-k classes across the 50-class `bert_ft_10k_25s` head (`task="classify"`), reporting the execution device in both cases.
@@ -15,8 +13,6 @@ Embed biochemical reactions for similarity search or clustering, or group reacti
 - **Inputs:** `reaction`, `task`, `top_k`, `device`.
 
 - **Outputs:** `model`, `device`.
-
-## How It Works
 
 RXNFP 0.1.0 supplies two checkpoints used here: `bert_ft` returns the final hidden state of the `[CLS]` token $\mathbf{h}_{\mathrm{[CLS]}} \in \mathbb{R}^{256}$, while `bert_ft_10k_25s` adds a trained 50-class classification head. For classification, the adapter applies the RXNFP reaction normalizer, tokenizes the full string, and computes a softmax over all 50 logits $\mathbf{z} \in \mathbb{R}^{50}$ before returning the top-k entries:
 

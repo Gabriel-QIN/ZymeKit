@@ -4,8 +4,6 @@ Standalone Python API (`api.py`).
 
 Zero-shot protein language model (`esm1v_t33_650M_UR90S_1`) for scoring single-site mutation effects via log-likelihood ratios ([facebookresearch/esm](https://github.com/facebookresearch/esm)).
 
-## What It Does
-
 ESM-1v (`esm1v_t33_650M_UR90S_1`) is a 650M-parameter protein language model developed specifically for zero-shot prediction of mutation effects on protein function without requiring task-specific experimental training data. Because it learns evolutionary constraints directly from UniRef90, it correlates strongly with deep mutational scanning (DMS) phenotypes across diverse enzymes and binding proteins.
 
 In ZymeKit, the standalone API accepts a wild-type amino-acid `sequence` and a list of single-site `mutations` (for example, `["M1A", "Q2K"]`). It returns per-mutation log-likelihood ratio (LLR) scores comparing the mutant residue probability against the wild-type residue probability at each queried site.
@@ -14,8 +12,6 @@ In ZymeKit, the standalone API accepts a wild-type amino-acid `sequence` and a l
 - Zero-shot ranking of deep mutational scanning (DMS) libraries and single-variant panels.
 - Filtering evolutionarily deleterious substitutions prior to gene synthesis and assay screening.
 - Prioritizing conserved functional positions versus mutation-tolerant loops in an enzyme.
-
-## How It Works
 
 ESM-1v is a 33-layer Transformer trained with a masked language modeling objective on UniRef90 sequences. For a single-site substitution $x_i \to y_i$ at position $i$, the masked-marginal log-likelihood ratio is computed as:
 

@@ -2,8 +2,6 @@
 
 Retrieve and rank candidate enzymes for a query reaction SMILES using SelenzymeRF (RXNMapper atom mapping plus Morgan and reacting-fragment similarity), or look up one MetaNetX reaction with operation='lookup_reaction'. Original repository: <https://github.com/RuthStoney/selenzyme2023>.
 
-## What It Does
-
 Retrieve and rank candidate enzyme sequences for a query reaction SMILES using SelenzymeRF (RXNMapper atom mapping combined with Morgan and reacting-fragment fingerprint similarity), or perform exact MetaNetX reaction lookup with `operation="lookup_reaction"`.
 
 **Scientific use cases:**
@@ -11,8 +9,6 @@ Retrieve and rank candidate enzyme sequences for a query reaction SMILES using S
 Identify candidate enzymes catalyzing a target or orphan biochemical reaction, prioritize enzyme sequences by reacting-fragment conservation, or inspect MetaNetX reaction cross-references locally.
 
 - **Inputs:** `operation`, `reaction_smiles`, `top_k`, `reaction_id`, `namespace`.
-
-## How It Works
 
 SelenzymeRF combines overall reaction similarity with reacting-fragment (RF) similarity centered on atoms undergoing bond changes identified by RXNMapper. For binary Morgan/RF fingerprints $\mathbf{a}$ and $\mathbf{b}$, pairwise similarity is measured with the Tanimoto coefficient:
 

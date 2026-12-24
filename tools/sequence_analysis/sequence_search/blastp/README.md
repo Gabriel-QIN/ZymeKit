@@ -4,8 +4,6 @@
 
 Pairwise BLASTp on two supplied strings, no external database. Original repository: <https://blast.ncbi.nlm.nih.gov/>.
 
-## What It Does
-
 BLASTp (Basic Local Alignment Search Tool for proteins) is the standard heuristic algorithm for detecting local regions of amino acid sequence similarity between proteins, balancing high sensitivity with rapid execution. By reporting expect values (E-values), bit scores, and percent identity over aligned segments, it underpins homology detection and functional transfer across bioinformatics.
 
 This toolkit compares a single query protein sequence against a single subject protein sequence using BLASTp locally and returns the tabular alignment statistics for each reported high-scoring segment pair (HSP). No external sequence database is queried.
@@ -17,8 +15,6 @@ Inspect pairwise local similarity between two supplied protein records, check do
 - **Inputs:** `first`, `second`, `timeout`, `evalue`.
 
 - **Outputs:** `hits`.
-
-## How It Works
 
 BLASTp seeds local ungapped alignments from high-scoring word hits and extends them into gapped high-scoring segment pairs (HSPs). A single subject may produce zero, one, or multiple HSP rows, and percent identity reflects only the aligned segment rather than the full sequence length.
 

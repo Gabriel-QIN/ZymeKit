@@ -2,8 +2,6 @@
 
 Cluster embedding vectors hierarchically by density using HDBSCAN, automatically detecting noise points.
 
-## What It Does
-
 HDBSCAN (Hierarchical Density-Based Spatial Clustering of Applications with Noise) discovers clusters of arbitrary shape and varying density without requiring the number of clusters $k$ to be specified in advance. It naturally separates sparse outlier points from cohesive groups, making it well suited for noisy biological embedding spaces.
 
 In ZymeKit, the standalone API accepts a rectangular feature or embedding matrix and returns integer cluster labels (using `-1` for noise points) together with soft membership probabilities.
@@ -12,8 +10,6 @@ In ZymeKit, the standalone API accepts a rectangular feature or embedding matrix
 - Discovering variable-density enzyme subfamilies from protein language model (PLM) embeddings.
 - Isolating rare functional outliers or atypical folds that fall outside major sequence clusters.
 - Segmenting large variant collections without guessing cluster counts ahead of time.
-
-## How It Works
 
 HDBSCAN first computes each point's core distance $\text{core}_k(x)$ to its $k$-th nearest neighbor and transforms pairwise distances into mutual reachability distances:
 

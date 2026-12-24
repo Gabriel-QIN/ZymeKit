@@ -2,15 +2,11 @@
 
 Build an approximate maximum-likelihood tree from one protein alignment.
 
-## What It Does
-
 FastTree infers approximately maximum-likelihood phylogenetic trees from large protein or nucleotide alignments orders of magnitude faster than classical likelihood methods, scaling smoothly to thousands of sequences. It combines an initial neighbor-joining topology with iterative NNI/SPR refinement and Shimodaira-Hasegawa-like local support values.
 
 This toolkit builds an approximate maximum-likelihood tree from a single protein alignment and returns the Newick string together with parsed terminal branch lengths, internal edges, and any local support values.
 
 Rapidly reconstruct a phylogeny from a protein alignment, compare topologies across file formats, or inspect how substitution rate models affect branch lengths while addressing each tip directly by its label.
-
-## How It Works
 
 FastTree builds an approximate neighbor-joining starting tree, refines its topology with heuristic nearest-neighbor interchanges and subtree moves, and optimizes branch lengths. The default protein likelihood model is JTT with 20 CAT rate categories, and local support values reflect comparisons against neighboring topologies.
 

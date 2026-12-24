@@ -2,8 +2,6 @@
 
 Predict protein metal-binding sites across 14 metal ions using probe-based deep learning representations.
 
-## What It Does
-
 **PRIME** is a probe-based deep-learning predictor for identifying protein metal-binding sites across 14 biologically and catalytically important metal ions (`CA`, `CD`, `CO`, `CU`, `CU1`, `FE`, `FE2`, `HG`, `K`, `MG`, `MN`, `NA`, `NI`, and `ZN`). Because metalloenzymes rely on precisely coordinated ions for both catalysis and structural stability, PRIME predicts exact 3D ion-binding coordinates directly from experimental or predicted protein structures—including *apo* models lacking bound metals—to support active-site annotation and metalloprotein engineering.
 
 **Supported operations in ZymeKit:**
@@ -16,8 +14,6 @@ Predict protein metal-binding sites across 14 metal ions using probe-based deep 
 
 - **Inputs**: A protein structure (`PDB` or `mmCIF`), chain ID, and target metal ion (`CA`, `CD`, `CO`, `CU`, `CU1`, `FE`, `FE2`, `HG`, `K`, `MG`, `MN`, `NA`, `NI`, `ZN`) or `predict_all`.
 - **Outputs**: Predicted metal-ion coordinates written as `<name>-prime-<metal>.pdb`.
-
-## How It Works
 
 PRIME evaluates candidate 3D probe coordinates distributed around the protein structure rather than classifying individual residues in isolation. At each probe position $\mathbf{x}$, it encodes the surrounding structural and sequence environment $\mathcal{S}$ using pretrained representations and scores it with a metal-specific ResNet-152 classifier trained with hard mining and false-positive penalties to suppress spurious surface contacts. High-scoring spatial peaks are exported as predicted ion coordinates in PDB format.
 

@@ -4,8 +4,6 @@
 
 Run real dbCAN CAZyme annotation on protein FASTA or summarize an existing overview.tsv report. Original repository: <https://github.com/bcb-unl/run_dbcan_new>.
 
-## What It Does
-
 dbCAN integrates complementary annotation methods (such as HMMER profile searches, DIAMOND homology, and dbCAN_sub) to classify carbohydrate-active enzymes (CAZymes) into standardized CAZy families. Comparing consensus calls across multiple tools helps researchers distinguish high-confidence family assignments from marginal hits.
 
 This toolkit parses and summarizes an existing dbCAN overview table, counting normalized family calls and gene-level agreement across evidence columns. Only the report reader is integrated; de novo dbCAN inference is not executed.
@@ -17,8 +15,6 @@ Audit consensus family coverage across completed dbCAN runs, filter genes by the
 - **Inputs:** `fasta`, `report`, `operation`, `min_tools`, `methods`, `threads`.
 
 - **Outputs:** `operation`, `inference_executed`, `device`, `methods`, `overview_tsv`, `genes`, `selected`, `family_counts`.
-
-## How It Works
 
 The reader splits each evidence column on `+` and strips coordinate suffixes beginning at `(`, treating empty cells and lone hyphens as missing evidence. Each gene is counted once per distinct family across its three evidence columns even when the same family matches multiple domains or positions.
 

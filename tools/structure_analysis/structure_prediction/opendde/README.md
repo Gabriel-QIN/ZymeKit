@@ -4,8 +4,6 @@ Predicts all-atom biomolecular structures with OpenDDE v1.2.0 (Apache-2.0, `open
 
 ![OpenDDE Banner](assets/banner.jpg)
 
-## What It Does
-
 **OpenDDE v1** (v1.2.0, `opendde_v1`) is an Apache-2.0 licensed all-atom biomolecular structure prediction model designed for permissive academic and commercial deployment. Offering both a general-purpose checkpoint (`opendde.pt`) and a specialized antibody–antigen checkpoint (`opendde_abag.pt`), it provides accessible Pairformer-and-diffusion folding for protein engineering, enzyme characterization, and biologics discovery.
 
 **Supported operations in ZymeKit:**
@@ -19,8 +17,6 @@ Predicts all-atom biomolecular structures with OpenDDE v1.2.0 (Apache-2.0, `open
 
 - **Inputs**: A single amino acid `sequence`, `checkpoint` (`opendde.pt` or `opendde_abag.pt`), `n_cycle`, `n_step`, `n_sample`, and `seed` for `operation='predict'`; or `operation='inspect_manifest'`.
 - **Outputs**: `cif_text`, `num_atoms`, `confidence` dictionary, `elapsed_seconds`, or the local `manifest` metadata.
-
-## How It Works
 
 OpenDDE v1 pairs a recycled **Pairformer** trunk (`n_cycle` iterations) that builds rich single-residue and pairwise representations $s^{(R)}, z^{(R)}$ with a diffusion denoising decoder. Starting from noisy atomic coordinates, the decoder runs `n_step` reverse diffusion steps across `n_sample` independent trajectories to generate all-atom mmCIF structures and accompanying confidence metrics:
 

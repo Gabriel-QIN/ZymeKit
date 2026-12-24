@@ -1,7 +1,5 @@
 # OpHReda
 
-## What It Does
-
 **OpHReda** is a retrieval-augmented deep-learning model for predicting continuous enzyme optimal pH directly from a single protein sequence. Its distinguishing strength is pairing a compact protein language model with explicit nearest-neighbor retrieval against a large training embedding database, returning both the predicted optimum pH and the similarity of the closest known neighbors so users can judge out-of-distribution risk during enzyme mining.
 
 **Supported operations in ZymeKit:**
@@ -12,8 +10,6 @@
 - Predicting continuous enzyme optimal pH with transparent retrieval neighbor indices.
 - Inspecting similarity to the training embedding database for out-of-distribution awareness.
 - Auditing archived OpHReda JSON exports via `operation="inspect_report"`.
-
-## How It Works
 
 OpHReda encodes each input sequence with `esm2_t30_150M_UR50D` (padded or truncated to 1,000 tokens) and processes the representation through multi-scale convolutional layers to capture local sequence motifs. Simultaneously, it queries a 95,871-row training embedding database to retrieve the top-3 nearest neighbors by cosine similarity. Fusing the retrieved pH class frequencies with the learned sequence logits through a Transformer calibrator anchors predictions in experimentally characterized homologs while remaining responsive to sequence variation.
 

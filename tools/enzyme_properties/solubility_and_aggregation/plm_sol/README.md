@@ -1,7 +1,5 @@
 # PLM-Sol
 
-## What It Does
-
 **PLM-Sol** is a sequence-based deep-learning classifier that predicts binary *E. coli* protein solubility (`soluble` vs `insoluble`) from a single amino-acid sequence. By pairing rich ProtT5-XL-UniRef50 residue embeddings with both recurrent and multi-scale convolutional layers, it captures both global sequence context and short local aggregation motifs, providing an effective second opinion alongside ESM-based solubility predictors when screening enzyme candidates.
 
 **Supported operations in ZymeKit:**
@@ -12,8 +10,6 @@
 - Screening enzyme candidates and variants for soluble expression in *E. coli*.
 - Complementing distilled ESM-1b models (e.g., NetSolP-D) with a ProtT5-XL-based classifier.
 - Auditing exported PLM_Sol JSON reports for threshold consistency (`operation="inspect_report"`).
-
-## How It Works
 
 PLM-Sol starts by computing frozen 1,024-dimensional per-residue representations with ProtT5-XL-UniRef50, preserving evolutionary and physicochemical information at every sequence position. Those representations flow through a bidirectional LSTM (256 units per direction) to model long-range sequence dependencies and then into three parallel 1D TextCNN branches (kernel sizes 9, 6, and 3; 512 channels each) designed to detect local soluble or hydrophobic motifs of varying length. Global max-pooling aggregates the strongest motif signals across the chain before a linear layer and sigmoid activation output the solubility probability.
 

@@ -2,8 +2,6 @@
 
 PAINT annotations for three local PANTHER families only. Original repository: <https://www.pantherdb.org/>.
 
-## What It Does
-
 PANTHER (Protein ANalysis THrough Evolutionary Relationships) classifies proteins into evolutionary families and subfamilies using curated phylogenetic trees and PAINT (Phylogenetic Annotation and INference Tool) ancestral-node annotations. PAINT records capture how molecular functions and biological roles are gained or lost across evolutionary lineages.
 
 This toolkit reads the local PAINT annotation trees for three bundled PANTHER families (`PTHR11589`, `PTHR11707`, and `PTHR23076`) and returns their node structures and root metadata offline.
@@ -15,8 +13,6 @@ Inspect tree-structured PAINT annotations for one of the three supported referen
 - **Inputs:** `family`.
 
 - **Outputs:** `release`, `family`, `nodes`, `root`.
-
-## How It Works
 
 The adapter loads the corresponding local JSON file (`PTHR11589.json`, `PTHR11707.json`, or `PTHR23076.json`) and returns its release tag, root identifier, and node list directly. Families outside this three-file local subset are not included in the snapshot.
 

@@ -2,8 +2,6 @@
 
 Predict pairwise TM-scores directly from protein sequences using protein language model embeddings.
 
-## What It Does
-
 **TM-Vec** is a deep-learning method for predicting pairwise structural similarity (TM-score) directly from primary amino-acid sequences—without requiring 3D structure prediction or geometric alignment. By embedding sequences into a metric space trained to mirror true structural distances, it enables rapid remote-homology discovery and large-scale pre-filtering of unmodeled enzyme candidates at orders of magnitude higher throughput than 3D aligners.
 
 **Supported operations in ZymeKit:**
@@ -13,8 +11,6 @@ Predict pairwise TM-scores directly from protein sequences using protein languag
 - Detecting remote structural homology directly from sequence before running 3D folding.
 - Fast pre-filtering of large metagenomic enzyme libraries prior to Foldseek, Dali, or TM-align verification.
 - Annotating unmodeled or low-sequence-identity proteins against structurally characterized families.
-
-## How It Works
 
 TM-Vec encodes each amino-acid sequence using the pretrained ProtT5 protein language model and projects its representations through a neural pooling head trained with pairs of structures and their ground-truth TM-scores. Because the resulting fixed-size vectors $\mathbf{z}$ are learned so that their cosine similarity approximates the true pairwise TM-score, comparing two proteins reduces to a single fast vector dot product. This enables near-instant all-against-all structural triage across large sequence collections.
 

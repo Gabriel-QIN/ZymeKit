@@ -2,8 +2,6 @@
 
 Read local CATH 4.3.0 domain classes. Original repository: <https://www.cathdb.info/>.
 
-## What It Does
-
 CATH is a widely used hierarchical classification of protein domain structures organized by Class, Architecture, Topology, and Homologous superfamily. Structural domain assignments help researchers detect remote evolutionary relationships and characterize multi-domain enzymes even when sequence similarity has diverged.
 
 This toolkit queries the local CATH 4.3.0 `cath-domain-list.txt` snapshot by PDB ID and returns the associated domain class records offline.
@@ -15,8 +13,6 @@ Inspect the structural fold hierarchy and domain boundaries assigned to solved e
 - **Inputs:** `pdb_id`.
 
 - **Outputs:** `release`, `domains`.
-
-## How It Works
 
 The adapter reads the pinned CATH 4.3.0 `cath-domain-list.txt` file and extracts all domain entries matching the requested PDB identifier, returning them alongside the release label. Coverage is limited to structures included in CATH 4.3.0; newer PDB depositions are not present in this local snapshot.
 

@@ -2,8 +2,6 @@
 
 Compare protein 3D structures via distance-matrix alignment using DaliLite v5.
 
-## What It Does
-
 **DaliLite** (v5) is a classic, gold-standard method for pairwise protein 3D structure comparison that excels at detecting remote fold homology even when sequence identity has faded into the twilight zone. Unlike rigid superposition tools that penalize hinge motions or domain rearrangements, DaliLite's internal distance-matrix comparison remains robust to conformational flexibility and provides an interpretable statistical Z-score for assessing structural similarity across enzyme superfamilies.
 
 **Supported operations in ZymeKit:**
@@ -13,8 +11,6 @@ Compare protein 3D structures via distance-matrix alignment using DaliLite v5.
 - Detecting distant evolutionary relationships and shared catalytic folds among low-identity enzymes.
 - Clustering homologous domains and assessing structural similarity despite flexible domain hinges.
 - Benchmarking predicted structural models against experimental reference folds.
-
-## How It Works
 
 DaliLite encodes each protein chain as a 2D matrix of all intramolecular $\text{C}\alpha$–$\text{C}\alpha$ pairwise distances, producing a coordinate-frame-invariant geometric fingerprint that does not require an initial 3D superposition. It searches for structurally equivalent submatrices between the query and target by maximizing the weighted elastic similarity score $S(A, B)$, rewarding conserved local and long-range distances while tolerating slight domain shifts. Finally, raw scores are normalized by chain length to report the Dali Z-score alongside aligned length, RMSD, and sequence identity.
 

@@ -4,8 +4,6 @@ Tokenize a supplied sequence with the ESM3 SDK or compare observed differences i
 
 ![ESM3 Banner](assets/banner.jpg)
 
-## What It Does
-
 ESM3 is a frontier multimodal generative protein language model jointly trained across sequence, 3D structure, and functional annotation tracks. Its sequence-track hidden representations map amino acid strings into a shared latent space that complements purely sequence-trained language models.
 
 This toolkit targets a local ESM3 Open Small snapshot for sequence-track tokenization, literal comparison, and alignment summaries, as well as pooled embedding and similarity tasks when the checkpoint is installed. In the local MCP release, `tokenize`, `differences`, and `alignment_summary` are verified; `embedding` and `similarity` depend on having the Open Small checkpoint available locally.
@@ -15,8 +13,6 @@ This toolkit targets a local ESM3 Open Small snapshot for sequence-track tokeniz
 Inspect ESM3 tokenization, audit literal sequence or alignment differences, or compare two protein sequences in the ESM3 Open Small sequence-track embedding space when the checkpoint is present.
 
 - **Inputs:** `sequence_a`, `sequence_b`, `pooling`, `task`, `device`.
-
-## How It Works
 
 The adapter reads only the sequence track (no structural or functional prompts are supplied), strips start and end tokens, and pools the final hidden states into a fixed-length vector for pairwise cosine and Euclidean distance calculations.
 

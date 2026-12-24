@@ -1,10 +1,6 @@
 # Structure seed filter
 
-## What It Does
-
 **PENDING** · This directory preserves a migration record for `structure_seed_filter`, a prior script registration covering structure-based seed selection records. No executable filtering API is currently published here.
-
-## How It Works
 
 The archived catalog references structural comparison evidence and chain-confidence provenance under the version label `explicit-structure-seed-1`. It is recorded separately from `structure_filter` to preserve exact provenance for historical decision lists.
 

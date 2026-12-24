@@ -2,8 +2,6 @@
 
 Center a feature matrix and project observations onto orthogonal principal axes ordered by variance.
 
-## What It Does
-
 Principal Component Analysis (PCA) is a foundational linear dimensionality-reduction method that projects high-dimensional features onto orthogonal axes ordered by captured variance. Because it is deterministic, fast, and directly interpretable, it is routinely used as a first-pass diagnostic for embeddings, experimental assay tables, and physicochemical descriptors.
 
 In ZymeKit, the standalone API accepts a rectangular feature or embedding matrix and returns low-dimensional projected coordinates together with the explained variance ratio of each principal component.
@@ -12,8 +10,6 @@ In ZymeKit, the standalone API accepts a rectangular feature or embedding matrix
 - Exploratory visualization of protein language model (PLM) embeddings and sequence libraries.
 - Denoising high-dimensional descriptors prior to clustering or regression modeling.
 - Detecting batch effects or subgroup separation in enzyme screening datasets.
-
-## How It Works
 
 Given a mean-centered data matrix $\tilde{X} \in \mathbb{R}^{n \times d}$ with singular value decomposition $\tilde{X} = U \Sigma V^\top$, PCA projects observations onto the top-$k$ right singular vectors $V_k$ that maximize retained variance:
 

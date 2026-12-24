@@ -1,10 +1,6 @@
 # Reference property filter
 
-## What It Does
-
 **PENDING** · This directory preserves a migration record for `reference_property_filter`, a legacy comparison script that evaluated recorded property predictions against a wild-type reference. No executable filtering or property-prediction API is currently published here.
-
-## How It Works
 
 The recorded version label (`strict-recorded-wt-predictions-2`) identifies a historical comparison step over stored wild-type predictions rather than a live property predictor. Keeping the record explicit distinguishes archived comparisons from experimentally measured enzyme properties.
 

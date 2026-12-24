@@ -2,8 +2,6 @@
 
 Search UniProt enzyme accessions by Rhea reaction SMILES (exact and similarity-ranked against rhea-reaction-smiles.tsv) or look up exact accessions by Rhea identifier. Original repository: <https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/function_search/reaction2enzyme>.
 
-## What It Does
-
 Search UniProt enzyme accessions by Rhea reaction SMILES (exact and similarity-ranked against `rhea-reaction-smiles.tsv`) or look up exact UniProt cross-references by Rhea identifier in `rhea2uniprot.tsv`.
 
 **Scientific use cases:**
@@ -11,8 +9,6 @@ Search UniProt enzyme accessions by Rhea reaction SMILES (exact and similarity-r
 Retrieve candidate enzyme UniProt accessions for a target biochemical reaction, or resolve exact Rhea-to-UniProt links locally without network requests.
 
 - **Inputs:** `rhea_id`, `reaction_smiles`, `include_directions`, `direction`, `top_k`, `min_similarity`, `limit`.
-
-## How It Works
 
 Rhea links balanced directional biochemical reactions to curated UniProt enzyme entries. When given a reaction SMILES (`reactants>>products`), this standalone toolkit compares component sets and character trigrams across all directional Rhea reactions and aggregates UniProt accessions from top-ranked matches. Exact `rhea_id` lookup is also preserved.
 

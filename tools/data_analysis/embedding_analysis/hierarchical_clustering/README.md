@@ -2,8 +2,6 @@
 
 Build an agglomerative clustering hierarchy over embedding vectors and assign flat cluster labels.
 
-## What It Does
-
 Agglomerative hierarchical clustering organizes observations into a nested tree of similarity groups, allowing researchers to inspect structure at multiple granularities before cutting the hierarchy into flat clusters. Unlike partitioning methods that assume fixed-radius balls, configurable linkage criteria accommodate both compact clusters and elongated family manifolds.
 
 In ZymeKit, the standalone API accepts a numeric feature or embedding matrix together with linkage parameters and returns flat cluster assignments (and linkage metadata where supported).
@@ -11,8 +9,6 @@ In ZymeKit, the standalone API accepts a numeric feature or embedding matrix tog
 **Scientific use cases:**
 - Organizing homologous enzyme variant families into multi-scale similarity trees.
 - Comparing functional motifs and sequence neighborhoods across different cluster-cut thresholds.
-
-## How It Works
 
 The algorithm initializes every observation $x_i$ as a singleton cluster and iteratively merges the closest pair $(A, B)$ according to the chosen linkage distance $D(A, B)$. For Ward linkage, merges minimize the increase in within-cluster variance:
 

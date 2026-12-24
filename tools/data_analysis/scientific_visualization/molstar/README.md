@@ -2,8 +2,6 @@
 
 Generate an interactive Mol* 3D molecular structure viewer HTML artifact from structure data.
 
-## What It Does
-
 Mol* (MolStar) is a modern, WebGL-accelerated molecular visualization toolkit widely used by the PDB and structural biology community for interactive exploration of macromolecular complexes. Because it runs directly in the browser without requiring a desktop installation, it is ideal for inspecting predicted models, active sites, and ligand contacts in automated analysis reports.
 
 In ZymeKit, the standalone API accepts molecular structure input and rendering options and exports a standalone interactive Mol* HTML viewer artifact.
@@ -11,8 +9,6 @@ In ZymeKit, the standalone API accepts molecular structure input and rendering o
 **Scientific use cases:**
 - Exploring enzyme active sites, docked ligands, and predicted protein structures interactively in a browser-based 3D canvas.
 - Embedding self-contained structure viewers into shareable engineering summaries and notebooks.
-
-## How It Works
 
 The adapter serializes the supplied molecular structure payload together with the chosen representation and camera configuration into a self-contained HTML document powered by Mol*, preserving default framing and rendering settings for immediate interactive viewing.
 

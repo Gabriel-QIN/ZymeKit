@@ -2,8 +2,6 @@
 
 Count distinct reaction IDs per EC in EnzymeMap v2 derived from BRENDA 2023. Original repository: <https://github.com/hesther/enzymemap>.
 
-## What It Does
-
 BRENDA is one of the most comprehensive curated repositories of enzyme functional, biochemical, and kinetic data drawn from the primary literature. The EnzymeMap v2 dataset harmonizes BRENDA reaction records into standardized, atom-mapped chemical transformations annotated with Enzyme Commission (EC) numbers.
 
 This toolkit counts the distinct reaction identifiers (`rxn_idx`) associated with a single EC number in the local `enzymemap-v2-brenda2023.csv.gz` snapshot, providing a fast offline measure of reaction diversity without network requests.
@@ -15,8 +13,6 @@ Quantify how many distinct archived reactions are cataloged under an EC number w
 - **Inputs:** `ec`.
 
 - **Outputs:** `source`, `reaction_count`.
-
-## How It Works
 
 The lookup scans the local `enzymemap-v2-brenda2023.csv.gz` table, matches rows by exact EC number, and deduplicates `rxn_idx` values across repeated organism and protein entries. For example, EC `1.1.1.1` appears in 3,552 rows that collapse to 1,800 distinct reactions.
 

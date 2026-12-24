@@ -2,8 +2,6 @@
 
 Perform universal structure alignment of proteins, complexes, and nucleic acids with TM-score scoring.
 
-## What It Does
-
 **US-align** (Universal Structure Alignment) extends the TM-align framework into a single unified tool capable of comparing protein monomers, multimeric complexes, RNA/DNA structures, and heterogeneous protein–nucleic acid assemblies. Its key strength is assessing both individual subunit folds and overall quaternary-structure geometry using consistent TM-score scoring, making it ideal for benchmarking oligomer predictions and complex interfaces alongside single-chain alignments.
 
 **Supported operations in ZymeKit:**
@@ -13,8 +11,6 @@ Perform universal structure alignment of proteins, complexes, and nucleic acids 
 - Comparing multimeric enzyme assemblies and homo-/hetero-oligomer predictions against reference complexes.
 - Aligning RNA/DNA structures or heterogeneous protein–nucleic acid complexes with one unified tool.
 - Reporting standardized TM-score and RMSD benchmarks across mixed structural classes.
-
-## How It Works
 
 US-align generalizes TM-align's secondary-structure/fragment initialization and heuristic iterative superposition to operate seamlessly across single chains, multi-chain protein complexes, and nucleic acids. For multimeric targets, it optimizes chain-pairing assignments alongside residue-level superposition to maximize a single unified TM-score objective, ensuring that both subunit fold similarity and quaternary arrangement are captured accurately.
 

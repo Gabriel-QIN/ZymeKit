@@ -2,8 +2,6 @@
 
 Project high-dimensional embeddings into low dimensions while preserving local and global manifold structure.
 
-## What It Does
-
 UMAP (Uniform Manifold Approximation and Projection) is a non-linear manifold-learning method that projects high-dimensional embeddings into low dimensions while balancing local neighborhood fidelity with broader global structure. Compared with t-SNE, it typically scales better to larger datasets and preserves more interpretable inter-cluster relationships.
 
 In ZymeKit, the standalone API accepts a feature or embedding matrix along with neighborhood size and distance settings, returning low-dimensional projected coordinates.
@@ -11,8 +9,6 @@ In ZymeKit, the standalone API accepts a feature or embedding matrix along with 
 **Scientific use cases:**
 - Mapping protein language model (PLM) spaces across homologous enzyme superfamilies.
 - Tracking directed evolution trajectories and variant progression across design rounds.
-
-## How It Works
 
 UMAP models the high-dimensional data manifold as a fuzzy simplicial set representing weighted local neighbor graphs $p_{ij}$. It then optimizes low-dimensional coordinates $Y$ with edge weights $q_{ij} = (1 + a\|y_i - y_j\|_2^{2b})^{-1}$ by minimizing the fuzzy set cross-entropy:
 

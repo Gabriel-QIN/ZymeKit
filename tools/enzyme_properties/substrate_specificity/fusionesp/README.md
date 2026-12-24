@@ -1,7 +1,5 @@
 # FusionESP
 
-## What It Does
-
 **FusionESP** (FusionESP-1280) is a contrastive multimodal framework that predicts enzyme–substrate compatibility by projecting protein sequences and small-molecule substrates into a shared embedding space. Because compatibility is evaluated via cosine similarity on the unit hypersphere, it is fast and scalable for all-against-all virtual screening of candidate substrates against enzyme libraries without requiring 3D structures or docking.
 
 **Supported operations in ZymeKit:**
@@ -12,8 +10,6 @@
 - Scoring enzyme–substrate pairs directly from protein sequence and SMILES strings.
 - Screening candidate substrate panels against a target enzyme sequence.
 - Validating threshold/label consistency in archived FusionESP exports.
-
-## How It Works
 
 FusionESP-1280 encodes each enzyme sequence using mean-pooled layer-33 representations from `esm2_t33_650M_UR50D` (1,280 dimensions) and encodes each RDKit-canonicalized substrate SMILES using the pooler output of `MoLFormer-XL-both-10pct` (768 dimensions). A contrastive projection head with a shared 128-dimensional BatchNorm layer maps both modalities onto the unit hypersphere so compatible enzyme–substrate pairs align closely. Compatibility is scored by cosine similarity and thresholded at the published cutoff of `0.5` to produce a binary interaction call.
 

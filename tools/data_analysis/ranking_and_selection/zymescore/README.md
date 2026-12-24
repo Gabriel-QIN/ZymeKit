@@ -1,10 +1,6 @@
 # ZymeScore
 
-## What It Does
-
 **PENDING** · This directory preserves a migration record for `zymescore`, a legacy service registration that recorded a general candidate-ranking operation under the ZymeScore name. No executable scoring API is currently published here.
-
-## How It Works
 
 The archived catalog records a candidate-ranking category and version label (`1.1.0`) for an ordered record collection without publishing a standalone mathematical score definition. Keeping this entry explicit preserves provenance without attributing an unverified formula to historical rankings.
 

@@ -2,8 +2,6 @@
 
 Search EC numbers by Rhea reaction SMILES (exact and similarity-ranked against rhea-reaction-smiles.tsv) or look up exact EC cross-references by Rhea identifier. Original repository: <https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/EC/reaction2ec>.
 
-## What It Does
-
 Search EC numbers by Rhea reaction SMILES (exact and similarity-ranked against `rhea-reaction-smiles.tsv`) or look up exact EC cross-references by Rhea identifier in `rhea2ec.tsv`.
 
 **Scientific use cases:**
@@ -11,8 +9,6 @@ Search EC numbers by Rhea reaction SMILES (exact and similarity-ranked against `
 Map candidate biochemical reactions to EC classifications, retrieve exact Rhea-to-EC links, or screen reaction equations locally without network requests.
 
 - **Inputs:** `rhea_id`, `reaction_smiles`, `include_directions`, `direction`, `top_k`, `min_similarity`, `limit`.
-
-## How It Works
 
 Rhea provides balanced directional biochemical reactions paired with EC cross-references. When given a reaction SMILES (`reactants>>products`), this standalone toolkit compares component sets and character trigrams across all directional Rhea reactions (checking forward, reverse, or both directions) and maps matching entries to their EC numbers. Exact `rhea_id` lookup is also preserved.
 

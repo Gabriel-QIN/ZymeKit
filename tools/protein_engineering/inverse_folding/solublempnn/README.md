@@ -4,8 +4,6 @@ Standalone Python API (`api.py`).
 
 Solubility-biased ProteinMPNN variant trained on soluble PDB structures to improve recombinant expression and solubility ([dauparas/ProteinMPNN](https://github.com/dauparas/ProteinMPNN)).
 
-## What It Does
-
 SolubleMPNN is a solubility-biased variant of ProteinMPNN trained exclusively on soluble protein structures from the PDB (excluding transmembrane proteins). By shifting surface amino-acid preferences away from hydrophobic patches, it substantially improves soluble expression and experimental yield in *E. coli* while preserving the structural fidelity of the original architecture.
 
 In ZymeKit, the standalone API accepts a protein backbone PDB (`pdb_path`), `chains` to design, optional `fixed_residues`, `num_sequences`, `temperature`, and `seed`. It returns soluble-biased designed sequences along with `overall_confidence` and `seq_recovery` against the native sequence.
@@ -14,8 +12,6 @@ In ZymeKit, the standalone API accepts a protein backbone PDB (`pdb_path`), `cha
 - Solubilizing membrane-derived or aggregation-prone enzymes for biochemical characterization.
 - Improving recombinant *E. coli* soluble expression yields.
 - Redesigning solvent-exposed surfaces while preserving a buried catalytic core.
-
-## How It Works
 
 SolubleMPNN shares the exact ProteinMPNN autoregressive graph neural network architecture over backbone coordinates ($N, C_\alpha, C, O$), retrained solely on soluble protein structures with transmembrane proteins omitted. Sequences are decoded over a random permutation $\pi$:
 

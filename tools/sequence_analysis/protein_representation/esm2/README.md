@@ -4,8 +4,6 @@ Compute a whole-record ESM-2 embedding or pair similarity. The differences task 
 
 ![ESM-2 Banner](assets/banner.jpg)
 
-## What It Does
-
 ESM-2 is a family of Transformer protein language models pretrained with masked language modeling on UniRef50 that captures evolutionary, structural, and functional properties directly from single amino acid sequences. Pooled ESM-2 embeddings are widely used as general-purpose sequence features for remote homology detection, function prediction, and enzyme engineering.
 
 This toolkit computes local ESM-2 pooled embeddings (`task="embedding"`) and pairwise cosine/Euclidean similarity (`task="similarity"`), alongside lightweight inspection tasks (`tokenize`, `differences`, and `alignment_summary`) that require no model forward pass.
@@ -15,8 +13,6 @@ This toolkit computes local ESM-2 pooled embeddings (`task="embedding"`) and pai
 Compare global sequence representations of enzyme variants or homologs, extract fixed-length embeddings for downstream modeling, or inspect tokenization and literal residue differences before running inference.
 
 - **Inputs:** `sequence_a`, `sequence_b`, `pooling`, `task`, `device`, `checkpoint`.
-
-## How It Works
 
 The final Transformer hidden layer produces one contextualized vector per amino acid residue. Padding and special start/end tokens are stripped before pooling (mean or other configured reduction) to yield a fixed-length sequence representation.
 
