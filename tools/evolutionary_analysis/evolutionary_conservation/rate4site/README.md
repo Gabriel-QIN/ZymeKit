@@ -1,22 +1,8 @@
 # Rate4Site
 
-Summarize relative evolutionary rates from a supplied alignment.
+**Rate4Site** quantitatively computes site-specific evolutionary rates across a protein family (serving as the core computational engine behind ConSurf). Given a multiple sequence alignment and phylogenetic tree, it uses an Empirical Bayesian or maximum-likelihood framework with a Gamma rate distribution to estimate substitution rates at every position.
 
-Rate4Site computes maximum-likelihood and empirical-Bayes estimates of amino acid substitution rates at individual alignment positions over a phylogenetic tree, distinguishing evolutionarily conserved active-site cores from rapidly evolving surface loops. It is widely used as the statistical conservation engine underlying structural mapping workflows such as ConSurf.
-
-This toolkit runs Rate4Site on a supplied protein alignment and summarizes the resulting relative site-specific evolutionary rates.
-
-Inspect per-site conservation profiles for a supplied alignment or compare standardized rate summaries across small protein families.
-
-The adapter invokes Rate4Site with empirical Bayes estimation (`-ib`) and fixed branch lengths (`-bn`) on a phylogenetic tree estimated directly by Rate4Site from the supplied alignment.
-
-### Site-specific evolutionary rate estimation
-
-Rate4Site models substitution rates across sites $j \in \{1,\dots,L\}$ on a phylogenetic tree $T$ using a discrete Gamma prior $p(r) = \mathrm{Gamma}(r; \alpha, \alpha)$ and computes the maximum-likelihood or empirical-Bayes rate estimate:
-
-$$\hat{r}_j^{\mathrm{ML}} = \arg\max_{r_j > 0} \log P(D_j \mid T, r_j), \qquad \hat{r}_j^{\mathrm{EB}} = \mathbb{E}[r_j \mid D_j, T]$$
-
-Standardized scores $z_j = (\hat{r}_j - \bar{r}) / s_r$ rank conserved versus variable positions.
+By distinguishing slowly evolving conserved residues from rapidly evolving variable sites, Rate4Site provides rigorous quantitative evidence for active-site prediction, domain evolution, and adaptive analysis.
 
 ## Installation & Model Weights
 

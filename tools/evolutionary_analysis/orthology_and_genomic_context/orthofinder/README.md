@@ -1,22 +1,8 @@
 # OrthoFinder report reader
 
-Validate group totals and summarize an existing OrthoFinder GeneCount table.
+**OrthoFinder** is a fast, accurate, and comprehensive platform for comparative genomics and phylogenetic orthology inference. It identifies cross-species orthogroups and pairwise orthologs, infers rooted gene trees for all orthogroups, reconstructs the species tree, and reconciles gene and species trees to pinpoint gene duplication events.
 
-OrthoFinder infers phylogenetic orthogroups, rooted gene trees, and species trees across multiple proteomes by correcting reciprocal sequence-similarity scores for gene-length bias before clustering with MCL. Its `GeneCount` summary table provides a compact matrix of gene copy numbers per orthogroup across sampled species.
-
-This toolkit validates group totals and summarizes an existing OrthoFinder `GeneCount` table. Only the report reader is integrated; full orthogroup inference is not executed.
-
-Audit count-table integrity, measure species occupancy across orthogroups, and identify strict single-copy orthologs suitable for species-tree reconstruction or phylogenomic benchmarks.
-
-The reader validates each orthogroup's declared total against the sum of its per-species columns. A species is counted as occupied whenever it has a positive count, and strict single-copy orthogroups are those containing exactly one gene in every species.
-
-### Length-normalized sequence similarity for orthogroups
-
-OrthoFinder removes gene-length bias from reciprocal BLAST bit scores $B_{ij}$ between genes of lengths $L_i$ and $L_j$ by fitting a power-law scaling in log-length space:
-
-$$B'_{ij} = \frac{B_{ij}}{a\,(L_i L_j)^b}$$
-
-The normalized graph is then clustered with MCL to infer orthogroups and construct rooted gene and species trees.
+Overcoming length biases and duplication pitfalls of reciprocal best hits (RBH), OrthoFinder is a gold-standard tool for comparative genomics.
 
 ## Installation & Model Weights
 

@@ -1,22 +1,8 @@
 # EFI-GNT neighborhood counts
 
-Count the observations already supplied for each neighborhood record, preserving input order and repeated observations.
+**EFI-GNT** (Enzyme Function Initiative – Genome Neighborhood Tool) pairs directly with EFI-EST to leverage the frequent co-localization of functionally related genes in prokaryotic operons and fungal gene clusters. Given an EFI-EST Sequence Similarity Network (SSN), it extracts upstream and downstream genomic context to build Genome Neighborhood Diagrams (GNDs) and Genome Neighborhood Networks (GNNs).
 
-The Enzyme Function Initiative Genome Neighborhood Tool (EFI-GNT) extracts flanking genes around sequences from a sequence similarity network (SSN) to reveal conserved operons, co-regulated pathways, and functional context. Genome neighborhood conservation frequently provides decisive clues when sequence homology alone cannot resolve substrate specificity.
-
-This toolkit reads supplied neighborhood records through the official EFI-GNT SQLite GND reader and counts the observations associated with each item, preserving input order and repeated observations.
-
-Verify observation counts in small genome neighborhood tables or confirm that empty neighborhoods remain visible during export and downstream parsing.
-
-The [reader script](reader.pl) inserts supplied records into an isolated SQLite database using the official GND schema and bound parameters, then queries neighbor IDs by item ID through `EFI::GNT::GND::Reader`. The Python API invokes Perl directly and parses its JSON output.
-
-### Genome neighborhood co-occurrence
-
-For each query gene $i$ belonging to SSN cluster $c$ and window size $\pm W$ flanking ORFs, EFI-GNT measures the co-occurrence frequency of neighboring protein family $f$:
-
-$$p(f \mid c, W) = \frac{1}{|c|} \sum_{i \in c} \mathbf{1}\!\left[f \in \mathcal{N}_W(i)\right]$$
-
-where $\mathcal{N}_W(i)$ denotes the set of protein families within $W$ ORFs of gene $i$.
+By revealing neighboring Pfam families that frequently co-occur with a target enzyme, EFI-GNT accelerates the discovery of novel metabolic pathways and collaborating enzyme systems.
 
 ## Installation & Model Weights
 

@@ -1,20 +1,8 @@
 # MCL
 
-Cluster a supplied undirected graph by its edge weights.
+The **Markov Cluster Algorithm (MCL)** is a fast, scalable, unsupervised graph clustering algorithm widely used for protein family partitioning and orthology clustering (such as TribeMCL and OrthoMCL). Based on simulated random walks over a graph, it alternates **expansion** (matrix multiplication for multi-step walks) and **inflation** (element-wise exponentiation and normalization to strengthen dense intra-cluster ties while pruning sparse edges).
 
-The Markov Cluster Algorithm (MCL) is a fast, scalable unsupervised graph-clustering method widely used to partition sequence similarity networks and homology graphs into cohesive protein families. By simulating random walks across a weighted graph, MCL naturally amplifies dense intra-family clusters while pruning sparse inter-cluster bridges.
-
-This toolkit clusters a supplied undirected weighted adjacency matrix with MCL and returns cluster assignments mapped back to the original input row order.
-
-Partition weighted similarity graphs into putative protein families, explore how inflation parameters affect cluster granularity, or verify that disconnected components remain separated.
-
-MCL alternates expansion (squaring or powering the column-stochastic transition matrix to let random walks traverse longer paths) with inflation (elementwise exponentiation followed by column renormalization to sharpen cluster boundaries). The installed Python library extracts discrete clusters from the attractors of the converged matrix.
-
-### Markov Cluster (MCL) iteration
-
-Given a column-stochastic transition matrix $M$ derived from a weighted graph, MCL alternates **expansion** (matrix power $e$) and **inflation** (elementwise power $r > 1$ followed by column renormalization) until convergence:
-
-$$M^{(t+1)} = \Gamma_r\!\left(\bigl(M^{(t)}\bigr)^e\right), \qquad \bigl(\Gamma_r(A)\bigr)_{ij} = \frac{A_{ij}^r}{\sum_{k} A_{kj}^r}$$
+MCL requires no pre-specified cluster count and exhibits high robustness and accuracy on large sequence similarity networks.
 
 ## Installation & Model Weights
 

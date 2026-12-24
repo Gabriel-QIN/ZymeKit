@@ -1,24 +1,8 @@
 # FastTree
 
-Build an approximate maximum-likelihood tree from one protein alignment.
+**FastTree** infers approximately-maximum-likelihood phylogenetic trees from large multiple sequence alignments (MSAs). It combines heuristic neighbor-joining, minimum-evolution topology optimization (NNI/SPR), and a CAT-like rate heterogeneity approximation, evaluating branch reliability with SH-like local support values.
 
-FastTree infers approximately maximum-likelihood phylogenetic trees from large protein or nucleotide alignments orders of magnitude faster than classical likelihood methods, scaling smoothly to thousands of sequences. It combines an initial neighbor-joining topology with iterative NNI/SPR refinement and Shimodaira-Hasegawa-like local support values.
-
-This toolkit builds an approximate maximum-likelihood tree from a single protein alignment and returns the Newick string together with parsed terminal branch lengths, internal edges, and any local support values.
-
-Rapidly reconstruct a phylogeny from a protein alignment, compare topologies across file formats, or inspect how substitution rate models affect branch lengths while addressing each tip directly by its label.
-
-FastTree builds an approximate neighbor-joining starting tree, refines its topology with heuristic nearest-neighbor interchanges and subtree moves, and optimizes branch lengths. The default protein likelihood model is JTT with 20 CAT rate categories, and local support values reflect comparisons against neighboring topologies.
-
-### Approximate maximum-likelihood tree inference
-
-FastTree builds an initial neighbor-joining topology using the criterion:
-
-$$Q(i,j) = (n-2)\,d(i,j) - \sum_{k=1}^{n} d(i,k) - \sum_{k=1}^{n} d(j,k)$$
-
-and then refines topology and branch lengths with nearest-neighbor interchanges (NNI) and subtree-prune-regraft (SPR) moves to maximize the approximate log-likelihood:
-
-$$\ell(T, \mathbf{b} \mid D) = \sum_{j=1}^{L} \log \sum_{r} \pi_r P(D_j \mid T, \mathbf{b}, r)$$
+Compared with traditional maximum-likelihood tools, FastTree offers exceptional efficiency (scaling roughly as $O(N^{1.5})$), enabling phylogenetic analysis of tens to hundreds of thousands of nucleotide or protein sequences — ideal for metagenomics, pan-genomics, and massive enzyme families.
 
 ## Installation & Model Weights
 
