@@ -1,5 +1,8 @@
 # EnzGFM trainer-state inspection
 
+
+EnzGFM is an enzyme generative foundation model workflow supporting multi-task functional inference and model evaluation.
+
 ## Overview
 
 Check the ordering and coverage of an archived EnzGFM event log. Only step metadata and counts are returned. Embedding extraction remains **PENDING**.

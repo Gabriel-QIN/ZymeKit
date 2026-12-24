@@ -1,5 +1,8 @@
 # Squidly family benchmark inspection
 
+
+Squidly is a catalytic-residue prediction and coverage verification tool for evaluating active-site annotations across protein families.
+
 ## Overview
 
 Inspect an existing `families_results.csv` for missing groups, inconsistent support counts and arithmetic discrepancies. The standalone operation returns aggregate counts. Model migration remains **PENDING**.
