@@ -1,6 +1,8 @@
 # Thermostability And Optimal Temperature
 
-Part of **[Enzyme Properties](../README.md)**. Prediction of enzyme kinetics, optimal pH/temperature, thermostability, solubility, aggregation, cleavage, and localization.
+Part of **[Enzyme Properties](../README.md)**.
+
+Industrial biocatalysis often requires enzymes that stay folded and active at elevated temperatures. **Thermostability and {	ext{opt}}$ prediction** estimates melting temperature ($) and optimal operating temperature to guide heat-tolerant enzyme discovery.
 
 ## Tools
 

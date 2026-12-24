@@ -2,6 +2,8 @@
 
 Part of **[Structure Analysis](../README.md)**.
 
+Once a 3D structure is obtained, analyzing secondary structure elements (α-helices, β-sheets) and solvent accessibility (SASA) characterizes protein folding, surface exposure, and stability. These descriptors inform rational mutation selection.
+
 ## Tools
 
 | Tool | Key | Summary |

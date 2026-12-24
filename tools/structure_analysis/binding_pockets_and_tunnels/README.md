@@ -1,6 +1,8 @@
 # Binding Pockets And Tunnels
 
-Part of **[Structure Analysis](../README.md)**. 3D structure prediction, structural alignment and search, binding pockets/tunnels, interfaces, and quality assessment.
+Part of **[Structure Analysis](../README.md)**.
+
+Substrates enter buried enzyme active sites through cavities, clefts, and access tunnels. **Pocket and tunnel detection** locates druggable or catalytic cavities and measures their geometry to guide mutagenesis and molecular docking.
 
 ## Tools
 

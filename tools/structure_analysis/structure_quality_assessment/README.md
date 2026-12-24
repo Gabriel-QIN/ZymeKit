@@ -1,6 +1,8 @@
 # Structure Quality Assessment
 
-Part of **[Structure Analysis](../README.md)**. 3D structure prediction, structural alignment and search, binding pockets/tunnels, interfaces, and quality assessment.
+Part of **[Structure Analysis](../README.md)**.
+
+Predicted or experimental 3D models may contain steric clashes, strained bond geometries, or Ramachandran outliers. **Structure quality assessment** validates stereochemical integrity before downstream docking, design, or simulation.
 
 ## Tools
 

@@ -1,6 +1,8 @@
 # Orthology And Genomic Context
 
-Part of **[Evolutionary Analysis](../README.md)**. Phylogenetic inference, site-specific conservation, orthology and genome neighborhood context, and sequence similarity networks.
+Part of **[Evolutionary Analysis](../README.md)**.
+
+Genes that share a common ancestor via speciation (orthologs) or sit adjacent on the same chromosome (gene neighborhoods) often participate in the same metabolic pathway. **Orthology and genomic-context analysis** transfers functional annotations across species and uncovers enzyme complexes and biosynthetic gene clusters.
 
 ## Tools
 

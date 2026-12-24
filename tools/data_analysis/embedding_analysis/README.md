@@ -1,6 +1,8 @@
 # Embedding Analysis
 
-Part of **[Data Analysis](../README.md)**. Embedding projection, clustering, MSA viewing, multi-objective Pareto/TOPSIS ranking, and scientific visualization.
+Part of **[Data Analysis](../README.md)**.
+
+High-dimensional embeddings from protein language models and reaction encoders are difficult to inspect directly. **Embedding analysis** projects, clusters, and indexes vectors (PCA, UMAP, t-SNE, k-means, HDBSCAN, FAISS) for exploration and similarity search.
 
 ## Tools
 

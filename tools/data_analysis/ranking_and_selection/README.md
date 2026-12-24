@@ -1,6 +1,8 @@
 # Ranking And Selection
 
-Part of **[Data Analysis](../README.md)**. Embedding projection, clustering, MSA viewing, multi-objective Pareto/TOPSIS ranking, and scientific visualization.
+Part of **[Data Analysis](../README.md)**.
+
+Enzyme discovery and engineering routinely optimize competing goals—activity, stability, solubility, and novelty—simultaneously. **Multi-objective ranking and selection** combines scores via Pareto frontiers, TOPSIS, NSGA-II, weighted sums, and diversity-aware reranking (MMR).
 
 ## Tools
 

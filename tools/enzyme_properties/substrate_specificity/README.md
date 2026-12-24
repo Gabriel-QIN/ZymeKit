@@ -1,6 +1,8 @@
 # Substrate Specificity
 
-Part of **[Enzyme Properties](../README.md)**. Prediction of enzyme kinetics, optimal pH/temperature, thermostability, solubility, aggregation, cleavage, and localization.
+Part of **[Enzyme Properties](../README.md)**.
+
+Even closely related enzymes can prefer very different substrates. **Substrate specificity prediction** scores enzyme–substrate pairs to match candidate catalysts to target reactions and filter false positives.
 
 ## Tools
 

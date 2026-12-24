@@ -1,6 +1,8 @@
 # Structure Prediction
 
-Part of **[Structure Analysis](../README.md)**. 3D structure prediction, structural alignment and search, binding pockets/tunnels, interfaces, and quality assessment.
+Part of **[Structure Analysis](../README.md)**.
+
+Predicting atomic 3D structures directly from amino-acid sequences (and optionally ligands or nucleic acids) bridges the gap between genomic sequencing and structural biology. Modern deep learning models generate monomer and complex models with per-residue confidence (pLDDT, pTM, ipTM).
 
 ## Tools
 

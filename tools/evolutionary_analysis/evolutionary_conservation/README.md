@@ -1,6 +1,8 @@
 # Evolutionary Conservation
 
-Part of **[Evolutionary Analysis](../README.md)**. Phylogenetic inference, site-specific conservation, orthology and genome neighborhood context, and sequence similarity networks.
+Part of **[Evolutionary Analysis](../README.md)**.
+
+Functional and structural constraints cause catalytic and core residues to evolve more slowly than exposed variable loops. **Evolutionary conservation analysis** estimates site-specific substitution rates across homologous sequences and projects those scores onto 3D structures to pinpoint critical active-site and interface positions.
 
 ## Tools
 

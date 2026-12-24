@@ -1,6 +1,8 @@
 # Phylogenetic Inference
 
-Part of **[Evolutionary Analysis](../README.md)**. Phylogenetic inference, site-specific conservation, orthology and genome neighborhood context, and sequence similarity networks.
+Part of **[Evolutionary Analysis](../README.md)**.
+
+Phylogenetic trees reconstruct the evolutionary relationships among homologous enzymes. **Phylogenetic inference** helps distinguish orthologs from paralogs, trace the emergence of novel substrate specificities, and guide ancestral sequence reconstruction.
 
 ## Tools
 

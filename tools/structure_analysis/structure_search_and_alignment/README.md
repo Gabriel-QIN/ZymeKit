@@ -1,6 +1,8 @@
 # Structure Search And Alignment
 
-Part of **[Structure Analysis](../README.md)**. 3D structure prediction, structural alignment and search, binding pockets/tunnels, interfaces, and quality assessment.
+Part of **[Structure Analysis](../README.md)**.
+
+Protein 3D fold is often conserved long after sequence similarity fades below detection limits. **Structure search and alignment** compares backbones using metrics like TM-score and RMSD to discover remote structural homologs and superimpose active sites.
 
 ## Tools
 

@@ -1,6 +1,8 @@
 # Scientific Visualization
 
-Part of **[Data Analysis](../README.md)**. Embedding projection, clustering, MSA viewing, multi-objective Pareto/TOPSIS ranking, and scientific visualization.
+Part of **[Data Analysis](../README.md)**.
+
+Clear, publication-quality figures—sequence logos, 3D molecular renderings, and interactive viewers—communicate computational findings effectively.
 
 ## Tools
 

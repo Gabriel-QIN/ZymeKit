@@ -1,6 +1,8 @@
 # Molecular Interactions
 
-Part of **[Molecular Modeling](../README.md)**. Conformational ensemble sampling, molecular docking, molecular dynamics, trajectory analysis, and non-covalent interactions.
+Part of **[Molecular Modeling](../README.md)**.
+
+Non-covalent interactions—hydrogen bonds, salt bridges, hydrophobic contacts, π–π stacking, and metal coordination—govern molecular recognition. **Interaction profiling** summarizes these exact contacts across static complexes or MD frames.
 
 ## Tools
 

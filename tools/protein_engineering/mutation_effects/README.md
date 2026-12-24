@@ -1,6 +1,8 @@
 # Mutation Effects
 
-Part of **[Protein Engineering](../README.md)**. Inverse folding sequence design, mutation ddG/effect scoring, and de novo protein/binder generation.
+Part of **[Protein Engineering](../README.md)**.
+
+Evaluating how point mutations alter folding free energy ($\Delta\Delta G$) or evolutionary fitness helps engineers avoid destabilizing changes and focus wet-lab screening on the most promising variants.
 
 ## Tools
 

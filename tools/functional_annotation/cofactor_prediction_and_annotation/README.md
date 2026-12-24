@@ -1,6 +1,8 @@
 # Cofactor Prediction And Annotation
 
-Part of **[Functional Annotation](../README.md)**. EC number prediction, catalytic site and mechanism annotation, protein family classification, and reaction informatics.
+Part of **[Functional Annotation](../README.md)**.
+
+Many enzymes require organic cofactors (e.g., NAD⁺, FAD, PLP, heme) to carry out redox, transfer, or cleavage chemistry. **Cofactor annotation** predicts or retrieves required cofactors and functional metadata to complete mechanistic understanding.
 
 ## Tools
 
