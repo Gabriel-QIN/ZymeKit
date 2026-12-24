@@ -1,5 +1,7 @@
 # MEROPS
 
+![MEROPS Banner](assets/banner.jpg)
+
 MEROPS family and subfamily examples. Original repository: <https://www.ebi.ac.uk/merops/>.
 
 ## What It Does
