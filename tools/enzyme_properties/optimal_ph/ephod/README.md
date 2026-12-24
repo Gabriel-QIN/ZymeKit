@@ -43,21 +43,21 @@ Models are cached in-process keyed by `(root, device)`.
 
 ## Quickstart
 
-Run `ephod` through the unified `zyme_tools` Python API, the unified CLI, or the standalone `api.py`:
+Run `ephod` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
 
 ```python
 # Unified Python API (from repository root)
-import zyme_tools
+import zymekit
 from pathlib import Path
 import json
 
 request = json.loads(Path("tools/enzyme_properties/optimal_ph/ephod/examples/request.json").read_text()) if Path("tools/enzyme_properties/optimal_ph/ephod/examples/request.json").exists() else {}
-result = zyme_tools.run("ephod", **request)
+result = zymekit.run("ephod", **request)
 ```
 
 ```bash
 # Unified CLI (from repository root)
-python3 zyme_tools.py run ephod --input tools/enzyme_properties/optimal_ph/ephod/examples/request.json
+python3 zymekit.py run ephod --input tools/enzyme_properties/optimal_ph/ephod/examples/request.json
 ```
 
 ```bash

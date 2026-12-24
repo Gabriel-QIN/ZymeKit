@@ -52,18 +52,18 @@ The three core `split100` files are SHA-256 verified before loading.
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("clean", **request)
+result = zymekit.run("clean", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run clean --input examples/request.json
+python zymekit.py run clean --input examples/request.json
 ```
 
 ### Standalone `api.py`

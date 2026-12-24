@@ -45,18 +45,18 @@ The Python adapter uses the standard library. The MAFFT distribution provides th
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("mafft", **request)
+result = zymekit.run("mafft", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run mafft --input examples/request.json
+python zymekit.py run mafft --input examples/request.json
 ```
 
 ### Standalone `api.py`

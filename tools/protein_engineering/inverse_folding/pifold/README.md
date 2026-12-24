@@ -24,16 +24,16 @@ This yields orders-of-magnitude faster inference than autoregressive decoders.
 - **Environment variable**: Set `PIFOLD_DATA` to the PiFold directory containing source code and checkpoints.
 
 ## Quickstart
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("pifold", **request)
+result = zymekit.run("pifold", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 ```bash
-python3 zyme_tools.py run pifold @examples/request.json
+python3 zymekit.py run pifold @examples/request.json
 ```
 
 ### Standalone `api.py`

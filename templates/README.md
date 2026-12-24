@@ -12,7 +12,7 @@
 - List reuse checks, Conda/pip installation (`./install.sh`), environment variables, and model weight sources/paths.
 
 ## Quickstart
-- Provide copy-pasteable Python (`zyme_tools`), CLI (`zyme_tools.py`), standalone `api.py`, and `example.ipynb` usage examples.
+- Provide copy-pasteable Python (`zymekit`), CLI (`zymekit.py`), standalone `api.py`, and `example.ipynb` usage examples.
 
 ## Parameters & Outputs
 | Argument | Type | Required | Default | Description |

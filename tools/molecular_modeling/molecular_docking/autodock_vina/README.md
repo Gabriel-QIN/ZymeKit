@@ -40,19 +40,19 @@ Tested with vina_split 1.2.3 from package 1.2.3-2. Python 3.10 or later uses onl
 
 ## Quickstart
 
-Run via the unified `zyme_tools` Python API, the `zyme_tools.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
 
 ```python
 import json
 from pathlib import Path
-import zyme_tools
+import zymekit
 
 req = json.loads(Path("tools/molecular_modeling/molecular_docking/autodock_vina/examples/request.json").read_text(encoding="utf-8"))
-result = zyme_tools.run("autodock_vina", **req)
+result = zymekit.run("autodock_vina", **req)
 ```
 
 ```bash
-python zyme_tools.py run autodock_vina --input tools/molecular_modeling/molecular_docking/autodock_vina/examples/request.json
+python zymekit.py run autodock_vina --input tools/molecular_modeling/molecular_docking/autodock_vina/examples/request.json
 ```
 
 ```bash

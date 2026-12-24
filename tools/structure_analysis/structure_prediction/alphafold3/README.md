@@ -29,19 +29,19 @@ $$
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-from zyme_tools import run_tool
+from zymekit import run_tool
 
 result = run_tool("alphafold3", {"operation": "confidence", "by_chain": true, "device": "cpu"})
 print(result)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run alphafold3 --args '{"operation": "confidence", "by_chain": true, "device": "cpu"}'
+python zymekit.py run alphafold3 --args '{"operation": "confidence", "by_chain": true, "device": "cpu"}'
 ```
 
 ### Standalone `api.py`

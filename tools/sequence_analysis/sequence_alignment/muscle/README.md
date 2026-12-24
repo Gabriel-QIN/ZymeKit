@@ -41,18 +41,18 @@ The Python adapter uses the standard library. The `muscle` executable must be on
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("muscle", **request)
+result = zymekit.run("muscle", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run muscle --input examples/request.json
+python zymekit.py run muscle --input examples/request.json
 ```
 
 ### Standalone `api.py`

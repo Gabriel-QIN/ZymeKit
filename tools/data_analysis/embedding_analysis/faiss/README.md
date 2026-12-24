@@ -32,20 +32,20 @@ python test_api.py
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 ```python
 import json
 from pathlib import Path
-import zyme_tools
+import zymekit
 
 request = json.loads(Path("tools/data_analysis/embedding_analysis/faiss/examples/request.json").read_text(encoding="utf-8"))
-result = zyme_tools.run("faiss", **request)
+result = zymekit.run("faiss", **request)
 print(result)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 ```bash
-python zyme_tools.py run faiss --input tools/data_analysis/embedding_analysis/faiss/examples/request.json
+python zymekit.py run faiss --input tools/data_analysis/embedding_analysis/faiss/examples/request.json
 ```
 
 ### Standalone `api.py`

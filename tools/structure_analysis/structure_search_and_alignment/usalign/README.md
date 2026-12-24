@@ -28,13 +28,13 @@ The Conda recipe requests `usalign=20241201` and Python 3.13. The 20241201 packa
 ## Quickstart
 ```python
 # 1. Unified Python API (from repo root)
-from zyme_tools import call
+from zymekit import call
 result = call("usalign", **request)
 ```
 
 ```bash
 # 2. Unified CLI (from repo root)
-python zyme_tools.py call usalign --input tools/structure_analysis/structure_search_and_alignment/usalign/examples/request.json
+python zymekit.py call usalign --input tools/structure_analysis/structure_search_and_alignment/usalign/examples/request.json
 
 # 3. Standalone api.py (from this tool directory)
 python api.py < examples/request.json

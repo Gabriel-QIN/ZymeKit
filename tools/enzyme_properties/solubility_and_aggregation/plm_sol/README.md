@@ -44,21 +44,21 @@ Set `PLM_SOL_DATA` to a directory containing `pretrained/model_param.t7`. ProtT5
 
 ## Quickstart
 
-Run `plm_sol` through the unified `zyme_tools` Python API, the unified CLI, or the standalone `api.py`:
+Run `plm_sol` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
 
 ```python
 # Unified Python API (from repository root)
-import zyme_tools
+import zymekit
 from pathlib import Path
 import json
 
 request = json.loads(Path("tools/enzyme_properties/solubility_and_aggregation/plm_sol/examples/request.json").read_text()) if Path("tools/enzyme_properties/solubility_and_aggregation/plm_sol/examples/request.json").exists() else {}
-result = zyme_tools.run("plm_sol", **request)
+result = zymekit.run("plm_sol", **request)
 ```
 
 ```bash
 # Unified CLI (from repository root)
-python3 zyme_tools.py run plm_sol --input tools/enzyme_properties/solubility_and_aggregation/plm_sol/examples/request.json
+python3 zymekit.py run plm_sol --input tools/enzyme_properties/solubility_and_aggregation/plm_sol/examples/request.json
 ```
 
 ```bash

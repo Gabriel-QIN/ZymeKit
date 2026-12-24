@@ -43,19 +43,19 @@ Python 3.10+ and `rate4site` on Linux x86-64. Tested with 3.0.0. No separate mod
 
 ## Quickstart
 
-Run via the unified `zyme_tools` Python API, the `zyme_tools.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
 
 ```python
 import json
 from pathlib import Path
-import zyme_tools
+import zymekit
 
 req = json.loads(Path("tools/evolutionary_analysis/evolutionary_conservation/rate4site/examples/request.json").read_text(encoding="utf-8"))
-result = zyme_tools.run("rate4site", **req)
+result = zymekit.run("rate4site", **req)
 ```
 
 ```bash
-python zyme_tools.py run rate4site --input tools/evolutionary_analysis/evolutionary_conservation/rate4site/examples/request.json
+python zymekit.py run rate4site --input tools/evolutionary_analysis/evolutionary_conservation/rate4site/examples/request.json
 ```
 
 ```bash

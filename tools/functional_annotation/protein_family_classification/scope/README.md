@@ -34,18 +34,18 @@ Python standard library. Set `SCOPE_DATA` to the directory containing `dir.cla.s
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("scope", **request)
+result = zymekit.run("scope", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run scope --input examples/request.json
+python zymekit.py run scope --input examples/request.json
 ```
 
 ### Standalone `api.py`

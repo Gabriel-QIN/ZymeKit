@@ -37,18 +37,18 @@ Python 3.10+. Tested with python=3.13 and Python standard library only. No model
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("interproscan", **request)
+result = zymekit.run("interproscan", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run interproscan --input examples/request.json
+python zymekit.py run interproscan --input examples/request.json
 ```
 
 ### Standalone `api.py`

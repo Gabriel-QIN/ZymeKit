@@ -37,18 +37,18 @@ The [pinned wheel](requirements.txt) is RDKit 2026.9.3. The reference checks use
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("rdkit", **request)
+result = zymekit.run("rdkit", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run rdkit --input examples/request.json
+python zymekit.py run rdkit --input examples/request.json
 ```
 
 ### Standalone `api.py`

@@ -47,18 +47,18 @@ Point `ESM3_DATA` at a snapshot containing `data/weights/esm3_sm_open_v1.pth`. T
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("esm3", **request)
+result = zymekit.run("esm3", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run esm3 --input examples/request.json
+python zymekit.py run esm3 --input examples/request.json
 ```
 
 ### Standalone `api.py`

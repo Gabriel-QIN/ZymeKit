@@ -36,21 +36,21 @@ Set `DEEPSIG_DATA` to the DeepSig deployment directory containing `upstream/deep
 
 ## Quickstart
 
-Run `deepsig` through the unified `zyme_tools` Python API, the unified CLI, or the standalone `api.py`:
+Run `deepsig` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
 
 ```python
 # Unified Python API (from repository root)
-import zyme_tools
+import zymekit
 from pathlib import Path
 import json
 
 request = json.loads(Path("tools/enzyme_properties/localization_and_topology/deepsig/examples/request.json").read_text()) if Path("tools/enzyme_properties/localization_and_topology/deepsig/examples/request.json").exists() else {}
-result = zyme_tools.run("deepsig", **request)
+result = zymekit.run("deepsig", **request)
 ```
 
 ```bash
 # Unified CLI (from repository root)
-python3 zyme_tools.py run deepsig --input tools/enzyme_properties/localization_and_topology/deepsig/examples/request.json
+python3 zymekit.py run deepsig --input tools/enzyme_properties/localization_and_topology/deepsig/examples/request.json
 ```
 
 ```bash

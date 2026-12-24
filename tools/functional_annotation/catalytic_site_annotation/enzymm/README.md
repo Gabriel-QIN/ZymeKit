@@ -45,18 +45,18 @@ The tested image digest is `31c0d25abbee2a37666f8d908a1d67d2605439691751be5b5f43
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("enzymm", **request)
+result = zymekit.run("enzymm", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run enzymm --input examples/request.json
+python zymekit.py run enzymm --input examples/request.json
 ```
 
 ### Standalone `api.py`

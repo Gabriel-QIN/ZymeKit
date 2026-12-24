@@ -45,21 +45,21 @@ The predictor is cached in-process keyed by `(root, device)`.
 
 ## Quickstart
 
-Run `ophpred` through the unified `zyme_tools` Python API, the unified CLI, or the standalone `api.py`:
+Run `ophpred` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
 
 ```python
 # Unified Python API (from repository root)
-import zyme_tools
+import zymekit
 from pathlib import Path
 import json
 
 request = json.loads(Path("tools/enzyme_properties/optimal_ph/ophpred/examples/request.json").read_text()) if Path("tools/enzyme_properties/optimal_ph/ophpred/examples/request.json").exists() else {}
-result = zyme_tools.run("ophpred", **request)
+result = zymekit.run("ophpred", **request)
 ```
 
 ```bash
 # Unified CLI (from repository root)
-python3 zyme_tools.py run ophpred --input tools/enzyme_properties/optimal_ph/ophpred/examples/request.json
+python3 zymekit.py run ophpred --input tools/enzyme_properties/optimal_ph/ophpred/examples/request.json
 ```
 
 ```bash

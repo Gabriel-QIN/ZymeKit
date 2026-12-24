@@ -1,13 +1,13 @@
-# Contributing to `enzyme-tools`
+# Contributing to `ZymeKit`
 
-Thank you for your interest in contributing to `enzyme-tools`. This guide covers the repository layout, how to add or update a toolkit, and how to verify your changes before opening a pull request.
+Thank you for your interest in contributing to `ZymeKit`. This guide covers the repository layout, how to add or update a toolkit, and how to verify your changes before opening a pull request.
 
 ## Repository Layout
 
 ```text
-enzyme-tools/
+ZymeKit/
 ├── README.md              # Public overview, setup, and tool catalog
-├── zyme_tools.py          # Unified Python API and CLI entry point
+├── zymekit.py          # Unified Python API and CLI entry point
 ├── server.py              # Local MCP stdio server
 ├── runtime.py             # Isolated worker selection and execution
 ├── environment.yml        # Base service environment
@@ -49,8 +49,8 @@ enzyme-tools/
 
 ```bash
 conda env create -f environment.yml
-conda activate enzyme-tools-api
-python zyme_tools.py list --all
+conda activate zymekit-api
+python zymekit.py list --all
 ```
 
 Register local Python interpreters and asset directories in `local.json` (gitignored).

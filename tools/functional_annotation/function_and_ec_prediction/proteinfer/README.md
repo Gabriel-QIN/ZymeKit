@@ -35,18 +35,18 @@ The file reader uses only the Python standard library. It installs no model or c
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("proteinfer", **request)
+result = zymekit.run("proteinfer", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run proteinfer --input examples/request.json
+python zymekit.py run proteinfer --input examples/request.json
 ```
 
 ### Standalone `api.py`

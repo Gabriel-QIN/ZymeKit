@@ -30,13 +30,13 @@ Python standard library and stride on PATH. No separate data directory is requir
 ## Quickstart
 ```python
 # 1. Unified Python API (from repo root)
-from zyme_tools import call
+from zymekit import call
 result = call("stride", **request)
 ```
 
 ```bash
 # 2. Unified CLI (from repo root)
-python zyme_tools.py call stride --input tools/structure_analysis/protein_structure_analysis/stride/examples/request.json
+python zymekit.py call stride --input tools/structure_analysis/protein_structure_analysis/stride/examples/request.json
 
 # 3. Standalone api.py (from this tool directory)
 python api.py < examples/request.json

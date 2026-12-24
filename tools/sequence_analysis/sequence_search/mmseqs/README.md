@@ -39,18 +39,18 @@ Python 3.10+ and `mmseqs` on Linux x86-64. Tested with Debian 13-45111+ds-2 and 
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("mmseqs", **request)
+result = zymekit.run("mmseqs", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run mmseqs --input examples/request.json
+python zymekit.py run mmseqs --input examples/request.json
 ```
 
 ### Standalone `api.py`

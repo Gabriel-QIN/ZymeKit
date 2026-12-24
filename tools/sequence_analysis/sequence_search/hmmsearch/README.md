@@ -43,18 +43,18 @@ Python 3.10+ and `hmmbuild hmmsearch` on Linux x86-64. Tested with HMMER 3.3.2 a
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("hmmsearch", **request)
+result = zymekit.run("hmmsearch", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run hmmsearch --input examples/request.json
+python zymekit.py run hmmsearch --input examples/request.json
 ```
 
 ### Standalone `api.py`

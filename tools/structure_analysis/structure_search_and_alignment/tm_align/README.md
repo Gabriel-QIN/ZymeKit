@@ -28,13 +28,13 @@ The installer pins the Bioconda package `tmalign=20240303` and Python 3.13. The 
 ## Quickstart
 ```python
 # 1. Unified Python API (from repo root)
-from zyme_tools import call
+from zymekit import call
 result = call("tm_align", **request)
 ```
 
 ```bash
 # 2. Unified CLI (from repo root)
-python zyme_tools.py call tm_align --input tools/structure_analysis/structure_search_and_alignment/tm_align/examples/request.json
+python zymekit.py call tm_align --input tools/structure_analysis/structure_search_and_alignment/tm_align/examples/request.json
 
 # 3. Standalone api.py (from this tool directory)
 python api.py < examples/request.json

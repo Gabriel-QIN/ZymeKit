@@ -27,19 +27,19 @@ $$
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-from zyme_tools import run_tool
+from zymekit import run_tool
 
 result = run_tool("rosettafold3", {"mode": "verify", "device": "cpu"})
 print(result)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run rosettafold3 --args '{"mode": "verify", "device": "cpu"}'
+python zymekit.py run rosettafold3 --args '{"mode": "verify", "device": "cpu"}'
 ```
 
 ### Standalone `api.py`

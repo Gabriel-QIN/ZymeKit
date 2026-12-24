@@ -24,16 +24,16 @@ Positive values indicate mutations favored by evolutionary context; negative val
 - **Environment variable**: Set `ESM1V_DATA` or `TORCH_HOME` to point to the cached `esm1v_t33_650M_UR90S_1.pt` checkpoint.
 
 ## Quickstart
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("esm1v", **request)
+result = zymekit.run("esm1v", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 ```bash
-python3 zyme_tools.py run esm1v @examples/request.json
+python3 zymekit.py run esm1v @examples/request.json
 ```
 
 ### Standalone `api.py`

@@ -50,18 +50,18 @@ Place or locally link the following files under `DISCODE_DATA`, which defaults t
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("discode", **request)
+result = zymekit.run("discode", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run discode --input examples/request.json
+python zymekit.py run discode --input examples/request.json
 ```
 
 ### Standalone `api.py`

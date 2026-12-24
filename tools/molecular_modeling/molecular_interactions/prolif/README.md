@@ -43,19 +43,19 @@ prolif==2.2.1, rdkit==2022.09.1. No separate data directory is required.
 
 ## Quickstart
 
-Run via the unified `zyme_tools` Python API, the `zyme_tools.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
 
 ```python
 import json
 from pathlib import Path
-import zyme_tools
+import zymekit
 
 req = json.loads(Path("tools/molecular_modeling/molecular_interactions/prolif/examples/request.json").read_text(encoding="utf-8"))
-result = zyme_tools.run("prolif", **req)
+result = zymekit.run("prolif", **req)
 ```
 
 ```bash
-python zyme_tools.py run prolif --input tools/molecular_modeling/molecular_interactions/prolif/examples/request.json
+python zymekit.py run prolif --input tools/molecular_modeling/molecular_interactions/prolif/examples/request.json
 ```
 
 ```bash

@@ -42,21 +42,21 @@ Required Python packages are listed in [requirements.txt](requirements.txt).
 
 ## Quickstart
 
-Run `ezspecificity` through the unified `zyme_tools` Python API, the unified CLI, or the standalone `api.py`:
+Run `ezspecificity` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
 
 ```python
 # Unified Python API (from repository root)
-import zyme_tools
+import zymekit
 from pathlib import Path
 import json
 
 request = json.loads(Path("tools/enzyme_properties/substrate_specificity/ezspecificity/examples/request.json").read_text()) if Path("tools/enzyme_properties/substrate_specificity/ezspecificity/examples/request.json").exists() else {}
-result = zyme_tools.run("ezspecificity", **request)
+result = zymekit.run("ezspecificity", **request)
 ```
 
 ```bash
 # Unified CLI (from repository root)
-python3 zyme_tools.py run ezspecificity --input tools/enzyme_properties/substrate_specificity/ezspecificity/examples/request.json
+python3 zymekit.py run ezspecificity --input tools/enzyme_properties/substrate_specificity/ezspecificity/examples/request.json
 ```
 
 ```bash

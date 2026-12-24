@@ -38,18 +38,18 @@ Python standard library. Set `KEGG_REACTION_DATA` to the directory containing `k
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("kegg_reaction", **request)
+result = zymekit.run("kegg_reaction", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run kegg_reaction --input examples/request.json
+python zymekit.py run kegg_reaction --input examples/request.json
 ```
 
 ### Standalone `api.py`

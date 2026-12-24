@@ -41,19 +41,19 @@ Python standard library and the `iqtree` executable. The installer requests IQ-T
 
 ## Quickstart
 
-Run via the unified `zyme_tools` Python API, the `zyme_tools.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
 
 ```python
 import json
 from pathlib import Path
-import zyme_tools
+import zymekit
 
 req = json.loads(Path("tools/evolutionary_analysis/phylogenetic_inference/iqtree/examples/request.json").read_text(encoding="utf-8"))
-result = zyme_tools.run("iqtree", **req)
+result = zymekit.run("iqtree", **req)
 ```
 
 ```bash
-python zyme_tools.py run iqtree --input tools/evolutionary_analysis/phylogenetic_inference/iqtree/examples/request.json
+python zymekit.py run iqtree --input tools/evolutionary_analysis/phylogenetic_inference/iqtree/examples/request.json
 ```
 
 ```bash

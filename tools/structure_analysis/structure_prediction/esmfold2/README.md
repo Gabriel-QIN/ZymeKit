@@ -29,19 +29,19 @@ $$
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-from zyme_tools import run_tool
+from zymekit import run_tool
 
 result = run_tool("esmfold2", {"device": "cpu"})
 print(result)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run esmfold2 --args '{"device": "cpu"}'
+python zymekit.py run esmfold2 --args '{"device": "cpu"}'
 ```
 
 ### Standalone `api.py`

@@ -47,21 +47,21 @@ No PyTorch or `fair-esm` installation is required because the ESM-12 token alpha
 
 ## Quickstart
 
-Run `netsolp` through the unified `zyme_tools` Python API, the unified CLI, or the standalone `api.py`:
+Run `netsolp` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
 
 ```python
 # Unified Python API (from repository root)
-import zyme_tools
+import zymekit
 from pathlib import Path
 import json
 
 request = json.loads(Path("tools/enzyme_properties/solubility_and_aggregation/netsolp/examples/request.json").read_text()) if Path("tools/enzyme_properties/solubility_and_aggregation/netsolp/examples/request.json").exists() else {}
-result = zyme_tools.run("netsolp", **request)
+result = zymekit.run("netsolp", **request)
 ```
 
 ```bash
 # Unified CLI (from repository root)
-python3 zyme_tools.py run netsolp --input tools/enzyme_properties/solubility_and_aggregation/netsolp/examples/request.json
+python3 zymekit.py run netsolp --input tools/enzyme_properties/solubility_and_aggregation/netsolp/examples/request.json
 ```
 
 ```bash

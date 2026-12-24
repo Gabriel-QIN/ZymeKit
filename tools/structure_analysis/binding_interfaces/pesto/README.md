@@ -35,13 +35,13 @@ The old manifest lists one `model_ckpt.pt` and no database snapshot. The file na
 ## Quickstart
 ```python
 # 1. Unified Python API (from repo root)
-from zyme_tools import call
+from zymekit import call
 result = call("pesto", **request)
 ```
 
 ```bash
 # 2. Unified CLI (from repo root)
-python zyme_tools.py call pesto --input tools/structure_analysis/binding_interfaces/pesto/examples/request.json
+python zymekit.py call pesto --input tools/structure_analysis/binding_interfaces/pesto/examples/request.json
 
 # 3. Standalone api.py (from this tool directory)
 python api.py < examples/request.json

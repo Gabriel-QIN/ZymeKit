@@ -24,16 +24,16 @@ where $X$ denotes backbone coordinates and $A$ denotes atomic context features.
 - **Environment variable**: Set `LIGANDMPNN_DATA` to the LigandMPNN directory containing `source/` and `model_params/`.
 
 ## Quickstart
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("ligandmpnn", **request)
+result = zymekit.run("ligandmpnn", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 ```bash
-python3 zyme_tools.py run ligandmpnn @examples/request.json
+python3 zymekit.py run ligandmpnn @examples/request.json
 ```
 
 ### Standalone `api.py`

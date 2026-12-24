@@ -28,13 +28,13 @@ The only Python dependency is `gemmi==0.7.5`, pinned in [requirements.txt](requi
 ## Quickstart
 ```python
 # 1. Unified Python API (from repo root)
-from zyme_tools import call
+from zymekit import call
 result = call("gemmi", **request)
 ```
 
 ```bash
 # 2. Unified CLI (from repo root)
-python zyme_tools.py call gemmi --input tools/structure_analysis/protein_structure_analysis/gemmi/examples/request.json
+python zymekit.py call gemmi --input tools/structure_analysis/protein_structure_analysis/gemmi/examples/request.json
 
 # 3. Standalone api.py (from this tool directory)
 python api.py < examples/request.json
