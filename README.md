@@ -3,7 +3,7 @@
 ![ZymeKit Banner](docs/assets/banner.jpg)
 
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)
-![Tools](https://img.shields.io/badge/Tools-165-046e7a.svg)
+![Tools](https://img.shields.io/badge/Tools-159-046e7a.svg)
 ![MCP Ready](https://img.shields.io/badge/MCP-stdio%20server-046e7a.svg)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![GitHub](https://img.shields.io/badge/GitHub-ZymeKit-181717.svg?logo=github)](https://github.com/Gabriel-QIN/ZymeKit)
@@ -92,7 +92,6 @@ Add the following entry to your MCP client configuration:
 │   ├── <a href="tools/sequence_analysis/protein_representation/prott5/">prott5/</a>                           # ProtT5-XL-UniRef50 protein embeddings
 │   └── <a href="tools/sequence_analysis/protein_representation/saprot/">saprot/</a>                           # Structure-aware protein language model (3Di + AA)
 ├── <a href="tools/sequence_analysis/sequence_alignment/">sequence_alignment/</a>
-│   ├── <a href="tools/sequence_analysis/sequence_alignment/biotite_pairwise/">biotite_pairwise/</a>                 # Pairwise sequence alignment with Biotite
 │   ├── <a href="tools/sequence_analysis/sequence_alignment/clustalo/">clustalo/</a>                         # Clustal Omega multiple sequence alignment
 │   ├── <a href="tools/sequence_analysis/sequence_alignment/mafft/">mafft/</a>                            # MAFFT multiple sequence alignment
 │   └── <a href="tools/sequence_analysis/sequence_alignment/muscle/">muscle/</a>                           # MUSCLE multiple sequence alignment
@@ -169,11 +168,8 @@ Add the following entry to your MCP client configuration:
 │   ├── <a href="tools/structure_analysis/metal_binding_sites/checkmymetal/">checkmymetal/</a>                     # Metal coordination geometry validation
 │   └── <a href="tools/structure_analysis/metal_binding_sites/mib2/">mib2/</a>                             # Metal ion-binding site prediction
 ├── <a href="tools/structure_analysis/protein_structure_analysis/">protein_structure_analysis/</a>
-│   ├── <a href="tools/structure_analysis/protein_structure_analysis/bio_pdb/">bio_pdb/</a>                          # Biopython PDB/mmCIF structure utilities
-│   ├── <a href="tools/structure_analysis/protein_structure_analysis/biotite/">biotite/</a>                          # Biotite structural analysis
 │   ├── <a href="tools/structure_analysis/protein_structure_analysis/dssp/">dssp/</a>                             # Secondary structure assignment
 │   ├── <a href="tools/structure_analysis/protein_structure_analysis/freesasa/">freesasa/</a>                         # Solvent-accessible surface area
-│   ├── <a href="tools/structure_analysis/protein_structure_analysis/gemmi/">gemmi/</a>                            # Fast mmCIF/PDB parsing and geometry
 │   └── <a href="tools/structure_analysis/protein_structure_analysis/stride/">stride/</a>                           # Knowledge-based secondary structure assignment
 ├── <a href="tools/structure_analysis/structure_prediction/">structure_prediction/</a>
 │   ├── <a href="tools/structure_analysis/structure_prediction/alphafold2/">alphafold2/</a>                       # ColabFold / AlphaFold 2 structure prediction

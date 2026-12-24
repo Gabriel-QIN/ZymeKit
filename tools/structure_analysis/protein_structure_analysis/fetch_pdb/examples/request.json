@@ -1,8 +1,0 @@
-{
-  "accession": "1UBI",
-  "file_format": "mmcif",
-  "chain": "A",
-  "source": "offline",
-  "include_coordinates": false,
-  "timeout_seconds": 30
-}

@@ -1,12 +1,12 @@
-# Sequence Analysis
+# Sequence Alignment
 
-Sequence search, multiple sequence alignment, redundancy clustering, and protein language model representations.
+Part of **[Sequence Analysis](../README.md)**.
 
-## Categories
+## Tools
 
-| Category | Tools | Description |
-|---|---:|---|
-| [Protein Representation](protein_representation/README.md) | 7 | Compute a whole-record ESM-2 embedding or pair similarity |
-| [Sequence Alignment](sequence_alignment/README.md) | 5 | Compute a global pairwise protein alignment and native score using Biotite |
-| [Sequence Clustering](sequence_clustering/README.md) | 8 | Cluster supplied rows with CD-HIT |
-| [Sequence Search](sequence_search/README.md) | 6 | Pairwise BLASTp on two supplied strings, no external database |
+| Tool | Key | Summary |
+|---|---|---|
+| [clustalo](clustalo/README.md) | `clustalo` | Compute an ordered protein alignment with Clustal Omega and optional iterative refinement. |
+| [dali_masked_msa](dali_masked_msa/README.md) | `dali_masked_msa` | Perform conservation and occupancy-based MSA masking and filtering, returning column occupancy, Shannon entropy, cons... |
+| [mafft](mafft/README.md) | `mafft` | Align short protein sequences with MAFFT 7 and return gapped rows in input order. |
+| [muscle](muscle/README.md) | `muscle` | Align short protein records with MUSCLE 5 and restore input order after a single replicate. |
