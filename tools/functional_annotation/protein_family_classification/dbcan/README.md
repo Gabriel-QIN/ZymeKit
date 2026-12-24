@@ -1,5 +1,7 @@
 # dbCAN report reader
 
+![dbCAN Banner](assets/banner.jpg)
+
 Run real dbCAN CAZyme annotation on protein FASTA or summarize an existing overview.tsv report. Original repository: <https://github.com/bcb-unl/run_dbcan_new>.
 
 ## What It Does
