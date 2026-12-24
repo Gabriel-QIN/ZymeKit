@@ -1,5 +1,7 @@
 # AutoDock Vina – PDBQT splitting
 
+![AutoDock Vina Banner](assets/banner.jpg)
+
 Split a supplied PDBQT ensemble using AutoDock Vina's vina_split utility.
 
 ## What It Does

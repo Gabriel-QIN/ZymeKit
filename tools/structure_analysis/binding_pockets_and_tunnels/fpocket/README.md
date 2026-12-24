@@ -1,5 +1,7 @@
 # fpocket
 
+![fpocket Banner](assets/banner.jpg)
+
 Detect and summarize ligand-binding cavities in protein structures using Voronoi tessellation and alpha spheres.
 
 ## What It Does
