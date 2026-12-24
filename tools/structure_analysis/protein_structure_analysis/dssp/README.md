@@ -1,5 +1,7 @@
 # DSSP
 
+![DSSP Banner](assets/banner.jpg)
+
 Assign residue-level secondary structure from backbone geometry and hydrogen-bonding patterns using `mkdssp`.
 
 ## What It Does

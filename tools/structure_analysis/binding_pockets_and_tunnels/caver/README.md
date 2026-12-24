@@ -1,5 +1,7 @@
 # CAVER
 
+![CAVER Banner](assets/banner.jpg)
+
 Detect and characterize protein tunnels and channels leading from a buried active site to the solvent.
 
 ## What It Does

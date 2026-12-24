@@ -1,5 +1,7 @@
 # P2Rank
 
+![P2Rank Banner](assets/banner.jpg)
+
 Predict ligand-binding pockets on protein surfaces using a random-forest classifier over local chemical/geometric features.
 
 ## What It Does

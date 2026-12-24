@@ -1,8 +1,8 @@
 # PeSTo
 
-Predict protein binding interfaces (and evaluate archived binary classification reports) using an SE(3)-equivariant geometric Transformer.
+![PeSTo Banner](assets/banner.png)
 
-![PeSTo overview](assets/pesto_summary.png)
+Predict protein binding interfaces (and evaluate archived binary classification reports) using an SE(3)-equivariant geometric Transformer.
 
 ## What It Does
 - Accepts a protein structure (for `predict`) or archived binary labels/probabilities (for `evaluate_report`).
