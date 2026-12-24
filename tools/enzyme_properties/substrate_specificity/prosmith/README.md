@@ -16,7 +16,7 @@ $$
 P(\text{interact} \mid \mathbf{E}, \mathbf{S}) = \sigma\!\left(\mathbf{w}^{\top} \mathbf{h}_{\text{CLS}} + b\right) = \frac{1}{1 + e^{-(\mathbf{w}^{\top} \mathbf{h}_{\text{CLS}} + b)}}
 $$
 
-**Upstream repository:** [https://github.com/AlexanderKroll/ProSmith](https://github.com/AlexanderKroll/ProSmith)
+**Original repository:** [https://github.com/AlexanderKroll/ProSmith](https://github.com/AlexanderKroll/ProSmith)
 
 ## Installation & Model Weights
 
@@ -106,7 +106,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: The upstream MIT License carries a 2023 copyright notice for AlexanderKroll.
+redistribution: The original MIT License carries a 2023 copyright notice for AlexanderKroll.
   Preserve the copyright and permission notices with copies. Review the separate research
   archive, model files and external dependencies under their own terms.
 reference: https://github.com/AlexanderKroll/ProSmith/blob/d051e1379c3e5bb2062112321be13e7228b7fab0/LICENSE

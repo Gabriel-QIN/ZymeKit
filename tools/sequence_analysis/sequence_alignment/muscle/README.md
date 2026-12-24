@@ -1,6 +1,6 @@
 # MUSCLE 5
 
-Align short protein records with MUSCLE 5 and restore input order after a single replicate. Upstream repository: <https://github.com/rcedgar/muscle>.
+Align short protein records with MUSCLE 5 and restore input order after a single replicate. Original repository: <https://github.com/rcedgar/muscle>.
 
 ## What It Does
 

@@ -1,6 +1,6 @@
 # RXNFP
 
-Compute a 256-element RXNFP fingerprint by default or classify one reaction SMILES with task=classify. The classifier returns ranked numeric class IDs and softmax scores over 50 outputs. Upstream repository: <https://github.com/rxn4chemistry/rxnfp>.
+Compute a 256-element RXNFP fingerprint by default or classify one reaction SMILES with task=classify. The classifier returns ranked numeric class IDs and softmax scores over 50 outputs. Original repository: <https://github.com/rxn4chemistry/rxnfp>.
 
 ## What It Does
 
@@ -138,9 +138,9 @@ installed_distributions:
   transformers:
     license: Apache 2.0 License
     version: 4.30.2
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/rxn4chemistry/rxnfp
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 ```
 

@@ -1,6 +1,6 @@
 # ESTHER
 
-ESTHER family names by prefix. Upstream repository: <https://bioweb.supagro.inra.fr/ESTHER/>.
+ESTHER family names by prefix. Original repository: <https://bioweb.supagro.inra.fr/ESTHER/>.
 
 ## What It Does
 
@@ -93,7 +93,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://bioweb.supagro.inra.fr/ESTHER/
 software: unverified
 weights: unverified

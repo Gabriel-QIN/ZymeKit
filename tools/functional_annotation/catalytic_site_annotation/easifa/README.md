@@ -6,7 +6,7 @@ Check whether a saved EasIFA batch accounts for every reported record. The reade
 
 ## Background
 
-The upstream `easifa_predict.py` stores successful records in `batch_results`, stores failed identifiers in `failed_ids` and writes three summary counts. The reader reconciles these lists and can also check array lengths. The previous registration used `2.0-sequence-only-cpu-cuda-2`. Its equivalence to catalog label `2.0-sequence-only-candidate-batch-1` is unverified.
+The original `easifa_predict.py` stores successful records in `batch_results`, stores failed identifiers in `failed_ids` and writes three summary counts. The reader reconciles these lists and can also check array lengths. The previous registration used `2.0-sequence-only-cpu-cuda-2`. Its equivalence to catalog label `2.0-sequence-only-candidate-batch-1` is unverified.
 
 ## Applications
 
@@ -52,7 +52,7 @@ Each success has a unique string `id` and a positive signed 64-bit integer `sequ
 
 ## Usage examples
 
-The [redacted batch](examples/batch_results.json) retains the four lengths and counters from upstream `test/batch_results.json`. It replaces IDs and removes inputs and predictions. The [script](example.py) and [JSON request](examples/request.json) use these same metadata.
+The [redacted batch](examples/batch_results.json) retains the four lengths and counters from original `test/batch_results.json`. It replaces IDs and removes inputs and predictions. The [script](example.py) and [JSON request](examples/request.json) use these same metadata.
 
 ```python
 from pathlib import Path
@@ -133,11 +133,10 @@ offline_report:
 ```yaml
 legacy_operation: easifa
 adapter: Project terms apply to the independent report reader.
-upstream: MIT
 notice: LICENSE-EasIFA.txt
 bundled_content: Redacted batch counters and lengths derived from test/batch_results.json.
 weights: Not included. Separate terms unverified.
-data: No upstream input sequences, reaction records or predictions included.
+data: No original input sequences, reaction records or predictions included.
 sources: links.yaml
 ```
 

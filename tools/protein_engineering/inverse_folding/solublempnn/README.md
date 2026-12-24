@@ -1,7 +1,5 @@
 # SolubleMPNN
 
-[Inverse Folding](../README.md) · `solublempnn` · [Implementation audit](../../../../TOOL_AUDIT.md)
-
 Standalone Python API (`api.py`).
 
 Solubility-biased ProteinMPNN variant trained on soluble PDB structures to improve recombinant expression and solubility ([dauparas/ProteinMPNN](https://github.com/dauparas/ProteinMPNN)).

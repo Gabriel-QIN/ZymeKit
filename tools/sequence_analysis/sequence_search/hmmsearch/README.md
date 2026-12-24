@@ -1,6 +1,6 @@
 # HMMER profile search
 
-Score supplied targets against a temporary profile built from an existing alignment. Upstream repository: <https://github.com/EddyRivasLab/hmmer>.
+Score supplied targets against a temporary profile built from an existing alignment. Original repository: <https://github.com/EddyRivasLab/hmmer>.
 
 ## What It Does
 
@@ -98,14 +98,13 @@ Install both executables from the same HMMER3 release. The reader rejects multip
 
 ```yaml
 publication: https://doi.org/10.1371/journal.pcbi.1002195
-upstream: https://github.com/EddyRivasLab/hmmer
 ```
 
 ### License
 
 ```yaml
 example: Synthetic example
-redistribution: Consult upstream and bundled dependency notices.
+redistribution: Consult original and bundled dependency notices.
 software: BSD for HMMER 3.3.2
 source: https://github.com/EddyRivasLab/hmmer
 weights: none

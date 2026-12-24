@@ -18,7 +18,7 @@ $$
 p_c = \frac{1}{5} \sum_{m=1}^{5} \frac{\exp(z_c^{(m)})}{\sum_{j=1}^{3} \exp(z_j^{(m)})}, \qquad c \in \{\text{acidic},\, \text{neutral},\, \text{alkaline}\}
 $$
 
-**Upstream repository:** [https://github.com/biomed-AI/GraphEC](https://github.com/biomed-AI/GraphEC)
+**Original repository:** [https://github.com/biomed-AI/GraphEC](https://github.com/biomed-AI/GraphEC)
 
 ![GraphEC architecture overview](https://github.com/YidongSong/GraphEC/assets/42714970/a4bbacbe-72d3-4884-9d94-7924f63a8aea)
 

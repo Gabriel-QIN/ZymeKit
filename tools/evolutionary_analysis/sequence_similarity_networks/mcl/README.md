@@ -18,8 +18,6 @@ Given a column-stochastic transition matrix $M$ derived from a weighted graph, M
 
 $$M^{(t+1)} = \Gamma_r\!\left(\bigl(M^{(t)}\bigr)^e\right), \qquad \bigl(\Gamma_r(A)\bigr)_{ij} = \frac{A_{ij}^r}{\sum_{k} A_{kj}^r}$$
 
-Upstream repository: [markov_clustering (GitHub)](https://github.com/GuyAllard/markov_clustering).
-
 ## Installation & Model Weights
 
 On Linux x86-64, run `./install.sh --check` to test the active Python interpreter. A plain `./install.sh` reuses a compatible installation. For a dedicated prefix, configure `HTTPS_PROXY` and use an unused directory. The installer preserves existing environments and checks the selected package versions and numerical results.
@@ -121,9 +119,9 @@ installed_distributions:
   numpy:
     license: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
     version: 2.5.5
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/GuyAllard/markov_clustering
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 ```
 

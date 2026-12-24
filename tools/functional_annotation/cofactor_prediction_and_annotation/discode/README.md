@@ -1,8 +1,8 @@
 # DISCODE cofactor classification
 
-Classify a supplied protein record with the local DISCODE cofactor classifier. Return only the two independent NAD and NADP decisions. Upstream repository: <https://github.com/SBML-Kimlab/DISCODE/blob/af7884d2681549946786b9a4f2bc30de5e1bcabf/LICENSE>.
+Classify a supplied protein record with the local DISCODE cofactor classifier. Return only the two independent NAD and NADP decisions. Original repository: <https://github.com/SBML-Kimlab/DISCODE/blob/af7884d2681549946786b9a4f2bc30de5e1bcabf/LICENSE>.
 
-![DISCODE cofactor classification overview](upstream/DISCODE.png)
+![DISCODE cofactor classification overview](assets/DISCODE.png)
 
 ## What It Does
 
@@ -18,7 +18,7 @@ Annotate an existing oxidoreductase record within the scope of the original cofa
 
 ## How It Works
 
-The ESM-2 35M encoder supplies final-layer residue states, excluding the start and end tokens. The installed DISCODE 1.0.1 classifier applies its trained transformer and independent sigmoid outputs. Each decision uses the upstream threshold of 0.5.
+The ESM-2 35M encoder supplies final-layer residue states, excluding the start and end tokens. The installed DISCODE 1.0.1 classifier applies its trained transformer and independent sigmoid outputs. Each decision uses the original threshold of 0.5.
 
 DISCODE classifies NAD/NADP cofactor binding directly from amino acid sequence using a fine-tuned pretrained protein language model backbone.
 
@@ -96,11 +96,11 @@ Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single 
 
 To repeat the [device check](test_api.py), run `python -c "from test_api import test_device; test_device()"` from this directory. With CUDA visible it compares both labels on the two devices. With CUDA hidden it checks automatic CPU selection and explicit CUDA rejection.
 
-Whole-record classification only. No probabilities, saliency maps, residue rankings, mutation scans or design operations are exposed. The smoke test checks agreement with the upstream classifier on one input. It does not establish scientific accuracy.
+Whole-record classification only. No probabilities, saliency maps, residue rankings, mutation scans or design operations are exposed. The smoke test checks agreement with the original classifier on one input. It does not establish scientific accuracy.
 
 **Troubleshooting:**
 
-The adapter loads only the reviewed `discode/models.py` from the installed distribution. It checks the source digest before import to avoid loading unrelated plotting modules. If that check fails, verify the 1.0.1 distribution and review any upstream changes.
+The adapter loads only the reviewed `discode/models.py` from the installed distribution. It checks the source digest before import to avoid loading unrelated plotting modules. If that check fails, verify the 1.0.1 distribution and review any original changes.
 
 ## Sources, License, and Citation
 

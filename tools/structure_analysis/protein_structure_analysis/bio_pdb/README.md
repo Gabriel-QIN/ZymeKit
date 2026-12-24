@@ -1,6 +1,6 @@
 # Biopython Bio.PDB
 
-Parse, inspect, and summarize PDB/mmCIF structures with Biopython's SMCRA hierarchy. Upstream: [Biopython Bio.PDB](https://github.com/biopython/biopython).
+Parse, inspect, and summarize PDB/mmCIF structures with Biopython's SMCRA hierarchy.
 
 ## What It Does
 - Accepts a PDB or mmCIF coordinate block.
@@ -76,9 +76,9 @@ installed_distributions:
   biopython:
     license: LicenseRef-Biopython-License-Agreement
     version: '1.88'
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://biopython.org/
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 ```
 

@@ -1,7 +1,5 @@
 # ProteinMPNN
 
-[Inverse Folding](../README.md) · `proteinmpnn` · [Implementation audit](../../../../TOOL_AUDIT.md)
-
 Standalone Python API (`api.py`).
 
 Message-passing neural network for robust de novo protein sequence design conditioned on 3D backbone coordinates ([dauparas/ProteinMPNN](https://github.com/dauparas/ProteinMPNN)).
@@ -95,7 +93,7 @@ redistribution: The reference inventory identifies MIT for the released code and
   the applicable copyright and permission notices and check separately sourced assets.
 reference: https://github.com/dauparas/ProteinMPNN
 software: MIT
-weights: MIT for upstream release
+weights: MIT for original release
 evidence: The archived README names ProteinMPNN and LigandMPNN under MIT. The inspected software notice credits Justas Dauparas (2024). The checkpoint revision remains unverified.
 documentation_images: No third-party artwork included. Image rights have not been verified.
 packaging: Catalog documentation only. No source distribution, program, data or model weights are bundled.

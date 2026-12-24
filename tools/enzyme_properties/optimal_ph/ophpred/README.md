@@ -18,7 +18,7 @@ $$
 \widehat{\mathrm{pH}}_{\text{opt}} = f_{\text{XGB}}(\bar{\mathbf{e}})
 $$
 
-**Upstream repository:** [https://github.com/i-Molecule/optimalPh](https://github.com/i-Molecule/optimalPh)
+**Original repository:** [https://github.com/i-Molecule/optimalPh](https://github.com/i-Molecule/optimalPh)
 
 ![OphPred pipeline overview](https://github.com/i-Molecule/optimalPh/blob/e838ee46589996240ecad2e3ebee11ab9bdd0b1e/pictures/img_pipeline.jpeg?raw=true)
 
@@ -113,7 +113,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: The upstream README names PolyForm Noncommercial 1.0.0. Commercial
+redistribution: The original README names PolyForm Noncommercial 1.0.0. Commercial
   use requires separate permission. Retain required notices and review the full terms
   for any permitted distribution. Verify model, data, figure and third-party rights
   separately.

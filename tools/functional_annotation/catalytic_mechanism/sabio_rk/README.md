@@ -1,6 +1,6 @@
 # SABIO-RK
 
-Read the name and classification metadata for one SABIO-RK EC key, including provisional codes. No kinetic measurements are returned. Upstream repository: <https://sabiork.h-its.org/>.
+Read the name and classification metadata for one SABIO-RK EC key, including provisional codes. No kinetic measurements are returned. Original repository: <https://sabiork.h-its.org/>.
 
 ## What It Does
 
@@ -98,7 +98,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://sabiork.h-its.org/
 software: unverified
 weights: unverified

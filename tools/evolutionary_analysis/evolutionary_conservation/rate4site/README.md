@@ -20,8 +20,6 @@ $$\hat{r}_j^{\mathrm{ML}} = \arg\max_{r_j > 0} \log P(D_j \mid T, r_j), \qquad \
 
 Standardized scores $z_j = (\hat{r}_j - \bar{r}) / s_r$ rank conserved versus variable positions.
 
-Upstream repository: [Rate4Site](https://www.tau.ac.il/~itaymay/cp/rate4site.html).
-
 ## Installation & Model Weights
 
 With Rate4Site 3.0.0 on PATH, run `./install.sh --check` for an offline version check and regression tests. Set `PYTHON_BIN` to select a Python interpreter. An explicit `TOOL_PREFIX` takes priority over PATH. The installer checks `bin/rate4site` first and then `usr/bin/rate4site`. Relative paths start in the caller's working directory.
@@ -118,14 +116,13 @@ Use an alignment containing variation with an ungapped reference. Degenerate ali
 
 ```yaml
 publication: https://doi.org/10.1093/bioinformatics/18.suppl_1.S71
-upstream: https://www.tau.ac.il/~itaymay/cp/rate4site.html
 ```
 
 ### License
 
 ```yaml
 example: Synthetic example
-redistribution: Consult upstream and bundled dependency notices.
+redistribution: Consult original and bundled dependency notices.
 software: GPL-2.0-or-later for the tested distribution
 source: https://www.tau.ac.il/~itaymay/cp/rate4site.html
 weights: none

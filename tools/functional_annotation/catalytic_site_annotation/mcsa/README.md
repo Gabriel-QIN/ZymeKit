@@ -1,6 +1,6 @@
 # M-CSA
 
-M-CSA ID to EC number via the EnzyMM cross-reference only. Upstream repository: <https://www.ebi.ac.uk/thornton-srv/m-csa/>.
+M-CSA ID to EC number via the EnzyMM cross-reference only. Original repository: <https://www.ebi.ac.uk/thornton-srv/m-csa/>.
 
 ## What It Does
 
@@ -93,7 +93,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://www.ebi.ac.uk/thornton-srv/m-csa/
 software: unverified
 weights: unverified

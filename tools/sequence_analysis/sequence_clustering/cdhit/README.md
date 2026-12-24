@@ -1,6 +1,6 @@
 # CD-HIT
 
-Cluster supplied rows with CD-HIT. Only equal-length records can share a cluster. Upstream repository: <https://github.com/weizhongli/cdhit>.
+Cluster supplied rows with CD-HIT. Only equal-length records can share a cluster. Original repository: <https://github.com/weizhongli/cdhit>.
 
 ## What It Does
 

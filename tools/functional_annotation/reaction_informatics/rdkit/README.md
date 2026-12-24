@@ -1,6 +1,6 @@
 # RDKit
 
-Calculate molecular formula and average mass with RDKit from one inline SMILES or SDF record. Exact mass and isotope-aware formulas are optional. Upstream repository: <https://www.rdkit.org/>.
+Calculate molecular formula and average mass with RDKit from one inline SMILES or SDF record. Exact mass and isotope-aware formulas are optional. Original repository: <https://www.rdkit.org/>.
 
 ## What It Does
 
@@ -106,9 +106,9 @@ installed_distributions:
   rdkit:
     license: BSD-3-Clause
     version: 2026.9.3
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://www.rdkit.org/
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: Not used
 ```
 

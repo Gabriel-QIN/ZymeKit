@@ -1,6 +1,6 @@
 # ESM-2
 
-Compute a whole-record ESM-2 embedding or pair similarity. The differences task compares existing equal-length records without a model. Inspect local vocabulary IDs with tokenize without running the model. Use alignment_summary on two aligned rows with - marking one gap. Upstream repository: <https://github.com/facebookresearch/esm>.
+Compute a whole-record ESM-2 embedding or pair similarity. The differences task compares existing equal-length records without a model. Inspect local vocabulary IDs with tokenize without running the model. Use alignment_summary on two aligned rows with - marking one gap. Original repository: <https://github.com/facebookresearch/esm>.
 
 ## What It Does
 
@@ -18,7 +18,6 @@ Check whether two records have similar global representations. Short examples de
 
 The last hidden layer yields one vector per residue. Both padding and special tokens are removed before reduction.
 
-
 ### Mathematical formulation
 
 Given a protein sequence $x = (x_1, \dots, x_L)$ over the amino acid alphabet $\mathcal{A}$, ESM-2 is trained with the masked language modeling (MLM) objective over a randomly masked index set $\mathcal{M} \subset \{1, \dots, L\}$:
@@ -29,7 +28,7 @@ Per-residue hidden states $h_i \in \mathbb{R}^d$ from the final Transformer laye
 
 $$\bar{h}(x) = \frac{1}{L}\sum_{i=1}^{L} h_i, \qquad \mathrm{sim}(u, v) = \frac{\bar{h}(u)^\top \bar{h}(v)}{\lVert \bar{h}(u) \rVert_2 \,\lVert \bar{h}(v) \rVert_2}.$$
 
-- **Upstream repository**: [facebookresearch/esm](https://github.com/facebookresearch/esm)
+- **Original repository**: [facebookresearch/esm](https://github.com/facebookresearch/esm)
 
 ESM-2 is a masked-language-model Transformer trained on UniRef50. Mean-pooled embeddings average the final hidden states $h_i \in \mathbb{R}^d$ over sequence length $L$:
 
@@ -152,7 +151,7 @@ software: Apache-2.0 (Transformers), MIT (fair-esm)
 weights: MIT (model card)
 data: No database required.
 reference: https://huggingface.co/facebook/esm2_t6_8M_UR50D
-redistribution: Check upstream notices before sharing any weights.
+redistribution: Check original notices before sharing any weights.
 ```
 
 ### Citation

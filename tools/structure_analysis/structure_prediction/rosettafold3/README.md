@@ -1,6 +1,6 @@
 # RoseTTAFold3 (RF3)
 
-Verifies RoseTTAFold3 (RF3) assets or predicts the fixed 5VHT dimer benchmark in single or batch mode on CPU or CUDA. Upstream repository: [https://github.com/RosettaCommons/foundry](https://github.com/RosettaCommons/foundry).
+Verifies RoseTTAFold3 (RF3) assets or predicts the fixed 5VHT dimer benchmark in single or batch mode on CPU or CUDA.
 
 ## What It Does
 
@@ -98,7 +98,7 @@ upstream_images:
 ```yaml
 software: BSD-3-Clause
 reference: https://github.com/RosettaCommons/foundry/blob/9bb95da2defaf4c690d18b5e710d59fb17ae1f1b/LICENSE.md
-weights: BSD-3-Clause for weights referenced for download in the upstream README.
+weights: BSD-3-Clause for weights referenced for download in the original README.
 weights_reference: https://github.com/RosettaCommons/foundry/blob/9bb95da2defaf4c690d18b5e710d59fb17ae1f1b/LICENSE.md
 data: Check any third-party data and software under their own terms.
 redistribution: Retain copyright, license terms and disclaimer. Use of the institution or contributor names for endorsement requires prior written permission.

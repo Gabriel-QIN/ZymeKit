@@ -1,6 +1,6 @@
 # Biotite pairwise alignment
 
-Compute a global pairwise protein alignment and native score using Biotite. Upstream repository: <https://github.com/biotite-dev/biotite>.
+Compute a global pairwise protein alignment and native score using Biotite. Original repository: <https://github.com/biotite-dev/biotite>.
 
 ## What It Does
 

@@ -1,6 +1,6 @@
 # Rhea
 
-Look up one exact ID in a local Rhea TSV. A blank EC column is preserved. The reviewed snapshot has no populated EC entries. Upstream repository: <https://www.rhea-db.org/>.
+Look up one exact ID in a local Rhea TSV. A blank EC column is preserved. The reviewed snapshot has no populated EC entries. Original repository: <https://www.rhea-db.org/>.
 
 ## What It Does
 
@@ -96,7 +96,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://www.rhea-db.org/
 software: unverified
 weights: unverified

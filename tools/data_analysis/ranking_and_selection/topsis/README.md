@@ -1,6 +1,6 @@
 # TOPSIS
 
-Rank multi-criteria alternatives by relative closeness to the positive and negative ideal solutions. Upstream repository: [TOPSIS](https://github.com/energyinpython/pymcdm).
+Rank multi-criteria alternatives by relative closeness to the positive and negative ideal solutions.
 
 ## What It Does
 - Accepts a decision matrix, nonnegative column weights, and objective directions (`1` maximize, `-1` minimize), returning ranked item indices and closeness scores. Used to rank enzyme variants across heterogeneous metrics such as $k_{\text{cat}}/K_m$, $T_m$, and predicted solubility.
@@ -89,9 +89,9 @@ installed_distributions:
   pymcdm:
     license: MIT
     version: 1.4.1
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/kotbaton/pymcdm
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 ```
 

@@ -1,6 +1,6 @@
 # ProtT5-XL-UniRef50
 
-Compute a whole-record ProtT5-XL-UniRef50 embedding or pair similarity. The differences task compares existing equal-length records without a model. Inspect local vocabulary IDs with tokenize without running the model. Use alignment_summary on two aligned rows with - marking one gap. Upstream repository: <https://github.com/agemagician/ProtTrans>.
+Compute a whole-record ProtT5-XL-UniRef50 embedding or pair similarity. The differences task compares existing equal-length records without a model. Inspect local vocabulary IDs with tokenize without running the model. Use alignment_summary on two aligned rows with - marking one gap. Original repository: <https://github.com/agemagician/ProtTrans>.
 
 ## What It Does
 
@@ -18,7 +18,6 @@ Check input normalization and compare global encoder representations without a d
 
 The encoder reads space-separated residues. Mean pooling excludes the end token and padding, then combines the residue states into one vector.
 
-
 ### Mathematical formulation
 
 ProtT5-XL uses a T5 encoder trained with span-corruption / masked token denoising on UniRef50 sequences $x = (x_1, \dots, x_L)$:
@@ -29,7 +28,7 @@ Mean-pooling the encoder token representations $h_i \in \mathbb{R}^{1024}$ produ
 
 $$\bar{h}(x) = \frac{1}{L}\sum_{i=1}^{L} h_i, \qquad \mathrm{sim}(u, v) = \frac{\bar{h}(u)^\top \bar{h}(v)}{\lVert \bar{h}(u) \rVert_2 \,\lVert \bar{h}(v) \rVert_2}.$$
 
-- **Upstream repository**: [agemagician/ProtTrans](https://github.com/agemagician/ProtTrans)
+- **Original repository**: [agemagician/ProtTrans](https://github.com/agemagician/ProtTrans)
 
 ProtT5-XL-UniRef50 is an encoder-decoder T5 Transformer pretrained on protein sequences. Per-residue encoder representations are mean-pooled to yield fixed-width 1024-dimensional protein embeddings.
 
@@ -123,7 +122,7 @@ software: Apache-2.0 (Transformers)
 weights: unverified
 data: No database required.
 reference: https://huggingface.co/Rostlab/prot_t5_xl_uniref50
-redistribution: Check upstream notices before sharing any weights.
+redistribution: Check original notices before sharing any weights.
 ```
 
 ### Citation

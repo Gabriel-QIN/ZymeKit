@@ -18,7 +18,7 @@ $$
 \widehat{\mathrm{pH}}_{\text{opt}} = \frac{\widehat{\mathrm{pH}}_{\text{RLATtr}} + \widehat{\mathrm{pH}}_{\text{SVR}}}{2}
 $$
 
-**Upstream repository:** [https://github.com/jafetgado/EpHod](https://github.com/jafetgado/EpHod)
+**Original repository:** [https://github.com/jafetgado/EpHod](https://github.com/jafetgado/EpHod)
 
 ## Installation & Model Weights
 

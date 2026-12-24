@@ -1,20 +1,12 @@
 # Substrate Specificity
 
-[Module](../README.md) · [All modules](../../README.md) · [Verification](../../../TOOL_AUDIT.md)
+Part of **[Enzyme Properties](../README.md)**. Prediction of enzyme kinetics, optimal pH/temperature, thermostability, solubility, aggregation, cleavage, and localization.
 
-Each example checks one existing export. None predicts specificity for a new enzyme and substrate pair.
+## Tools
 
-| Typical input | Information covered |
-|---|---|
-| Archived scores, flags and identifiers | Coverage, duplicate and score consistency checks |
-
-## Toolkits
-
-Open a toolkit README to check its installation requirements and current scope. For a local deployment, see [environment setup](../../../CONTRIBUTING.md#environments) and the [example formats](../../../examples/README.md).
-
-| Toolkit | Local key | Default Python operation | References |
-|---|---|---|---|
-| [ESP](esp/README.md) | `esp` | Check ESP truncation flags and calculate mean binary entropy from an existing export. No model inference. | [Sources](esp/links.yaml) · [License](esp/license.yaml) |
-| [ProSmith](prosmith/README.md) | `prosmith` | Measure duplicate identifier conflicts and score dispersion in a single ProSmith export. No model inference. | [Sources](prosmith/links.yaml) · [License](prosmith/license.yaml) |
-| [EZSpecificity](ezspecificity/README.md) | `ezspecificity` | Check index multiplicity and logit validity in archived EZSpecificity results. No model inference. | [Sources](ezspecificity/links.yaml) · [License](ezspecificity/license.yaml) |
-| [FusionESP](fusionesp/README.md) | `fusionesp` | Check consistency of FusionESP-1280 report labels at the recorded threshold. No model inference. | [Sources](fusionesp/links.yaml) · [License](fusionesp/license.yaml) |
+| Tool | Key | Summary |
+|---|---|---|
+| [esp](esp/README.md) | `esp` | Predict enzyme-substrate compatibility probability with Alexander Kroll ESP (molecular GNN + task-specific 33-layer E... |
+| [ezspecificity](ezspecificity/README.md) | `ezspecificity` | Predict pairwise enzyme-substrate specificity logits with EZSpecificity (structure_sequence EGNN + cross-attention ch... |
+| [fusionesp](fusionesp/README.md) | `fusionesp` | Predict enzyme-substrate cosine similarity and binary interaction with FusionESP-1280 (ESM-2 650M + MoLFormer-XL-both... |
+| [prosmith](prosmith/README.md) | `prosmith` | Predict enzyme-substrate compatibility probability with ProSmith (ESM-1b + ChemBERTa-77M-MTR + multimodal Transformer... |

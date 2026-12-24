@@ -23,7 +23,7 @@ $$
 \hat{y} = \frac{1}{T} \sum_{t=1}^{T} f_t(\mathbf{x}), \qquad \hat{k} = 10^{\hat{y}}
 $$
 
-**Upstream repository:** [https://github.com/Luo-SynBioLab/UniKP](https://github.com/Luo-SynBioLab/UniKP)
+**Original repository:** [https://github.com/Luo-SynBioLab/UniKP](https://github.com/Luo-SynBioLab/UniKP)
 
 ![UniKP architecture overview](https://github.com/Luo-SynBioLab/UniKP/blob/3ad5576aaa2c8c0dd0e0b6c283c1d365ab23c6ea/Figures/UniKP.png?raw=true)
 

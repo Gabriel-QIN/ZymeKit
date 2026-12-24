@@ -20,7 +20,7 @@ $$
 
 A clash flag is raised whenever rounded stability calls are non-monotone with respect to $T$.
 
-**Upstream repository:** [https://github.com/ievapudz/TemStaPro](https://github.com/ievapudz/TemStaPro)
+**Original repository:** [https://github.com/ievapudz/TemStaPro](https://github.com/ievapudz/TemStaPro)
 
 ## Installation & Model Weights
 
@@ -77,7 +77,7 @@ Interactive notebook: [example.ipynb](example.ipynb).
 | `device` | `cpu` \| `auto` \| `cuda` | No | `"cpu"` | Compute device for TemStaPro inference. Explicit 'cuda' fails if unavailable; 'auto' falls back to CPU. |
 | `report` | `string` | No | — | For operation='inspect_report': exported JSON array containing threshold_predictions entries. |
 | `require_complete` | `boolean` | No | `true` | For operation='inspect_report': require all nine release thresholds (40 to 80 °C in 5 °C steps). |
-| `verify_reference` | `boolean` | No | `false` | For operation='inspect_report': cross-check clash detection against the reviewed upstream results.py module. |
+| `verify_reference` | `boolean` | No | `false` | For operation='inspect_report': cross-check clash detection against the reviewed original results.py module. |
 
 | Output Field | Type | Description |
 |---|---|---|
@@ -113,7 +113,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: The upstream MIT License carries a 2023 copyright notice for Ieva
+redistribution: The original MIT License carries a 2023 copyright notice for Ieva
   Pudžiuvelytė. Retain its copyright and permission notices with copies. External
   language models, research datasets and third-party libraries require separate rights
   review.

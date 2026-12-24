@@ -1,6 +1,6 @@
 # Pfam
 
-Read Pfam-A 39.0 family metadata by accession. Upstream repository: <https://www.ebi.ac.uk/interpro/entry/pfam/>.
+Read Pfam-A 39.0 family metadata by accession. Original repository: <https://www.ebi.ac.uk/interpro/entry/pfam/>.
 
 ## What It Does
 
@@ -93,7 +93,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://www.ebi.ac.uk/interpro/entry/pfam/
 software: unverified
 weights: unverified

@@ -119,7 +119,7 @@ reference_scope: Catalog references only. Online availability and release identi
 ```yaml
 legacy_operation: ec_agreement_filter
 adapter: unverified
-evidence: The upstream field points to the earlier ZymeForge script. Terms for that script and transferred HIT-EC
+evidence: The original field points to the earlier ZymeForge script. Terms for that script and transferred HIT-EC
   annotations are unverified.
 weights: No weight file recorded for this registration.
 data: Synthetic label pairs only. External archive terms remain unverified.

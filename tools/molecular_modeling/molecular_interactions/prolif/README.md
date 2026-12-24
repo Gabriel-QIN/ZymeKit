@@ -18,8 +18,6 @@ ProLIF encodes detected protein-ligand interactions across residues as a binary 
 
 $$T(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a}\cdot\mathbf{b}}{\|\mathbf{a}\|_2^2 + \|\mathbf{b}\|_2^2 - \mathbf{a}\cdot\mathbf{b}}$$
 
-Upstream repository: [ProLIF Documentation](https://prolif.readthedocs.io/).
-
 ## Installation & Model Weights
 
 Run `./install.sh --check` on Linux x86-64 to test the active interpreter offline. Use `PYTHON_BIN` to select an existing interpreter. An explicit `TOOL_PREFIX` takes precedence and must contain Python for a check. Relative paths resolve from the calling directory.

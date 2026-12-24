@@ -1,6 +1,6 @@
 # CLIPZyme
 
-Encode an atom-mapped biochemical reaction with pretrained CLIPZyme and rank candidate enzymes from the screening index by cosine similarity. Upstream repository: <https://github.com/pgmikhael/CLIPZyme>.
+Encode an atom-mapped biochemical reaction with pretrained CLIPZyme and rank candidate enzymes from the screening index by cosine similarity. Original repository: <https://github.com/pgmikhael/CLIPZyme>.
 
 ## What It Does
 

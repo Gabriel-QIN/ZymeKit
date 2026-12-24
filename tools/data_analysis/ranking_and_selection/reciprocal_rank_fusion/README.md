@@ -1,6 +1,6 @@
 # Reciprocal Rank Fusion (RRF)
 
-Combine multiple ranked candidate lists into a single consensus ranking using Reciprocal Rank Fusion. Upstream repository: [Reciprocal Rank Fusion (RRF)](https://github.com/scipy/scipy).
+Combine multiple ranked candidate lists into a single consensus ranking using Reciprocal Rank Fusion.
 
 ## What It Does
 - Accepts multiple rankings (from heterogeneous models or assays) and smoothing constant $k$, returning the fused item order and RRF scores. Used to ensemble protein fitness predictors, docking scores, and sequence-based filters without calibrating raw score scales.
@@ -87,9 +87,9 @@ installed_distributions:
   ranx:
     license: MIT License
     version: 0.3.21
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/AmenRa/ranx
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 ```
 

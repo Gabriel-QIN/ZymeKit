@@ -1,6 +1,6 @@
 # SCOPe
 
-Read SCOPe domain assignments by PDB ID. Upstream repository: <https://scop.berkeley.edu/>.
+Read SCOPe domain assignments by PDB ID. Original repository: <https://scop.berkeley.edu/>.
 
 ## What It Does
 
@@ -93,7 +93,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://scop.berkeley.edu/
 software: unverified
 weights: unverified

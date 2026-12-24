@@ -1,6 +1,6 @@
 # Dash Bio AlignmentChart
 
-Generate an interactive HTML multiple sequence alignment (MSA) chart using Dash Bio AlignmentChart. Upstream repository: [Dash Bio AlignmentChart](https://github.com/plotly/dash-bio).
+Generate an interactive HTML multiple sequence alignment (MSA) chart using Dash Bio AlignmentChart.
 
 ## What It Does
 - Accepts aligned residue strings (and optional labels/styling options) and exports an interactive alignment view artifact. Useful for inspecting conserved catalytic residues, gap distributions, and pairwise sequence variation in enzyme families.
@@ -94,9 +94,9 @@ installed_distributions:
   six:
     license: MIT
     version: 1.17.0
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/plotly/dash-bio
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 ```
 

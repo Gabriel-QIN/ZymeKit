@@ -1,6 +1,6 @@
 # GraphEC
 
-Predict EC numbers and catalytic active-site residue scores from a protein chain PDB structure using the pretrained GraphEC 5-fold GNN ensembles (ProtT5-XL + DSSP + 10 A geometric residue graph), or validate a top-five GraphEC text export. Upstream repository: <https://github.com/biomed-AI/GraphEC>.
+Predict EC numbers and catalytic active-site residue scores from a protein chain PDB structure using the pretrained GraphEC 5-fold GNN ensembles (ProtT5-XL + DSSP + 10 A geometric residue graph), or validate a top-five GraphEC text export. Original repository: <https://github.com/biomed-AI/GraphEC>.
 
 ## What It Does
 

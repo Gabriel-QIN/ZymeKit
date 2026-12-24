@@ -1,6 +1,6 @@
 # STRIDE
 
-Assign secondary structure to protein coordinates using hydrogen-bond energy and backbone torsion-angle propensities. Upstream: [STRIDE](https://github.com/jbalachandran/stride).
+Assign secondary structure to protein coordinates using hydrogen-bond energy and backbone torsion-angle propensities.
 
 ## What It Does
 - Accepts a PDB coordinate string.

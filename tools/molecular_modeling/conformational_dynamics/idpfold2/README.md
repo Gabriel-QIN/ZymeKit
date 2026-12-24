@@ -1,6 +1,6 @@
 # IDPFold2
 
-Generates conformational ensembles of intrinsically disordered proteins (IDPs) and multimers from sequence using $\mathbb{R}^3$ flow matching with an AF3-style ProteinTransformer and ESM-2 embeddings. Upstream repository: [https://github.com/Junjie-Zhu/IDPFold2](https://github.com/Junjie-Zhu/IDPFold2).
+Generates conformational ensembles of intrinsically disordered proteins (IDPs) and multimers from sequence using $\mathbb{R}^3$ flow matching with an AF3-style ProteinTransformer and ESM-2 embeddings.
 
 ## What It Does
 

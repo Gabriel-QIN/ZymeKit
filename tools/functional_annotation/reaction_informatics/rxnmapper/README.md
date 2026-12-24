@@ -1,6 +1,6 @@
 # RXNMapper
 
-Map atoms in one supplied reaction SMILES with RXNMapper. Report the actual ALBERT device. Upstream repository: <https://github.com/rxn4chemistry/rxnmapper>.
+Map atoms in one supplied reaction SMILES with RXNMapper. Report the actual ALBERT device. Original repository: <https://github.com/rxn4chemistry/rxnmapper>.
 
 ## What It Does
 
@@ -144,9 +144,9 @@ installed_distributions:
   transformers:
     license: Apache 2.0 License
     version: 4.57.6
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/rxn4chemistry/rxnmapper
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 ```
 

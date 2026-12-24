@@ -18,8 +18,6 @@ GNINA combines a physics-inspired empirical docking energy (AutoDock Vina term) 
 
 $$\Delta G_{\mathrm{Vina}}(\mathbf{x}) = \sum_{k} w_k\, f_k(\mathbf{x}), \qquad \mathrm{CNNscore}(\mathbf{x}) = p_{\mathrm{CNN}}(\mathbf{x}) \in [0, 1]$$
 
-Upstream repository: [gnina/gnina (GitHub)](https://github.com/gnina/gnina).
-
 ## Installation & Model Weights
 
 Put the official GNINA executable on PATH or set `GNINA_BINARY` to the trusted Linux x86-64 1.3.3 binary and run `bash install.sh`. Before copying a new binary, the installer checks its SHA-256 digest against the tested release. Existing installations are checked by version output and table tests. Add `$HOME/.local/gnina-1.3.3/bin` or `$TOOL_PREFIX/bin` to PATH.
@@ -111,7 +109,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/gnina/gnina
 software: unverified
 weights: unverified

@@ -1,6 +1,6 @@
 # Weighted Sum
 
-Score and rank alternatives using a weighted linear combination of normalized criteria. Upstream repository: [Weighted Sum](https://github.com/scipy/scipy).
+Score and rank alternatives using a weighted linear combination of normalized criteria.
 
 ## What It Does
 - Accepts a numeric criteria matrix, nonnegative weights, and optional directions, returning ranked item indices and composite scores. Used for fast, interpretable multi-objective triage of enzyme variants and virtual screening hits.
@@ -89,9 +89,9 @@ installed_distributions:
   pymcdm:
     license: MIT
     version: 1.4.1
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/kotbaton/pymcdm
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 ```
 

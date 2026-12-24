@@ -135,7 +135,6 @@ offline_report:
 ```yaml
 legacy_operation: enzgfm
 adapter: Project terms apply to this independent metadata reader.
-upstream: Unverified. No upstream implementation included.
 weights: Not included. Separate terms unverified.
 data: No training examples, model parameters or metric values included.
 bundled_content: Global step and first five logged step numbers only.

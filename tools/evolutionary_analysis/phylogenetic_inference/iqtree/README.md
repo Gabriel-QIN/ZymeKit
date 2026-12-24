@@ -22,8 +22,6 @@ where $Q$ is the instantaneous rate matrix. Model selection compares candidate m
 
 $$\mathrm{BIC} = -2\ell + k \log L$$
 
-Upstream repository: [IQ-TREE](https://www.iqtree.org/). See also [IQ-TREE Command Reference](https://www.iqtree.org/doc/Command-Reference).
-
 ## Installation & Model Weights
 
 With Python 3.10+ and IQ-TREE 3.x already on PATH, run `./install.sh --check` for a version check, real calculation and CLI comparison. The script reuses an existing installation without downloading data. For a separate Conda installation on Linux x86-64, set `HTTPS_PROXY` and use an unused prefix.
@@ -123,7 +121,7 @@ references:
 
 ```yaml
 data: Illustrative alignment, no external data package.
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://www.iqtree.org/
 software: GPL-2.0-or-later
 source: Bioconda package metadata

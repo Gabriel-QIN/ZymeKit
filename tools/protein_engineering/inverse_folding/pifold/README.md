@@ -1,7 +1,5 @@
 # PiFold
 
-[Inverse Folding](../README.md) · `pifold` · [Implementation audit](../../../../TOOL_AUDIT.md)
-
 Standalone Python API (`api.py`).
 
 Fast one-shot graph neural network for backbone-conditioned protein inverse folding ([A4Bio/PiFold](https://github.com/A4Bio/PiFold)).
@@ -20,7 +18,7 @@ This yields orders-of-magnitude faster inference than autoregressive decoders.
 
 ## Installation & Model Weights
 - **Check environment & assets**: `bash install.sh --check`
-- **Dependencies**: `requirements.txt` plus the upstream PiFold source and checkpoint.
+- **Dependencies**: `requirements.txt` plus the original PiFold source and checkpoint.
 - **Environment variable**: Set `PIFOLD_DATA` to the PiFold directory containing source code and checkpoints.
 
 ## Quickstart
@@ -100,6 +98,6 @@ packaging: Catalog documentation only. No source distribution, program, data or 
 ```bibtex
 @misc{pifold,
   title = {PiFold},
-  note = {Catalog entry only. Upstream citation pending verification.}
+  note = {Catalog entry only. Original citation pending verification.}
 }
 ```

@@ -18,8 +18,6 @@ OpenMM integrates Newton's equations of motion $m_i \ddot{\mathbf{r}}_i = -\nabl
 
 $$U(\mathbf{r}) = U_{\mathrm{bond}} + U_{\mathrm{angle}} + U_{\mathrm{torsion}} + \sum_{i<j}\left[4\varepsilon_{ij}\!\left(\left(\frac{\sigma_{ij}}{r_{ij}}\right)^{12} - \left(\frac{\sigma_{ij}}{r_{ij}}\right)^6\right) + \frac{q_i q_j}{4\pi\varepsilon_0 r_{ij}}\right]$$
 
-Upstream repository: [OpenMM](https://openmm.org/).
-
 ## Installation & Model Weights
 
 Run `./install.sh --check` on Linux x86-64 to test the active interpreter offline. Use `PYTHON_BIN` to select an existing interpreter. An explicit `TOOL_PREFIX` takes precedence and must contain Python for a check. Relative paths resolve from the calling directory.
@@ -131,7 +129,7 @@ installed_distributions:
   openmm:
     license: MIT (API, Reference and CPU), LGPL (CUDA and OpenCL)
     version: 8.6.0
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://openmm.org/
 software: MIT (API, Reference and CPU), LGPL (CUDA and OpenCL)
 weights: Not used

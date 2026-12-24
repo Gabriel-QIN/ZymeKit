@@ -1,6 +1,6 @@
 # CLEAN
 
-Predict EC numbers from a single protein sequence using CLEAN split100 (ESM-1b + LayerNormNet contrastive embeddings, max 1,022 residues), or validate an exported distance CSV with operation='inspect_report'. Upstream repository: <https://github.com/tttianhao/CLEAN>.
+Predict EC numbers from a single protein sequence using CLEAN split100 (ESM-1b + LayerNormNet contrastive embeddings, max 1,022 residues), or validate an exported distance CSV with operation='inspect_report'. Original repository: <https://github.com/tttianhao/CLEAN>.
 
 ## What It Does
 
@@ -122,7 +122,7 @@ references:
 data: Use authorized files only
 reference: https://github.com/tttianhao/CLEAN
 scope: Standalone CLEAN split100 inference and CSV reader
-upstream_software: Non-exclusive research license (see upstream LICENSE)
+upstream_software: Non-exclusive research license (see original LICENSE)
 weights: Official CLEAN split100 and ESM-1b checkpoints (not redistributed in repo)
 ```
 

@@ -1,6 +1,6 @@
 # DSSP
 
-Assign residue-level secondary structure from backbone geometry and hydrogen-bonding patterns using `mkdssp`. Upstream: [DSSP](https://github.com/PDB-REDO/dssp).
+Assign residue-level secondary structure from backbone geometry and hydrogen-bonding patterns using `mkdssp`.
 
 ## What It Does
 - Accepts a fixed-width PDB coordinate string and optional `min_pp_stretch`.

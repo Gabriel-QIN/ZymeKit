@@ -102,7 +102,7 @@ If a report only contains `melting_temperature_c`, it lacks the required measure
 
 ## License
 
-No prediction code, model weights or upstream dataset is included. The cited Seq2Topt repository contains the GNU GPL version 3. Its model and underlying data have separate, unverified terms. See the [license record](license.yaml).
+No prediction code, model weights or original dataset is included. The cited Seq2Topt repository contains the GNU GPL version 3. Its model and underlying data have separate, unverified terms. See the [license record](license.yaml).
 
 ## References
 
@@ -133,12 +133,12 @@ references:
 ### License
 
 ```yaml
-implementation: Independent standard-library CSV reader. No upstream model code bundled.
+implementation: Independent standard-library CSV reader. No original model code bundled.
 upstream_software: The referenced Seq2Topt repository includes GNU GPL version 3.
 upstream_license: https://github.com/SizheQiu/Seq2Topt/blob/47536787aebbe52dc3361612d83cc0bde3aaa9d9/LICENSE
 dependency: https://docs.python.org/3/license.html
 legacy_dispatcher: No dispatcher code bundled. License not independently verified.
-weights: No weights bundled. Upstream terms unverified.
+weights: No weights bundled. Original terms unverified.
 data: Project arithmetic fixture only. No third-party experimental dataset included.
 ```
 

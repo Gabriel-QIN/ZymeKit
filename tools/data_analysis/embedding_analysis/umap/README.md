@@ -1,6 +1,6 @@
 # UMAP
 
-Project high-dimensional embeddings into low dimensions while preserving local and global manifold structure. Upstream repository: [UMAP](https://github.com/lmcinnes/umap).
+Project high-dimensional embeddings into low dimensions while preserving local and global manifold structure.
 
 ## What It Does
 - Accepts a feature/embedding matrix with neighborhood size and distance settings and returns low-dimensional coordinates. Widely used to map protein language model spaces, track directed evolution trajectories, and visualize enzyme superfamily organization.
@@ -94,9 +94,9 @@ installed_distributions:
   umap-learn:
     license: BSD
     version: 0.6.0
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/lmcinnes/umap
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 optional_cuda_dependencies:
   cuml-cu12: Apache-2.0

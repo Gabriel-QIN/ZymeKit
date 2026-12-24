@@ -1,8 +1,8 @@
 # AlphaFold 3
 
-Predicts all-atom biomolecular complex structures (proteins, nucleic acids, ligands, ions) with AlphaFold 3 or summarizes per-atom pLDDT confidence categories. Upstream repository: [https://github.com/google-deepmind/alphafold3](https://github.com/google-deepmind/alphafold3).
+Predicts all-atom biomolecular complex structures (proteins, nucleic acids, ligands, ions) with AlphaFold 3 or summarizes per-atom pLDDT confidence categories.
 
-![AlphaFold 3 upstream figure](upstream/docs/header.jpg)
+![AlphaFold 3 overview figure](assets/header.jpg)
 
 ## What It Does
 

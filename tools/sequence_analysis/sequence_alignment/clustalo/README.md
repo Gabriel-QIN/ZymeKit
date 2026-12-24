@@ -1,6 +1,6 @@
 # Clustal Omega
 
-Compute an ordered protein alignment with Clustal Omega and optional iterative refinement. Upstream repository: <https://www.clustal.org/omega/>.
+Compute an ordered protein alignment with Clustal Omega and optional iterative refinement. Original repository: <https://www.clustal.org/omega/>.
 
 ## What It Does
 

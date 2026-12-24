@@ -1,18 +1,10 @@
 # Molecular Docking
 
-[Module](../README.md) · [All modules](../../README.md) · [Verification](../../../TOOL_AUDIT.md)
+Part of **[Molecular Modeling](../README.md)**. Conformational ensemble sampling, molecular docking, molecular dynamics, trajectory analysis, and non-covalent interactions.
 
-File handling and built-in table inspection have narrower scope than a docking calculation. Check the operation listed in the audit.
+## Tools
 
-| Typical input | Information covered |
-|---|---|
-| Molecular files or software reference tables | Pose records and tool-specific metadata |
-
-## Toolkits
-
-Open a toolkit README to check its installation requirements and current scope. For a local deployment, see [environment setup](../../../CONTRIBUTING.md#environments) and the [example formats](../../../examples/README.md).
-
-| Toolkit | Local key | Default Python operation | References |
-|---|---|---|---|
-| [AutoDock Vina](autodock_vina/README.md) | `autodock_vina` | Split a supplied PDBQT ensemble using AutoDock Vina's vina_split utility. | [Sources](autodock_vina/links.yaml) · [License](autodock_vina/license.yaml) |
-| [GNINA](gnina/README.md) | `gnina` | Inspect the built-in GNINA atom type or term table. Optionally select a name prefix. | [Sources](gnina/links.yaml) · [License](gnina/license.yaml) |
+| Tool | Key | Summary |
+|---|---|---|
+| [autodock_vina](autodock_vina/README.md) | `autodock_vina` | Perform AutoDock Vina 1.2.3 molecular docking, score_only, or local_only minimization on inline PDBQT receptor and li... |
+| [gnina](gnina/README.md) | `gnina` | Run GNINA 1.3.3 CNN scoring, local minimization, or docking on inline receptor and ligand PDBQT files, or inspect bui... |

@@ -1,6 +1,6 @@
 # ProTrek
 
-Compute a whole-record ProTrek embedding or pair similarity. The differences task compares existing equal-length records without a model. Inspect local vocabulary IDs with tokenize without running the model. Use alignment_summary on two aligned rows with - marking one gap. Upstream repository: <https://github.com/westlake-repl/ProTrek>.
+Compute a whole-record ProTrek embedding or pair similarity. The differences task compares existing equal-length records without a model. Inspect local vocabulary IDs with tokenize without running the model. Use alignment_summary on two aligned rows with - marking one gap. Original repository: <https://github.com/westlake-repl/ProTrek>.
 
 ## What It Does
 
@@ -18,7 +18,6 @@ Reproduce pairwise comparisons without building a retrieval index or starting th
 
 The first token of the final encoder layer passes through the checkpoint’s trained linear projection. L2 normalization yields two 1024-dimensional vectors. Their dot product is the unscaled cosine.
 
-
 ### Mathematical formulation
 
 ProTrek aligns protein sequence ($e_q$), protein structure ($e_s$), and natural-language function ($e_t$) encoders in a shared unit-normalized embedding space using a symmetric tri-modal InfoNCE contrastive loss. For a mini-batch of $B$ paired items $(u_i, v_i)$ from any two modalities with temperature $\tau$:
@@ -27,7 +26,7 @@ $$\mathcal{L}_{u \leftrightarrow v} = -\frac{1}{2B}\sum_{i=1}^{B} \left[ \log \f
 
 Retrieval ranks candidates by cosine similarity $s(u, v) = \langle \hat{e}(u), \hat{e}(v) \rangle$ in the shared space.
 
-- **Upstream repository**: [westlake-repl/ProTrek](https://github.com/westlake-repl/ProTrek)
+- **Original repository**: [westlake-repl/ProTrek](https://github.com/westlake-repl/ProTrek)
 
 ProTrek is a tri-modal contrastive protein language model aligning sequence, structure, and text representations. Similarity is scored with temperature-scaled cosine similarity:
 
@@ -141,7 +140,7 @@ weights: MIT (model card)
 data: No database required for the sequence API. The optional index card declares MIT. Check SwissProt terms separately.
 index_reference: https://huggingface.co/datasets/westlake-repl/faiss_index/tree/897d3661620e991653bba48cc2dac12bc54fa5e1/SwissProt/ProTrek_650M_UniRef50
 reference: https://huggingface.co/westlake-repl/ProTrek_35M
-redistribution: Check upstream notices before sharing any weights.
+redistribution: Check original notices before sharing any weights.
 ```
 
 ### Citation

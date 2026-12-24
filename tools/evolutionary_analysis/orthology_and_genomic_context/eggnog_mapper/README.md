@@ -83,7 +83,7 @@ One of two example rows has a description. Both rows lack GO values. The reader 
 
 ## Limitations & Troubleshooting
 
-The local eggnog.db database is absent. This reader does not execute annotation or search. Field presence alone does not verify correctness. Example rows are illustrative parser inputs. No upstream inference is claimed.
+The local eggnog.db database is absent. This reader does not execute annotation or search. Field presence alone does not verify correctness. Example rows are illustrative parser inputs. No original inference is claimed.
 
 Restore the original 2.1 header if a spreadsheet reordered columns.
 
@@ -101,9 +101,8 @@ version: 2.1.15
 
 ```yaml
 data: Use authorized reports only.
-redistribution: Review upstream terms before redistribution.
+redistribution: Review original terms before redistribution.
 reference: https://github.com/eggnogdb/eggnog-mapper
-upstream: AGPL-3.0-only
 weights: unused
 ```
 

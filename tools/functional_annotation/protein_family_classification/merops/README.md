@@ -1,6 +1,6 @@
 # MEROPS
 
-MEROPS family and subfamily examples. Upstream repository: <https://www.ebi.ac.uk/merops/>.
+MEROPS family and subfamily examples. Original repository: <https://www.ebi.ac.uk/merops/>.
 
 ## What It Does
 
@@ -93,7 +93,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://www.ebi.ac.uk/merops/
 software: unverified
 weights: unverified

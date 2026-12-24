@@ -1,6 +1,6 @@
 # BLASTp
 
-Pairwise BLASTp on two supplied strings, no external database. Upstream repository: <https://blast.ncbi.nlm.nih.gov/>.
+Pairwise BLASTp on two supplied strings, no external database. Original repository: <https://blast.ncbi.nlm.nih.gov/>.
 
 ## What It Does
 

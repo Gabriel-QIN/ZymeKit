@@ -2,7 +2,7 @@
 
 Read plain protein FASTA text, report each record's ID and length, and rewrap the sequence lines.
 
-![Upstream asset](upstream/assets/emu.png)
+![overview asset](assets/emu.png)
 
 ## What It Does
 
@@ -117,7 +117,7 @@ references:
 software: MIT
 reference: https://github.com/microsoft/bioemu/blob/28d6bac7bb102ee2948a816da2ca280aa2c6ce6b/LICENSE
 copyright: Copyright (c) Microsoft Corporation.
-redistribution: Retain the copyright and permission notices for the upstream source.
+redistribution: Retain the copyright and permission notices for the original source.
 dependency:
   name: Biopython
   license: Biopython License Agreement or BSD-3-Clause

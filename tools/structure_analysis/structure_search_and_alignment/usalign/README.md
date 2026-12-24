@@ -1,6 +1,6 @@
 # US-align
 
-Perform universal structure alignment of proteins, complexes, and nucleic acids with TM-score scoring. Upstream: [US-align](https://zhanggroup.org/US-align/).
+Perform universal structure alignment of proteins, complexes, and nucleic acids with TM-score scoring.
 
 ## What It Does
 - Accepts two PDB/mmCIF structures (monomers or complexes).

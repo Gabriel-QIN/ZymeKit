@@ -1,21 +1,12 @@
 # Enzyme Kinetics
 
-[Module](../README.md) · [All modules](../../README.md) · [Verification](../../../TOOL_AUDIT.md)
+Part of **[Enzyme Properties](../README.md)**. Prediction of enzyme kinetics, optimal pH/temperature, thermostability, solubility, aggregation, cleavage, and localization.
 
-The readers inspect archived values. No operation estimates new kinetic parameters. Keep the source units and assay conditions with the data.
+## Tools
 
-| Typical input | Information covered |
-|---|---|
-| Archived reports with units, estimates or component scores | Unit, consistency and coverage checks |
-
-## Toolkits
-
-Open a toolkit README to check its installation requirements and current scope. For a local deployment, see [environment setup](../../../CONTRIBUTING.md#environments) and the [example formats](../../../examples/README.md).
-
-| Toolkit | Local key | Default Python operation | References |
-|---|---|---|---|
-| [CatPred](catpred/README.md) | `catpred` | Check agreement between CatPred kcat output columns and uncertainty components. No model inference. | [Sources](catpred/links.yaml) · [License](catpred/license.yaml) |
-| [UniKP](unikp/README.md) | `unikp` | Check archived UniKP task units and numerical scale consistency. No model inference. | [Sources](unikp/links.yaml) · [License](unikp/license.yaml) |
-| [CataPro](catapro/README.md) | `catapro` | Recompute archived CataPro fold statistics and count inconsistent ensemble means. No model inference. | [Sources](catapro/links.yaml) · [License](catapro/license.yaml) |
-| [TurNup](turnup/README.md) | `turnup` | Measure full versus modeled length coverage in a TurNup export. No model inference. | [Sources](turnup/links.yaml) · [License](turnup/license.yaml) |
-| [DLKcat](dlkcat/README.md) | `dlkcat` | No standalone API | [Sources](dlkcat/links.yaml) · [License](dlkcat/license.yaml) |
+| Tool | Key | Summary |
+|---|---|---|
+| [catapro](catapro/README.md) | `catapro` | Predict enzyme kinetic parameters (kcat, Km, kcat/Km) from protein sequence and substrate SMILES using CataPro (ProtT... |
+| [catpred](catpred/README.md) | `catpred` | Predict enzyme kinetic parameters (kcat, Km, Ki) and MVE ensemble uncertainty from protein sequence and substrate SMI... |
+| [turnup](turnup/README.md) | `turnup` | Predict enzyme turnover number (kcat, s^-1) from protein sequence and complete substrate-to-product reaction SMILES u... |
+| [unikp](unikp/README.md) | `unikp` | Predict enzyme kinetic parameters (kcat, Km, kcat/Km) from protein sequence and substrate SMILES using UniKP (ProtT5-... |

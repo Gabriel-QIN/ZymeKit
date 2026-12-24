@@ -139,10 +139,10 @@ archived_example:
 ```yaml
 legacy_operation: mechfind
 adapter: Independently written Python standard library reader.
-evidence: No license grant identified for the archived notebook, upstream code or rules.
+evidence: No license grant identified for the archived notebook, original code or rules.
 weights: None required or included.
 data: Only the display shape and repetition pattern are retained using opaque tokens.
-redistribution: Upstream redistribution terms remain unverified.
+redistribution: Original redistribution terms remain unverified.
 bundled_content: Reader, documentation, tests and a redacted display example.
 sources: links.yaml
 ```

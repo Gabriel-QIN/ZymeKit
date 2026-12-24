@@ -1,6 +1,6 @@
 # CAVER
 
-Detect and characterize protein tunnels and channels leading from a buried active site to the solvent. Upstream: [CAVER](https://github.com/loschmidt/caver).
+Detect and characterize protein tunnels and channels leading from a buried active site to the solvent.
 
 ## What It Does
 - Accepts a PDB structure and starting-point coordinates/residues.
@@ -77,7 +77,7 @@ software: GPL-3.0-only (CAVER 3.0 license)
 data: PDB 1UBI (CC0)
 weights: None required
 reference: https://www.caver.cz/
-redistribution: Keep upstream notices and review dependency licenses.
+redistribution: Keep original notices and review dependency licenses.
 ```
 
 ### Citation

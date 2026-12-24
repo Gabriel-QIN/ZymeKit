@@ -1,6 +1,6 @@
 # Mol*
 
-Generate an interactive Mol* 3D molecular structure viewer HTML artifact from structure data. Upstream repository: [Mol*](https://github.com/molstar/molstar).
+Generate an interactive Mol* 3D molecular structure viewer HTML artifact from structure data.
 
 ## What It Does
 - Accepts molecular structure input and rendering options and exports a standalone Mol* viewer artifact. Used to inspect enzyme active sites, docked ligands, and predicted protein models in an interactive browser-based 3D canvas.
@@ -87,9 +87,9 @@ installed_distributions:
   gemmi:
     license: MPL-2.0
     version: 0.7.5
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://molstar.org/
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 ```
 

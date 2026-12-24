@@ -1,18 +1,12 @@
-# Thermostability & Optimal Temperature
+# Thermostability And Optimal Temperature
 
-[Module](../README.md) · [All modules](../../README.md) · [Verification](../../../TOOL_AUDIT.md)
+Part of **[Enzyme Properties](../README.md)**. Prediction of enzyme kinetics, optimal pH/temperature, thermostability, solubility, aggregation, cleavage, and localization.
 
-Melting temperature and the temperature of peak activity describe different phenomena. Keep the endpoint and unit with the value.
+## Tools
 
-| Typical input | Information covered |
-|---|---|
-| Archived temperature annotations and reference measurements | Report consistency and benchmark errors |
-
-## Toolkits
-
-Open a toolkit README to check its installation requirements and current scope. For a local deployment, see [environment setup](../../../CONTRIBUTING.md#environments) and the [example formats](../../../examples/README.md).
-
-| Toolkit | Local key | Default Python operation | References |
-|---|---|---|---|
-| [TemStaPro](temstapro/README.md) | `temstapro` | Check TemStaPro report consistency with optional native detect_clash verification. No model inference. | [Sources](temstapro/links.yaml) · [License](temstapro/license.yaml) |
-| [Seq2Topt](seq2topt/README.md) | `seq2topt` | Compute benchmark errors on existing Seq2Topt or Seq2Tm estimates and measured temperatures. No model inference. | [Sources](seq2topt/links.yaml) · [License](seq2topt/license.yaml) |
+| Tool | Key | Summary |
+|---|---|---|
+| [seq2tm](seq2tm/README.md) | `seq2tm` | Predict enzyme melting temperature (Tm, in degrees Celsius) from a single protein sequence using standalone Seq2Tm (E... |
+| [seq2topt](seq2topt/README.md) | `seq2topt` | Predict enzyme optimum temperature (Topt) or melting temperature (Tm) in degrees Celsius using Seq2Topt/Seq2Tm (ESM-2... |
+| [temstapro](temstapro/README.md) | `temstapro` | Predict protein thermostability across nine temperature thresholds (40-80 °C) using TemStaPro (ProtT5-XL-UniRef50 emb... |
+| [tm_filter](tm_filter/README.md) | `tm_filter` | — |

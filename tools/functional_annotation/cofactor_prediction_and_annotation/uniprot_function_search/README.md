@@ -1,6 +1,6 @@
 # UniProt
 
-Local Swiss-Prot header by accession only. Upstream repository: <https://www.uniprot.org/>.
+Local Swiss-Prot header by accession only. Original repository: <https://www.uniprot.org/>.
 
 ## What It Does
 
@@ -93,7 +93,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://www.uniprot.org/
 software: unverified
 weights: unverified

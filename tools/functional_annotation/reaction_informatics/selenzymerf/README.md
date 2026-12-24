@@ -1,6 +1,6 @@
 # SelenzymeRF
 
-Retrieve and rank candidate enzymes for a query reaction SMILES using SelenzymeRF (RXNMapper atom mapping plus Morgan and reacting-fragment similarity), or look up one MetaNetX reaction with operation='lookup_reaction'. Upstream repository: <https://github.com/RuthStoney/selenzyme2023>.
+Retrieve and rank candidate enzymes for a query reaction SMILES using SelenzymeRF (RXNMapper atom mapping plus Morgan and reacting-fragment similarity), or look up one MetaNetX reaction with operation='lookup_reaction'. Original repository: <https://github.com/RuthStoney/selenzyme2023>.
 
 ## What It Does
 
@@ -102,8 +102,8 @@ references:
 ### License
 
 ```yaml
-data: MetaNetX 4.4, CC BY 4.0 with upstream exceptions as recorded in reac_xref.tsv
-redistribution: Review upstream terms before distributing.
+data: MetaNetX 4.4, CC BY 4.0 with original exceptions as recorded in reac_xref.tsv
+redistribution: Review original terms before distributing.
 reference: https://github.com/RuthStoney/selenzyme2023
 software: unverified
 weights: Not used

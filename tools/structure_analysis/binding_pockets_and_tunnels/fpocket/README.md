@@ -1,6 +1,6 @@
 # fpocket
 
-Detect and summarize ligand-binding cavities in protein structures using Voronoi tessellation and alpha spheres. Upstream: [fpocket](https://github.com/Discngine/fpocket).
+Detect and summarize ligand-binding cavities in protein structures using Voronoi tessellation and alpha spheres.
 
 ## What It Does
 - Accepts a single-model PDB coordinate string and minimum $\alpha$-sphere threshold.
@@ -77,7 +77,7 @@ software: MIT (Conda package metadata)
 data: PDB 1UBI (CC0)
 weights: None required
 reference: https://github.com/Discngine/fpocket
-redistribution: Keep upstream notices and review dependency licenses.
+redistribution: Keep original notices and review dependency licenses.
 ```
 
 ### Citation

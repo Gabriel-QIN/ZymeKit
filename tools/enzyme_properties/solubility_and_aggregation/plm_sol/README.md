@@ -18,7 +18,7 @@ $$
 P(\text{soluble} \mid \mathbf{E}) = \sigma\!\left(\mathbf{w}^{\top} \mathbf{h} + b\right) = \frac{1}{1 + e^{-(\mathbf{w}^{\top} \mathbf{h} + b)}}
 $$
 
-**Upstream repository:** [https://github.com/Violet969/PLM_Sol](https://github.com/Violet969/PLM_Sol)
+**Original repository:** [https://github.com/Violet969/PLM_Sol](https://github.com/Violet969/PLM_Sol)
 
 ![PLM-Sol architecture overview](assets/PLM_Sol_arch.png)
 
@@ -114,7 +114,7 @@ documentation_images:
 
 ```yaml
 data: unverified
-redistribution: The upstream software uses the MIT License. Retain the copyright and permission notice in copies. Check separate terms for externally
+redistribution: The original software uses the MIT License. Retain the copyright and permission notice in copies. Check separate terms for externally
   published models and benchmark data.
 reference: https://github.com/Violet969/PLM_Sol/blob/697eb6699d4f7fa66129ec36f8575e8c921070c0/LICENSE
 software: MIT

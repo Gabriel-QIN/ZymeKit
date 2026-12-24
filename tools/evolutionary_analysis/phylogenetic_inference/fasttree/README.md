@@ -22,8 +22,6 @@ and then refines topology and branch lengths with nearest-neighbor interchanges 
 
 $$\ell(T, \mathbf{b} \mid D) = \sum_{j=1}^{L} \log \sum_{r} \pi_r P(D_j \mid T, \mathbf{b}, r)$$
 
-Upstream repository: [FastTree](https://morgannprice.github.io/fasttree/).
-
 ## Installation & Model Weights
 
 Use Python 3.10+ with the `FastTree` executable on PATH. Running `./install.sh --check` checks the version and compares the adapter with a native calculation. A plain `./install.sh` reuses an existing installation. For a new Linux x86-64 Conda environment, set `HTTPS_PROXY` and choose an unused prefix.
@@ -124,7 +122,7 @@ references:
 
 ```yaml
 data: Illustrative alignment, no external data package.
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://morgannprice.github.io/fasttree/
 software: GPL-2.0-or-later
 source: Bioconda package metadata

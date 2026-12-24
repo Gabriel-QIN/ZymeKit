@@ -1,6 +1,6 @@
 # TM-Vec
 
-Predict pairwise TM-scores directly from protein sequences using protein language model embeddings. Upstream: [TM-Vec](https://github.com/tymor22/tm-vec).
+Predict pairwise TM-scores directly from protein sequences using protein language model embeddings.
 
 ## What It Does
 - Accepts protein sequences in FASTA format.
@@ -85,7 +85,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/tymor22/tm-vec
 software: unverified
 weights: unverified

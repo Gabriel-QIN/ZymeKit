@@ -20,8 +20,6 @@ $$p(f \mid c, W) = \frac{1}{|c|} \sum_{i \in c} \mathbf{1}\!\left[f \in \mathcal
 
 where $\mathcal{N}_W(i)$ denotes the set of protein families within $W$ ORFs of gene $i$.
 
-Upstream repository: [EnzymeFunctionInitiative/EST (GitHub)](https://github.com/EnzymeFunctionInitiative/EST/tree/8d14bd156d53137e0ea8ca8a39a8f98791caefcf). Official portal: [EFI-GNT](https://efi.igb.illinois.edu/efi-gnt/).
-
 ## Installation & Model Weights
 
 Use Linux x86_64 with Conda, Bash, curl, tar and sha256sum. Run from this directory and set HTTPS_PROXY for downloads.

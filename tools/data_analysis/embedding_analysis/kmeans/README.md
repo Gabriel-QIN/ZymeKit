@@ -1,6 +1,6 @@
 # K-Means
 
-Partition embedding vectors into $k$ clusters by minimizing within-cluster squared Euclidean distance. Upstream repository: [K-Means](https://github.com/scikit-learn/scikit-learn).
+Partition embedding vectors into $k$ clusters by minimizing within-cluster squared Euclidean distance.
 
 ## What It Does
 - Accepts a numeric matrix and cluster count `n_clusters` and returns per-row cluster assignments (plus inertia/centroids where configured). Used to select diverse enzyme library representatives, quantize PLM embeddings, and stratify large variant pools before experimental screening.
@@ -94,9 +94,9 @@ installed_distributions:
   scikit-learn:
     license: BSD-3-Clause
     version: 1.10.0
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/scikit-learn/scikit-learn
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 optional_cuda_dependencies:
   cuml-cu12: Apache-2.0

@@ -1,6 +1,6 @@
 # PANTHER
 
-PAINT annotations for three local PANTHER families only. Upstream repository: <https://www.pantherdb.org/>.
+PAINT annotations for three local PANTHER families only. Original repository: <https://www.pantherdb.org/>.
 
 ## What It Does
 
@@ -95,7 +95,7 @@ references:
 
 ```yaml
 data: unverified
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://www.pantherdb.org/
 software: unverified
 weights: unverified

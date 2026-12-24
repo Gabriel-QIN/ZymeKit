@@ -18,7 +18,7 @@ $$
 \hat{T} = f_{\text{ResDense}}\!\left(\operatorname{MHConvAttn}(\mathbf{E})\right) \quad (^{\circ}\text{C})
 $$
 
-**Upstream repository:** [https://github.com/SizheQiu/Seq2Topt](https://github.com/SizheQiu/Seq2Topt)
+**Original repository:** [https://github.com/SizheQiu/Seq2Topt](https://github.com/SizheQiu/Seq2Topt)
 
 ## Installation & Model Weights
 

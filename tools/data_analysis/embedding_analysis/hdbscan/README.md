@@ -1,6 +1,6 @@
 # HDBSCAN
 
-Cluster embedding vectors hierarchically by density using HDBSCAN, automatically detecting noise points. Upstream repository: [HDBSCAN](https://github.com/scikit-learn-contrib/hdbscan).
+Cluster embedding vectors hierarchically by density using HDBSCAN, automatically detecting noise points.
 
 ## What It Does
 - Accepts a rectangular feature/embedding matrix and returns cluster labels (with `-1` for noise) and membership probabilities. Used to discover variable-density enzyme subfamilies, isolate functional outliers, and segment protein language model (PLM) embeddings without pre-specifying $k$.
@@ -94,9 +94,9 @@ installed_distributions:
   scikit-learn:
     license: BSD-3-Clause
     version: 1.10.0
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://github.com/scikit-learn/scikit-learn
-software: See installed distribution metadata. Confirm the upstream license for release.
+software: See installed distribution metadata. Confirm the original license for release.
 weights: unverified
 optional_cuda_dependencies:
   cuml-cu12: Apache-2.0

@@ -18,8 +18,6 @@ ProDy's Gaussian and Anisotropic Network Models (GNM/ANM) represent the protein 
 
 $$C = k_B T \sum_{k=7}^{3N} \frac{1}{\lambda_k}\,\mathbf{u}_k \mathbf{u}_k^\top, \qquad \langle \Delta \mathbf{r}_i^2 \rangle = \mathrm{tr}(C_{ii})$$
 
-Upstream repository: [ProDy](https://prody.csb.pitt.edu/).
-
 ## Installation & Model Weights
 
 Run `./install.sh --check` on Linux x86-64 to test the active interpreter offline. Use `PYTHON_BIN` to select an existing interpreter. An explicit `TOOL_PREFIX` takes precedence and must contain Python for a check. Relative paths resolve from the calling directory.
@@ -125,7 +123,7 @@ installed_distributions:
   prody:
     license: MIT License
     version: 2.6.1
-redistribution: Review upstream terms before distributing.
+redistribution: Review original terms before distributing.
 reference: https://prody.csb.pitt.edu/
 software: MIT
 weights: Not used

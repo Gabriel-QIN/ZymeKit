@@ -1,6 +1,6 @@
 # P2Rank
 
-Predict ligand-binding pockets on protein surfaces using a random-forest classifier over local chemical/geometric features. Upstream: [P2Rank](https://github.com/rdk/p2rank).
+Predict ligand-binding pockets on protein surfaces using a random-forest classifier over local chemical/geometric features.
 
 ## What It Does
 - Accepts a PDB/mmCIF structure.
@@ -58,7 +58,7 @@ jupyter notebook example.ipynb
 ## Limitations & Troubleshooting
 CPU only. Tested on Linux x86_64. The report is held in memory.
 
-No structure processing, pocket prediction or site assignment is performed. A header-only export returns null ranges. Example rows are illustrative parser inputs. No upstream inference is claimed.
+No structure processing, pocket prediction or site assignment is performed. A header-only export returns null ranges. Example rows are illustrative parser inputs. No original inference is claimed.
 
 For an order error, use the original unfiltered predictions file or disable order checking for a subset.
 
@@ -76,9 +76,8 @@ version: 2.5.1
 
 ```yaml
 data: Use authorized reports only.
-redistribution: Review upstream terms before redistribution.
+redistribution: Review original terms before redistribution.
 reference: https://github.com/rdk/p2rank
-upstream: MIT
 weights: unused
 ```
 

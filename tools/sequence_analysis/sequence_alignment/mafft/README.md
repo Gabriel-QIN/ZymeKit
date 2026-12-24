@@ -1,6 +1,6 @@
 # MAFFT 7
 
-Align short protein sequences with MAFFT 7 and return gapped rows in input order. Upstream repository: <https://mafft.cbrc.jp/alignment/software/manual/manual.html>.
+Align short protein sequences with MAFFT 7 and return gapped rows in input order. Original repository: <https://mafft.cbrc.jp/alignment/software/manual/manual.html>.
 
 ## What It Does
 

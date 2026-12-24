@@ -1,6 +1,6 @@
 # FreeSASA
 
-Compute solvent-accessible surface area (SASA) of protein structures using the Shrake–Rupley or Lee–Richards algorithms. Upstream: [FreeSASA](https://github.com/mittinatten/freesasa).
+Compute solvent-accessible surface area (SASA) of protein structures using the Shrake–Rupley or Lee–Richards algorithms.
 
 ## What It Does
 - Accepts a PDB coordinate block and optional probe radius.
