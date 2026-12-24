@@ -2,6 +2,8 @@
 
 Predicts all-atom biomolecular structures with OpenDDE v1.2.0 (Apache-2.0, `opendde_v1`) or inspects the local model manifest.
 
+![OpenDDE Banner](assets/banner.jpg)
+
 ## What It Does
 
 - **Inputs**: A single amino acid `sequence`, `checkpoint` (`opendde.pt` or `opendde_abag.pt`), `n_cycle`, `n_step`, `n_sample`, and `seed` for `operation='predict'`; or `operation='inspect_manifest'`.
