@@ -2,7 +2,7 @@
 
 Predicts all-atom biomolecular complex structures (proteins, nucleic acids, ligands, ions) with AlphaFold 3 or summarizes per-atom pLDDT confidence categories.
 
-![AlphaFold 3 overview figure](assets/header.jpg)
+![AlphaFold 3 Banner](assets/banner.jpg)
 
 ## What It Does
 

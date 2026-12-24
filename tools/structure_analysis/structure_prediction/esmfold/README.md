@@ -2,6 +2,8 @@
 
 Predicts single-chain protein 3D structures directly from sequence without MSAs using ESMFold v1, or summarizes B-factor pLDDT scores from an existing PDB file.
 
+![ESMFold Banner](assets/banner.jpg)
+
 ## What It Does
 
 - **Inputs**: Single-chain amino acid sequence (`1–400` residues) for `operation='predict'`, or ASCII PDB text with `atom_selection` (`ca` / `all`) and `scale` (`fraction` / `percent`) for `operation='summarize_confidence'`.

@@ -2,6 +2,8 @@
 
 Verifies RoseTTAFold3 (RF3) assets or predicts the fixed 5VHT dimer benchmark in single or batch mode on CPU or CUDA.
 
+![RoseTTAFold3 Banner](assets/banner.jpg)
+
 ## What It Does
 
 - **Inputs**: `mode` (`verify`, `single`, or `batch`), optional `case` (`with_msa` or `without_msa` when `mode='single'`), and `device` (`cpu`, `cuda`, `auto`).

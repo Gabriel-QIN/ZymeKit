@@ -2,6 +2,8 @@
 
 Tokenize a supplied sequence with the ESM3 SDK or compare observed differences in two supplied records. Model inference is unavailable in this MCP release. Use alignment_summary on two aligned rows with - marking one gap. Original repository: <https://github.com/evolutionaryscale/esm>.
 
+![ESM3 Banner](assets/banner.jpg)
+
 ## What It Does
 
 Compare two existing sequences using a local ESM3 Open Small snapshot. The local MCP release exposes `tokenize`, `differences` and `alignment_summary`. The Open Small checkpoint was unavailable during review. Embedding and similarity are unverified Python operations. Use `task="tokenize"` with the local SDK alone. Literal comparisons require only Python.

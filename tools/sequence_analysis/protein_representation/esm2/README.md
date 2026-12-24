@@ -2,6 +2,8 @@
 
 Compute a whole-record ESM-2 embedding or pair similarity. The differences task compares existing equal-length records without a model. Inspect local vocabulary IDs with tokenize without running the model. Use alignment_summary on two aligned rows with - marking one gap. Original repository: <https://github.com/facebookresearch/esm>.
 
+![ESM-2 Banner](assets/banner.jpg)
+
 ## What It Does
 
 Compare two amino acid strings with the local ESM-2 encoder. Return global cosine similarity, Euclidean distance and an optional count of literal differences.

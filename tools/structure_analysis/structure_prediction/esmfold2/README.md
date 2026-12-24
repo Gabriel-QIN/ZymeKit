@@ -2,7 +2,7 @@
 
 Reduces saved ESMFold2 50-bin atom-level pLDDT confidence logits to atom- and token-level means using the ESM SDK.
 
-![ESMFold2 overview figure](assets/esmfold2_folding.png)
+![ESMFold2 Banner](assets/banner.jpg)
 
 ## What It Does
 
