@@ -1,5 +1,7 @@
 # ProteinMPNN
 
+![ProteinMPNN Banner](assets/banner.jpg)
+
 Standalone Python API (`api.py`).
 
 Message-passing neural network for robust de novo protein sequence design conditioned on 3D backbone coordinates ([dauparas/ProteinMPNN](https://github.com/dauparas/ProteinMPNN)).

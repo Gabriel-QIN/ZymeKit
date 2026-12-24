@@ -1,5 +1,7 @@
 # LigandMPNN
 
+![LigandMPNN Banner](assets/banner.jpg)
+
 Standalone Python API (`api.py`).
 
 Atomic-context message-passing neural network for designing amino-acid sequences around proteins, small-molecule ligands, nucleotides, and metal ions ([dauparas/LigandMPNN](https://github.com/dauparas/LigandMPNN)).
