@@ -1,5 +1,7 @@
 # Pfam
 
+![Pfam Banner](assets/banner.jpg)
+
 Read Pfam-A 39.0 family metadata by accession. Original repository: <https://www.ebi.ac.uk/interpro/entry/pfam/>.
 
 ## What It Does
