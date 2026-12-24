@@ -1,20 +1,6 @@
 # CAZy
 
-CAZy family cross-references in the local dbCAN subset. Original repository: <https://www.cazy.org/>.
-
-The Carbohydrate-Active enZymes (CAZy) database classifies structurally and mechanistically related enzymes that build, modify, or break down complex carbohydrates, including glycoside hydrolases (GH), glycosyltransferases (GT), and polysaccharide lyases (PL). Family assignments are a standard foundation for biomass conversion, glycobiology, and metagenomic enzyme discovery.
-
-This toolkit retrieves local CAZy family-to-substrate cross-references from the bundled dbCAN `fam-substrate-mapping.tsv` snapshot without network access.
-
-**Scientific use cases:**
-
-Look up reported substrate annotations associated with a CAZy family identifier when triaging carbohydrate-active enzyme hits, interpreting dbCAN outputs, or assembling family reference tables.
-
-- **Inputs:** `family`.
-
-- **Outputs:** `source`, `family`, `records`.
-
-The adapter filters the local `fam-substrate-mapping.tsv` table by the requested CAZy family code and returns all matching cross-reference rows. Because results reflect a curated local dbCAN subset rather than the live CAZy website, coverage depends on the snapshot version.
+**CAZy** (Carbohydrate-Active enZYmes Database) is an expert-curated resource that classifies enzymes involved in the synthesis, modification, and breakdown of complex carbohydrates and glycoconjugates. Based on amino acid sequence similarity and structural folds, it groups catalytic modules into Glycoside Hydrolases (GH), GlycosylTransferases (GT), Polysaccharide Lyases (PL), Carbohydrate Esterases (CE), Auxiliary Activities (AA), and associated Carbohydrate-Binding Modules (CBMs).
 
 ## Installation & Model Weights
 

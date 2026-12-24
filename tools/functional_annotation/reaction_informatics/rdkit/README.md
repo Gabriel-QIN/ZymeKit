@@ -1,20 +1,6 @@
 # RDKit
 
-Calculate molecular formula and average mass with RDKit from one inline SMILES or SDF record. Exact mass and isotope-aware formulas are optional. Original repository: <https://www.rdkit.org/>.
-
-RDKit is the standard open-source cheminformatics toolkit for parsing, sanitizing, and computing physicochemical descriptors of small-molecule structures. Accurate formula and molecular-mass calculations are foundational for validating substrate/product stoichiometry, mass-spectrometry workflows, and biochemical reaction databases.
-
-This toolkit parses a single inline SMILES string or SD record with RDKit and returns its molecular formula and average molecular mass, with options for exact monoisotopic mass and isotope-labeled formulas.
-
-**Scientific use cases:**
-
-Verify whether two chemical representations correspond to the same molecular formula and mass, compute exact masses for MS annotation, or inspect how isotopic labeling alters the reported formula and weight. Distinct constitutional isomers can share identical formula and mass values.
-
-- **Inputs:** `smiles`, `sdf`, `separate_isotopes`, `include_exact_mass`.
-
-- **Outputs:** `formula`, `mass_da`, `exact_mass_da`.
-
-RDKit parses and sanitizes the molecular graph using `MolFromSmiles` or `ForwardSDMolSupplier`, then computes `CalcMolFormula` over explicit atoms and inferred hydrogens. Average molecular mass (`MolWt`) uses standard atomic weights for unspecified isotopes, whereas `CalcExactMolWt` sums exact monoisotopic masses.
+**RDKit** is a widely adopted open-source cheminformatics and machine learning software toolkit written in C++ and Python. It provides comprehensive functionality for reading, writing, and manipulating molecular structures, computing 2D/3D descriptors and fingerprints, performing substructure and similarity searches, and handling chemical reaction transformations.
 
 ## Installation & Model Weights
 
