@@ -1,5 +1,7 @@
 # CLEAN
 
+![CLEAN Banner](assets/banner.jpg)
+
 Predict EC numbers from a single protein sequence using CLEAN split100 (ESM-1b + LayerNormNet contrastive embeddings, max 1,022 residues), or validate an exported distance CSV with operation='inspect_report'. Original repository: <https://github.com/tttianhao/CLEAN>.
 
 Predict Enzyme Commission (EC) numbers from a single protein sequence using the official CLEAN `split100` contrastive learning model (ESM-1b + LayerNormNet), or inspect an exported CLEAN distance CSV with `operation="inspect_report"`.

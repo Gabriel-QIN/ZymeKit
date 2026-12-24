@@ -1,5 +1,7 @@
 # CatPred
 
+![CatPred Banner](assets/banner.jpg)
+
 Standalone pretrained inference wrapper and CSV report auditor for **CatPred 1.0.1** (enzyme kinetic parameter prediction: `kcat`, `km`, and `ki` with mean-variance-estimation uncertainty).
 
 **CatPred** is a probabilistic deep-learning framework for predicting *in vitro* enzyme kinetic parameters—turnover number (`kcat`, s⁻¹), Michaelis constant (`km`, mM), and inhibition constant (`ki`, mM)—from protein sequence and substrate SMILES. Its core strength is calibrated uncertainty quantification via a ten-member mean-variance-estimation (MVE) ensemble, which distinguishes intrinsic experimental noise (aleatoric uncertainty) from lack of similarity to the training set (epistemic uncertainty) so researchers can prioritize high-confidence candidates before wet-lab assays.

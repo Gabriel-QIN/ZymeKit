@@ -1,5 +1,7 @@
 # UniKP
 
+![UniKP Banner](assets/banner.jpg)
+
 Standalone pretrained inference wrapper and JSON report auditor for **UniKP** (unified enzyme kinetic parameter prediction: `kcat`, `Km`, and `kcat_Km`).
 
 **UniKP** is a unified machine-learning framework for predicting all three core enzyme kinetic constants—turnover number (`kcat`, s⁻¹), Michaelis constant (`Km`, mM), and catalytic efficiency (`kcat_Km`, s⁻¹ mM⁻¹)—from enzyme sequences and substrate SMILES strings. By pairing pretrained protein and chemical language models with tree-based regression, it offers fast, structure-free kinetic screening across diverse enzyme–substrate pairs to guide rational engineering and metabolic modeling.

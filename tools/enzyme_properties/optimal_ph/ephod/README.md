@@ -1,5 +1,7 @@
 # EpHod
 
+![EpHod Banner](assets/banner.jpg)
+
 **EpHod** is a deep-learning method for predicting enzyme optimal catalytic pH (`pHopt`) directly from a single amino-acid sequence, without requiring 3D structures or experimental titration data. Trained on curated enzyme kinetics databases, it combines residue-level protein language model embeddings with attention-based and kernel regression heads to generalize across diverse enzyme families, making it well suited for discovering acidophilic or alkaliphilic biocatalysts and ranking engineered variants.
 
 **Supported operations in ZymeKit:**

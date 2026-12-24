@@ -1,5 +1,7 @@
 # TurNuP
 
+![TurNuP Banner](assets/banner.jpg)
+
 Standalone pretrained inference wrapper and JSON coverage report auditor for **TurNuP** (enzyme turnover number `kcat` prediction from sequence and complete reaction SMILES).
 
 **TurNuP** is a machine-learning predictor for enzyme turnover numbers (`kcat`, s⁻¹) that accounts for the entire enzymatic reaction—both substrates and products—rather than modeling a single substrate in isolation. Developed to generalize better to unseen enzymes and reactions in genome-scale metabolic modeling, it provides accurate `kcat` estimates when complete reaction stoichiometry is known, making it especially useful for biocatalysis pathway design and enzyme variant screening.

@@ -1,5 +1,7 @@
 # ESP
 
+![ESP Banner](assets/banner.jpg)
+
 **ESP** (Enzyme-Substrate Prediction, Kroll et al., *Nature Communications* 2023) is a widely benchmarked machine-learning model that predicts whether a given enzyme will accept a specific small-molecule substrate directly from protein sequence and chemical structure. Trained on broad experimental enzyme–substrate pairs with chemically realistic negative sampling, it achieves high generalization across diverse enzyme families and is commonly used for substrate screening, enzyme discovery, and functional annotation of orphan proteins.
 
 **Supported operations in ZymeKit:**
