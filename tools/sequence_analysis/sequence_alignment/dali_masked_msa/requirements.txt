@@ -1,3 +1,0 @@
-# Conda specification. The standalone reader uses only the Python standard library.
-python=3.13
-pip

@@ -1,1 +1,0 @@
-{"schema_version": "1.0", "format": "fasta", "alphabet_policy": "zymeforge_unaligned_protein_fasta", "input_sha256": "3c42b0f95a51dda4f2e8b5017c2c4bed440f53d55d432297b1c476ac087a6d6a", "record_count": 2, "total_residues": 7, "min_length": 3, "max_length": 4, "records": [{"id": "one", "length": 4}, {"id": "two", "length": 3}]}
