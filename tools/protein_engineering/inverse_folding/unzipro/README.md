@@ -1,5 +1,7 @@
 # unZipro
 
+![unZipro Banner](assets/banner.jpg)
+
 Standalone Python API (`api.py`).
 
 Structure-conditioned inverse-folding model predicting amino-acid sequence probabilities and recovery from a protein PDB structure.

@@ -1,5 +1,7 @@
 # SolubleMPNN
 
+![SolubleMPNN Banner](assets/banner.jpg)
+
 Standalone Python API (`api.py`).
 
 Solubility-biased ProteinMPNN variant trained on soluble PDB structures to improve recombinant expression and solubility ([dauparas/ProteinMPNN](https://github.com/dauparas/ProteinMPNN)).
