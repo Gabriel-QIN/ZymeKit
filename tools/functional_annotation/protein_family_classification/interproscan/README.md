@@ -1,5 +1,7 @@
 # InterProScan report reader
 
+![InterProScan Banner](assets/banner.jpg)
+
 Count match locations by analysis in a protein TSV export. Original repository: <https://github.com/ebi-pf-team/interproscan6>.
 
 ## What It Does
