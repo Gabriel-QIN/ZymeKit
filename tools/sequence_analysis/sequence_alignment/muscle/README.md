@@ -1,5 +1,13 @@
 # MUSCLE 5
 
+![MUSCLE Banner](assets/banner.jpg)
+
+Muscle is widely-used software for making multiple alignments of biological sequences.
+
+Muscle achieves highest scores on Balibase, Bralibase and Balifam benchmark tests and scales to thousands of sequences or structures on a commodity desktop computer.
+
+Muscle supports generating an ensemble of alternative alignments with the same high accuracy obtained with default parameters. By comparing downstream predictions from different alignments, such as trees, a biologist can evaluate the robustness of conclusions against alignment variation caused by ambiguities and errors.
+
 Align short protein records with MUSCLE 5 and restore input order after a single replicate. Original repository: <https://github.com/rcedgar/muscle>.
 
 ## What It Does
