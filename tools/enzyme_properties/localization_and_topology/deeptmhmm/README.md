@@ -1,5 +1,7 @@
 # DeepTMHMM 1.0 Academic
 
+![deeptmhmm Banner](assets/banner.jpg)
+
 **DeepTMHMM 1.0** is a widely used deep-learning method for predicting the membrane topology of both alpha-helical and beta-barrel transmembrane proteins directly from sequence, while also distinguishing signal peptides and globular soluble proteins. By combining a pretrained protein language model with structured sequence decoding, it achieves high accuracy across membrane protein classes and helps researchers annotate enzyme localization, domain orientation, and construct boundaries before biochemical or structural studies.
 
 **Supported operations in ZymeKit:**
