@@ -1,28 +1,6 @@
 # RXNMapper
 
-Map atoms in one supplied reaction SMILES with RXNMapper. Report the actual ALBERT device. Original repository: <https://github.com/rxn4chemistry/rxnmapper>.
-
-RXNMapper is an unsupervised Transformer-based atom-mapping tool trained with masked reaction language modeling to identify which reactant atoms become which product atoms across a chemical reaction. Accurate atom-to-atom mapping is essential for detecting bond-change centers, tracking metabolic pathways, and computing reacting-fragment similarities for enzyme discovery.
-
-This toolkit runs the local ALBERT-based RXNMapper 0.4.3 model on a single reaction SMILES and returns the atom-mapped reaction string, mapping confidence score, and execution device offline.
-
-**Scientific use cases:**
-
-Annotate atom correspondence in small-molecule or enzymatic reactions, identify reactive centers prior to downstream enzyme retrieval, or attach reproducible atom-map labels to reaction records. Symmetric molecules may admit multiple chemically equivalent valid mappings.
-
-- **Inputs:** `reaction`, `device`.
-
-- **Outputs:** `mapped_rxn`, `confidence`, `device`.
-
-RXNMapper extracts atom-to-atom correspondences from the self-attention weights of its packaged ALBERT checkpoint. Given attention weights $A_{ij}$ between reactant atom token $i$ and product atom token $j$, each product atom selects the highest-weighted reactant correspondence and scores overall mapping confidence as the product of peak attentions:
-
-$$\pi(j) = \arg\max_i A_{ij}, \quad C = \prod_{j \in \mathcal{P}} \max_i A_{ij}$$
-
-Version 0.4.3 selects CUDA automatically inside its constructor, so this adapter selects the requested device before loading weights while keeping the SDK's default checkpoint, head, layer, and multiplier.
-
-Official repository: https://github.com/rxn4chemistry/rxnmapper
-
-RXNMapper extracts atom-to-atom mappings from the self-attention weights of a Transformer trained with masked reaction language modeling.
+**RXNMapper** is an unsupervised deep learning tool for automated atom-to-atom mapping of chemical reactions from reaction SMILES strings. Built on a Transformer language model, it extracts chemical grammar directly from self-attention weights without requiring manually labeled atom-mapping training data, delivering fast, accurate atom correspondence for reaction analysis and template extraction.
 
 ## Installation & Model Weights
 

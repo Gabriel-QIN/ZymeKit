@@ -1,22 +1,6 @@
 # KEGG Reaction
 
-Read a KEGG reaction title and optionally preserve the complete description from a local list. Original repository: <https://www.genome.jp/kegg/reaction/>.
-
-KEGG REACTION is a curated reference database of biochemical transformations used across metabolic pathway reconstruction, enzyme annotation, and reaction-informatics workflows. Each entry assigns a stable `R` identifier linked to chemical equations, substrates, products, and associated enzymatic classes.
-
-This toolkit looks up a reaction identifier in the local `kegg-reaction-list.tsv` snapshot and returns its primary title and optional full description without making network requests.
-
-**Scientific use cases:**
-
-Resolve bare or `rn:`-prefixed KEGG reaction IDs into human-readable names during pathway auditing, reaction table normalization, or cross-database mapping. When a record lacks a trivial name, the entry's chemical equation is returned as its title.
-
-- **Inputs:** `accession`, `include_description`.
-
-- **Outputs:** `record`.
-
-The adapter indexes the tab-separated `kegg-reaction-list.tsv` snapshot (12,490 distinct identifiers), stripping any optional `rn:` prefix to match bare accessions deterministically. Each entry yields the primary reaction name and, when requested, the full description field containing alternative names and the reaction equation.
-
-Results depend on the pinned local snapshot (SHA-256 `502685f60b877a6cca6bdbba0c5fd51f14795f60d9ad2eae4114e72a77c12113`); newer KEGG releases may contain additional or revised reaction definitions.
+**KEGG REACTION** is a core database within the Kyoto Encyclopedia of Genes and Genomes (KEGG) that catalogs biochemical reactions occurring in metabolic and signaling pathways. Each reaction entry links substrates and products (KEGG COMPOUND) with corresponding enzymes (EC numbers), ortholog groups (KEGG ORTHOLOGY), and reaction class patterns (RCLASS) for pathway reconstruction and functional annotation.
 
 ## Installation & Model Weights
 

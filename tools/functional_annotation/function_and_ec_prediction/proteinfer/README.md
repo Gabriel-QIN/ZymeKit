@@ -1,20 +1,6 @@
 # ProteInfer file inspection
 
-Tally annotation types in an existing ProteInfer export. File inspection only. No model inference. Original repository: <https://github.com/google-research/proteinfer>.
-
-ProteInfer is a deep dilated convolutional neural network trained to predict Gene Ontology (GO) terms, Enzyme Commission (EC) numbers, and Pfam family labels directly from unaligned amino acid sequences. Its exported tab-separated tables capture per-sequence predictions alongside confidence scores and human-readable descriptions.
-
-This toolkit parses and tallies annotation namespaces in an existing ProteInfer TSV export. Only the report reader is integrated; no model inference is executed.
-
-**Scientific use cases:**
-
-Audit exported ProteInfer prediction files before importing them into downstream reports or pipelines, quantifying how many predictions fall under GO, EC, or Pfam namespaces and how many rows carry nonempty descriptions.
-
-- **Inputs:** `report`, `strict_namespace`.
-
-- **Outputs:** `operation`, `inference_executed`, `sequences`, `by_namespace`, `described`.
-
-The reader follows the tab-separated export schema defined by `proteinfer.py` (`sequence_name`, `predicted_label`, `confidence`, and `description`). It classifies recognized GO, EC, and Pfam label prefixes into `by_namespace`, counts unique sequences, and tallies nonempty description cells while recording `inference_executed: false`.
+**ProteInfer** is a deep learning framework that uses dilated convolutional neural networks to predict protein functional properties directly from unaligned amino acid sequences. Capable of accurately inferring Enzyme Commission (EC) numbers and Gene Ontology (GO) terms at high speed, it also provides per-residue attribution maps that highlight the specific sequence regions driving each functional prediction.
 
 ## Installation & Model Weights
 
