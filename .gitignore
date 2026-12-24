@@ -75,3 +75,6 @@ __pycache__/
 /tools/protein_engineering/protein_design/rfd4_proteina/
 /tools/enzyme_properties/localization_and_topology/signalp/
 /tools/protein_engineering/mutation_effects/thermompnn/
+
+# Local banner staging folder (only per-tool assets/banner.* are published)
+/banner/
