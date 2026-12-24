@@ -1,0 +1,146 @@
+{
+  "description": "Infer a protein tree with IQ-TREE. Return Newick and branch lengths for the supplied alignment.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "rows": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 40,
+        "items": {
+          "type": "string",
+          "pattern": "^[ACDEFGHIKLMNPQRSTVWY-]{2,240}$",
+          "not": {
+            "pattern": "[^ACDEFGHIKLMNPQRSTVWY-]|^[-]+$"
+          }
+        },
+        "description": "Equal-width aligned proteins in FASTA order. Every row must contain at least one residue."
+      },
+      "labels": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "minItems": 4,
+        "maxItems": 40,
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]{1,30}$",
+          "not": {
+            "pattern": "[^A-Za-z0-9_.-]"
+          }
+        },
+        "description": "One unique FASTA label per input row. Defaults to Row_1, Row_2 and so on.",
+        "uniqueItems": true,
+        "default": null
+      },
+      "timeout": {
+        "type": "integer",
+        "default": 60,
+        "description": "Maximum seconds per native command.",
+        "minimum": 1,
+        "maximum": 600
+      },
+      "threads": {
+        "type": "integer",
+        "default": 1,
+        "description": "-nt worker count",
+        "minimum": 1,
+        "maximum": 32
+      },
+      "model": {
+        "type": "string",
+        "default": "LG",
+        "description": "-m protein substitution model",
+        "enum": [
+          "LG",
+          "JTT",
+          "WAG"
+        ]
+      },
+      "seed": {
+        "type": "integer",
+        "default": 1,
+        "description": "-seed random seed",
+        "minimum": 1,
+        "maximum": 2147483647
+      },
+      "empirical_frequencies": {
+        "type": "boolean",
+        "default": false,
+        "description": "Append +F to the -m model to use observed frequencies."
+      },
+      "gamma_categories": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 2,
+        "maximum": 32,
+        "default": null,
+        "description": "Append +G followed by this number of rate categories to -m. Omit for constant rates."
+      }
+    },
+    "required": [
+      "rows"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "newick",
+      "leaf_lengths",
+      "internal_branches"
+    ],
+    "properties": {
+      "newick": {
+        "description": "Tree with branch lengths",
+        "type": "string",
+        "minLength": 1
+      },
+      "leaf_lengths": {
+        "type": "object",
+        "minProperties": 4,
+        "maxProperties": 40,
+        "additionalProperties": {
+          "type": "number",
+          "minimum": 0
+        },
+        "description": "Terminal branch lengths keyed by input label, in input order."
+      },
+      "internal_branches": {
+        "type": "array",
+        "description": "Internal edges and the tip labels on their descendant side in this Newick representation.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "tips": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 39,
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "length": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "tips",
+            "length"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "binaries": [
+    "iqtree"
+  ]
+}

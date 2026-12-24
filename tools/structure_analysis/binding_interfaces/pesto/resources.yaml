@@ -1,0 +1,18 @@
+version: 1
+tool: pesto
+source:
+  repository: https://github.com/LBM-EPFL/PeSTo
+  reference: main
+  commit: ba651aa29aaa839d0ee2c458dee90ca1f934d90a
+  environment: PESTO_SOURCE_DIR
+database:
+  environment: PESTO_DATABASE_DIR
+  resources: []
+weights:
+  environment: PESTO_WEIGHTS_DIR
+  note: The legacy integration lists a single model_ckpt.pt reference without a verified digest or model release.
+evidence:
+  source: The old integration identifies official-i_v4_1-adapter-1. This is an integration identifier.
+  databases: No database snapshot appears in the historical record.
+  weights: One checkpoint filename appears in the legacy entry. File contents and access rights remain unverified.
+  execution: No local model run or MCP execution was verified.

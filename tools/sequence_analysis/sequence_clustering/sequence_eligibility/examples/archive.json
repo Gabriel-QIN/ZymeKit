@@ -1,0 +1,37 @@
+[
+  {
+    "record": 301,
+    "model": "audit-v1",
+    "state": "EVALUATED"
+  },
+  {
+    "record": 301,
+    "model": "audit-v1",
+    "state": "EVALUATED"
+  },
+  {
+    "record": 301,
+    "model": "audit-v2",
+    "state": "NOT_EVALUATED"
+  },
+  {
+    "record": 302,
+    "model": "audit-v1",
+    "state": "NOT_EVALUATED"
+  },
+  {
+    "record": 302,
+    "model": "audit-v1",
+    "state": "EVALUATED"
+  },
+  {
+    "record": 303,
+    "model": "audit-v2",
+    "state": null
+  },
+  {
+    "record": 304,
+    "model": "audit-v1",
+    "state": "NOT_EVALUATED"
+  }
+]

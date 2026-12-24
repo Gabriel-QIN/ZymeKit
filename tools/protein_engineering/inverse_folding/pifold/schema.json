@@ -1,0 +1,40 @@
+{
+  "description": "Predict an amino-acid sequence conditioned on a protein backbone PDB structure using PiFold (one-shot graph neural network inverse folding).",
+  "inputs": {
+    "type": "object",
+    "required": ["pdb_path"],
+    "additionalProperties": false,
+    "properties": {
+      "pdb_path": {"type": "string", "minLength": 1, "description": "Path to an input PDB structure file."},
+      "chain": {"type": ["string", "null"], "minLength": 1, "default": null, "description": "Optional chain ID to design. Defaults to the first ATOM chain in the PDB."},
+      "device": {"type": "string", "enum": ["cpu", "auto", "cuda"], "default": "cpu", "description": "Compute device for inference. Explicit 'cuda' fails if unavailable; 'auto' falls back to CPU."}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "model",
+      "inference_executed",
+      "device",
+      "chain",
+      "sequence_length",
+      "native_sequence",
+      "designed_sequence",
+      "seq_recovery",
+      "mean_confidence"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "model": {"type": "string", "const": "PiFold (CATH 4.2 checkpoint)"},
+      "inference_executed": {"type": "boolean", "const": true},
+      "device": {"type": "string", "enum": ["cpu", "cuda"]},
+      "chain": {"type": "string"},
+      "sequence_length": {"type": "integer", "minimum": 1},
+      "native_sequence": {"type": "string"},
+      "designed_sequence": {"type": "string"},
+      "seq_recovery": {"type": "number", "minimum": 0, "maximum": 1},
+      "mean_confidence": {"type": "number", "minimum": 0, "maximum": 1}
+    }
+  },
+  "assets": []
+}

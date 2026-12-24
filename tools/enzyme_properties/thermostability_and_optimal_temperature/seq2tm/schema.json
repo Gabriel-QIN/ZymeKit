@@ -1,0 +1,100 @@
+{
+  "description": "Predict enzyme melting temperature (Tm, in degrees Celsius) from a single protein sequence using standalone Seq2Tm (ESM-2 8M + MultiAttModel), or inspect an archived CSV report with operation='inspect_report'.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "inspect_report"],
+        "default": "predict",
+        "description": "Run Seq2Tm inference ('predict') or summarize an existing CSV report ('inspect_report')."
+      },
+      "sequence": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 4096,
+        "default": null,
+        "description": "Single amino-acid sequence (1 to 2,048 residues after whitespace removal)."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "Compute device for Seq2Tm inference."
+      },
+      "report": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 1000000,
+        "default": null,
+        "description": "For operation='inspect_report': inline CSV text with a measured_melting_temperature_c column."
+      },
+      "ddof": {
+        "type": "integer",
+        "enum": [0, 1],
+        "default": 1,
+        "description": "For operation='inspect_report': delta degrees of freedom for standard deviation."
+      }
+    }
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation",
+          "model",
+          "inference_executed",
+          "device",
+          "sequence_length",
+          "predicted_tm_c",
+          "unit"
+        ],
+        "properties": {
+          "operation": {"const": "predict"},
+          "model": {"type": "string"},
+          "inference_executed": {"const": true},
+          "device": {"type": "string", "enum": ["cpu", "cuda"]},
+          "sequence_length": {"type": "integer", "minimum": 1},
+          "predicted_tm_c": {"type": "number"},
+          "unit": {"const": "degC"}
+        }
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation",
+          "inference_executed",
+          "unit",
+          "records",
+          "measurements",
+          "missing",
+          "missing_fraction",
+          "distinct_measurements",
+          "mean_c",
+          "ddof",
+          "stdev_c",
+          "missing_reason"
+        ],
+        "properties": {
+          "operation": {"const": "inspect_report"},
+          "inference_executed": {"const": false},
+          "unit": {"const": "degC"},
+          "records": {"type": "integer", "minimum": 1},
+          "measurements": {"type": "integer", "minimum": 0},
+          "missing": {"type": "integer", "minimum": 0},
+          "missing_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+          "distinct_measurements": {"type": "integer", "minimum": 0},
+          "mean_c": {"type": ["number", "null"]},
+          "ddof": {"type": "integer", "enum": [0, 1]},
+          "stdev_c": {"type": ["number", "null"]},
+          "missing_reason": {"type": ["string", "null"]}
+        }
+      }
+    ]
+  },
+  "assets": []
+}

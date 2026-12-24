@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "tool": "plm_sol",
+  "repository": "https://github.com/Violet969/PLM_Sol",
+  "commit": "697eb6699d4f7fa66129ec36f8575e8c921070c0",
+  "mode": "selected",
+  "files": {
+    "LICENSE": "254db153d659219593206cdfce7d912aa50215df",
+    "PLM_Sol_arch.png": "fbb440bd8974dbe1d2b299922e7ef71c5fc4fdf7",
+    "README.md": "c93ebb3051a12b0a449027d7a50638415acbc1d8",
+    "env.yml": "4c359cb0d9103251a68a869ed74a57397381c8ae",
+    "requirements.txt": "273d8f6a7abb85315e6e094d2d100ad2e77bd091"
+  },
+  "sha256": {
+    "LICENSE": "361e982e3359ed33df8ed1f4799cda827f9e99aa29f923b5397922f1c5c5a4d5",
+    "PLM_Sol_arch.png": "5098c7b34a9e368cd239f601f0d4f7b9a56c45d6b0e30da79ac1779e07882200",
+    "README.md": "aa9afdfb9c4bfd3928dcb3da7a5be5cc8f1735222f25460edbea51a04d7ad918",
+    "env.yml": "56e8da19ab15ae54793b07c8ba7c15c453fd03cef670ebc5f6050b1729bf3372",
+    "requirements.txt": "d64267195a846950b8aaf5874eeb248524d73a8418804ef36d7b878950e5f708"
+  }
+}

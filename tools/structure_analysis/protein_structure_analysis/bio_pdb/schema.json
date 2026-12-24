@@ -1,0 +1,95 @@
+{
+  "description": "Read chain identifiers and atom counts in a selected PDB or PDBx/mmCIF model using Bio.PDB. The default uses author chain IDs.",
+  "inputs": {
+    "type": "object",
+    "required": [
+      "pdb"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "pdb": {
+        "type": "string",
+        "description": "Inline coordinate text in the selected format.",
+        "minLength": 1,
+        "maxLength": 500000
+      },
+      "file_format": {
+        "type": "string",
+        "description": "Format of the inline text.",
+        "enum": [
+          "pdb",
+          "mmcif"
+        ],
+        "default": "pdb"
+      },
+      "model": {
+        "type": "integer",
+        "description": "One-based model index in file order.",
+        "minimum": 1,
+        "default": 1
+      },
+      "include_hetero": {
+        "type": "boolean",
+        "description": "Include HETATM records, including water.",
+        "default": true
+      },
+      "use_author_chains": {
+        "type": "boolean",
+        "description": "Use mmCIF author chain IDs. Set to false for label chain IDs in mmCIF.",
+        "default": true
+      }
+    },
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "use_author_chains": {
+              "const": false
+            }
+          },
+          "required": [
+            "use_author_chains"
+          ]
+        },
+        "then": {
+          "properties": {
+            "file_format": {
+              "const": "mmcif"
+            }
+          },
+          "required": [
+            "file_format"
+          ]
+        }
+      }
+    ]
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "models",
+      "chain_ids",
+      "atoms"
+    ],
+    "properties": {
+      "models": {
+        "description": "Number of coordinate models",
+        "type": "integer",
+        "minimum": 1
+      },
+      "chain_ids": {
+        "description": "Chain identifiers with selected atoms, in file order.",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "atoms": {
+        "description": "Atom sites retained in the selected model.",
+        "type": "integer",
+        "minimum": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "description": "Cluster a nonnegative symmetric adjacency matrix. Returns zero-based vertex groups.",
+  "inputs": {
+    "type": "object",
+    "required": [
+      "adjacency"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "adjacency": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 256,
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 256,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "description": "Square, symmetric numeric matrix with matching row and column order."
+      },
+      "inflation": {
+        "type": "number",
+        "default": 2.0,
+        "description": "run_mcl inflation exponent",
+        "minimum": 1.1,
+        "maximum": 10
+      },
+      "expansion": {
+        "type": "integer",
+        "default": 2,
+        "minimum": 2,
+        "description": "Matrix power per expansion step.",
+        "maximum": 10
+      },
+      "loop_value": {
+        "type": "number",
+        "default": 1.0,
+        "minimum": 0,
+        "description": "Positive values replace the input diagonal. Zero keeps it unchanged."
+      },
+      "iterations": {
+        "type": "integer",
+        "default": 100,
+        "minimum": 1,
+        "description": "Iteration cap. MCL can stop early on convergence.",
+        "maximum": 1000
+      },
+      "pruning_threshold": {
+        "type": "number",
+        "default": 0.001,
+        "minimum": 0,
+        "description": "Prune small entries. Zero disables pruning.",
+        "maximum": 1
+      },
+      "pruning_frequency": {
+        "type": "integer",
+        "default": 1,
+        "minimum": 1,
+        "description": "Iterations between pruning passes, up to iterations. Use 1 with pruning disabled.",
+        "maximum": 1000
+      },
+      "convergence_check_frequency": {
+        "type": "integer",
+        "default": 1,
+        "minimum": 1,
+        "description": "Iterations between convergence checks, up to iterations.",
+        "maximum": 1000
+      }
+    }
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "clusters",
+      "unassigned"
+    ],
+    "properties": {
+      "clusters": {
+        "description": "Groups of zero-based input indices",
+        "type": "array",
+        "items": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 256,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "minItems": 1
+        },
+        "minItems": 1
+      },
+      "unassigned": {
+        "type": "array",
+        "uniqueItems": true,
+        "maxItems": 256,
+        "items": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "description": "Input indices absent from every group."
+      }
+    },
+    "additionalProperties": false
+  }
+}

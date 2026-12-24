@@ -1,0 +1,64 @@
+{
+  "description": "Count models, chains and atom sites in inline PDB or PDBx/mmCIF coordinates with Gemmi. All alternate locations contribute to the site count.",
+  "inputs": {
+    "type": "object",
+    "required": [
+      "pdb"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "pdb": {
+        "type": "string",
+        "description": "Inline coordinate text in the selected format.",
+        "minLength": 1,
+        "maxLength": 500000
+      },
+      "file_format": {
+        "type": "string",
+        "description": "Format of the inline text.",
+        "enum": [
+          "pdb",
+          "mmcif"
+        ],
+        "default": "pdb"
+      },
+      "model": {
+        "type": "integer",
+        "description": "One-based model index in file order.",
+        "minimum": 1,
+        "default": 1
+      },
+      "include_hetero": {
+        "type": "boolean",
+        "description": "Include HETATM records, including water.",
+        "default": true
+      }
+    }
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "models",
+      "chains",
+      "atoms"
+    ],
+    "properties": {
+      "models": {
+        "description": "Number of coordinate models",
+        "type": "integer",
+        "minimum": 1
+      },
+      "chains": {
+        "description": "Chains with selected atoms.",
+        "type": "integer",
+        "minimum": 1
+      },
+      "atoms": {
+        "description": "Atom sites retained in the selected model.",
+        "type": "integer",
+        "minimum": 1
+      }
+    }
+  }
+}

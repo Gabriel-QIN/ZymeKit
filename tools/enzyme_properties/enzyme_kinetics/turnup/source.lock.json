@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "tool": "turnup",
+  "repository": "https://github.com/AlexanderKroll/kcat_prediction_function",
+  "commit": "164a646385e333a984886ac9eef44320c8ddfdef",
+  "mode": "selected",
+  "files": {
+    "LICENSE": "360caed95cb178811f99adc7e3387538bcd01b82",
+    "README.md": "898196dc839fb62a1b51b160e56ca0ba3fe0a685"
+  },
+  "sha256": {
+    "LICENSE": "2da274363359e1250b42184f2efc09a7d0018222c4f9bad9a9df0704cb22318c",
+    "README.md": "f824d80fdcb8ddfacb0de03fd4cc9251e3aacc64a6d8f14731d014639ecaae40"
+  }
+}

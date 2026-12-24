@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "tool": "esp",
+  "repository": "https://github.com/AlexanderKroll/ESP_prediction_function",
+  "commit": "e2080ca2e0f3a335062210c18ffe8b95f6d82dd2",
+  "mode": "selected",
+  "files": {
+    "LICENSE": "360caed95cb178811f99adc7e3387538bcd01b82",
+    "README.md": "5c4aa7163f58089ebddab03fdb4cc957d5e2040d"
+  },
+  "sha256": {
+    "LICENSE": "2da274363359e1250b42184f2efc09a7d0018222c4f9bad9a9df0704cb22318c",
+    "README.md": "ad94afa5e83d9fac0f6cbd4359b5a45b6ab605fcfc70e93195c6a0403092ba75"
+  }
+}

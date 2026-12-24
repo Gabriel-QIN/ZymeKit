@@ -1,0 +1,5 @@
+# Conda-forge specifications for Linux x86_64. Use conda create --file.
+python=3.10
+plip=3.0.1
+openbabel=3.1.1
+numpy=1.26.4

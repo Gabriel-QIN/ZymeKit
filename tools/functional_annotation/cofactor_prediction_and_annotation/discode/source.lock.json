@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "tool": "discode",
+  "repository": "https://github.com/SBML-Kimlab/DISCODE",
+  "commit": "af7884d2681549946786b9a4f2bc30de5e1bcabf",
+  "mode": "selected",
+  "files": {
+    "DISCODE.png": "a2727ee05f68d68b1d056603a4d69be75c01346b",
+    "LICENSE": "63501375dff55e8454a90ea93673af39782dcc0c",
+    "README.md": "9a399a41109f184bca926a7dcd723d7f14c8a089",
+    "pyproject.toml": "ea225d92e56af09d17fb5aaf83830e74d36287ca"
+  },
+  "sha256": {
+    "DISCODE.png": "9c164e51ef88c92f0f584aafbdf90bc7b1ad481219e3408b299b77a10b8d53ab",
+    "LICENSE": "90c3a4a359f5e6da0ce5fffc93b6308e8722e3b0a2436b929025033a1bdcb6ae",
+    "README.md": "541e11550ff633288553e86b52a0c495bdb4eb887beda43122755dbe5b198d9a",
+    "pyproject.toml": "1df52ad334e86b548c093bfffc6d8e78ea6c7044dcc13442b9c9ced610bf5d3f"
+  }
+}

@@ -1,0 +1,4 @@
+UniprotID,sequence,CANO_RXN_SMILES
+example_A,ACDE,CCO>>CC=O
+example_A,ACDE,OCC>>O=CC
+example_B,FGHI,CCO>>CC=O

@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "tool": "esmfold",
+  "repository": "https://github.com/biohub/esm-archive",
+  "commit": "2b369911bb5b4b0dda914521b9475cad1656b2ac",
+  "mode": "selected",
+  "files": {
+    "LICENSE": "b93be90515ccd0b9daedaa589e42bf5929693f1f",
+    "README.md": "7b19e716fd6a14c3c810d804a33c63aa099a505b",
+    "environment.yml": "2d1b70d1a86513175e05f614b98999157dcea13b",
+    "esm/esmfold/v1/categorical_mixture.py": "aedff861c8568d9b6389ab2ab57aa50040543f25",
+    "esm/esmfold/v1/misc.py": "76b8e74cd73d44f68ea197fd15d5e2d38cbf8284",
+    "pyproject.toml": "95693a424164819a706bc0964a2ff240d49d4a10"
+  },
+  "sha256": {
+    "LICENSE": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "README.md": "8b273c21a322fc9473d1b68d0dd40c8166ab2f89e4a190aa26ca87251b97cba9",
+    "environment.yml": "1ffaf7791151c52e001f9e49316ea2f9e8cf2924d5b238228030f12c962e9679",
+    "esm/esmfold/v1/categorical_mixture.py": "aef274881a57744cae03f2c6802872563efdb127f76ba8463aa35446bfc00710",
+    "esm/esmfold/v1/misc.py": "549484dc90dec7b23d7ca35a69f150aed822a3bfca96c7c9fa6697fb42e7960c",
+    "pyproject.toml": "f327abf02409ccc1a91980dbddcd1a977e7ab60210fe472f8360576f3633281e"
+  }
+}

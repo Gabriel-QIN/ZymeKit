@@ -1,0 +1,125 @@
+{
+  "description": "Read PDB or mmCIF topology and one model\u2019s coordinate bounds in OpenMM. No simulation.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "pdb": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120000,
+        "description": "Inline PDB or PDBx/mmCIF coordinate text."
+      },
+      "file_format": {
+        "type": "string",
+        "enum": [
+          "pdb",
+          "mmcif"
+        ],
+        "default": "pdb",
+        "description": "Use PDBFile or PDBxFile, respectively."
+      },
+      "model": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "One-based index in file order for getPositions.",
+        "default": 1
+      },
+      "length_unit": {
+        "type": "string",
+        "enum": [
+          "angstrom",
+          "nm"
+        ],
+        "default": "angstrom",
+        "description": "Length unit for all returned coordinates."
+      }
+    },
+    "required": [
+      "pdb"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "atoms",
+      "chains",
+      "chain_ids",
+      "residues",
+      "bonds",
+      "frames",
+      "model",
+      "length_unit",
+      "min_xyz",
+      "max_xyz"
+    ],
+    "properties": {
+      "atoms": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Atoms in the topology."
+      },
+      "chains": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Chain objects, including repeated IDs."
+      },
+      "chain_ids": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string"
+        },
+        "description": "Chain IDs in topology order, as interpreted by OpenMM."
+      },
+      "residues": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Residues including solvent."
+      },
+      "bonds": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Bonds assigned by OpenMM."
+      },
+      "frames": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Number of coordinate frames."
+      },
+      "model": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "One-based index used for coordinate bounds."
+      },
+      "length_unit": {
+        "type": "string",
+        "enum": [
+          "angstrom",
+          "nm"
+        ],
+        "description": "Length unit for all returned coordinates."
+      },
+      "min_xyz": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {
+          "type": "number"
+        },
+        "description": "Minimum x, y and z values across selected coordinates."
+      },
+      "max_xyz": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {
+          "type": "number"
+        },
+        "description": "Maximum x, y and z values across selected coordinates."
+      }
+    },
+    "additionalProperties": false
+  }
+}

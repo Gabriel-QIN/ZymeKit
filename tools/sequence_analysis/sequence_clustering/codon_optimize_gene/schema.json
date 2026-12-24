@@ -1,0 +1,68 @@
+{
+  "description": "Deterministically codon-optimize a protein sequence for E. coli, yeast, or human expression with restriction-site avoidance, GC content, and CAI reporting.",
+  "inputs": {
+    "type": "object",
+    "required": ["protein_sequence"],
+    "additionalProperties": false,
+    "properties": {
+      "protein_sequence": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Amino-acid sequence to reverse-translate and codon-optimize (20 standard residues plus optional '*')."
+      },
+      "host": {
+        "type": "string",
+        "enum": ["e_coli", "yeast", "human"],
+        "default": "e_coli",
+        "description": "Target expression host codon-usage table."
+      },
+      "avoid_sites": {
+        "type": ["array", "null"],
+        "items": {"type": "string"},
+        "default": null,
+        "description": "Optional list of restriction enzyme names (e.g., 'EcoRI', 'BamHI', 'BsaI') or raw DNA motifs (ACGT, length >= 4) to avoid."
+      },
+      "seed": {
+        "type": "integer",
+        "default": 0,
+        "description": "Deterministic random seed used for synonymous codon swaps when breaking restriction sites."
+      },
+      "include_stop": {
+        "type": "boolean",
+        "default": true,
+        "description": "Append a host-preferred stop codon if the protein sequence does not already end with '*'."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "operation",
+      "host",
+      "seed",
+      "protein_length",
+      "dna_length",
+      "dna_sequence",
+      "gc_content",
+      "cai",
+      "avoided_sites",
+      "remaining_sites",
+      "translation_verified"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {"type": "string", "const": "codon_optimize_gene"},
+      "host": {"type": "string", "enum": ["e_coli", "yeast", "human"]},
+      "seed": {"type": "integer"},
+      "protein_length": {"type": "integer", "minimum": 1},
+      "dna_length": {"type": "integer", "minimum": 3},
+      "dna_sequence": {"type": "string"},
+      "gc_content": {"type": "number", "minimum": 0, "maximum": 1},
+      "cai": {"type": "number", "minimum": 0, "maximum": 1},
+      "avoided_sites": {"type": "array", "items": {"type": "string"}},
+      "remaining_sites": {"type": "array", "items": {"type": "string"}},
+      "translation_verified": {"type": "boolean", "const": true}
+    }
+  },
+  "assets": []
+}

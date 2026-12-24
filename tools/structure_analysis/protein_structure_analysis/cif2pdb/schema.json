@@ -1,0 +1,57 @@
+{
+  "description": "In-memory mmCIF coordinate conversion with an explicit chain map.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "cif": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000000
+      }
+    },
+    "required": [
+      "cif"
+    ],
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "pdb": {
+        "type": "string"
+      },
+      "chain_map": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "models": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "atoms": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "input_sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "output_sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "required": [
+      "pdb",
+      "chain_map",
+      "models",
+      "atoms",
+      "input_sha256",
+      "output_sha256"
+    ],
+    "additionalProperties": false
+  },
+  "assets": []
+}

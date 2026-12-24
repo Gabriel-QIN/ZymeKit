@@ -1,0 +1,410 @@
+{
+  "description": "Tokenize a supplied sequence with the ESM3 SDK or compare observed differences in two supplied records. Model inference is unavailable in this MCP release. Use alignment_summary on two aligned rows with - marking one gap.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "sequence_a": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1022,
+        "pattern": "^[ACDEFGHIKLMNPQRSTVWY-]+$",
+        "not": {
+          "pattern": "[^ACDEFGHIKLMNPQRSTVWY-]"
+        }
+      },
+      "sequence_b": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 1,
+        "maxLength": 1022,
+        "pattern": "^[ACDEFGHIKLMNPQRSTVWY-]+$",
+        "not": {
+          "pattern": "[^ACDEFGHIKLMNPQRSTVWY-]",
+          "type": "string"
+        },
+        "default": null
+      },
+      "pooling": {
+        "type": "string",
+        "const": "mean",
+        "default": "mean",
+        "description": "Keep the default. The published operations do not pool vectors."
+      },
+      "task": {
+        "type": "string",
+        "enum": [
+          "tokenize",
+          "differences",
+          "alignment_summary"
+        ],
+        "description": "Required in MCP. Tokenize one record or compare two equal-length records without inference. Use alignment_summary for two rows of equal width. A gap is -."
+      },
+      "device": {
+        "type": "string",
+        "enum": [
+          "cpu"
+        ],
+        "default": "cpu",
+        "description": "The published SDK tasks run on CPU."
+      }
+    },
+    "required": [
+      "sequence_a"
+    ],
+    "additionalProperties": false,
+    "allOf": [
+      {
+        "required": [
+          "task"
+        ]
+      },
+      {
+        "if": {
+          "properties": {
+            "task": {
+              "const": "tokenize"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "sequence_b": {
+              "type": "null"
+            }
+          }
+        },
+        "else": {
+          "required": [
+            "sequence_b"
+          ],
+          "properties": {
+            "sequence_b": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "required": [
+            "task"
+          ],
+          "properties": {
+            "task": {
+              "const": "alignment_summary"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "sequence_a": {
+              "not": {
+                "type": "string",
+                "pattern": "-"
+              }
+            },
+            "sequence_b": {
+              "not": {
+                "type": "string",
+                "pattern": "-"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1022
+          },
+          "identity_fraction": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "substitutions": {
+            "type": "array",
+            "maxItems": 1022,
+            "items": {
+              "type": "object",
+              "properties": {
+                "position": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1022
+                },
+                "a": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1,
+                  "pattern": "^[ACDEFGHIKLMNPQRSTVWY]$"
+                },
+                "b": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1,
+                  "pattern": "^[ACDEFGHIKLMNPQRSTVWY]$"
+                }
+              },
+              "required": [
+                "position",
+                "a",
+                "b"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "operation": {
+            "const": "differences"
+          },
+          "inference_executed": {
+            "const": false
+          }
+        },
+        "required": [
+          "length",
+          "identity_fraction",
+          "substitutions",
+          "operation",
+          "inference_executed"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "const": "tokenize"
+          },
+          "inference_executed": {
+            "const": false
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1022
+          },
+          "token_count": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 1024
+          },
+          "token_ids": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 1024,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "required": [
+          "operation",
+          "inference_executed",
+          "length",
+          "token_count",
+          "token_ids"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "const": "alignment_summary"
+          },
+          "inference_executed": {
+            "const": false
+          },
+          "alignment_length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1022
+          },
+          "paired_columns": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1022
+          },
+          "insertion_columns": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 1021,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1022
+            },
+            "description": "One-based columns containing a gap in A and a residue in B."
+          },
+          "deletion_columns": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 1021,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1022
+            },
+            "description": "One-based columns containing a residue in A and a gap in B."
+          },
+          "substitution_columns": {
+            "type": "array",
+            "uniqueItems": true,
+            "maxItems": 1022,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1022
+            },
+            "description": "One-based columns with two unequal residue letters."
+          },
+          "identity_fraction": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Equal residue pairs divided by the number of paired columns."
+          }
+        },
+        "required": [
+          "operation",
+          "inference_executed",
+          "alignment_length",
+          "paired_columns",
+          "insertion_columns",
+          "deletion_columns",
+          "substitution_columns",
+          "identity_fraction"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
+  "model_assets": [
+    "data/weights/esm3_sm_open_v1.pth"
+  ],
+  "model_outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "pooling": {
+            "type": "string",
+            "enum": [
+              "mean",
+              "max"
+            ]
+          },
+          "lengths": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "mismatches": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "cosine": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "euclidean_distance": {
+            "type": "number",
+            "minimum": 0
+          },
+          "device": {
+            "type": "string",
+            "enum": [
+              "cpu",
+              "cuda"
+            ],
+            "description": "Device used for the pair comparison."
+          },
+          "operation": {
+            "const": "similarity"
+          },
+          "inference_executed": {
+            "const": true
+          }
+        },
+        "required": [
+          "pooling",
+          "lengths",
+          "mismatches",
+          "cosine",
+          "euclidean_distance",
+          "device",
+          "operation",
+          "inference_executed"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1022
+          },
+          "embedding": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1536,
+            "maxItems": 1536
+          },
+          "pooling": {
+            "type": "string",
+            "enum": [
+              "mean",
+              "max"
+            ]
+          },
+          "operation": {
+            "const": "embedding"
+          },
+          "inference_executed": {
+            "const": true
+          },
+          "device": {
+            "type": "string",
+            "enum": [
+              "cpu",
+              "cuda"
+            ],
+            "description": "Device that produced the returned vector."
+          }
+        },
+        "required": [
+          "length",
+          "embedding",
+          "pooling",
+          "operation",
+          "inference_executed",
+          "device"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  }
+}

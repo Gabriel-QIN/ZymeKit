@@ -1,0 +1,107 @@
+{
+  "description": "Compute TM-Vec cosine similarity and distance between two existing records. No database search.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "sequence_a": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 511,
+        "pattern": "^[ACDEFGHIKLMNPQRSTVWYXUZOB]+$",
+        "not": {
+          "pattern": "[^ACDEFGHIKLMNPQRSTVWYXUZOB]"
+        }
+      },
+      "sequence_b": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 511,
+        "pattern": "^[ACDEFGHIKLMNPQRSTVWYXUZOB]+$",
+        "not": {
+          "pattern": "[^ACDEFGHIKLMNPQRSTVWYXUZOB]"
+        }
+      },
+      "batch_size": {
+        "type": "integer",
+        "enum": [
+          1,
+          2
+        ],
+        "default": 2
+      },
+      "device": {
+        "type": "string",
+        "enum": [
+          "cpu",
+          "cuda",
+          "auto"
+        ],
+        "default": "cpu",
+        "description": "Pair similarity execution device. CUDA requires a visible GPU. Auto uses CUDA when available."
+      }
+    },
+    "required": [
+      "sequence_a",
+      "sequence_b"
+    ],
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "lengths": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 511
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "batch_size": {
+        "type": "integer",
+        "enum": [
+          1,
+          2
+        ],
+        "default": 2
+      },
+      "cosine": {
+        "type": "number",
+        "minimum": -1,
+        "maximum": 1
+      },
+      "cosine_distance": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 2
+      },
+      "device": {
+        "type": "string",
+        "enum": [
+          "cpu",
+          "cuda"
+        ],
+        "description": "Device used for the pair comparison."
+      }
+    },
+    "required": [
+      "lengths",
+      "batch_size",
+      "cosine",
+      "cosine_distance",
+      "device"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [
+    "Rostlab--prot_t5_xl_uniref50/config.json",
+    "Rostlab--prot_t5_xl_uniref50/pytorch_model.bin",
+    "Rostlab--prot_t5_xl_uniref50/tokenizer_config.json",
+    "Rostlab--prot_t5_xl_uniref50/special_tokens_map.json",
+    "Rostlab--prot_t5_xl_uniref50/spiece.model",
+    "scikit-bio--tmvec/config.json",
+    "scikit-bio--tmvec/model.safetensors"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "description": "Count supplied neighbor observations using the EFI-GNT GND reader. Returns one count per input record without inferring new neighbors.",
+  "inputs": {
+    "$defs": {
+      "Row": {
+        "additionalProperties": false,
+        "properties": {
+          "item_id": {
+            "description": "Unique identifier within this local table.",
+            "pattern": "^[A-Za-z0-9_.-]{1,20}$",
+            "title": "Item Id",
+            "type": "string"
+          },
+          "neighbors": {
+            "description": "Existing neighbor labels in the supplied record. Repeated labels count as separate observations.",
+            "items": {
+              "pattern": "^[A-Za-z0-9_.-]{1,20}$",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "title": "Neighbors",
+            "type": "array"
+          }
+        },
+        "required": [
+          "item_id",
+          "neighbors"
+        ],
+        "title": "Row",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "records": {
+        "description": "GND records in the original order. No sequence or database lookup.",
+        "items": {
+          "$ref": "#/$defs/Row"
+        },
+        "maxItems": 100,
+        "minItems": 1,
+        "title": "Records",
+        "type": "array"
+      },
+      "timeout": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 120,
+        "default": 30,
+        "description": "Perl reader timeout in seconds."
+      }
+    },
+    "required": [
+      "records"
+    ],
+    "title": "Input",
+    "type": "object"
+  },
+  "outputs": {
+    "$defs": {
+      "Result": {
+        "additionalProperties": false,
+        "properties": {
+          "item_id": {
+            "pattern": "^[A-Za-z0-9_.-]{1,20}$",
+            "title": "Item Id",
+            "type": "string"
+          },
+          "neighbor_count": {
+            "description": "Number of supplied neighbor observations for this record.",
+            "maximum": 100,
+            "minimum": 0,
+            "title": "Neighbor Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "item_id",
+          "neighbor_count"
+        ],
+        "title": "Result",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "records": {
+        "items": {
+          "$ref": "#/$defs/Result"
+        },
+        "maxItems": 100,
+        "minItems": 1,
+        "title": "Records",
+        "type": "array"
+      }
+    },
+    "required": [
+      "records"
+    ],
+    "title": "Output",
+    "type": "object"
+  },
+  "assets": []
+}

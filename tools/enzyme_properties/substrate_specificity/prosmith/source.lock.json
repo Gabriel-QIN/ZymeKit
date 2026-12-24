@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "tool": "prosmith",
+  "repository": "https://github.com/AlexanderKroll/ProSmith",
+  "commit": "d051e1379c3e5bb2062112321be13e7228b7fab0",
+  "mode": "selected",
+  "files": {
+    "LICENSE": "130fe6f890cc0d6315a4bdd33d57c3382f1e1939",
+    "README.md": "40f4f97f6a031a4eeaad1d90dcb196d7d059b360",
+    "environment.yml": "f1fc675a9117894b93f2c1263c492adaabed1516",
+    "requirements.txt": "c069ca644bf217d38d51aeea48344684b45453ed"
+  },
+  "sha256": {
+    "LICENSE": "e2ba488195bd5dec1dd2f5fd4ee9fbc7b159de81e018e2d5c37d62e540e9adab",
+    "README.md": "4b9b8194e07ab7edb7ede77a22513494699ecc3685a652638ef014cec9877aa6",
+    "environment.yml": "6079965fe727ffd811b9267e52aab147e33f0d3e6cd384d0abd5d2d2b5890bb7",
+    "requirements.txt": "206bfc74738faa371071a2474de9d1ca211d21efd0ced7472726fb9204df8441"
+  }
+}

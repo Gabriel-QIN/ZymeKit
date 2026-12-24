@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "tool": "ophreda",
+  "repository": "https://github.com/RIA-lab/OpHReda",
+  "commit": "66715f87815e5640217f1d647e3734f181467e32",
+  "mode": "selected",
+  "files": {
+    "LICENSE": "478106e87818e1517bacd1c52d95e3d499c32446",
+    "README.md": "c1ae6c713f4b8479a625ee4def9afbd092699f19",
+    "architecture.png": "8d37bdf45672310617be4ac47c025d69f0cd6a5c",
+    "utils.py": "7ebae469beef19f9677c7fd22ff75a27f8af8715"
+  },
+  "sha256": {
+    "LICENSE": "bdb6a89ec97f24e4e3331b8a29808152e747ae778225be8aefb05ad85732ad39",
+    "README.md": "eff7c97c522f2e326175b8198220233e36ca9c2103a730a6b37cd695a992edfe",
+    "architecture.png": "777e68d1c267e35bc49454ae63f6ebb379dd28442cf4d709cfad9c8c4ee84e59",
+    "utils.py": "e3dd49ec16cbb69959e5515cd9f918107df89c3fe7341eec40f03a478642043e"
+  }
+}

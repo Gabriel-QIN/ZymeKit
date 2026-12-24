@@ -1,0 +1,54 @@
+version: 1
+tool: alphafold3
+source:
+  repository: https://github.com/google-deepmind/alphafold3
+  reference: '3.0.0'
+  commit: 2ffe43f574436e6473bf3ab1c0c61c040edc59fd
+  environment: ALPHAFOLD3_SOURCE_DIR
+database:
+  environment: ALPHAFOLD3_DATABASE_DIR
+  resources:
+    - name: Small BFD
+      reference_filename: bfd-first_non_consensus_sequences.fasta
+      scope: Protein sequences
+      note: The upstream distribution uses a reduced BFD collection.
+    - name: MGnify
+      reference_filename: mgy_clusters_2022_05.fa
+      scope: Metagenomic sequences
+      note: The upstream example lists a May 2022 snapshot.
+    - name: UniProt
+      reference_filename: uniprot_all_2021_04.fa
+      scope: Protein sequences
+      note: The upstream example lists release 2021_04.
+    - name: UniRef90
+      reference_filename: uniref90_2022_05.fa
+      scope: Clustered protein sequences
+      note: The upstream example lists release 2022_05.
+    - name: PDB mmCIF
+      reference_filename: pdb_2022_09_28_mmcif_files.tar
+      scope: Structure templates
+      note: A reference archive, distinct from prediction output files.
+    - name: PDB seqres
+      reference_filename: pdb_seqres_2022_09_28.fasta
+      scope: Template sequences
+      note: The upstream example labels the sequence snapshot 2022-09-28.
+    - name: NT RNA
+      reference_filename: nt_rna_2023_02_23_clust_seq_id_90_cov_80_rep_seq.fasta
+      scope: RNA sequences
+      note: The upstream example labels the clustered NT RNA subset 2023-02-23.
+    - name: Rfam
+      reference_filename: rfam_14_9_clust_seq_id_90_cov_80_rep_seq.fasta
+      scope: RNA families
+      note: The upstream 3.0.0 license notes and example filenames give different releases. Check the archive metadata before assigning a version.
+    - name: RNAcentral
+      reference_filename: rnacentral_active_seq_id_90_cov_80_linclust.fasta
+      scope: Noncoding RNA
+      note: A separate clustered reference collection.
+weights:
+  environment: ALPHAFOLD3_WEIGHTS_DIR
+  note: The workspace manifest references af3.bin. Verify provenance and applicable Google terms separately.
+evidence:
+  source: All 178 upstream Git blobs matched the local 3.0.0 tree. The managed source subset is enumerated separately in source.lock.json.
+  databases: The workspace manifest records a database directory and an mmCIF directory. Contents and dates are unverified.
+  weights: No checkpoint was opened or authenticated.
+  execution: The SDK operation summarizes existing confidence data. No AlphaFold 3 structure inference was tested.

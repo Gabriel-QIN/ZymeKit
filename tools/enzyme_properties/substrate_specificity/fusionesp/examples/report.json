@@ -1,0 +1,15 @@
+{
+  "model": "FusionESP-1280",
+  "score_type": "cosine_similarity",
+  "threshold": 0.5,
+  "predictions": [
+    {
+      "score": 0.5,
+      "interaction": false
+    },
+    {
+      "score": -0.3,
+      "interaction": false
+    }
+  ]
+}

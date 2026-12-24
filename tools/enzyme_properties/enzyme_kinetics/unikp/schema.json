@@ -1,0 +1,113 @@
+{
+  "description": "Predict enzyme kinetic parameters (kcat, Km, kcat/Km) from protein sequence and substrate SMILES using UniKP (ProtT5-XL-UniRef50 + SMILES Transformer + ExtraTreesRegressor), or audit an exported JSON report with operation='inspect_report'.",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "inspect_report"],
+        "default": "predict",
+        "description": "Run pretrained UniKP inference ('predict') or audit an exported JSON report ('inspect_report')."
+      },
+      "sequence": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10000,
+        "description": "Enzyme amino-acid sequence (whitespace and trailing '*' are removed; sequences >1,000 residues use first 500 + last 500)."
+      },
+      "substrate_smiles": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096,
+        "description": "Substrate SMILES string."
+      },
+      "task": {
+        "type": "string",
+        "enum": ["kcat", "Km", "kcat_Km"],
+        "default": "kcat",
+        "description": "Kinetic parameter to predict: 'kcat' (s^-1), 'Km' (mM), or 'kcat_Km' (s^-1 mM^-1)."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "Compute device for ProtT5-XL embedding. Explicit 'cuda' fails if unavailable; 'auto' falls back to CPU."
+      },
+      "report": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000000,
+        "description": "For operation='inspect_report': JSON predictions mapping with task, unit, prediction, and prediction_log10."
+      },
+      "tolerance": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 1e-6,
+        "description": "For operation='inspect_report': absolute tolerance in [0, 1] in log10 units."
+      }
+    }
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "model",
+          "inference_executed",
+          "device",
+          "task",
+          "unit",
+          "sequence_length",
+          "substrate_smiles",
+          "prediction",
+          "prediction_log10"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"const": "predict"},
+          "model": {"const": "UniKP"},
+          "inference_executed": {"const": true},
+          "device": {"type": "string", "enum": ["cpu", "cuda"]},
+          "task": {"type": "string", "enum": ["kcat", "Km", "kcat_Km"]},
+          "unit": {"type": "string", "enum": ["s^-1", "mM", "s^-1 mM^-1"]},
+          "sequence_length": {"type": "integer", "minimum": 1},
+          "substrate_smiles": {"type": "string"},
+          "prediction": {"type": "number", "exclusiveMinimum": 0},
+          "prediction_log10": {"type": "number"}
+        }
+      },
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "inference_executed",
+          "endpoint_counts",
+          "unit_disagreements",
+          "scale_disagreements"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"const": "inspect_report"},
+          "inference_executed": {"const": false},
+          "endpoint_counts": {
+            "type": "object",
+            "required": ["kcat", "Km", "kcat_Km"],
+            "additionalProperties": false,
+            "properties": {
+              "kcat": {"type": "integer", "minimum": 0},
+              "Km": {"type": "integer", "minimum": 0},
+              "kcat_Km": {"type": "integer", "minimum": 0}
+            }
+          },
+          "unit_disagreements": {"type": "integer", "minimum": 0},
+          "scale_disagreements": {"type": "integer", "minimum": 0}
+        }
+      }
+    ]
+  },
+  "assets": []
+}

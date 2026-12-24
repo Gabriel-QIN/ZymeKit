@@ -1,0 +1,99 @@
+{
+  "description": "Compute an ordered protein alignment with Clustal Omega and optional iterative refinement.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "rows": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 32,
+        "items": {
+          "type": "string",
+          "pattern": "^[ACDEFGHIKLMNPQRSTVWY]{1,1000}$",
+          "not": {
+            "pattern": "[^ACDEFGHIKLMNPQRSTVWY]"
+          }
+        },
+        "description": "Complete ungapped protein records in output order."
+      },
+      "timeout": {
+        "type": "integer",
+        "default": 60,
+        "description": "Maximum seconds per native command.",
+        "minimum": 1,
+        "maximum": 600
+      },
+      "threads": {
+        "type": "integer",
+        "default": 1,
+        "description": "--threads worker count",
+        "minimum": 1,
+        "maximum": 32
+      },
+      "iterations": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10,
+        "default": 0,
+        "description": "Combined guide tree and HMM iterations (--iterations)."
+      },
+      "full": {
+        "type": "boolean",
+        "default": false,
+        "description": "Use the full initial distance matrix (--full)."
+      },
+      "full_iter": {
+        "type": "boolean",
+        "default": false,
+        "description": "Use full distances during iteration (--full-iter). Requires iterations above zero."
+      }
+    },
+    "required": [
+      "rows"
+    ],
+    "additionalProperties": false,
+    "if": {
+      "properties": {
+        "full_iter": {
+          "const": true
+        }
+      },
+      "required": [
+        "full_iter"
+      ]
+    },
+    "then": {
+      "required": [
+        "iterations"
+      ],
+      "properties": {
+        "iterations": {
+          "minimum": 1
+        }
+      }
+    }
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "rows"
+    ],
+    "properties": {
+      "rows": {
+        "description": "Aligned strings in input order",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[ACDEFGHIKLMNPQRSTVWY-]+$"
+        },
+        "minItems": 2,
+        "maxItems": 32
+      }
+    },
+    "additionalProperties": false
+  },
+  "binaries": [
+    "clustalo"
+  ]
+}

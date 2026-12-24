@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "tool": "ezspecificity",
+  "repository": "https://github.com/antecede/EZSpecificity",
+  "commit": "88279eac84ac39e478b31b7b01e1f99f6d0f41bf",
+  "mode": "local-only",
+  "files": {
+    "environment.yml": "344d07527ec4c39367121634a5cd375115517bcc",
+    "readme.md": "59bf380c45253383967ae9c06da54fe626204313"
+  }
+}

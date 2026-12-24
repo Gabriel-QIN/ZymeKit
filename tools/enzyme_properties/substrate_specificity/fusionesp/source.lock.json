@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "tool": "fusionesp",
+  "repository": "https://github.com/dzjxzyd/FusionESP_server_1280",
+  "commit": "9507453b0a72ff5d76156686b3eade81a067feda",
+  "mode": "local-only",
+  "files": {
+    "README.md": "a04e6fb24cf073faeef7ce505f60bec2266b66c7",
+    "requirements.txt": "587fe0716ccbca74d0786553f72093e775639530",
+    "runtime.txt": "e730234a629da68fcae52eee6249ebb73c95713e"
+  }
+}

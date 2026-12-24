@@ -1,0 +1,57 @@
+{
+  "description": "Count match locations by analysis in a protein TSV export.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "report"
+    ],
+    "properties": {
+      "report": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000000,
+        "description": "Tab-separated match locations without a header."
+      },
+      "analysis": {
+        "type": "string",
+        "default": "",
+        "maxLength": 100,
+        "description": "Exact member name in column 4, up to 100 characters. Empty selects all."
+      },
+      "integrated_only": {
+        "type": "boolean",
+        "default": false,
+        "description": "Require an InterPro accession in column 12."
+      }
+    }
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "rows_read",
+      "matches",
+      "sequence_count",
+      "entry_count",
+      "by_analysis"
+    ],
+    "properties": {
+      "rows_read": {
+        "type": "integer"
+      },
+      "matches": {
+        "type": "integer"
+      },
+      "sequence_count": {
+        "type": "integer"
+      },
+      "entry_count": {
+        "type": "integer"
+      },
+      "by_analysis": {
+        "type": "object"
+      }
+    }
+  }
+}

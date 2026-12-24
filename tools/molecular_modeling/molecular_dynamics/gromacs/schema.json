@@ -1,0 +1,88 @@
+{
+  "description": "Read GROMACS frame counts for an existing PDB or GRO file with gmx check.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "pdb": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120000,
+        "description": "Inline PDB or standard-width GRO trajectory text."
+      },
+      "timeout": {
+        "type": "integer",
+        "default": 60,
+        "description": "Maximum seconds per native command.",
+        "minimum": 1,
+        "maximum": 600
+      },
+      "file_format": {
+        "type": "string",
+        "enum": [
+          "pdb",
+          "gro"
+        ],
+        "default": "pdb",
+        "description": "Choose the filename extension and frame parser used by gmx check -f."
+      }
+    },
+    "required": [
+      "pdb"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "report",
+      "coordinate_frames",
+      "atoms",
+      "velocity_frames",
+      "force_frames",
+      "box_frames"
+    ],
+    "properties": {
+      "report": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Native item table, excluding paths, titles and trailing quotes."
+      },
+      "coordinate_frames": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 1,
+        "items": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Frames carrying coordinates."
+        },
+        "description": "One entry for the supplied file."
+      },
+      "atoms": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Number of atoms per frame."
+      },
+      "velocity_frames": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Frames carrying velocities."
+      },
+      "force_frames": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Frames carrying forces."
+      },
+      "box_frames": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Frames carrying cell data."
+      }
+    },
+    "additionalProperties": false
+  },
+  "binaries": [
+    "gmx"
+  ]
+}

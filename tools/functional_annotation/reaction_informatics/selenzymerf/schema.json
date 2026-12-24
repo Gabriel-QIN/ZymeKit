@@ -1,0 +1,119 @@
+{
+  "description": "Retrieve and rank candidate enzymes for a query reaction SMILES using SelenzymeRF (RXNMapper atom mapping plus Morgan and reacting-fragment similarity), or look up one MetaNetX reaction with operation='lookup_reaction'.",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "lookup_reaction"],
+        "default": "predict",
+        "description": "Run SelenzymeRF enzyme retrieval ('predict') or exact MetaNetX table lookup ('lookup_reaction')."
+      },
+      "reaction_smiles": {
+        "type": ["string", "null"],
+        "minLength": 3,
+        "maxLength": 4096,
+        "default": null,
+        "description": "Query reaction SMILES in 'reactants>>products' format for operation='predict'."
+      },
+      "top_k": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "default": 10,
+        "description": "Maximum number of ranked enzyme hits to return."
+      },
+      "reaction_id": {
+        "type": ["string", "null"],
+        "pattern": "^MNXR[0-9]{1,12}$",
+        "default": null,
+        "description": "MetaNetX reaction identifier for operation='lookup_reaction'."
+      },
+      "namespace": {
+        "type": ["string", "null"],
+        "pattern": "^[a-zA-Z0-9_]+(?:\\.[a-zA-Z0-9_]+)*$",
+        "maxLength": 32,
+        "default": null,
+        "description": "Optional cross-reference source prefix for operation='lookup_reaction'."
+      }
+    }
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "model",
+          "inference_executed",
+          "device",
+          "reaction_smiles",
+          "searched_reactions",
+          "hits"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "predict"},
+          "model": {"type": "string", "const": "SelenzymeRF (RXNMapper + Morgan/RF)"},
+          "inference_executed": {"type": "boolean", "const": true},
+          "device": {"type": "string", "const": "cpu"},
+          "reaction_smiles": {"type": "string"},
+          "searched_reactions": {"type": "integer", "minimum": 0},
+          "hits": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "required": [
+                "enzyme_id",
+                "reaction_id",
+                "reaction_similarity",
+                "reacting_fragment_similarity",
+                "combined_score",
+                "ec_number",
+                "sequence"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "enzyme_id": {"type": "string"},
+                "reaction_id": {"type": "string"},
+                "reaction_similarity": {"type": "number"},
+                "reacting_fragment_similarity": {"type": ["number", "null"]},
+                "combined_score": {"type": "number"},
+                "ec_number": {"type": "string"},
+                "sequence": {"type": "string"}
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "inference_executed",
+          "reaction_id",
+          "release",
+          "found",
+          "primary_source",
+          "ec_numbers",
+          "references"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "lookup_reaction"},
+          "inference_executed": {"type": "boolean", "const": false},
+          "reaction_id": {"type": "string"},
+          "release": {"type": "string"},
+          "found": {"type": "boolean"},
+          "primary_source": {"type": ["string", "null"]},
+          "ec_numbers": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "references": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+        }
+      }
+    ]
+  },
+  "assets": []
+}

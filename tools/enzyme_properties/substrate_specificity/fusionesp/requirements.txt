@@ -1,0 +1,5 @@
+torch>=2.0
+fair-esm>=2.0
+transformers>=4.30
+safetensors
+rdkit

@@ -1,0 +1,224 @@
+{
+  "description": "Infer a protein tree with FastTree. Return Newick, branch lengths and available local support.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "rows": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 40,
+        "items": {
+          "type": "string",
+          "pattern": "^[ACDEFGHIKLMNPQRSTVWY-]{2,240}$",
+          "not": {
+            "pattern": "[^ACDEFGHIKLMNPQRSTVWY-]|^[-]+$"
+          }
+        },
+        "description": "Equal-width aligned proteins in FASTA order. Every row must contain at least one residue."
+      },
+      "labels": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "minItems": 4,
+        "maxItems": 40,
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]{1,30}$",
+          "not": {
+            "pattern": "[^A-Za-z0-9_.-]"
+          }
+        },
+        "description": "One unique FASTA label per input row. Defaults to Row_1, Row_2 and so on.",
+        "uniqueItems": true,
+        "default": null
+      },
+      "timeout": {
+        "type": "integer",
+        "default": 60,
+        "description": "Maximum seconds per native command.",
+        "minimum": 1,
+        "maximum": 600
+      },
+      "wag": {
+        "type": "boolean",
+        "default": false,
+        "description": "Use -wag instead of the default JTT model."
+      },
+      "model": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          null,
+          "JTT",
+          "WAG",
+          "LG"
+        ],
+        "default": null,
+        "description": "Use the default JTT model, -wag or -lg. Leave null when wag is true."
+      },
+      "categories": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 64,
+        "default": 20,
+        "description": "CAT rate categories (-cat). One selects -nocat."
+      },
+      "gamma": {
+        "type": "boolean",
+        "default": false,
+        "description": "Use -gamma to rescale branch lengths after CAT optimization."
+      },
+      "resamples": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10000,
+        "default": 1000,
+        "description": "Local support replicates (-boot). Zero disables support (-nosupport)."
+      },
+      "seed": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 1,
+        "maximum": 2147483647,
+        "default": null,
+        "description": "Pass -seed for local support resampling. Requires resamples above zero."
+      }
+    },
+    "required": [
+      "rows"
+    ],
+    "additionalProperties": false,
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "wag": {
+              "const": true
+            }
+          },
+          "required": [
+            "wag"
+          ]
+        },
+        "then": {
+          "properties": {
+            "model": {
+              "const": null
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "resamples": {
+              "const": 0
+            }
+          },
+          "required": [
+            "resamples"
+          ]
+        },
+        "then": {
+          "properties": {
+            "seed": {
+              "const": null
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "categories": {
+              "const": 1
+            }
+          },
+          "required": [
+            "categories"
+          ]
+        },
+        "then": {
+          "properties": {
+            "gamma": {
+              "const": false
+            }
+          }
+        }
+      }
+    ]
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "newick",
+      "leaf_lengths",
+      "internal_branches"
+    ],
+    "properties": {
+      "newick": {
+        "description": "Tree with branch lengths",
+        "type": "string",
+        "minLength": 1
+      },
+      "leaf_lengths": {
+        "type": "object",
+        "minProperties": 4,
+        "maxProperties": 40,
+        "additionalProperties": {
+          "type": "number",
+          "minimum": 0
+        },
+        "description": "Terminal branch lengths keyed by input label, in input order."
+      },
+      "internal_branches": {
+        "type": "array",
+        "description": "Internal edges and the tip labels on their descendant side in this Newick representation.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "tips": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 39,
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "length": {
+              "type": "number",
+              "minimum": 0
+            },
+            "support": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Local support fraction, or null when FastTree omits it."
+            }
+          },
+          "required": [
+            "tips",
+            "length",
+            "support"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "binaries": [
+    "FastTree"
+  ]
+}

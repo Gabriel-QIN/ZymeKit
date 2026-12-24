@@ -1,0 +1,52 @@
+{
+  "description": "Create a local Mol* viewer from PDB or mmCIF text. Keep the HTML and its adjacent assets together.",
+  "inputs": {
+    "type": "object",
+    "required": [
+      "pdb"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "pdb": {
+        "type": "string",
+        "maxLength": 500000,
+        "description": "Inline ASCII PDB or single-block mmCIF text"
+      },
+      "file_format": {
+        "type": "string",
+        "enum": [
+          "pdb",
+          "mmcif"
+        ],
+        "default": "pdb",
+        "description": "Format of the coordinate text in pdb"
+      },
+      "show_controls": {
+        "type": "boolean",
+        "default": false,
+        "description": "Show the viewer control panel"
+      },
+      "show_sequence": {
+        "type": "boolean",
+        "default": false,
+        "description": "Show the sequence panel"
+      }
+    }
+  },
+  "assets": [
+    "molstar.js",
+    "molstar.css"
+  ],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "file"
+    ],
+    "properties": {
+      "file": {
+        "description": "Created artifact path",
+        "type": "string"
+      }
+    }
+  }
+}

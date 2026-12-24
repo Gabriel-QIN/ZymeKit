@@ -1,0 +1,12 @@
+# Python 3.11 on Linux x86_64. RXNMapper imports RDKit and pkg_resources directly.
+# install.sh selects the matching CPU or CUDA PyTorch wheel.
+rxnmapper==0.4.3
+rxn-chem-utils==1.6.0
+rdkit==2026.9.1
+setuptools==81.0.0
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.13.1
+torch==2.11.0
+transformers==4.57.6
+tokenizers==0.22.2

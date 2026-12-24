@@ -1,0 +1,91 @@
+{
+  "description": "Run real dbCAN CAZyme annotation on protein FASTA or summarize an existing overview.tsv report.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "fasta": {
+        "type": "string",
+        "maxLength": 1000000,
+        "default": "",
+        "description": "Protein FASTA input for operation=annotate."
+      },
+      "report": {
+        "type": "string",
+        "maxLength": 1000000,
+        "default": "",
+        "description": "dbCAN overview.tsv text for operation=inspect_report."
+      },
+      "operation": {
+        "type": "string",
+        "enum": ["annotate", "inspect_report"],
+        "default": "annotate",
+        "description": "Run dbCAN CAZyme annotation (default) or summarize an existing overview.tsv."
+      },
+      "min_tools": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 3,
+        "default": 1,
+        "description": "Minimum #ofTools support threshold."
+      },
+      "methods": {
+        "type": "string",
+        "default": "diamond",
+        "description": "dbCAN search methods (e.g. 'diamond', 'hmm', 'dbCAN_sub', or comma-separated)."
+      },
+      "threads": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 64,
+        "default": 2,
+        "description": "Number of CPU threads for dbCAN."
+      }
+    }
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "operation",
+      "inference_executed",
+      "genes",
+      "selected",
+      "family_counts"
+    ],
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["annotate", "inspect_report"]
+      },
+      "inference_executed": {
+        "type": "boolean"
+      },
+      "device": {
+        "type": "string"
+      },
+      "methods": {
+        "type": "string"
+      },
+      "overview_tsv": {
+        "type": "string"
+      },
+      "genes": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "selected": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "family_counts": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "predictions": {
+    "one": {
+      "task": "kcat",
+      "sequence_length": 100,
+      "modeled_sequence_length": 100
+    },
+    "two": {
+      "task": "kcat",
+      "sequence_length": 200,
+      "modeled_sequence_length": 100
+    }
+  }
+}

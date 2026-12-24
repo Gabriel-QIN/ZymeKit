@@ -1,0 +1,120 @@
+{
+  "description": "Inspect an existing BioEmu2 topology.cif and samples.xtc pair. Check every frame and report coordinate bounds for the selected stride. No model execution.",
+  "inputs": {
+    "type": "object",
+    "required": [
+      "topology_cif",
+      "samples_xtc_base64"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "topology_cif": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8388608,
+        "description": "ASCII PDBx/mmCIF text containing one model, in XTC atom order. Coordinates in angstroms."
+      },
+      "samples_xtc_base64": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 33554432,
+        "contentEncoding": "base64",
+        "contentMediaType": "application/octet-stream",
+        "description": "Standard Base64 for a binary XTC file up to 24 MiB, without whitespace."
+      },
+      "stride": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1,
+        "description": "Include frames 0, stride, 2*stride, ... in the coordinate bounds. All frames are checked."
+      },
+      "length_unit": {
+        "type": "string",
+        "enum": [
+          "angstrom",
+          "nm"
+        ],
+        "default": "angstrom",
+        "description": "Output length unit. The native XTC coordinate unit is nm."
+      }
+    }
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "atoms",
+      "frames",
+      "stride",
+      "selected_frames",
+      "length_unit",
+      "first_atom_xyz",
+      "min_xyz",
+      "max_xyz",
+      "first_frame_max_abs_delta"
+    ],
+    "properties": {
+      "atoms": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Number of topology atoms and coordinates per XTC frame."
+      },
+      "frames": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Number of complete XTC frames before selection."
+      },
+      "stride": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Applied selection interval in frames."
+      },
+      "selected_frames": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Number of frames contributing to the coordinate bounds."
+      },
+      "length_unit": {
+        "type": "string",
+        "enum": [
+          "angstrom",
+          "nm"
+        ],
+        "description": "Applied length unit for all coordinate fields and the maximum difference."
+      },
+      "first_atom_xyz": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3,
+        "description": "XTC coordinates of the first atom in frame 0, in length_unit."
+      },
+      "min_xyz": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3,
+        "description": "Per-axis minima across all atoms in selected frames, in length_unit."
+      },
+      "max_xyz": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3,
+        "description": "Per-axis maxima across all atoms in selected frames, in length_unit."
+      },
+      "first_frame_max_abs_delta": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Largest absolute per-coordinate difference between the mmCIF model and XTC frame 0 in stored atom order, in length_unit."
+      }
+    }
+  }
+}

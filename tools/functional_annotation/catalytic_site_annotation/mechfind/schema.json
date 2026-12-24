@@ -1,0 +1,28 @@
+{
+  "description": "Count the dimensions and repetitions in a saved MechFind notebook display. No code or solver is run and no identifiers are returned.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "report": {"type": "string", "minLength": 1, "maxLength": 1000000, "description": "Inline Jupyter notebook JSON, version 4, containing a saved execute_result text/plain nested list."},
+      "cell_index": {"type": "integer", "minimum": 0, "default": 2, "description": "Zero-based notebook cell index."},
+      "output_index": {"type": "integer", "minimum": 0, "default": 1, "description": "Zero-based saved output index in the selected cell."}
+    },
+    "required": ["report"]
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "operation": {"const": "inspect_report"},
+      "inference_executed": {"const": false},
+      "displayed_rows": {"type": "integer", "minimum": 0},
+      "duplicate_rows": {"type": "integer", "minimum": 0},
+      "entries": {"type": "integer", "minimum": 0},
+      "distinct_strings": {"type": "integer", "minimum": 0},
+      "row_widths": {"type": "object", "patternProperties": {"^(0|[1-9][0-9]*)$": {"type": "integer", "minimum": 1}}, "additionalProperties": false}
+    },
+    "required": ["operation", "inference_executed", "displayed_rows", "duplicate_rows", "entries", "distinct_strings", "row_widths"]
+  },
+  "assets": []
+}

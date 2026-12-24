@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "tool": "seq2topt",
+  "repository": "https://github.com/SizheQiu/Seq2Topt",
+  "commit": "47536787aebbe52dc3361612d83cc0bde3aaa9d9",
+  "mode": "selected",
+  "files": {
+    "LICENSE": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+    "README.md": "4329197c4dd619cd4061a78940e3e9d85dc32200"
+  },
+  "sha256": {
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "README.md": "bd629a9d7095c3f485eee29279ed3f7a093b1415e73025553401b597db2cd794"
+  }
+}

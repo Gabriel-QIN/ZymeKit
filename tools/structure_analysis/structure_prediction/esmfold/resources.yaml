@@ -1,0 +1,19 @@
+version: 1
+tool: esmfold
+source:
+  repository: https://github.com/Biohub/esm-archive
+  reference: main
+  commit: 2b369911bb5b4b0dda914521b9475cad1656b2ac
+  component: esm/esmfold
+  environment: ESMFOLD_SOURCE_DIR
+database:
+  environment: ESMFOLD_DATABASE_DIR
+  resources: []
+weights:
+  environment: ESMFOLD_WEIGHTS_DIR
+  note: The legacy adapter references config.json and two paths ending with pytorch_model.bin. Unique checkpoint count and digests are unknown.
+evidence:
+  source: The former facebookresearch/esm repository redirects to Biohub/esm-archive. Legacy evidence identifies a Hugging Face adapter.
+  databases: The inventory names no external database snapshot.
+  weights: Only the names recorded by the old adapter were reviewed. No binary files were read.
+  execution: No local model run or MCP execution was verified.

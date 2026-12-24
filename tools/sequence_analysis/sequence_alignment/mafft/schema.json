@@ -1,0 +1,133 @@
+{
+  "description": "Align short protein sequences with MAFFT 7 and return gapped rows in input order.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "rows": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 32,
+        "items": {
+          "type": "string",
+          "pattern": "^[ACDEFGHIKLMNPQRSTVWY]{1,1000}$",
+          "not": {
+            "pattern": "[^ACDEFGHIKLMNPQRSTVWY]"
+          }
+        },
+        "description": "Ordered list of ungapped protein records using the 20 standard residues."
+      },
+      "timeout": {
+        "type": "integer",
+        "default": 60,
+        "description": "Maximum seconds per native command.",
+        "minimum": 1,
+        "maximum": 600
+      },
+      "mode": {
+        "type": "string",
+        "default": "auto",
+        "description": "MAFFT strategy flag. Explicit pairwise strategies support maxiterate.",
+        "enum": [
+          "auto",
+          "localpair",
+          "globalpair",
+          "genafpair"
+        ]
+      },
+      "threads": {
+        "type": "integer",
+        "default": 4,
+        "description": "--thread worker count",
+        "minimum": 1,
+        "maximum": 32
+      },
+      "gap_open": {
+        "type": "number",
+        "default": 1.53,
+        "description": "--op gap opening penalty",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "maxiterate": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 1000,
+        "description": "--maxiterate refinement limit outside auto mode.",
+        "default": null
+      },
+      "gap_offset": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 100,
+        "default": null,
+        "description": "Group alignment offset (--ep). Leave null for MAFFT's native value."
+      },
+      "blosum": {
+        "type": "integer",
+        "enum": [
+          30,
+          45,
+          62,
+          80
+        ],
+        "default": 62,
+        "description": "Protein substitution matrix (--bl)."
+      }
+    },
+    "required": [
+      "rows"
+    ],
+    "additionalProperties": false,
+    "if": {
+      "properties": {
+        "maxiterate": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "maxiterate"
+      ]
+    },
+    "then": {
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "not": {
+            "const": "auto"
+          }
+        }
+      }
+    }
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "rows"
+    ],
+    "properties": {
+      "rows": {
+        "description": "Aligned strings in input order",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[ACDEFGHIKLMNPQRSTVWY-]+$"
+        },
+        "minItems": 2,
+        "maxItems": 32
+      }
+    },
+    "additionalProperties": false
+  },
+  "binaries": [
+    "mafft"
+  ]
+}

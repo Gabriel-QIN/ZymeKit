@@ -1,0 +1,19 @@
+{
+  "candidates": [
+    {
+      "candidate_id": "enz_1",
+      "predictions": {"clean": "1.1.1.1", "hit_ec": "1.1.1.27", "creed": "1.1.1.-"}
+    },
+    {
+      "candidate_id": "enz_2",
+      "predictions": {"clean": "3.1.1.1", "hit_ec": "2.7.1.1", "creed": "4.2.1.1"}
+    },
+    {
+      "candidate_id": "enz_3",
+      "predictions": {"clean": "1.1.1.1", "hit_ec": "1.1.1.1"}
+    }
+  ],
+  "depth": 3,
+  "min_sources": 2,
+  "operation": "filter_consensus"
+}

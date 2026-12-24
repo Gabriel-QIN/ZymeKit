@@ -1,0 +1,61 @@
+{
+  "description": "Map atoms in one supplied reaction SMILES with RXNMapper. Report the actual ALBERT device.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "reaction": {
+        "type": "string",
+        "maxLength": 240,
+        "description": "Reaction SMILES, A>>B",
+        "minLength": 4
+      },
+      "device": {
+        "type": "string",
+        "enum": [
+          "cpu",
+          "cuda",
+          "auto"
+        ],
+        "default": "cpu",
+        "description": "Model execution device. Explicit cuda requires a visible CUDA device. Auto selects CUDA when available and CPU otherwise."
+      }
+    },
+    "required": [
+      "reaction"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "mapped_rxn",
+      "confidence",
+      "device"
+    ],
+    "properties": {
+      "mapped_rxn": {
+        "description": "Mapped rxn",
+        "type": "string"
+      },
+      "confidence": {
+        "description": "Confidence",
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "device": {
+        "type": "string",
+        "enum": [
+          "cpu",
+          "cuda"
+        ],
+        "description": "Actual device type of the model parameters during execution."
+      }
+    },
+    "additionalProperties": false
+  },
+  "package_assets": [
+    "rxnmapper/models/transformers/albert_heads_8_uspto_all_1310k"
+  ]
+}

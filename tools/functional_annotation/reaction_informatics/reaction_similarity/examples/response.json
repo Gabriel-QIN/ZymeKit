@@ -1,0 +1,11 @@
+{
+  "n": 2,
+  "mode": "legacy",
+  "distinct_counts": [
+    6,
+    9
+  ],
+  "intersection_count": 5,
+  "union_count": 10,
+  "jaccard": 0.5
+}

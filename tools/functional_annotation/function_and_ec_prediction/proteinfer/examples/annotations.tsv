@@ -1,0 +1,3 @@
+sequence_name	predicted_label	confidence	description
+sample_A	GO:0005488	0.9	binding
+sample_A	EC:1.1.1.1	0.6	""

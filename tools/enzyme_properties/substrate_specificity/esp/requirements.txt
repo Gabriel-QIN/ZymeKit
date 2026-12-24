@@ -1,0 +1,4 @@
+numpy
+torch>=2.0
+fair-esm>=2.0
+rdkit

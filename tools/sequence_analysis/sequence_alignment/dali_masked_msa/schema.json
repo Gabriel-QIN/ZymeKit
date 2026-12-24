@@ -1,0 +1,85 @@
+{
+  "description": "Perform conservation and occupancy-based MSA masking and filtering, returning column occupancy, Shannon entropy, conserved positions, gap statistics, and the masked FASTA alignment.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "alignment": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000000,
+        "description": "Inline ASCII text for one existing alignment with at least two distinct row IDs."
+      },
+      "alignment_format": {
+        "type": "string",
+        "enum": ["fasta", "a3m", "stockholm"],
+        "default": "fasta",
+        "description": "Aligned FASTA, A3M or a single non-interleaved Stockholm 1.0 block."
+      },
+      "min_occupancy": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.5,
+        "description": "Minimum non-gap fraction required to retain an alignment column."
+      },
+      "max_entropy": {
+        "type": ["number", "null"],
+        "minimum": 0,
+        "default": null,
+        "description": "Optional maximum Shannon entropy (bits) allowed to retain a column."
+      },
+      "conserved_threshold": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.8,
+        "description": "Minimum dominant-residue fraction among non-gap entries to report a conserved position (1-based)."
+      }
+    },
+    "required": ["alignment"]
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "operation": {"const": "dali_masked_msa"},
+      "alignment_generated": {"const": false},
+      "format": {"type": "string", "enum": ["fasta", "a3m", "stockholm"]},
+      "rows": {"type": "integer", "minimum": 2},
+      "columns": {"type": "integer", "minimum": 1},
+      "kept_columns": {"type": "integer", "minimum": 0},
+      "masked_columns": {"type": "integer", "minimum": 0},
+      "gap_cells": {"type": "integer", "minimum": 0},
+      "gap_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+      "columns_with_gaps": {"type": "integer", "minimum": 0},
+      "all_gap_columns": {"type": "integer", "minimum": 0},
+      "insertion_residues": {"type": ["integer", "null"], "minimum": 0},
+      "insertion_padding": {"type": ["integer", "null"], "minimum": 0},
+      "occupancy": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}},
+      "entropy": {"type": "array", "items": {"type": "number", "minimum": 0}},
+      "conserved_positions": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+      "masked_alignment": {"type": "string"}
+    },
+    "required": [
+      "operation",
+      "alignment_generated",
+      "format",
+      "rows",
+      "columns",
+      "kept_columns",
+      "masked_columns",
+      "gap_cells",
+      "gap_fraction",
+      "columns_with_gaps",
+      "all_gap_columns",
+      "insertion_residues",
+      "insertion_padding",
+      "occupancy",
+      "entropy",
+      "conserved_positions",
+      "masked_alignment"
+    ]
+  },
+  "assets": []
+}

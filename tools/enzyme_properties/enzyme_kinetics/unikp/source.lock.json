@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "tool": "unikp",
+  "repository": "https://github.com/Luo-SynBioLab/UniKP",
+  "commit": "3ad5576aaa2c8c0dd0e0b6c283c1d365ab23c6ea",
+  "mode": "local-only",
+  "files": {
+    "README.md": "97c5226b44a77c0e7f70eb6caa492b1f669fcbd0",
+    "requirements.txt": "64dfd7a04173f1f4cab1c3edbf16e5c3e9bb5fc0"
+  }
+}

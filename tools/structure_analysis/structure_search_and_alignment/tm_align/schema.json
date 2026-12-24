@@ -1,0 +1,114 @@
+{
+  "description": "Compare the first protein segment of two PDB or mmCIF records with TM-align. Return ordered length-normalized TM-scores, aligned length and RMSD.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "first": {
+        "type": "string",
+        "maxLength": 120000,
+        "description": "ASCII protein coordinates in PDB or mmCIF format.",
+        "minLength": 1,
+        "pattern": "^[\\x01-\\x7f]+$"
+      },
+      "second": {
+        "type": "string",
+        "maxLength": 120000,
+        "description": "ASCII protein coordinates in PDB or mmCIF format.",
+        "minLength": 1,
+        "pattern": "^[\\x01-\\x7f]+$"
+      },
+      "timeout": {
+        "type": "integer",
+        "default": 60,
+        "description": "Maximum seconds per native command.",
+        "minimum": 1,
+        "maximum": 600
+      },
+      "fast": {
+        "type": "boolean",
+        "default": false,
+        "description": "Use the approximate -fast method."
+      },
+      "average_length": {
+        "type": "boolean",
+        "default": false,
+        "description": "Request an additional score normalized by the mean input length with -a T."
+      }
+    },
+    "required": [
+      "first",
+      "second"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "report",
+      "tm_scores",
+      "average_length_score",
+      "chain_lengths",
+      "aligned_length",
+      "rmsd_angstrom",
+      "warnings"
+    ],
+    "properties": {
+      "report": {
+        "description": "Native text report",
+        "type": "string"
+      },
+      "tm_scores": {
+        "description": "TM-scores normalized by the first and second segment lengths in this order.",
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "average_length_score": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Optional TM-score normalized by mean length. Null if not requested."
+      },
+      "chain_lengths": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "description": "Segment lengths in residues, preserving input order."
+      },
+      "aligned_length": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Count of aligned residue pairs."
+      },
+      "rmsd_angstrom": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Root mean square deviation in angstroms reported by TM-align."
+      },
+      "warnings": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Lines from standard error on a successful run."
+      }
+    },
+    "additionalProperties": false
+  },
+  "binaries": [
+    "TMalign"
+  ]
+}

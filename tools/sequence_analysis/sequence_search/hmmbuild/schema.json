@@ -1,0 +1,75 @@
+{
+  "description": "Build a profile HMM from a protein multiple sequence alignment (FASTA, A3M, or Stockholm) using HMMER 3 hmmbuild and return the HMMER3 ASCII profile and summary metrics.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "alignment": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000000,
+        "description": "Inline ASCII protein MSA text containing at least 2 aligned sequences."
+      },
+      "alignment_format": {
+        "type": "string",
+        "enum": ["fasta", "a3m", "stockholm"],
+        "default": "fasta",
+        "description": "Input MSA format. For A3M, lowercase insertion residues and '.' padding are stripped before building."
+      },
+      "name": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_.-]{1,64}$",
+        "default": "profile",
+        "description": "Profile name passed to hmmbuild (-n)."
+      },
+      "threads": {
+        "type": "integer",
+        "enum": [1, 2],
+        "default": 1,
+        "description": "Number of hmmbuild CPU workers (--cpu)."
+      },
+      "timeout": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 120,
+        "default": 30,
+        "description": "Maximum seconds for the subprocess."
+      }
+    },
+    "required": ["alignment"],
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "operation": {"type": "string", "const": "hmmbuild"},
+      "name": {"type": "string"},
+      "alignment_format": {"type": "string", "enum": ["fasta", "a3m", "stockholm"]},
+      "nseq": {"type": "integer", "minimum": 2},
+      "alignment_length": {"type": "integer", "minimum": 1},
+      "model_length": {"type": "integer", "minimum": 1},
+      "eff_nseq": {"type": "number", "minimum": 0},
+      "relative_entropy_per_pos": {"type": "number"},
+      "consensus": {"type": "string"},
+      "hmm_profile": {"type": "string"},
+      "threads": {"type": "integer", "enum": [1, 2]}
+    },
+    "required": [
+      "operation",
+      "name",
+      "alignment_format",
+      "nseq",
+      "alignment_length",
+      "model_length",
+      "eff_nseq",
+      "relative_entropy_per_pos",
+      "consensus",
+      "hmm_profile",
+      "threads"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "binaries": [
+    "hmmbuild"
+  ]
+}

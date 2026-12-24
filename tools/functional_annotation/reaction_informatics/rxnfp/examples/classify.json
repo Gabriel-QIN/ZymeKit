@@ -1,0 +1,6 @@
+{
+  "reaction": "COc1ccccc1>>Oc1ccccc1",
+  "device": "cpu",
+  "task": "classify",
+  "top_k": 3
+}

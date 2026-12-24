@@ -1,0 +1,87 @@
+{
+  "description": "Predict residue topology for one protein FASTA with local DeepTMHMM 1.0 Academic. Non-commercial academic use only.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "fasta": {
+        "type": "string",
+        "minLength": 4,
+        "maxLength": 8192
+      },
+      "device": {
+        "type": "string",
+        "enum": [
+          "cpu",
+          "cuda",
+          "auto"
+        ],
+        "default": "cpu"
+      }
+    },
+    "required": [
+      "fasta"
+    ],
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "model": {
+        "const": "DeepTMHMM 1.0"
+      },
+      "device": {
+        "enum": [
+          "cpu",
+          "cuda"
+        ]
+      },
+      "length": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1020
+      },
+      "category": {
+        "enum": [
+          "TM",
+          "SP+TM",
+          "SP",
+          "GLOB",
+          "BETA"
+        ]
+      },
+      "topology": {
+        "type": "string",
+        "pattern": "^[IOPSMB]+$",
+        "maxLength": 1020
+      },
+      "inference_executed": {
+        "const": true
+      }
+    },
+    "required": [
+      "model",
+      "device",
+      "length",
+      "category",
+      "topology",
+      "inference_executed"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [
+    "utils.py",
+    "experiments/tmhmm3/tm_models.py",
+    "experiments/tmhmm3/tm_util.py",
+    "openprotein.py",
+    "util.py",
+    "pytorchcrf/torchcrf/__init__.py",
+    "deeptmhmm_cv_0.model",
+    "deeptmhmm_cv_1.model",
+    "deeptmhmm_cv_2.model",
+    "deeptmhmm_cv_3.model",
+    "deeptmhmm_cv_4.model",
+    "esm_model_alphabet.pt",
+    "esm_model_args.pt",
+    "esm_model_state_dict.pt"
+  ]
+}

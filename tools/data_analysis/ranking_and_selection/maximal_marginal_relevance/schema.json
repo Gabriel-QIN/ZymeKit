@@ -1,0 +1,66 @@
+{
+  "description": "Diversify a cosine-similarity search. Use nonzero rows and a matching nonzero query. Larger balance favors relevance.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "matrix": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          },
+          "minItems": 2,
+          "maxItems": 128
+        },
+        "minItems": 2,
+        "maxItems": 500
+      },
+      "query": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        "minItems": 2,
+        "maxItems": 128
+      },
+      "k": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500
+      },
+      "balance": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.5
+      }
+    },
+    "required": [
+      "matrix",
+      "query",
+      "k"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "order"
+    ],
+    "properties": {
+      "order": {
+        "description": "Zero-based item indices",
+        "type": "array",
+        "items": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "description": "MEROPS family and subfamily examples.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "family": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      }
+    },
+    "required": [
+      "family"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [
+    "merops.json"
+  ],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "source",
+      "record"
+    ],
+    "properties": {
+      "source": {
+        "description": "Snapshot provenance",
+        "type": "string"
+      },
+      "record": {
+        "description": "Matching metadata or null",
+        "type": [
+          "object",
+          "null"
+        ]
+      }
+    }
+  }
+}

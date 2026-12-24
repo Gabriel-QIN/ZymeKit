@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "tool": "pesto",
+  "repository": "https://github.com/LBM-EPFL/PeSTo",
+  "commit": "ba651aa29aaa839d0ee2c458dee90ca1f934d90a",
+  "mode": "selected",
+  "files": {
+    "LICENSE": "cbe5ad1670406e4402217edfb82d2c56af7e8631",
+    "README.md": "8f96301a3299e2a8f9aecd6499afb15f817eaa3a",
+    "img/pesto_summary.png": "bbe7bbea467b4495af1868eedee6e21ef0f1ec27",
+    "requirements.txt": "fe57a50106497cfbfef238053e03df6d2482ed7b",
+    "src/logger.py": "a9203341082f264a83e682295f2a47ecf2a6898d",
+    "src/scoring.py": "35746975f8868494994604ebf66cab3bf0b232a2",
+    "src/structure_io.py": "b05ec8a94def126a398244639d1421eb555b441a"
+  },
+  "sha256": {
+    "LICENSE": "1349a4b6148492b44f629e64eed676612e234fe9a839e4f3b277c1482c8849f1",
+    "README.md": "42fe82a87b27843cd43ca203fd676261437a209eaaa2867bbfdc3d20b1d5fa4d",
+    "img/pesto_summary.png": "a6020ec0e22600ea45881c53c22146bc198dd7e8125dc8cf9beb067f10eb003a",
+    "requirements.txt": "735db3ef5a6deee35a1aebf5cc06c9807f9ba3f46603a13a67b648b6527d33c4",
+    "src/logger.py": "5a7b66a1606f2dcae139344f2097fbefe3f37b02299281543a0dc603b3971b89",
+    "src/scoring.py": "a9367a8bff39278d53d6414ede38a905d86efbe4d5b06aeabfc5acd73bbc2e6a",
+    "src/structure_io.py": "8b67b3ac7d69575e8af8c5b98f0ec1de6012c92eb9e4aeeb524f2f0e620df762"
+  }
+}

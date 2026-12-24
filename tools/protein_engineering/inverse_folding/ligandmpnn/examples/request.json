@@ -1,0 +1,8 @@
+{
+  "pdb_path": "examples/1BC8.pdb",
+  "chains": ["C"],
+  "num_sequences": 2,
+  "temperature": 0.1,
+  "seed": 111,
+  "device": "cpu"
+}

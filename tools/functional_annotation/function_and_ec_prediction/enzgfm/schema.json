@@ -1,0 +1,29 @@
+{
+  "description": "Inspect chronological consistency of a saved EnzGFM trainer_state.json log. Returns event counts and step bounds only. No training or inference.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "report": {"type": "string", "minLength": 1, "maxLength": 1000000, "description": "Inline trainer state JSON with a global_step and log_history of events with integer step fields."},
+      "require_final_event": {"type": "boolean", "default": false, "description": "Reject an empty history or one ending before global_step."}
+    },
+    "required": ["report"]
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "operation": {"const": "inspect_report"},
+      "inference_executed": {"const": false},
+      "global_step": {"type": "integer", "minimum": 0},
+      "events": {"type": "integer", "minimum": 0},
+      "distinct_steps": {"type": "integer", "minimum": 0},
+      "additional_events": {"type": "integer", "minimum": 0},
+      "first_step": {"type": ["integer", "null"], "minimum": 0},
+      "last_step": {"type": ["integer", "null"], "minimum": 0},
+      "has_final_event": {"type": "boolean"}
+    },
+    "required": ["operation", "inference_executed", "global_step", "events", "distinct_steps", "additional_events", "first_step", "last_step", "has_final_event"]
+  },
+  "assets": []
+}

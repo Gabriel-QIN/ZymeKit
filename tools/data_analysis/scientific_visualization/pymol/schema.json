@@ -1,0 +1,63 @@
+{
+  "description": "Render PDB or mmCIF text as a PNG image.",
+  "inputs": {
+    "type": "object",
+    "required": [
+      "pdb"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "pdb": {
+        "type": "string",
+        "maxLength": 500000,
+        "description": "Inline ASCII PDB or single-block mmCIF text"
+      },
+      "width": {
+        "type": "integer",
+        "default": 800,
+        "description": "cmd.png width in pixels",
+        "minimum": 64,
+        "maximum": 2048
+      },
+      "height": {
+        "type": "integer",
+        "default": 600,
+        "description": "cmd.png height in pixels",
+        "minimum": 64,
+        "maximum": 2048
+      },
+      "file_format": {
+        "type": "string",
+        "enum": [
+          "pdb",
+          "mmcif"
+        ],
+        "default": "pdb",
+        "description": "Format of the coordinate text in pdb"
+      },
+      "style": {
+        "type": "string",
+        "default": "ball_and_stick",
+        "enum": [
+          "ball_and_stick",
+          "sticks",
+          "spheres"
+        ],
+        "description": "PyMOL representation"
+      }
+    }
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "file"
+    ],
+    "properties": {
+      "file": {
+        "description": "Created artifact path",
+        "type": "string"
+      }
+    }
+  }
+}

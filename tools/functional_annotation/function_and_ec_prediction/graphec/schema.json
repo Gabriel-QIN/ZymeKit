@@ -1,0 +1,129 @@
+{
+  "description": "Predict EC numbers and catalytic active-site residue scores from a protein chain PDB structure using the pretrained GraphEC 5-fold GNN ensembles (ProtT5-XL + DSSP + 10 A geometric residue graph), or validate a top-five GraphEC text export.",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "inspect_report"],
+        "default": "predict",
+        "description": "Run GraphEC inference ('predict') or validate an exported top-five text file ('inspect_report')."
+      },
+      "pdb": {
+        "type": ["string", "null"],
+        "default": null,
+        "minLength": 1,
+        "maxLength": 5000000,
+        "description": "PDB coordinate text containing a single chain with N, CA, C, and O backbone atoms."
+      },
+      "chain_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4,
+        "default": "A",
+        "description": "Chain identifier to read from pdb."
+      },
+      "top_k": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50,
+        "default": 5,
+        "description": "Maximum number of top-scoring EC predictions to return."
+      },
+      "threshold": {
+        "type": ["number", "null"],
+        "minimum": 0,
+        "maximum": 1,
+        "default": null,
+        "description": "Optional minimum mean sigmoid score filter applied within top_k."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "Compute device for PyTorch/ProtT5 inference. Explicit 'cuda' fails if unavailable."
+      },
+      "report": {
+        "type": ["string", "null"],
+        "default": null,
+        "minLength": 1,
+        "maxLength": 1000000,
+        "description": "For operation='inspect_report': exported GraphEC top-five text report."
+      },
+      "check_order": {
+        "type": "boolean",
+        "default": true,
+        "description": "For operation='inspect_report': require displayed scores to be non-increasing."
+      }
+    }
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "model",
+          "inference_executed",
+          "device",
+          "sequence_length",
+          "labels_evaluated",
+          "predictions",
+          "active_sites",
+          "score_semantics"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"const": "predict"},
+          "model": {"type": "string"},
+          "inference_executed": {"const": true},
+          "device": {"enum": ["cpu", "cuda"]},
+          "sequence_length": {"type": "integer", "minimum": 1},
+          "labels_evaluated": {"type": "integer", "const": 5106},
+          "predictions": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "required": ["ec", "score"],
+              "additionalProperties": false,
+              "properties": {
+                "ec": {"type": "string"},
+                "score": {"type": "number", "minimum": 0, "maximum": 1}
+              }
+            }
+          },
+          "active_sites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["position", "residue", "score"],
+              "additionalProperties": false,
+              "properties": {
+                "position": {"type": "integer", "minimum": 1},
+                "residue": {"type": "string"},
+                "score": {"type": "number", "minimum": 0, "maximum": 1}
+              }
+            }
+          },
+          "score_semantics": {"type": "string"}
+        }
+      },
+      {
+        "type": "object",
+        "required": ["operation", "inference_executed", "blocks", "entries", "adjacent_ties"],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"const": "inspect_report"},
+          "inference_executed": {"const": false},
+          "blocks": {"type": "integer"},
+          "entries": {"type": "integer"},
+          "adjacent_ties": {"type": "integer"}
+        }
+      }
+    ]
+  },
+  "assets": []
+}

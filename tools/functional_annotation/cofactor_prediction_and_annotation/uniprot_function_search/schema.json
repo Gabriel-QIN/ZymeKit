@@ -1,0 +1,39 @@
+{
+  "description": "Local Swiss-Prot header by accession only.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "accession": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9]{6,10}$"
+      }
+    },
+    "required": [
+      "accession"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [
+    "swissprot_full_search.fasta"
+  ],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "source",
+      "header"
+    ],
+    "properties": {
+      "source": {
+        "description": "Snapshot provenance",
+        "type": "string"
+      },
+      "header": {
+        "description": "Matching FASTA header or null",
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  }
+}

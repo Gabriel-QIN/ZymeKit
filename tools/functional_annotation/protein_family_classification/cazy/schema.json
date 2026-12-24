@@ -1,0 +1,42 @@
+{
+  "description": "CAZy family cross-references in the local dbCAN subset.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "family": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      }
+    },
+    "required": [
+      "family"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [
+    "fam-substrate-mapping.tsv"
+  ],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "source",
+      "family",
+      "records"
+    ],
+    "properties": {
+      "source": {
+        "description": "Snapshot provenance",
+        "type": "string"
+      },
+      "family": {
+        "description": "Family",
+        "type": "string"
+      },
+      "records": {
+        "description": "Records",
+        "type": "array"
+      }
+    }
+  }
+}

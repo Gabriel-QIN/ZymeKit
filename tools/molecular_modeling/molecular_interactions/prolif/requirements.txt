@@ -1,0 +1,6 @@
+# Conda-forge specifications for Linux x86_64. Use conda create --file.
+python=3.10
+prolif=2.2.1
+rdkit=2022.09.1
+mdanalysis=2.9.0
+numpy=1.26.4

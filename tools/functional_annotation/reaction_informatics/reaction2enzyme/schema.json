@@ -1,0 +1,112 @@
+{
+  "description": "Search UniProt enzyme accessions by Rhea reaction SMILES (exact and similarity-ranked against rhea-reaction-smiles.tsv) or look up exact accessions by Rhea identifier.",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "rhea_id": {
+        "type": ["string", "null"],
+        "pattern": "^[1-9][0-9]{0,8}$",
+        "default": null,
+        "description": "Numeric Rhea identifier for exact table lookup (mutually exclusive with reaction_smiles)."
+      },
+      "reaction_smiles": {
+        "type": ["string", "null"],
+        "minLength": 3,
+        "maxLength": 4096,
+        "default": null,
+        "description": "Reaction SMILES in 'reactants>>products' format for exact and component/trigram similarity search (mutually exclusive with rhea_id)."
+      },
+      "include_directions": {
+        "type": "boolean",
+        "default": false,
+        "description": "For rhea_id lookup, match MASTER_ID instead of RHEA_ID."
+      },
+      "direction": {
+        "type": "string",
+        "enum": ["forward", "reverse", "both"],
+        "default": "both",
+        "description": "Reaction direction(s) to compare when searching by reaction_smiles."
+      },
+      "top_k": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 10,
+        "description": "Maximum number of ranked Rhea reaction matches to return for reaction_smiles search."
+      },
+      "min_similarity": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.3,
+        "description": "Minimum similarity threshold in [0, 1] for reaction_smiles search."
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000,
+        "default": 100,
+        "description": "Maximum number of unique UniProt accessions returned."
+      }
+    }
+  },
+  "assets": [],
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": ["rhea_id", "accessions", "truncated"],
+        "additionalProperties": false,
+        "properties": {
+          "rhea_id": {"type": "string", "pattern": "^[1-9][0-9]{0,8}$"},
+          "accessions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(?:[OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})(?:-[1-9][0-9]*)?$"
+            },
+            "uniqueItems": true,
+            "maxItems": 1000
+          },
+          "truncated": {"type": "boolean"}
+        }
+      },
+      {
+        "type": "object",
+        "required": ["mode", "query", "accessions", "matches", "searched_reactions", "truncated"],
+        "additionalProperties": false,
+        "properties": {
+          "mode": {"type": "string", "const": "reaction_smiles"},
+          "query": {"type": "string"},
+          "accessions": {
+            "type": "array",
+            "items": {"type": "string"},
+            "uniqueItems": true,
+            "maxItems": 1000
+          },
+          "searched_reactions": {"type": "integer", "minimum": 0},
+          "truncated": {"type": "boolean"},
+          "matches": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "required": ["rhea_id", "master_id", "direction", "similarity", "reaction_smiles", "accessions"],
+              "additionalProperties": false,
+              "properties": {
+                "rhea_id": {"type": "string"},
+                "master_id": {"type": "string"},
+                "direction": {"type": "string", "enum": ["forward", "reverse"]},
+                "similarity": {"type": "number", "minimum": 0, "maximum": 1},
+                "reaction_smiles": {"type": "string"},
+                "accessions": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

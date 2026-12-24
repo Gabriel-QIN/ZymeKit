@@ -1,0 +1,7 @@
+{
+  "operation": "predict",
+  "sequence": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG",
+  "protease": "A01.001",
+  "top_k": 5,
+  "device": "cpu"
+}

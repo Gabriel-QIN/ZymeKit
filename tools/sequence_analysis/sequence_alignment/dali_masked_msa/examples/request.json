@@ -1,0 +1,6 @@
+{
+  "alignment": ">seq1\nMKTLLLTLVV\n>seq2\nMKT--LTLVA\n>seq3\nMKT--LSLVV\n>seq4\nMKT--LTLVV\n",
+  "alignment_format": "fasta",
+  "min_occupancy": 0.5,
+  "conserved_threshold": 0.8
+}

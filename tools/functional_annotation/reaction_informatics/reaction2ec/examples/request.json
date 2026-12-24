@@ -1,0 +1,5 @@
+{
+  "reaction_smiles": "CCCCC(N)=O.[H]O[H]>>CCCCC(=O)[O-].[H][N+]([H])([H])[H]",
+  "direction": "both",
+  "top_k": 5
+}

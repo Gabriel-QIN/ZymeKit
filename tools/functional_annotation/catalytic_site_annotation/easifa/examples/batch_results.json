@@ -1,0 +1,24 @@
+{
+  "batch_results": [
+    {
+      "id": "record-1",
+      "sequence_length": 558
+    },
+    {
+      "id": "record-2",
+      "sequence_length": 441
+    },
+    {
+      "id": "record-3",
+      "sequence_length": 29
+    },
+    {
+      "id": "record-4",
+      "sequence_length": 558
+    }
+  ],
+  "total": 4,
+  "successful": 4,
+  "failed": 0,
+  "failed_ids": []
+}

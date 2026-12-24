@@ -1,0 +1,86 @@
+{
+  "description": "Measure field completeness in an existing eggNOG-mapper annotations file.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "report"
+    ],
+    "properties": {
+      "report": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000000,
+        "description": "Tab-separated .emapper.annotations text with a #query header and optional md5 column."
+      },
+      "field": {
+        "type": "string",
+        "default": "Description",
+        "enum": [
+          "Description",
+          "GOs",
+          "EC",
+          "Preferred_name",
+          "PFAMs"
+        ],
+        "description": "Column to count. Choose Description, GOs, EC, Preferred_name or PFAMs."
+      },
+      "include_all_fields": {
+        "type": "boolean",
+        "default": false,
+        "description": "Also count nonempty values for all five supported fields in one pass."
+      }
+    }
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "operation",
+      "inference_executed",
+      "field",
+      "queries",
+      "populated",
+      "missing"
+    ],
+    "properties": {
+      "operation": {
+        "type": "string",
+        "const": "inspect_report"
+      },
+      "inference_executed": {
+        "type": "boolean",
+        "const": false
+      },
+      "field": {
+        "type": "string",
+        "enum": [
+          "Description",
+          "GOs",
+          "EC",
+          "Preferred_name",
+          "PFAMs"
+        ]
+      },
+      "populated_by_field": {
+        "type": "object",
+        "required": ["Description", "GOs", "EC", "Preferred_name", "PFAMs"],
+        "maxProperties": 5,
+        "additionalProperties": {"type": "integer", "minimum": 0}
+      },
+      "queries": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "populated": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "missing": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "additionalProperties": false
+  }
+}

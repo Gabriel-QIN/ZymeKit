@@ -1,0 +1,92 @@
+{
+  "description": "Predict enzyme optimal pH from a single protein sequence using EpHod (ESM-1v + RLATtr and SVR ensemble), or reconcile an exported CSV with operation='inspect_report'.",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "inspect_report"],
+        "default": "predict",
+        "description": "Run EpHod model inference ('predict') or reconcile an existing CSV export ('inspect_report')."
+      },
+      "sequence": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10000,
+        "description": "Single protein amino-acid sequence (truncated to 1,022 residues for ESM-1v)."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "Compute device for EpHod inference. Explicit 'cuda' fails if unavailable; 'auto' falls back to CPU."
+      },
+      "report": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000000,
+        "description": "For operation='inspect_report': EpHod CSV text containing RLATtr, SVR, and Ensemble columns."
+      },
+      "tolerance": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 1e-06,
+        "description": "For operation='inspect_report': absolute tolerance in pH units."
+      }
+    }
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "model",
+          "inference_executed",
+          "device",
+          "sequence_length",
+          "optimal_ph",
+          "rlat_ph",
+          "svr_ph",
+          "truncated_to_model_limit"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "predict"},
+          "model": {"type": "string", "const": "EpHod"},
+          "inference_executed": {"type": "boolean", "const": true},
+          "device": {"type": "string", "enum": ["cpu", "cuda"]},
+          "sequence_length": {"type": "integer", "minimum": 1},
+          "optimal_ph": {"type": "number"},
+          "rlat_ph": {"type": "number"},
+          "svr_ph": {"type": "number"},
+          "truncated_to_model_limit": {"type": "boolean"}
+        }
+      },
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "inference_executed",
+          "rows",
+          "mean_branch_gap",
+          "max_ensemble_error",
+          "ensemble_disagreements"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "inspect_report"},
+          "inference_executed": {"type": "boolean", "const": false},
+          "rows": {"type": "integer"},
+          "mean_branch_gap": {"type": "number"},
+          "max_ensemble_error": {"type": "number"},
+          "ensemble_disagreements": {"type": "integer"}
+        }
+      }
+    ]
+  },
+  "assets": []
+}

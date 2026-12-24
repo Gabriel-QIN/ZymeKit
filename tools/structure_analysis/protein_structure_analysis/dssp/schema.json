@@ -1,0 +1,73 @@
+{
+  "description": "Assign secondary structure from inline PDB coordinates with mkdssp. The residue table excludes headers and chain breaks.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "pdb": {
+        "type": "string",
+        "maxLength": 120000,
+        "description": "Inline PDB text"
+      },
+      "timeout": {
+        "type": "integer",
+        "default": 60,
+        "description": "Maximum seconds per native command.",
+        "minimum": 1,
+        "maximum": 600
+      },
+      "min_pp_stretch": {
+        "description": "Minimum polyproline helix stretch in residues (--min-pp-stretch).",
+        "type": "integer",
+        "enum": [
+          2,
+          3
+        ],
+        "default": 3
+      }
+    },
+    "required": [
+      "pdb"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "report",
+      "residue_lines",
+      "residue_count",
+      "secondary_structure_counts"
+    ],
+    "properties": {
+      "report": {
+        "description": "Native text report",
+        "type": "string"
+      },
+      "residue_lines": {
+        "description": "Raw DSSP residue records",
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1
+      },
+      "residue_count": {
+        "description": "Count of native residue records excluding chain breaks.",
+        "type": "integer",
+        "minimum": 1
+      },
+      "secondary_structure_counts": {
+        "description": "Residues per DSSP assignment. Blank assignments use the key unassigned.",
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  },
+  "binaries": [
+    "mkdssp"
+  ]
+}

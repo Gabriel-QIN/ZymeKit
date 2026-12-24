@@ -1,0 +1,14 @@
+{
+  "predictions": {
+    "example": {
+      "task": "kcat",
+      "unit": "s^-1",
+      "fold_predictions_log10": [
+        1,
+        3
+      ],
+      "ensemble_size": 2,
+      "prediction_log10": 2.001
+    }
+  }
+}

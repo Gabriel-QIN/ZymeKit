@@ -1,0 +1,14 @@
+{
+  "rows": [
+    "ACDEFGHIKLMNPQRSTVWY",
+    "ACDEFGHIKMMNPQRSAVWY",
+    "WCDFFGHIKMMNPQRSAIWY",
+    "WCDFFGHIKLMNPQRSVVWY"
+  ],
+  "labels": [
+    "Row_1",
+    "Row_2",
+    "Row_3",
+    "Row_4"
+  ]
+}

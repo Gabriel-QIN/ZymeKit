@@ -1,0 +1,110 @@
+{
+  "description": "Check all models of an existing PDB trajectory with MDAnalysis. Return coordinate bounds for a frame slice.",
+  "inputs": {
+    "type": "object",
+    "required": [
+      "pdb"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "pdb": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500000,
+        "description": "Inline PDB coordinate text."
+      },
+      "start": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Inclusive zero-based first frame.",
+        "default": 0
+      },
+      "stop": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 1,
+        "default": null,
+        "description": "Exclusive stop index. Omit to include the last frame."
+      },
+      "stride": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Frame spacing from start.",
+        "default": 1
+      },
+      "length_unit": {
+        "type": "string",
+        "enum": [
+          "angstrom",
+          "nm"
+        ],
+        "default": "angstrom",
+        "description": "Length unit for all returned coordinates."
+      }
+    }
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "atoms",
+      "residues",
+      "frames",
+      "selected_frames",
+      "length_unit",
+      "min_xyz",
+      "max_xyz"
+    ],
+    "properties": {
+      "atoms": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Atoms per frame."
+      },
+      "residues": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Residues in the topology."
+      },
+      "frames": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "All frames in the trajectory."
+      },
+      "selected_frames": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Frames included in coordinate bounds."
+      },
+      "length_unit": {
+        "type": "string",
+        "enum": [
+          "angstrom",
+          "nm"
+        ],
+        "description": "Length unit for all returned coordinates."
+      },
+      "min_xyz": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {
+          "type": "number"
+        },
+        "description": "Minimum x, y and z values across selected coordinates."
+      },
+      "max_xyz": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {
+          "type": "number"
+        },
+        "description": "Maximum x, y and z values across selected coordinates."
+      }
+    },
+    "additionalProperties": false
+  }
+}

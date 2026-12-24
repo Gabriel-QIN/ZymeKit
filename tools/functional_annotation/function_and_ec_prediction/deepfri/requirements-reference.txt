@@ -1,0 +1,7 @@
+# Optional TensorFlow comparison only. The PyTorch runtime does not import TensorFlow.
+# The upstream deepfrier package and the model files are supplied separately.
+-r requirements-torch.txt
+tensorflow-cpu==2.15.1
+keras==2.15.0
+scikit-learn==1.9.1
+scipy==1.17.1

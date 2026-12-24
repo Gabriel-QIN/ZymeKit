@@ -1,0 +1,4 @@
+{
+  "reaction_smiles": "CCO>>CC=O",
+  "top_k": 5
+}

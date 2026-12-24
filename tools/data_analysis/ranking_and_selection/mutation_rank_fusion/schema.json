@@ -1,0 +1,75 @@
+{
+  "description": "Combine multiple enzyme mutation ranking lists using weighted Reciprocal Rank Fusion (RRF), preserving mutation IDs, per-method ranks, raw scores, and missingness.",
+  "inputs": {
+    "type": "object",
+    "required": ["rankings"],
+    "additionalProperties": false,
+    "properties": {
+      "rankings": {
+        "type": "object",
+        "minProperties": 1,
+        "description": "Mapping from method name to a non-empty list of mutation IDs (strings) or objects with 'mutation' and optional 'rank' and 'score'."
+      },
+      "k": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 60,
+        "description": "RRF smoothing constant (default 60)."
+      },
+      "weights": {
+        "type": ["object", "null"],
+        "default": null,
+        "description": "Optional mapping from method name to positive weight (defaults to 1.0 per method)."
+      },
+      "top_k": {
+        "type": ["integer", "null"],
+        "minimum": 1,
+        "default": null,
+        "description": "Optional maximum number of fused candidates to return."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "operation",
+      "k",
+      "methods",
+      "weights",
+      "total_candidates",
+      "fused_ranking"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {"type": "string", "const": "mutation_rank_fusion"},
+      "k": {"type": "integer", "minimum": 1},
+      "methods": {"type": "array", "items": {"type": "string"}},
+      "weights": {"type": "object"},
+      "total_candidates": {"type": "integer", "minimum": 1},
+      "fused_ranking": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "fused_rank",
+            "mutation",
+            "rrf_score",
+            "methods_present",
+            "ranks",
+            "scores"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "fused_rank": {"type": "integer", "minimum": 1},
+            "mutation": {"type": "string"},
+            "rrf_score": {"type": "number", "minimum": 0},
+            "methods_present": {"type": "integer", "minimum": 1},
+            "ranks": {"type": "object"},
+            "scores": {"type": "object"}
+          }
+        }
+      }
+    }
+  },
+  "assets": []
+}

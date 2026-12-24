@@ -1,0 +1,60 @@
+{
+  "description": "Tally annotation types in an existing ProteInfer export. File inspection only. No model inference.",
+  "inputs": {
+    "type": "object",
+    "required": [
+      "report"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "report": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000000,
+        "description": "A tab-separated export with sequence_name, predicted_label, confidence and description columns."
+      },
+      "strict_namespace": {
+        "type": "boolean",
+        "default": false,
+        "description": "Reject unknown label prefixes instead of collecting them in the other group."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "operation": {
+        "type": "string",
+        "const": "inspect_report",
+        "description": "Inspect an existing ProteInfer annotation TSV."
+      },
+      "inference_executed": {
+        "type": "boolean",
+        "const": false,
+        "description": "This result describes the supplied file only."
+      },
+      "sequences": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "by_namespace": {
+        "type": "object",
+        "propertyNames": {"enum": ["GO", "EC", "PFAM", "other"]},
+        "additionalProperties": {"type": "integer", "minimum": 1}
+      },
+      "described": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "operation",
+      "inference_executed",
+      "sequences",
+      "by_namespace",
+      "described"
+    ],
+    "additionalProperties": false
+  },
+  "assets": []
+}

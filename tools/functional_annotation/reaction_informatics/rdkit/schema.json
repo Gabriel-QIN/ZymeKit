@@ -1,0 +1,93 @@
+{
+  "description": "Calculate molecular formula and average mass with RDKit from one inline SMILES or SDF record. Exact mass and isotope-aware formulas are optional.",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "smiles": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^[!-~]+$",
+        "not": {
+          "type": "string",
+          "pattern": "[^!-~]"
+        },
+        "description": "One ASCII SMILES record without a title. Supply either smiles or sdf."
+      },
+      "sdf": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "minLength": 1,
+        "maxLength": 500000,
+        "description": "One inline V2000 or V3000 SD record terminated by $$$$."
+      },
+      "separate_isotopes": {
+        "type": "boolean",
+        "default": false,
+        "description": "Show specified isotopes separately in the molecular formula."
+      },
+      "include_exact_mass": {
+        "type": "boolean",
+        "default": false,
+        "description": "Also calculate exact_mass_da using CalcExactMolWt."
+      }
+    },
+    "oneOf": [
+      {
+        "required": [
+          "smiles"
+        ],
+        "properties": {
+          "smiles": {
+            "type": "string"
+          }
+        }
+      },
+      {
+        "required": [
+          "sdf"
+        ],
+        "properties": {
+          "sdf": {
+            "type": "string"
+          }
+        }
+      }
+    ]
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "formula",
+      "mass_da"
+    ],
+    "properties": {
+      "formula": {
+        "description": "Molecular formula including any formal charge.",
+        "type": "string",
+        "minLength": 1
+      },
+      "mass_da": {
+        "description": "Average molecular mass in daltons",
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "exact_mass_da": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "description": "Optional RDKit exact mass in daltons, honoring specified isotope labels."
+      }
+    },
+    "additionalProperties": false
+  }
+}

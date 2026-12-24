@@ -1,0 +1,9 @@
+{
+  "sequence": "GGGSGGGSGGGS",
+  "name": "gs_linker",
+  "nsamples": 2,
+  "max_batch_length": 2200,
+  "load_multimer": false,
+  "device": "cpu",
+  "seed": 42
+}

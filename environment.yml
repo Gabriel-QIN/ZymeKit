@@ -1,0 +1,11 @@
+name: enzyme-tools-api
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - pyyaml=6
+  - jsonschema=4
+  - pip
+  - pip:
+      - mcp==1.30.0

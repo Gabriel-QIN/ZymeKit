@@ -1,0 +1,49 @@
+{
+  "description": "Assign secondary structure with STRIDE and return the report and residue records.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "pdb": {
+        "type": "string",
+        "maxLength": 120000,
+        "description": "Inline PDB text"
+      },
+      "timeout": {
+        "type": "integer",
+        "default": 60,
+        "description": "Maximum seconds per native command.",
+        "minimum": 1,
+        "maximum": 600
+      }
+    },
+    "required": [
+      "pdb"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "report",
+      "assignments"
+    ],
+    "properties": {
+      "report": {
+        "description": "Native text report",
+        "type": "string"
+      },
+      "assignments": {
+        "description": "STRIDE ASG records",
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1
+      }
+    }
+  },
+  "binaries": [
+    "stride"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "description": "Deduplicate supplied small-molecule reaction SMILES by text and return first-occurrence line numbers. Optional comparison ignores the order of dot-separated components on each side.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "reactions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 128,
+        "description": "Ordered reaction text lines, without titles, whitespace or agent fields.",
+        "items": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 240,
+          "pattern": "^[!-=?-~]+>>[!-=?-~]+$",
+          "not": {"pattern": "[^!-~]"}
+        }
+      },
+      "ignore_component_order": {
+        "type": "boolean",
+        "default": false,
+        "description": "Sort exact component strings on each side for the comparison key. Keep original text for the first occurrence."
+      }
+    },
+    "required": ["reactions"],
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "input_count": {"type": "integer", "minimum": 1, "maximum": 128},
+      "duplicate_count": {"type": "integer", "minimum": 0, "maximum": 127},
+      "unique_reactions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 128,
+        "uniqueItems": true,
+        "items": {"type": "string", "minLength": 4, "maxLength": 240}
+      },
+      "first_lines": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 128,
+        "items": {"type": "integer", "minimum": 1, "maximum": 128}
+      },
+      "ignore_component_order": {"type": "boolean"},
+      "backend": {"type": "string"}
+    },
+    "required": ["input_count", "duplicate_count", "unique_reactions", "first_lines", "ignore_component_order"],
+    "additionalProperties": false
+  },
+  "assets": []
+}

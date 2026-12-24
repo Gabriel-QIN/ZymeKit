@@ -1,0 +1,5 @@
+# Runtime dependencies for standalone CatPred 1.0.1 inference
+# Tested with prediction-restored (Python 3.11, PyTorch 2.11+cu128, RDKit, fair-esm 2.0.0 vendored in CATPRED_DATA).
+numpy>=1.24,<2.0
+torch>=2.0
+rdkit>=2023.03

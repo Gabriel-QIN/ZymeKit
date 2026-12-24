@@ -1,0 +1,7 @@
+# Runtime dependencies for standalone CataPro inference
+# Tested with prediction-restored (Python 3.11, PyTorch 2.11+cu128, RDKit, transformers 4.46).
+numpy>=1.24,<2.0
+torch>=2.0
+rdkit>=2023.03
+transformers>=4.30
+sentencepiece>=0.1.99

@@ -1,0 +1,73 @@
+{
+  "description": "Compare a single chain from each of two PDB inputs.",
+  "inputs": {
+    "type": "object",
+    "required": [
+      "first",
+      "second"
+    ],
+    "properties": {
+      "first": {
+        "description": "Inline ASCII PDB text up to 120000 characters for the query file.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120000
+      },
+      "second": {
+        "description": "Inline ASCII PDB text up to 120000 characters for the target file.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120000
+      },
+      "oneway": {
+        "description": "Enable --oneway asymmetric comparison.",
+        "type": "boolean",
+        "default": false
+      },
+      "timeout": {
+        "description": "Maximum seconds per command, passed to subprocess.run.",
+        "type": "integer",
+        "default": 60,
+        "minimum": 1,
+        "maximum": 300
+      }
+    },
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "target_chain",
+      "z_score",
+      "rmsd_angstrom",
+      "aligned_length",
+      "target_length",
+      "identity_percent"
+    ],
+    "properties": {
+      "target_chain": {
+        "type": "string"
+      },
+      "z_score": {
+        "type": "number"
+      },
+      "rmsd_angstrom": {
+        "type": "number"
+      },
+      "aligned_length": {
+        "type": "integer"
+      },
+      "target_length": {
+        "type": "integer"
+      },
+      "identity_percent": {
+        "type": "number"
+      }
+    }
+  },
+  "binaries": [
+    "dali.pl",
+    "perl"
+  ]
+}

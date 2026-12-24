@@ -1,0 +1,12 @@
+{
+  "operation": "predict",
+  "sequence": "NLYIQWLKDGGPSSGRPPPS",
+  "name": "trp_cage",
+  "checkpoint": "opendde.pt",
+  "n_cycle": 1,
+  "n_step": 5,
+  "n_sample": 1,
+  "seed": 42,
+  "device": "cpu",
+  "use_msa": false
+}

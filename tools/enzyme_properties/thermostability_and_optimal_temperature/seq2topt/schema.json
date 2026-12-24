@@ -1,0 +1,93 @@
+{
+  "description": "Predict enzyme optimum temperature (Topt) or melting temperature (Tm) in degrees Celsius using Seq2Topt/Seq2Tm (ESM-2 8M embeddings plus multi-attention residual CNN, max 1,022 residues), or inspect paired benchmark CSVs with operation='inspect_report'.",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "inspect_report"],
+        "default": "predict",
+        "description": "Run pretrained Seq2Topt/Seq2Tm inference ('predict') or score a benchmark CSV ('inspect_report')."
+      },
+      "sequence": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048,
+        "description": "Single protein sequence (up to 1,022 residues after whitespace removal) for operation='predict'."
+      },
+      "endpoint": {
+        "type": "string",
+        "enum": ["topt", "tm"],
+        "default": "topt",
+        "description": "Target temperature endpoint: 'topt' (optimum temperature, Seq2Topt) or 'tm' (melting temperature, Seq2Tm)."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "Compute device for inference. Explicit 'cuda' fails if unavailable; 'auto' falls back to CPU."
+      },
+      "report": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000000,
+        "description": "For operation='inspect_report': CSV with matched measured and predicted temperature columns."
+      }
+    }
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "model",
+          "inference_executed",
+          "device",
+          "endpoint",
+          "sequence_length",
+          "temperature_c"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "predict"},
+          "model": {"type": "string"},
+          "inference_executed": {"type": "boolean", "const": true},
+          "device": {"type": "string", "enum": ["cpu", "cuda"]},
+          "endpoint": {"type": "string", "enum": ["topt", "tm"]},
+          "sequence_length": {"type": "integer", "minimum": 1, "maximum": 1022},
+          "temperature_c": {"type": "number"},
+          "optimum_temperature_c": {"type": "number"},
+          "melting_temperature_c": {"type": "number"}
+        }
+      },
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "inference_executed",
+          "records",
+          "mae_c",
+          "rmse_c",
+          "bias_c",
+          "r2",
+          "r2_reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "inspect_report"},
+          "inference_executed": {"type": "boolean", "const": false},
+          "records": {"type": "integer", "minimum": 1},
+          "mae_c": {"type": "number"},
+          "rmse_c": {"type": "number"},
+          "bias_c": {"type": "number"},
+          "r2": {"type": ["number", "null"]},
+          "r2_reason": {"type": ["string", "null"]}
+        }
+      }
+    ]
+  },
+  "assets": []
+}

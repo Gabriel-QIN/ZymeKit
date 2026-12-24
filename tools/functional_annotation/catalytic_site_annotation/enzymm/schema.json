@@ -1,0 +1,149 @@
+{
+  "description": "Search a single PDB structure against M-CSA catalytic site templates with EnzyMM 0.5.0 (Singularity) and return ranked motif residue assignments and summary counts.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "pdb": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500000,
+        "description": "Single ASCII PDB structure up to 500,000 characters. Only ATOM records are submitted."
+      },
+      "jobs": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4,
+        "default": 1,
+        "description": "Number of EnzyMM worker processes passed as -j."
+      },
+      "timeout": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 300,
+        "default": 120,
+        "description": "Process timeout in seconds."
+      },
+      "max_matches": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500,
+        "default": 50,
+        "description": "Maximum number of ranked catalytic motif matches to return."
+      },
+      "only_predicted_correct": {
+        "type": "boolean",
+        "default": false,
+        "description": "If true, filter returned matches to rows where EnzyMM predicted_correct is true."
+      }
+    },
+    "required": [
+      "pdb"
+    ],
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "model": {
+        "type": "string",
+        "const": "EnzyMM 0.5.0 (PyJess 0.10.1)"
+      },
+      "atom_records": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "report_rows": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "distinct_templates": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "jobs": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "truncated": {
+        "type": "boolean"
+      },
+      "matches": {
+        "type": "array",
+        "maxItems": 500,
+        "items": {
+          "type": "object",
+          "required": [
+            "template_pdb_id",
+            "template_pdb_chains",
+            "template_cluster_id",
+            "template_mcsa_id",
+            "template_uniprot_id",
+            "template_ec",
+            "template_cath",
+            "pairwise_distance",
+            "rmsd",
+            "log_evalue",
+            "orientation",
+            "preserved_order",
+            "completeness",
+            "predicted_correct",
+            "matched_residues",
+            "residue_assignments",
+            "number_of_mutated_residues",
+            "total_reference_residues"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "template_pdb_id": {"type": "string"},
+            "template_pdb_chains": {"type": "array", "items": {"type": "string"}},
+            "template_cluster_id": {"type": "string"},
+            "template_mcsa_id": {"type": "string"},
+            "template_uniprot_id": {"type": "string"},
+            "template_ec": {"type": "array", "items": {"type": "string"}},
+            "template_cath": {"type": "array", "items": {"type": "string"}},
+            "pairwise_distance": {"type": ["number", "null"]},
+            "rmsd": {"type": ["number", "null"]},
+            "log_evalue": {"type": ["number", "null"]},
+            "orientation": {"type": ["number", "null"]},
+            "preserved_order": {"type": ["boolean", "null"]},
+            "completeness": {"type": ["boolean", "null"]},
+            "predicted_correct": {"type": ["boolean", "null"]},
+            "matched_residues": {"type": "array", "items": {"type": "string"}},
+            "residue_assignments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "resname", "chain", "resnum"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {"type": "string"},
+                  "resname": {"type": "string"},
+                  "chain": {"type": "string"},
+                  "resnum": {"type": "string"}
+                }
+              }
+            },
+            "number_of_mutated_residues": {"type": ["integer", "null"]},
+            "total_reference_residues": {"type": ["integer", "null"]}
+          }
+        }
+      }
+    },
+    "required": [
+      "model",
+      "atom_records",
+      "report_rows",
+      "distinct_templates",
+      "jobs",
+      "truncated",
+      "matches"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [
+    "enzymm-0.5.0.sif"
+  ],
+  "binaries": [
+    "singularity"
+  ]
+}

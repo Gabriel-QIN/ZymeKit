@@ -1,0 +1,29 @@
+{
+  "description": "Check group coverage and F1 arithmetic in an existing Squidly families_results CSV. Returns only aggregate file-quality counts. No inference.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "report": {"type": "string", "minLength": 1, "maxLength": 1000000, "description": "Inline CSV with run,model,family,precision,recall,f1,support and an optional leading unnamed index."},
+      "atol": {"type": "number", "minimum": 0, "maximum": 1, "default": 1e-9, "description": "Absolute tolerance in F1 fraction units for the arithmetic cross-check."}
+    },
+    "required": ["report"]
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "operation": {"const": "inspect_report"},
+      "inference_executed": {"const": false},
+      "rows": {"type": "integer", "minimum": 1},
+      "runs": {"type": "integer", "minimum": 1},
+      "models": {"type": "integer", "minimum": 1},
+      "families": {"type": "integer", "minimum": 1},
+      "missing_combinations": {"type": "integer", "minimum": 0},
+      "f1_mismatches": {"type": "integer", "minimum": 0},
+      "atol": {"type": "number", "minimum": 0, "maximum": 1}
+    },
+    "required": ["operation", "inference_executed", "rows", "runs", "models", "families", "missing_combinations", "f1_mismatches", "atol"]
+  },
+  "assets": []
+}

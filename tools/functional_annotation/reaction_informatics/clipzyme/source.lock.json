@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "tool": "clipzyme",
+  "repository": "https://github.com/pgmikhael/CLIPZyme",
+  "commit": "6e48ae05e2cf705af16368afc579246d80767326",
+  "mode": "selected",
+  "files": {
+    "LICENSE.txt": "6727b4336a3f7071558c7a45f97f144a8bab9408",
+    "README.md": "35d4a3348a445902c19da5813ea2cd1e1100feae",
+    "clipzyme/learning/metrics/basic.py": "26761a98e82533d806a9a9bd7d9c89153b5a69e1",
+    "clipzyme/utils/classes.py": "32ac5f12ccd1f4aa8853a67a9e15d814fc28f78e",
+    "clipzyme/utils/registry.py": "84e02755e6e1b3382229ef7a9b984cdb0914c163",
+    "clipzyme/utils/smiles.py": "e857d3e792526489b93040b9f9601d8eea0a83ea",
+    "pyproject.toml": "c7d88a944f7aa310fec79489df9498709d43802c"
+  },
+  "sha256": {
+    "LICENSE.txt": "081ef6767c9afd4844913d95b61b85aa15154364d6d8a198666bc1d3b19a2e38",
+    "README.md": "f211d3363cd5c41c691e5254fbfb7e44aeb14a8e666253a076c6219376bdd75e",
+    "clipzyme/learning/metrics/basic.py": "c79d6dfad5f54f2b78da31ad3889f2e663b3ec9eee3eb53a73c4e0c129dc3f16",
+    "clipzyme/utils/classes.py": "b5e48ff03982e0ae49dec44dcc3f5cff27c044b4718fbaab23c180fe2cff9ed7",
+    "clipzyme/utils/registry.py": "b55efc1109e60ce7893d620f356d9296e91de13f06c64530ac13010f0c4b4d76",
+    "clipzyme/utils/smiles.py": "cc0449ee4b4dec4e8b9ea1daaad7c6e8818f38544a64cba3139ac9804a647387",
+    "pyproject.toml": "3974ca28f09b425225a708c79f442e192c553fc726d1b10832759e7ded5c21a6"
+  }
+}

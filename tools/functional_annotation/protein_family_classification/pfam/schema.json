@@ -1,0 +1,39 @@
+{
+  "description": "Read Pfam-A 39.0 family metadata by accession.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "accession": {
+        "type": "string",
+        "pattern": "^PF[0-9]{5}$"
+      }
+    },
+    "required": [
+      "accession"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [
+    "pfam_a.dat"
+  ],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "release",
+      "record"
+    ],
+    "properties": {
+      "release": {
+        "description": "Database release",
+        "type": "string"
+      },
+      "record": {
+        "description": "Matching metadata or null",
+        "type": [
+          "object",
+          "null"
+        ]
+      }
+    }
+  }
+}

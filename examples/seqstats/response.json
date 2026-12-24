@@ -1,0 +1,22 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\": true, \"tool_key\": \"seqstats-length\", \"ran_on\": \"local\", \"result\": {\"length_aa\": 4}, \"saved_files\": []}"
+      }
+    ],
+    "structuredContent": {
+      "ok": true,
+      "tool_key": "seqstats-length",
+      "ran_on": "local",
+      "result": {
+        "length_aa": 4
+      },
+      "saved_files": []
+    }
+  }
+}

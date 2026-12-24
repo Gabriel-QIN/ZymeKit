@@ -1,0 +1,23 @@
+version: 1
+tool: esmfold2
+source:
+  repository: https://github.com/Biohub/esm
+  reference: main
+  commit: 0e49787c701f63416d39b0007a2ee4269e740620
+  component: esm/models/esmfold2
+  environment: ESMFOLD2_SOURCE_DIR
+database:
+  environment: ESMFOLD2_DATABASE_DIR
+  resources: []
+weights:
+  environment: ESMFOLD2_WEIGHTS_DIR
+  note: The old manifest mentions model.safetensors. It gives no model digest. The Python package hash is unrelated to this file.
+python_distribution:
+  filename: esm-3.5.0-py3-none-any.whl
+  sha256: 86a728b874e3025cb98cb4720c8496f0f5a5241b609d8534a3ca8da724496738
+  scope: The local wheel digest matches the workspace installation inventory. No package import or model load was performed.
+evidence:
+  source: The workspace includes the esm 3.5.0 wheel. Its Git revision has not been established.
+  databases: No database collection is named in the old ESMFold2 manifest.
+  weights: Only a model.safetensors reference is recorded.
+  execution: No local model run or MCP execution was verified.

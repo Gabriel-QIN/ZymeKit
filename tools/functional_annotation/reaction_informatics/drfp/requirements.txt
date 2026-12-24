@@ -1,0 +1,4 @@
+# DRFP 0.3.6 requires the legacy RDKit wheel built against NumPy 1.x.
+drfp==0.3.6
+rdkit-pypi==2022.9.5
+numpy==1.26.4

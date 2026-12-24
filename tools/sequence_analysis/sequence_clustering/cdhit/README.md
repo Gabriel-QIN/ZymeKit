@@ -1,0 +1,123 @@
+# CD-HIT
+
+Cluster supplied rows with CD-HIT. Only equal-length records can share a cluster. Upstream repository: <https://github.com/weizhongli/cdhit>.
+
+## What It Does
+
+Group supplied protein records with CD-HIT. The returned clusters contain zero-based positions from the input array. Every input position appears exactly once.
+
+**Scientific use cases:**
+
+Check whether repeated records in a small FASTA file share a cluster. Use input indices to trace the groups back to records even when the corresponding sequences are identical.
+
+- **Inputs:** `rows`, `timeout`, `threads`, `identity`.
+
+- **Outputs:** `clusters`.
+
+## How It Works
+
+CD-HIT forms groups around representatives. Here the native length ratio is fixed at one. Records of different lengths can appear in the input but cannot share a cluster. Native global identity uses the full length of the shorter sequence as the denominator.
+
+CD-HIT sorts sequences by descending length and greedily assigns each sequence to an existing cluster if its short-word filter and banded alignment identity meet or exceed the threshold $t$ (`identity`).
+
+## Installation & Model Weights
+
+Run `./install.sh --check` on Linux x86-64 to verify CD-HIT 4.x and run the real regression test with no network access. Select a Python 3.10+ interpreter with `PYTHON_BIN` if needed. The default `./install.sh` reuses Python and the binaries on PATH. If they are absent it checks the default prefix and installs `cd-hit=4` from Bioconda when needed.
+
+For a dedicated environment, set `TOOL_PREFIX` explicitly. Both commands then require the binaries and Python in that prefix. Configure `HTTPS_PROXY` before a download. An existing complete prefix needs no proxy. To use an offline Conda package cache, set `CONDA_OFFLINE=true`.
+
+```bash
+export TOOL_PREFIX="$HOME/.conda/envs/enzyme-cdhit"
+./install.sh
+conda activate "$TOOL_PREFIX"
+python test_api.py
+```
+
+### Model Weights & Assets
+
+The code uses the Python standard library and `cd-hit` on PATH. The local test used CD-HIT 4.8.1 with OpenMP support. No database or model weights are required.
+
+## Quickstart
+
+### Python (`zyme_tools`)
+
+```python
+import zyme_tools
+
+result = zyme_tools.run("cdhit", **request)
+```
+
+### CLI (`zyme_tools.py`)
+
+```bash
+python zyme_tools.py run cdhit --input examples/request.json
+```
+
+### Standalone `api.py`
+
+```bash
+cd tools/sequence_analysis/sequence_clustering/cdhit
+python api.py < examples/request.json
+```
+
+### Interactive Notebook
+
+Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
+
+## Parameters & Outputs
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `rows` | `array` | Yes | `—` | Input records in original order, with one row per FASTA record. |
+| `timeout` | `integer` | No | `60` | Maximum seconds per native command. |
+| `threads` | `integer` | No | `1` | -T worker count |
+| `identity` | `number` | No | `1.0` | -c identity threshold with word size 5 |
+
+| Output Field | Type | Description |
+|---|---|---|
+| `clusters` | `array` | Groups of zero-based input indices |
+
+## Limitations & Troubleshooting
+
+**Hardware:** CPU only. The native command receives a 128 MB memory setting. A writable temporary directory is required.
+
+Group order comes from CD-HIT. The first array position in a group need not identify its representative. No representative sequence is returned.
+
+**Troubleshooting:**
+
+If a record contains fewer than 11 residues, the API raises `ValueError` before invoking CD-HIT. For a malformed membership report, check the installed CD-HIT version and rerun `./install.sh --check`. See [schema.json](schema.json) for the complete input and output contract.
+
+## Sources, License, and Citation
+
+### Sources
+
+```yaml
+references:
+- https://github.com/weizhongli/cdhit
+publication: https://doi.org/10.1093/bioinformatics/btl158
+```
+
+### License
+
+```yaml
+software: GPL-2.0-or-later according to the Debian CD-HIT 4.8.1 distribution notice
+reference: https://github.com/weizhongli/cdhit
+weights: none
+data: Synthetic example
+redistribution: Preserve the applicable GPL notices and meet the corresponding source obligations.
+```
+
+### Citation
+
+```bibtex
+@article{li2006cdhit,
+  author = {Li, Weizhong and Godzik, Adam},
+  title = {{Cd-hit}: a fast program for clustering and comparing large sets of protein or nucleotide sequences},
+  journal = {Bioinformatics},
+  year = {2006},
+  volume = {22},
+  number = {13},
+  pages = {1658--1659},
+  doi = {10.1093/bioinformatics/btl158}
+}
+```

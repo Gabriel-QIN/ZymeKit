@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "tool": "selenzymerf",
+  "repository": "https://github.com/RuthStoney/selenzyme2023",
+  "commit": "e1c0a1cf256534ea0549a877b36623c13613926b",
+  "mode": "local-only",
+  "files": {
+    "README.txt": "e68063f4c9ecd45634fa9a305c8e869b59331607"
+  }
+}

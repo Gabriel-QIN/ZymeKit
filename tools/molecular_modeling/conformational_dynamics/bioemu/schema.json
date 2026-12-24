@@ -1,0 +1,47 @@
+{
+  "description": "Read and rewrap plain protein FASTA records, reporting IDs and lengths. File handling only. No BioEmu model inference.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["fasta"],
+    "properties": {
+      "fasta": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000000,
+        "pattern": "^>",
+        "description": "ASCII FASTA with distinct IDs and uppercase, ungapped standard protein letters."
+      },
+      "wrap": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000,
+        "default": 60,
+        "description": "Maximum residues per sequence line, passed to Biopython FastaWriter."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["record_count", "records", "fasta"],
+    "properties": {
+      "record_count": {"type": "integer", "minimum": 1},
+      "records": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "length_aa"],
+          "properties": {
+            "id": {"type": "string", "minLength": 1},
+            "length_aa": {"type": "integer", "minimum": 1}
+          }
+        }
+      },
+      "fasta": {"type": "string", "pattern": "^>"}
+    }
+  },
+  "assets": []
+}

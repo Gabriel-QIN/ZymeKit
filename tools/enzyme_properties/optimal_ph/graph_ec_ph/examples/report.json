@@ -1,0 +1,38 @@
+{
+  "predictions": {
+    "one": {
+      "class_probabilities": {
+        "acidic": 0.21,
+        "neutral": 0.69,
+        "alkaline": 0.1
+      },
+      "per_fold_probabilities": [
+        {
+          "acidic": 0.2,
+          "neutral": 0.7,
+          "alkaline": 0.1
+        },
+        {
+          "acidic": 0.2,
+          "neutral": 0.7,
+          "alkaline": 0.1
+        },
+        {
+          "acidic": 0.2,
+          "neutral": 0.7,
+          "alkaline": 0.1
+        },
+        {
+          "acidic": 0.2,
+          "neutral": 0.7,
+          "alkaline": 0.1
+        },
+        {
+          "acidic": 0.2,
+          "neutral": 0.7,
+          "alkaline": 0.1
+        }
+      ]
+    }
+  }
+}

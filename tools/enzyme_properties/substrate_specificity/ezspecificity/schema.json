@@ -1,0 +1,102 @@
+{
+  "description": "Predict pairwise enzyme-substrate specificity logits with EZSpecificity (structure_sequence EGNN + cross-attention checkpoint) using author-prepared docked structure, ESM, and GROVER LMDB features, or audit an exported EZSpecificity logit report with operation='inspect_report'.",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "inspect_report"],
+        "default": "predict",
+        "description": "Run pretrained EZSpecificity inference ('predict') or audit an exported report ('inspect_report')."
+      },
+      "prepared_config": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to a YAML config referencing author-prepared docked structures, ESM, and GROVER LMDB features, or 'bundled'/null to run the bundled verification example under EZSPECIFICITY_DATA."
+      },
+      "batch_size": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 16,
+        "default": 1,
+        "description": "Inference batch size (1-16)."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "Compute device for EZSpecificity inference. Explicit 'cuda' fails if unavailable; 'auto' falls back to CPU."
+      },
+      "report": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000000,
+        "description": "For operation='inspect_report': JSON export with model 'EZSpecificity' and score_type 'logit'."
+      },
+      "distinguish_docks": {
+        "type": "boolean",
+        "default": true,
+        "description": "For operation='inspect_report': include Dock Index when counting duplicate records."
+      }
+    }
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "model",
+          "score_type",
+          "inference_executed",
+          "device",
+          "prepared_config",
+          "predictions"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "predict"},
+          "model": {"type": "string", "const": "EZSpecificity"},
+          "score_type": {"type": "string", "const": "logit"},
+          "inference_executed": {"type": "boolean", "const": true},
+          "device": {"type": "string", "enum": ["cpu", "cuda"]},
+          "prepared_config": {"type": "string"},
+          "predictions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["score"],
+              "properties": {
+                "score": {"type": "number"}
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "object",
+        "required": [
+          "operation",
+          "inference_executed",
+          "rows",
+          "distinct_pairs",
+          "multi_dock_pairs",
+          "repeated_records"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "operation": {"type": "string", "const": "inspect_report"},
+          "inference_executed": {"type": "boolean", "const": false},
+          "rows": {"type": "integer", "minimum": 1},
+          "distinct_pairs": {"type": "integer", "minimum": 1},
+          "multi_dock_pairs": {"type": "integer", "minimum": 0},
+          "repeated_records": {"type": "integer", "minimum": 0}
+        }
+      }
+    ]
+  },
+  "assets": []
+}

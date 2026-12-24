@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "tool": "prosperousplus",
+  "repository": "https://github.com/lifuyi774/ProsperousPlus",
+  "commit": "66a9d08cd5a44febf64950caf9684c81aa0e8807",
+  "mode": "local-only",
+  "files": {
+    "README.md": "0dc02daca92654a1beed3af809a7be50f900d8c0",
+    "requirements.txt": "459fa4dd957335113c98bcba7ce83d52506b1b14"
+  }
+}

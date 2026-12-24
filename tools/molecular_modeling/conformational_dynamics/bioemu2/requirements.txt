@@ -1,0 +1,4 @@
+# Tested combination for a dedicated Python 3.11 reader environment.
+mdtraj==1.11.1
+biotite==1.6.0
+numpy==2.3.5

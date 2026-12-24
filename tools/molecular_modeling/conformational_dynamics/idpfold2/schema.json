@@ -1,0 +1,79 @@
+{
+  "description": "Generate conformational ensembles of intrinsically disordered proteins (IDPs) and multimers from sequence using IDPFold2 (R^3 flow matching with an AF3-style ProteinTransformer and ESM-2 embeddings).",
+  "inputs": {
+    "type": "object",
+    "required": ["sequence"],
+    "additionalProperties": false,
+    "properties": {
+      "sequence": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096,
+        "description": "Amino-acid sequence using the 20 standard residues (separate chains with ':' when load_multimer is true)."
+      },
+      "name": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_.-]{1,64}$",
+        "default": "query",
+        "description": "Case identifier used for the temporary FASTA/CSV entry and output PDB filename."
+      },
+      "nsamples": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500,
+        "default": 2,
+        "description": "Number of conformational models to sample."
+      },
+      "max_batch_length": {
+        "type": "integer",
+        "minimum": 100,
+        "maximum": 20000,
+        "default": 2200,
+        "description": "Maximum total residue count per inference batch."
+      },
+      "load_multimer": {
+        "type": "boolean",
+        "default": false,
+        "description": "Set true to treat ':'-delimited chains in sequence as a multimer."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "Compute device. Explicit 'cuda' fails if unavailable; 'auto' falls back to CPU."
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2147483647,
+        "default": 42,
+        "description": "Random seed passed to IDPFold2 inference."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "model",
+      "inference_executed",
+      "device",
+      "name",
+      "sequence_length",
+      "num_models",
+      "ca_atom_count",
+      "pdb"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "model": {"type": "string", "const": "IDPFold2 (int8-restored.pth)"},
+      "inference_executed": {"type": "boolean", "const": true},
+      "device": {"type": "string", "enum": ["cpu", "cuda"]},
+      "name": {"type": "string"},
+      "sequence_length": {"type": "integer", "minimum": 1},
+      "num_models": {"type": "integer", "minimum": 1},
+      "ca_atom_count": {"type": "integer", "minimum": 0},
+      "pdb": {"type": "string"}
+    }
+  },
+  "assets": []
+}

@@ -1,0 +1,2 @@
+# PDB atom records reserve columns 79 and 80 for an optional charge.
+*.pdb text eol=lf whitespace=-blank-at-eol

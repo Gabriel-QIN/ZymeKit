@@ -1,0 +1,97 @@
+{
+  "description": "Compute a binary DRFP reaction fingerprint with selectable width, radius, ring, rooting and hydrogen options.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "reaction": {
+        "type": "string",
+        "maxLength": 240,
+        "description": "One reaction SMILES string in A>>B format without a name or agent field.",
+        "minLength": 4,
+        "pattern": "^[^\\s>|]+>>[^\\s>|]+$"
+      },
+      "bits": {
+        "type": "integer",
+        "default": 2048,
+        "description": "n_folded_length fingerprint width",
+        "minimum": 64,
+        "maximum": 8192
+      },
+      "radius": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 8,
+        "default": 3,
+        "description": "Largest neighborhood radius in bonds."
+      },
+      "min_radius": {
+        "type": "integer",
+        "enum": [
+          0,
+          1
+        ],
+        "default": 0,
+        "description": "Use 0 to include single atoms or 1 to exclude them."
+      },
+      "rings": {
+        "type": "boolean",
+        "default": true,
+        "description": "Add complete rings as separate features."
+      },
+      "root_central_atom": {
+        "type": "boolean",
+        "default": true,
+        "description": "Root neighborhood SMILES at the central atom."
+      },
+      "include_hydrogens": {
+        "type": "boolean",
+        "default": false,
+        "description": "Expand hydrogen atoms when building neighborhoods."
+      }
+    },
+    "required": [
+      "reaction"
+    ],
+    "additionalProperties": false,
+    "if": {
+      "required": [
+        "radius"
+      ],
+      "properties": {
+        "radius": {
+          "const": 0
+        }
+      }
+    },
+    "then": {
+      "properties": {
+        "min_radius": {
+          "const": 0
+        }
+      }
+    }
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "fingerprint"
+    ],
+    "properties": {
+      "fingerprint": {
+        "description": "Ordered feature vector",
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "minItems": 64,
+        "maxItems": 8192
+      }
+    },
+    "additionalProperties": false
+  }
+}

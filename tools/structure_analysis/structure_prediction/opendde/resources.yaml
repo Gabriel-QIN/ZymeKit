@@ -1,0 +1,15 @@
+version: 1
+tool: opendde
+source:
+  repository: https://github.com/aurekaresearch/OpenDDE
+  reference: main
+  commit: bc9ebfa96f775b882e401cec708200b11ecb9588
+database:
+  resources: []
+weights:
+  note: The v1 and v2 materials have separate terms. No model files or model version are identified in the historical inventory.
+evidence:
+  source: The public repository is identified for reference. The legacy entry did not confirm a distribution.
+  databases: No database or reference release was identified.
+  weights: No local model files were established.
+  execution: No local model run or MCP execution was verified.

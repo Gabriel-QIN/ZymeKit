@@ -1,0 +1,12 @@
+{
+  "records": [
+    {
+      "item_id": "A",
+      "neighbor_count": 2
+    },
+    {
+      "item_id": "D",
+      "neighbor_count": 0
+    }
+  ]
+}

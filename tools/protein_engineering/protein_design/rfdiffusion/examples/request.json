@@ -1,0 +1,7 @@
+{
+  "contigs": "20-20",
+  "num_designs": 1,
+  "timesteps": 15,
+  "device": "cpu",
+  "seed": 0
+}

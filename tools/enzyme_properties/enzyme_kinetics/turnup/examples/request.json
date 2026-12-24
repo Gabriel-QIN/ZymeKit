@@ -1,0 +1,7 @@
+{
+  "operation": "predict",
+  "sequence": "MKTIIALSYIFCLVFADYKDDDDK",
+  "substrate_smiles": "CCO",
+  "product_smiles": "CC=O",
+  "device": "cpu"
+}

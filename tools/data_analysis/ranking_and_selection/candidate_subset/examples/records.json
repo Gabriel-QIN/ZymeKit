@@ -1,0 +1,14 @@
+[
+  {
+    "candidate_id": "a",
+    "tags": [
+      "red"
+    ]
+  },
+  {
+    "candidate_id": "b"
+  },
+  {
+    "candidate_id": "c"
+  }
+]

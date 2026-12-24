@@ -1,0 +1,5 @@
+{
+  "pdb_path": "examples/1BC8.pdb",
+  "temperature": 1.0,
+  "device": "cpu"
+}

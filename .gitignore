@@ -1,0 +1,77 @@
+# Local references, archives, and scratch directories
+/proto-tools/
+/archive/
+/legacy/
+/tmp/
+/tests/
+/.agent-local/
+/.nfs*
+/CLAUDE.md
+/AGENTS.md
+/GEMINI.md
+
+# Generated audit / status / review reports
+/docs/PROGRESS_INTERNAL.md
+/verification.json
+/legacy/verification.json
+/tool_status.json
+/*_AUDIT.md
+/*_REVIEW.md
+/TEST_REPORT.md
+/TOOL_STATUS.md
+/MCP_READINESS.md
+/API_REFERENCE.md
+
+# Private configuration and environments
+/local.json
+/.env
+*.local.json
+/.venv/
+/envs/
+conda-meta/
+
+# Caches, notebooks, logs, and outputs
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+/.pytest_cache/
+/.ruff_cache/
+/outputs/
+/tools/*/*/*/outputs
+/legacy/*/outputs
+/extensions/*/*/*/outputs
+*.log
+
+# External data, upstream clones, and model weights
+/data/*
+!/data/README.md
+*/data
+*/upstream
+*/.source-*/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+*.hdf5
+*.h5
+*.pb
+*.pkl
+*.joblib
+*.sif
+*.tar.gz
+*.zip
+
+# Unfinished local-dev tools (kept locally, not yet published to ZymeKit)
+/tools/enzyme_properties/solubility_and_aggregation/aggrescan3d/
+/tools/structure_analysis/structure_prediction/alphafold2/
+/tools/protein_engineering/protein_design/bindcraft2/
+/tools/structure_analysis/structure_prediction/boltz2/
+/tools/protein_engineering/protein_design/boltzgen/
+/tools/protein_engineering/inverse_folding/esm_if1/
+/tools/protein_engineering/mutation_effects/foldx/
+/tools/protein_engineering/inverse_folding/proton_pottsmpnn/
+/tools/protein_engineering/protein_design/rfd4_proteina/
+/tools/enzyme_properties/localization_and_topology/signalp/
+/tools/protein_engineering/mutation_effects/thermompnn/

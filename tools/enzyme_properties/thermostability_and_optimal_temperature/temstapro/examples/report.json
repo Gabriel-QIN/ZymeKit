@@ -1,0 +1,51 @@
+[
+  {
+    "threshold_predictions": [
+      {
+        "temperature_c": 40,
+        "score": 0.9,
+        "stable": true
+      },
+      {
+        "temperature_c": 45,
+        "score": 0.8,
+        "stable": true
+      },
+      {
+        "temperature_c": 50,
+        "score": 0.7,
+        "stable": true
+      },
+      {
+        "temperature_c": 55,
+        "score": 0.6,
+        "stable": true
+      },
+      {
+        "temperature_c": 60,
+        "score": 0.5,
+        "stable": false
+      },
+      {
+        "temperature_c": 65,
+        "score": 0.7,
+        "stable": true
+      },
+      {
+        "temperature_c": 70,
+        "score": 0.2,
+        "stable": false
+      },
+      {
+        "temperature_c": 75,
+        "score": 0.1,
+        "stable": false
+      },
+      {
+        "temperature_c": 80,
+        "score": 0.1,
+        "stable": false
+      }
+    ]
+  }
+]

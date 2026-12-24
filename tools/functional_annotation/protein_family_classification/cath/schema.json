@@ -1,0 +1,36 @@
+{
+  "description": "Read local CATH 4.3.0 domain classes.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "pdb_id": {
+        "type": "string",
+        "pattern": "^[0-9][a-zA-Z0-9]{3}$"
+      }
+    },
+    "required": [
+      "pdb_id"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [
+    "cath-domain-list.txt"
+  ],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "release",
+      "domains"
+    ],
+    "properties": {
+      "release": {
+        "description": "Database release",
+        "type": "string"
+      },
+      "domains": {
+        "description": "Domain classifications",
+        "type": "array"
+      }
+    }
+  }
+}

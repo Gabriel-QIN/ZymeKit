@@ -1,0 +1,46 @@
+{
+  "description": "Compute network density from node and edge counts with EFI-EST. Assumes one existing simple undirected network.",
+  "inputs": {
+    "additionalProperties": false,
+    "properties": {
+      "nodes": {
+        "description": "Number of nodes in one undirected simple SSN.",
+        "maximum": 1000000,
+        "minimum": 2,
+        "title": "Nodes",
+        "type": "integer"
+      },
+      "edges": {
+        "description": "Unique unordered edges, excluding self loops.",
+        "maximum": 499999500000,
+        "minimum": 0,
+        "title": "Edges",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "nodes",
+      "edges"
+    ],
+    "title": "Input",
+    "type": "object"
+  },
+  "outputs": {
+    "additionalProperties": false,
+    "properties": {
+      "density": {
+        "description": "Dimensionless EFI convergence ratio, edges divided by possible unordered pairs. Higher means denser.",
+        "maximum": 1,
+        "minimum": 0,
+        "title": "Density",
+        "type": "number"
+      }
+    },
+    "required": [
+      "density"
+    ],
+    "title": "Output",
+    "type": "object"
+  },
+  "assets": []
+}

@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "tool": "bioemu2",
+  "repository": "https://github.com/microsoft/bioemu2",
+  "commit": "c87387a640c2a63d4a187f24c55e93552429903e",
+  "mode": "selected",
+  "files": {
+    "LICENSE": "22aed37e650bbf933b6983cda9c2c5db65dcdd04",
+    "MODEL_CARD.md": "a90679f9a266ca1f6c1f636d73b7547e18fd8cfb",
+    "NOTICES.md": "be3ac459ff9ebdd9f3a45357699cc08b7a639904",
+    "README.md": "8b738902565cadca26f1819eddafc45b1ff4e59d",
+    "assets/emu.png": "f6a62dcb7bd3103de16b78b7c1a21c83a4e7b8df",
+    "pyproject.toml": "786fe757226f41ed5630d96da8cfbb4337701f11",
+    "src/bioemu2/trajectory_io.py": "dac8326a5b9d721e72d93303117941634ba7df09"
+  },
+  "sha256": {
+    "LICENSE": "7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322",
+    "MODEL_CARD.md": "5f62c8cee0e5c364bdbbc3a5ae0359acdeca1c6c4e5e5119aad9aae2ce80f451",
+    "NOTICES.md": "35e81645788cc09b4362ced578dbcaa0fc317ebaa82100de36b964eaff10c699",
+    "README.md": "3a12433968a44b7f770515d9f22782a318592551bf6bce558796cdb76e97df9a",
+    "assets/emu.png": "eec096546ca19e3af400a687c1b622e082a41bb0af76b7c54b42f0fb594092b3",
+    "pyproject.toml": "c298c884c0fb013d083be4e21bf1349755b0074cce0ed77947eb4a01253a10c3",
+    "src/bioemu2/trajectory_io.py": "0e95129ec235d8a3b53dbb3f7a4aafa2ebdc066eedbd60ccfaa42e81cb9578a1"
+  }
+}

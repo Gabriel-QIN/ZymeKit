@@ -1,0 +1,26 @@
+{
+  "rankings": {
+    "proteinmpnn": [
+      {"mutation": "A12V", "score": 1.42},
+      {"mutation": "G45S", "score": 1.15},
+      {"mutation": "L89I", "score": 0.98},
+      {"mutation": "K120R", "score": 0.72}
+    ],
+    "unzipro": [
+      {"mutation": "G45S", "score": 0.91},
+      {"mutation": "A12V", "score": 0.87},
+      {"mutation": "D102N", "score": 0.65}
+    ],
+    "esm2_llr": [
+      "A12V",
+      "K120R",
+      "G45S"
+    ]
+  },
+  "k": 60,
+  "weights": {
+    "proteinmpnn": 1.0,
+    "unzipro": 1.2,
+    "esm2_llr": 0.8
+  }
+}

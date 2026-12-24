@@ -1,0 +1,4 @@
+{
+  "first": "# Modified by enzyme-tools from ProLIF 2.2.1 (Apache-2.0). Trailing whitespace removed.\n@<TRIPOS>MOLECULE\ndonor\n3 2 1\nSMALL\nUSER_CHARGES\n@<TRIPOS>ATOM\n1\t H01\t-0.718\t0.223\t-0.597\t H\t1\tUNK1\t0.000\n2\t H02\t-0.082\t-1.182\t0.044\t H\t1\tUNK1\t0.000\n3\t O01\t-0.000\t-0.000\t0.000\tO.3\t1\tUNK1\t0.000\n@<TRIPOS>BOND\n1 1 3 1\n2 2 3 1\n",
+  "second": "# Modified by enzyme-tools from ProLIF 2.2.1 (Apache-2.0). Trailing whitespace removed.\n@<TRIPOS>MOLECULE\nacceptor\n3 2 1\nSMALL\nUSER_CHARGES\n@<TRIPOS>ATOM\n1\t H03\t-0.398\t-1.479\t0.831\t H\t1\tUNK1\t0.000\n2\t H04\t-0.989\t-2.931\t0.778\t H\t1\tUNK1\t0.000\n3\t O02\t-0.505\t-2.263\t0.287\tO.3\t1\tUNK1\t0.000\n@<TRIPOS>BOND\n1 1 3 1\n2 2 3 1\n"
+}
