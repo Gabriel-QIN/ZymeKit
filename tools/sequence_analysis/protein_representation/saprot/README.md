@@ -53,18 +53,18 @@ The tested default weight file has SHA-256 `612d676d22c52953e27e923f8d402cd41254
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("saprot", **request)
+result = zymekit.run("saprot", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run saprot --input examples/request.json
+python zymekit.py run saprot --input examples/request.json
 ```
 
 ### Standalone `api.py`

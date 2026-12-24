@@ -29,13 +29,13 @@ The tested conda-forge package is 4.2.2. Its help banner reads 4.0. Python 3.10 
 ## Quickstart
 ```python
 # 1. Unified Python API (from repo root)
-from zyme_tools import call
+from zymekit import call
 result = call("fpocket", **request)
 ```
 
 ```bash
 # 2. Unified CLI (from repo root)
-python zyme_tools.py call fpocket --input tools/structure_analysis/binding_pockets_and_tunnels/fpocket/examples/request.json
+python zymekit.py call fpocket --input tools/structure_analysis/binding_pockets_and_tunnels/fpocket/examples/request.json
 
 # 3. Standalone api.py (from this tool directory)
 python api.py < examples/request.json

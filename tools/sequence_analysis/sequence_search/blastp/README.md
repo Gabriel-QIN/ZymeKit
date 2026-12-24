@@ -43,18 +43,18 @@ The Python code uses the standard library. It requires the `blastp` executable f
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("blastp", **request)
+result = zymekit.run("blastp", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run blastp --input examples/request.json
+python zymekit.py run blastp --input examples/request.json
 ```
 
 ### Standalone `api.py`

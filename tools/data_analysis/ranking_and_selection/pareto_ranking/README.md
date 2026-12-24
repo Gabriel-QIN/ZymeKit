@@ -29,20 +29,20 @@ python test_api.py
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 ```python
 import json
 from pathlib import Path
-import zyme_tools
+import zymekit
 
 request = json.loads(Path("tools/data_analysis/ranking_and_selection/pareto_ranking/examples/request.json").read_text(encoding="utf-8"))
-result = zyme_tools.run("pareto_ranking", **request)
+result = zymekit.run("pareto_ranking", **request)
 print(result)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 ```bash
-python zyme_tools.py run pareto_ranking --input tools/data_analysis/ranking_and_selection/pareto_ranking/examples/request.json
+python zymekit.py run pareto_ranking --input tools/data_analysis/ranking_and_selection/pareto_ranking/examples/request.json
 ```
 
 ### Standalone `api.py`

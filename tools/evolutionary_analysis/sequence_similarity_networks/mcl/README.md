@@ -35,19 +35,19 @@ The [requirements](requirements.txt) specify NumPy 2.5.5 and markov-clustering 0
 
 ## Quickstart
 
-Run via the unified `zyme_tools` Python API, the `zyme_tools.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
 
 ```python
 import json
 from pathlib import Path
-import zyme_tools
+import zymekit
 
 req = json.loads(Path("tools/evolutionary_analysis/sequence_similarity_networks/mcl/examples/request.json").read_text(encoding="utf-8"))
-result = zyme_tools.run("mcl", **req)
+result = zymekit.run("mcl", **req)
 ```
 
 ```bash
-python zyme_tools.py run mcl --input tools/evolutionary_analysis/sequence_similarity_networks/mcl/examples/request.json
+python zymekit.py run mcl --input tools/evolutionary_analysis/sequence_similarity_networks/mcl/examples/request.json
 ```
 
 ```bash

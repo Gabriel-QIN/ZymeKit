@@ -22,16 +22,16 @@ $$\Delta\Delta G = \Delta G_{\mathrm{mutant}} - \Delta G_{\mathrm{wild\text{-}ty
 - **Environment variable**: Set `SAPROTDG_DATA` to point to the local model checkpoint directory.
 
 ## Quickstart
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("saprotdg", **request)
+result = zymekit.run("saprotdg", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 ```bash
-python3 zyme_tools.py run saprotdg @examples/request.json
+python3 zymekit.py run saprotdg @examples/request.json
 ```
 
 ### Standalone `api.py`

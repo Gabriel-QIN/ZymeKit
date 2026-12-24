@@ -45,18 +45,18 @@ The only direct Python dependency is `biotite==2.0.0`. Its distribution provides
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("biotite_pairwise", **request)
+result = zymekit.run("biotite_pairwise", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run biotite_pairwise --input examples/request.json
+python zymekit.py run biotite_pairwise --input examples/request.json
 ```
 
 ### Standalone `api.py`

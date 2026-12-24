@@ -29,20 +29,20 @@ python test_api.py
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 ```python
 import json
 from pathlib import Path
-import zyme_tools
+import zymekit
 
 request = json.loads(Path("tools/data_analysis/ranking_and_selection/reciprocal_rank_fusion/examples/request.json").read_text(encoding="utf-8"))
-result = zyme_tools.run("reciprocal_rank_fusion", **request)
+result = zymekit.run("reciprocal_rank_fusion", **request)
 print(result)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 ```bash
-python zyme_tools.py run reciprocal_rank_fusion --input tools/data_analysis/ranking_and_selection/reciprocal_rank_fusion/examples/request.json
+python zymekit.py run reciprocal_rank_fusion --input tools/data_analysis/ranking_and_selection/reciprocal_rank_fusion/examples/request.json
 ```
 
 ### Standalone `api.py`

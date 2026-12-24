@@ -34,18 +34,18 @@ Python standard library. Set `ESTHER_DATA` to the directory containing `esther.j
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("esther", **request)
+result = zymekit.run("esther", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run esther --input examples/request.json
+python zymekit.py run esther --input examples/request.json
 ```
 
 ### Standalone `api.py`

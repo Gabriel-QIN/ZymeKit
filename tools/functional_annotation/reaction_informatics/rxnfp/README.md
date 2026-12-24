@@ -54,18 +54,18 @@ Both models passed in the existing CPU environment with Python 3.8.20, PyTorch 2
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("rxnfp", **request)
+result = zymekit.run("rxnfp", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run rxnfp --input examples/request.json
+python zymekit.py run rxnfp --input examples/request.json
 ```
 
 ### Standalone `api.py`

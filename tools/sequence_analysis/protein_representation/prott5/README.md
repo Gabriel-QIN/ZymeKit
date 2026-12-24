@@ -55,18 +55,18 @@ The tested default weight file has SHA-256 `c06141d42e93c12b5f6d95c701952156bd40
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("prott5", **request)
+result = zymekit.run("prott5", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run prott5 --input examples/request.json
+python zymekit.py run prott5 --input examples/request.json
 ```
 
 ### Standalone `api.py`

@@ -20,16 +20,16 @@ unZipro encodes protein backbone geometry into learned residue representations a
 - **Environment variable**: Set `UNZIPRO_DATA` to the directory containing upstream source and weights.
 
 ## Quickstart
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("unzipro", **request)
+result = zymekit.run("unzipro", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 ```bash
-python3 zyme_tools.py run unzipro @examples/request.json
+python3 zymekit.py run unzipro @examples/request.json
 ```
 
 ### Standalone `api.py`

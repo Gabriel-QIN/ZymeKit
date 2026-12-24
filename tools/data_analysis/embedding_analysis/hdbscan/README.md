@@ -30,20 +30,20 @@ python test_api.py
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 ```python
 import json
 from pathlib import Path
-import zyme_tools
+import zymekit
 
 request = json.loads(Path("tools/data_analysis/embedding_analysis/hdbscan/examples/request.json").read_text(encoding="utf-8"))
-result = zyme_tools.run("hdbscan", **request)
+result = zymekit.run("hdbscan", **request)
 print(result)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 ```bash
-python zyme_tools.py run hdbscan --input tools/data_analysis/embedding_analysis/hdbscan/examples/request.json
+python zymekit.py run hdbscan --input tools/data_analysis/embedding_analysis/hdbscan/examples/request.json
 ```
 
 ### Standalone `api.py`

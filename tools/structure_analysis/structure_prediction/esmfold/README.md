@@ -27,19 +27,19 @@ $$
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-from zyme_tools import run_tool
+from zymekit import run_tool
 
 result = run_tool("esmfold", {"operation": "summarize_confidence", "atom_selection": "ca", "scale": "fraction", "device": "cpu"})
 print(result)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run esmfold --args '{"operation": "summarize_confidence", "atom_selection": "ca", "scale": "fraction", "device": "cpu"}'
+python zymekit.py run esmfold --args '{"operation": "summarize_confidence", "atom_selection": "ca", "scale": "fraction", "device": "cpu"}'
 ```
 
 ### Standalone `api.py`

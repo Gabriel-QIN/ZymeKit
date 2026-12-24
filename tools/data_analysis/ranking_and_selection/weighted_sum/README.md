@@ -27,20 +27,20 @@ python test_api.py
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 ```python
 import json
 from pathlib import Path
-import zyme_tools
+import zymekit
 
 request = json.loads(Path("tools/data_analysis/ranking_and_selection/weighted_sum/examples/request.json").read_text(encoding="utf-8"))
-result = zyme_tools.run("weighted_sum", **request)
+result = zymekit.run("weighted_sum", **request)
 print(result)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 ```bash
-python zyme_tools.py run weighted_sum --input tools/data_analysis/ranking_and_selection/weighted_sum/examples/request.json
+python zymekit.py run weighted_sum --input tools/data_analysis/ranking_and_selection/weighted_sum/examples/request.json
 ```
 
 ### Standalone `api.py`

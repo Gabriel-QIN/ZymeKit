@@ -52,21 +52,21 @@ No weights are stored inside this toolkit directory, and `schema.json` keeps `"a
 
 ## Quickstart
 
-Run `unikp` through the unified `zyme_tools` Python API, the unified CLI, or the standalone `api.py`:
+Run `unikp` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
 
 ```python
 # Unified Python API (from repository root)
-import zyme_tools
+import zymekit
 from pathlib import Path
 import json
 
 request = json.loads(Path("tools/enzyme_properties/enzyme_kinetics/unikp/examples/request.json").read_text()) if Path("tools/enzyme_properties/enzyme_kinetics/unikp/examples/request.json").exists() else {}
-result = zyme_tools.run("unikp", **request)
+result = zymekit.run("unikp", **request)
 ```
 
 ```bash
 # Unified CLI (from repository root)
-python3 zyme_tools.py run unikp --input tools/enzyme_properties/enzyme_kinetics/unikp/examples/request.json
+python3 zymekit.py run unikp --input tools/enzyme_properties/enzyme_kinetics/unikp/examples/request.json
 ```
 
 ```bash

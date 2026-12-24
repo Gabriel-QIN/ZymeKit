@@ -56,21 +56,21 @@ No weights are stored inside this toolkit directory, and `schema.json` keeps `"a
 
 ## Quickstart
 
-Run `catpred` through the unified `zyme_tools` Python API, the unified CLI, or the standalone `api.py`:
+Run `catpred` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
 
 ```python
 # Unified Python API (from repository root)
-import zyme_tools
+import zymekit
 from pathlib import Path
 import json
 
 request = json.loads(Path("tools/enzyme_properties/enzyme_kinetics/catpred/examples/request.json").read_text()) if Path("tools/enzyme_properties/enzyme_kinetics/catpred/examples/request.json").exists() else {}
-result = zyme_tools.run("catpred", **request)
+result = zymekit.run("catpred", **request)
 ```
 
 ```bash
 # Unified CLI (from repository root)
-python3 zyme_tools.py run catpred --input tools/enzyme_properties/enzyme_kinetics/catpred/examples/request.json
+python3 zymekit.py run catpred --input tools/enzyme_properties/enzyme_kinetics/catpred/examples/request.json
 ```
 
 ```bash

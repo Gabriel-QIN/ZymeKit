@@ -46,18 +46,18 @@ All files are verified by SHA-256 checksum before loading.
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("dpfunc", **request)
+result = zymekit.run("dpfunc", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run dpfunc --input examples/request.json
+python zymekit.py run dpfunc --input examples/request.json
 ```
 
 ### Standalone `api.py`

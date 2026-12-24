@@ -22,16 +22,16 @@ $$p_\theta\!\left(T^{(t-1)} \mid T^{(t)}\right) = \mathcal{N}\!\left(\mathbf{t}^
 - **Model weights**: `Base_ckpt.pt` inside `$RFDIFFUSION_DATA/models/` (download from the Rosetta Commons archive).
 
 ## Quickstart
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("rfdiffusion", **request)
+result = zymekit.run("rfdiffusion", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 ```bash
-python3 zyme_tools.py run rfdiffusion @examples/request.json
+python3 zymekit.py run rfdiffusion @examples/request.json
 ```
 
 ### Standalone `api.py`

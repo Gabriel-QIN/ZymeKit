@@ -41,18 +41,18 @@ Set `DEEPFRI_DATA` to the directory containing the official DeepFRI trained mode
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("deepfri", **request)
+result = zymekit.run("deepfri", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run deepfri --input examples/request.json
+python zymekit.py run deepfri --input examples/request.json
 ```
 
 ### Standalone `api.py`

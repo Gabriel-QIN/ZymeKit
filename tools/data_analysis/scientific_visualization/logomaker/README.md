@@ -25,20 +25,20 @@ python test_api.py
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 ```python
 import json
 from pathlib import Path
-import zyme_tools
+import zymekit
 
 request = json.loads(Path("tools/data_analysis/scientific_visualization/logomaker/examples/request.json").read_text(encoding="utf-8"))
-result = zyme_tools.run("logomaker", **request)
+result = zymekit.run("logomaker", **request)
 print(result)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 ```bash
-python zyme_tools.py run logomaker --input tools/data_analysis/scientific_visualization/logomaker/examples/request.json
+python zymekit.py run logomaker --input tools/data_analysis/scientific_visualization/logomaker/examples/request.json
 ```
 
 ### Standalone `api.py`

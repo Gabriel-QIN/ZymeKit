@@ -39,19 +39,19 @@ The [Conda package list](requirements.txt) selects Python 3.10. Only the statist
 
 ## Quickstart
 
-Run via the unified `zyme_tools` Python API, the `zyme_tools.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
 
 ```python
 import json
 from pathlib import Path
-import zyme_tools
+import zymekit
 
 req = json.loads(Path("tools/evolutionary_analysis/sequence_similarity_networks/efi_est/examples/request.json").read_text(encoding="utf-8"))
-result = zyme_tools.run("efi_est", **req)
+result = zymekit.run("efi_est", **req)
 ```
 
 ```bash
-python zyme_tools.py run efi_est --input tools/evolutionary_analysis/sequence_similarity_networks/efi_est/examples/request.json
+python zymekit.py run efi_est --input tools/evolutionary_analysis/sequence_similarity_networks/efi_est/examples/request.json
 ```
 
 ```bash

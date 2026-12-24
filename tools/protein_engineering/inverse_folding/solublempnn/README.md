@@ -22,16 +22,16 @@ $$\log p_\theta(x \mid X) = \sum_{t=1}^{L} \log p_\theta\!\left(x_{\pi(t)} \mid 
 - **Environment variable**: Set `SOLUBLEMPNN_DATA` (or `LIGANDMPNN_DATA`).
 
 ## Quickstart
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("solublempnn", **request)
+result = zymekit.run("solublempnn", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 ```bash
-python3 zyme_tools.py run solublempnn @examples/request.json
+python3 zymekit.py run solublempnn @examples/request.json
 ```
 
 ### Standalone `api.py`

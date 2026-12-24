@@ -11,11 +11,11 @@
 > [!NOTE]
 > **To add a tool, please fork [ZymeKit](https://github.com/Gabriel-QIN/ZymeKit) and open a pull request!** We welcome contributions of every size. See [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) for layout, testing, and PR conventions.
 
-`enzyme-tools` is a modular open-source toolkit that gives enzyme discovery, functional annotation, structure prediction, property prediction, protein engineering, and molecular modeling tools a **single unified interface**. Every tool runs in its own isolated environment so conflicting dependencies coexist cleanly.
+`ZymeKit` is a modular open-source toolkit that gives enzyme discovery, functional annotation, structure prediction, property prediction, protein engineering, and molecular modeling tools a **single unified interface**. Every tool runs in its own isolated environment so conflicting dependencies coexist cleanly.
 
 Use it in four ways:
-- **Python API** (`zyme_tools`) — call tools directly from scripts and workflows.
-- **Command Line** (`python zyme_tools.py run <tool_key> ...`) — adaptive `--device auto` and `--batch-size auto` support with dynamic schema flags.
+- **Python API** (`zymekit`) — call tools directly from scripts and workflows.
+- **Command Line** (`python zymekit.py run <tool_key> ...`) — adaptive `--device auto` and `--batch-size auto` support with dynamic schema flags.
 - **Jupyter Notebooks** (`example.ipynb`) — every toolkit ships a runnable walkthrough with environment setup, real single/batch outputs, and publication-ready PyMOL structure figures.
 - **MCP Server** (`server.py`) — expose the catalog to Claude, Cursor, Antigravity, or any Model Context Protocol client.
 
@@ -28,8 +28,8 @@ Use it in four ways:
 
 ```bash
 conda env create -f environment.yml
-conda activate enzyme-tools-api
-python zyme_tools.py list --all
+conda activate zymekit-api
+python zymekit.py list --all
 ```
 
 ### Step 2: Configure tool environments and weights
@@ -52,7 +52,7 @@ Each toolkit owns its own `install.sh` and `README.md` with exact environment an
 **Python**
 
 ```python
-from zyme_tools import run
+from zymekit import run
 
 result = run("pca", data=[[0, 1], [1, 2], [3, 4]], n_components=1)
 print(result)
@@ -61,9 +61,9 @@ print(result)
 **CLI**
 
 ```bash
-python zyme_tools.py list --all
-python zyme_tools.py info esmfold2
-python zyme_tools.py run esmfold2 --example --device auto --batch-size auto
+python zymekit.py list --all
+python zymekit.py info esmfold2
+python zymekit.py run esmfold2 --example --device auto --batch-size auto
 ```
 
 **MCP (stdio)**
@@ -73,9 +73,9 @@ Add the following entry to your MCP client configuration:
 ```json
 {
   "mcpServers": {
-    "enzyme-tools": {
-      "command": "/path/to/conda/envs/enzyme-tools-api/bin/python",
-      "args": ["/path/to/enzyme-tools/server.py"]
+    "zymekit": {
+      "command": "/path/to/conda/envs/zymekit-api/bin/python",
+      "args": ["/path/to/ZymeKit/server.py"]
     }
   }
 }

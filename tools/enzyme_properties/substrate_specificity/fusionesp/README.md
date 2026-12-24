@@ -44,21 +44,21 @@ The ESM-2 650M checkpoint (`esm2_t33_650M_UR50D.pt`) is located via `FUSIONESP_E
 
 ## Quickstart
 
-Run `fusionesp` through the unified `zyme_tools` Python API, the unified CLI, or the standalone `api.py`:
+Run `fusionesp` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
 
 ```python
 # Unified Python API (from repository root)
-import zyme_tools
+import zymekit
 from pathlib import Path
 import json
 
 request = json.loads(Path("tools/enzyme_properties/substrate_specificity/fusionesp/examples/request.json").read_text()) if Path("tools/enzyme_properties/substrate_specificity/fusionesp/examples/request.json").exists() else {}
-result = zyme_tools.run("fusionesp", **request)
+result = zymekit.run("fusionesp", **request)
 ```
 
 ```bash
 # Unified CLI (from repository root)
-python3 zyme_tools.py run fusionesp --input tools/enzyme_properties/substrate_specificity/fusionesp/examples/request.json
+python3 zymekit.py run fusionesp --input tools/enzyme_properties/substrate_specificity/fusionesp/examples/request.json
 ```
 
 ```bash

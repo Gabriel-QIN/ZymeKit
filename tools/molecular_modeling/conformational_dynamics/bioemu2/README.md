@@ -43,19 +43,19 @@ The optional [source inventory](source.py) is independent of the reader. Run `py
 
 ## Quickstart
 
-Run via the unified `zyme_tools` Python API, the `zyme_tools.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
 
 ```python
 import json
 from pathlib import Path
-import zyme_tools
+import zymekit
 
 req = json.loads(Path("tools/molecular_modeling/conformational_dynamics/bioemu2/examples/request.json").read_text(encoding="utf-8"))
-result = zyme_tools.run("bioemu2", **req)
+result = zymekit.run("bioemu2", **req)
 ```
 
 ```bash
-python zyme_tools.py run bioemu2 --input tools/molecular_modeling/conformational_dynamics/bioemu2/examples/request.json
+python zymekit.py run bioemu2 --input tools/molecular_modeling/conformational_dynamics/bioemu2/examples/request.json
 ```
 
 ```bash

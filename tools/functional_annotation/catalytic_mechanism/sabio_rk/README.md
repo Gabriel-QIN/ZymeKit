@@ -38,18 +38,18 @@ Python standard library. Set `SABIO_RK_DATA` to the directory containing `sabio_
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("sabio_rk", **request)
+result = zymekit.run("sabio_rk", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run sabio_rk --input examples/request.json
+python zymekit.py run sabio_rk --input examples/request.json
 ```
 
 ### Standalone `api.py`

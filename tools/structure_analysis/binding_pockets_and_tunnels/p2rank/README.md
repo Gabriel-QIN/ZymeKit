@@ -31,13 +31,13 @@ Python 3.10+. Tested with python=3.13 and Python standard library only. No model
 ## Quickstart
 ```python
 # 1. Unified Python API (from repo root)
-from zyme_tools import call
+from zymekit import call
 result = call("p2rank", **request)
 ```
 
 ```bash
 # 2. Unified CLI (from repo root)
-python zyme_tools.py call p2rank --input tools/structure_analysis/binding_pockets_and_tunnels/p2rank/examples/request.json
+python zymekit.py call p2rank --input tools/structure_analysis/binding_pockets_and_tunnels/p2rank/examples/request.json
 
 # 3. Standalone api.py (from this tool directory)
 python api.py < examples/request.json

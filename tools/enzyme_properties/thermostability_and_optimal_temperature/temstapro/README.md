@@ -44,21 +44,21 @@ Set `TEMSTAPRO_DATA` to the TemStaPro directory containing `weight/mean_major_im
 
 ## Quickstart
 
-Run `temstapro` through the unified `zyme_tools` Python API, the unified CLI, or the standalone `api.py`:
+Run `temstapro` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
 
 ```python
 # Unified Python API (from repository root)
-import zyme_tools
+import zymekit
 from pathlib import Path
 import json
 
 request = json.loads(Path("tools/enzyme_properties/thermostability_and_optimal_temperature/temstapro/examples/request.json").read_text()) if Path("tools/enzyme_properties/thermostability_and_optimal_temperature/temstapro/examples/request.json").exists() else {}
-result = zyme_tools.run("temstapro", **request)
+result = zymekit.run("temstapro", **request)
 ```
 
 ```bash
 # Unified CLI (from repository root)
-python3 zyme_tools.py run temstapro --input tools/enzyme_properties/thermostability_and_optimal_temperature/temstapro/examples/request.json
+python3 zymekit.py run temstapro --input tools/enzyme_properties/thermostability_and_optimal_temperature/temstapro/examples/request.json
 ```
 
 ```bash

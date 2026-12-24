@@ -43,18 +43,18 @@ python -c 'from test_api import check_sdk_parity; check_sdk_parity()'
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("dbcan", **request)
+result = zymekit.run("dbcan", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run dbcan --input examples/request.json
+python zymekit.py run dbcan --input examples/request.json
 ```
 
 ### Standalone `api.py`

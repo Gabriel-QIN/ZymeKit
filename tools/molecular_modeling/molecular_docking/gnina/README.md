@@ -37,19 +37,19 @@ Tested build v1.3.3, revision 6fe1ce2. The tested executable SHA-256 is `3340c1f
 
 ## Quickstart
 
-Run via the unified `zyme_tools` Python API, the `zyme_tools.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
 
 ```python
 import json
 from pathlib import Path
-import zyme_tools
+import zymekit
 
 req = json.loads(Path("tools/molecular_modeling/molecular_docking/gnina/examples/request.json").read_text(encoding="utf-8"))
-result = zyme_tools.run("gnina", **req)
+result = zymekit.run("gnina", **req)
 ```
 
 ```bash
-python zyme_tools.py run gnina --input tools/molecular_modeling/molecular_docking/gnina/examples/request.json
+python zymekit.py run gnina --input tools/molecular_modeling/molecular_docking/gnina/examples/request.json
 ```
 
 ```bash

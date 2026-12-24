@@ -27,19 +27,19 @@ $$
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-from zyme_tools import run_tool
+from zymekit import run_tool
 
 result = run_tool("idpfold2", {"sequence": "MASDGGQGPQGG", "name": "idp_demo", "nsamples": 2, "device": "cpu", "seed": 42})
 print(result)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run idpfold2 --args '{"sequence": "MASDGGQGPQGG", "name": "idp_demo", "nsamples": 2, "device": "cpu", "seed": 42}'
+python zymekit.py run idpfold2 --args '{"sequence": "MASDGGQGPQGG", "name": "idp_demo", "nsamples": 2, "device": "cpu", "seed": 42}'
 ```
 
 ### Standalone `api.py`

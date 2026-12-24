@@ -24,16 +24,16 @@ At sampling temperature $T > 0$, each residue is drawn from $p_T(a) \propto \exp
 - **Environment variable**: Set `PROTEINMPNN_DATA` (or `LIGANDMPNN_DATA`).
 
 ## Quickstart
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("proteinmpnn", **request)
+result = zymekit.run("proteinmpnn", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 ```bash
-python3 zyme_tools.py run proteinmpnn @examples/request.json
+python3 zymekit.py run proteinmpnn @examples/request.json
 ```
 
 ### Standalone `api.py`

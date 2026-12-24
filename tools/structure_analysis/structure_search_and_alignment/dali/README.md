@@ -20,13 +20,13 @@ Python 3.10+ and `dali.pl, Perl and companion binaries` on Linux x86-64. Tested 
 ## Quickstart
 ```python
 # 1. Unified Python API (from repo root)
-from zyme_tools import call
+from zymekit import call
 result = call("dali", **request)
 ```
 
 ```bash
 # 2. Unified CLI (from repo root)
-python zyme_tools.py call dali --input tools/structure_analysis/structure_search_and_alignment/dali/examples/request.json
+python zymekit.py call dali --input tools/structure_analysis/structure_search_and_alignment/dali/examples/request.json
 
 # 3. Standalone api.py (from this tool directory)
 python api.py < examples/request.json

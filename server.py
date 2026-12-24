@@ -8,7 +8,7 @@ from mcp.types import CallToolResult, TextContent
 
 from tools import api
 
-service = FastMCP("enzyme-tools")
+service = FastMCP("zymekit")
 scheduler = api.Scheduler()
 
 

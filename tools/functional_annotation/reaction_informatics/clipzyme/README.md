@@ -39,18 +39,18 @@ Minimal CLIPZyme inference modules are bundled in `clipzyme_runtime/`. Requires 
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("clipzyme", **request)
+result = zymekit.run("clipzyme", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run clipzyme --input examples/request.json
+python zymekit.py run clipzyme --input examples/request.json
 ```
 
 ### Standalone `api.py`

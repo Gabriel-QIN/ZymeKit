@@ -31,18 +31,18 @@ Standard library Python only. Local Rhea TSV tables (`rhea2ec.tsv`, `rhea-reacti
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("reaction2ec", **request)
+result = zymekit.run("reaction2ec", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run reaction2ec --input examples/request.json
+python zymekit.py run reaction2ec --input examples/request.json
 ```
 
 ### Standalone `api.py`

@@ -1,4 +1,4 @@
-name: enzyme-tools-api
+name: zymekit-api
 channels:
   - conda-forge
   - nodefaults

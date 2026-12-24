@@ -93,7 +93,7 @@ assert record["coordinates"]["text"].startswith("HEADER")
 
 ## Advanced options
 
-The default cache is `~/.cache/enzyme-tools/fetch_pdb`. Set `FETCH_PDB_CACHE_DIR` in the local process environment to select a trusted, private cache. The API accepts no paths, arbitrary URLs or request headers. A cache hit uses the recorded source URL and verifies the SHA-256 digest before parsing. A refresh stores the source under its digest and publishes the manifest by atomic rename. Prior revisions can remain in the cache.
+The default cache is `~/.cache/ZymeKit/fetch_pdb`. Set `FETCH_PDB_CACHE_DIR` in the local process environment to select a trusted, private cache. The API accepts no paths, arbitrary URLs or request headers. A cache hit uses the recorded source URL and verifies the SHA-256 digest before parsing. A refresh stores the source under its digest and publishes the manifest by atomic rename. Prior revisions can remain in the cache.
 
 Online access requires an HTTP CONNECT proxy in `HTTPS_PROXY` or `https_proxy`. The client verifies the TLS certificate for `files.rcsb.org` and refuses redirects and direct fallback. Only the public accession and file format determine the requested path. The request has no uploaded body. Chain selection occurs locally.
 

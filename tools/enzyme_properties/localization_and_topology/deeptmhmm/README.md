@@ -37,26 +37,26 @@ For an existing installation, activate it and run only the check. For mainline M
 Keep the original Python modules, five fold archives and three ESM files together. The adapter checks [fold digests](folds.sha256) before loading old PyTorch archives. Only use trusted publisher files. [Dependencies](requirements.txt) target the tested Python 3.11 environment.
 
 **Local environment (this machine):**
-- Python interpreter: `/data2026/zhqin/ZymeScientist_dev/enzyme-tools/data/enzyme_properties/localization_and_topology/deeptmhmm/env/bin/python`
-- Assets / weights path: `/data2026/zhqin/ZymeScientist_dev/enzyme-tools/data/enzyme_properties/localization_and_topology/deeptmhmm/DeepTMHMM-Academic-License-v1.0`
+- Python interpreter: `/data2026/zhqin/ZymeScientist_dev/ZymeKit/data/enzyme_properties/localization_and_topology/deeptmhmm/env/bin/python`
+- Assets / weights path: `/data2026/zhqin/ZymeScientist_dev/ZymeKit/data/enzyme_properties/localization_and_topology/deeptmhmm/DeepTMHMM-Academic-License-v1.0`
 
 ## Quickstart
 
-Run `deeptmhmm` through the unified `zyme_tools` Python API, the unified CLI, or the standalone `api.py`:
+Run `deeptmhmm` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
 
 ```python
 # Unified Python API (from repository root)
-import zyme_tools
+import zymekit
 from pathlib import Path
 import json
 
 request = json.loads(Path("tools/enzyme_properties/localization_and_topology/deeptmhmm/examples/request.json").read_text()) if Path("tools/enzyme_properties/localization_and_topology/deeptmhmm/examples/request.json").exists() else {}
-result = zyme_tools.run("deeptmhmm", **request)
+result = zymekit.run("deeptmhmm", **request)
 ```
 
 ```bash
 # Unified CLI (from repository root)
-python3 zyme_tools.py run deeptmhmm --input tools/enzyme_properties/localization_and_topology/deeptmhmm/examples/request.json
+python3 zymekit.py run deeptmhmm --input tools/enzyme_properties/localization_and_topology/deeptmhmm/examples/request.json
 ```
 
 ```bash

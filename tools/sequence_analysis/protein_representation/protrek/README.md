@@ -69,18 +69,18 @@ Each invocation reads the full archive. The sequence track contains 569,792 vect
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("protrek", **request)
+result = zymekit.run("protrek", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run protrek --input examples/request.json
+python zymekit.py run protrek --input examples/request.json
 ```
 
 ### Standalone `api.py`

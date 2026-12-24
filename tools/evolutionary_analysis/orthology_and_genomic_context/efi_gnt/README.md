@@ -39,19 +39,19 @@ The [Conda package list](requirements.txt) specifies Python 3.10, Perl, DBI, the
 
 ## Quickstart
 
-Run via the unified `zyme_tools` Python API, the `zyme_tools.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
 
 ```python
 import json
 from pathlib import Path
-import zyme_tools
+import zymekit
 
 req = json.loads(Path("tools/evolutionary_analysis/orthology_and_genomic_context/efi_gnt/examples/request.json").read_text(encoding="utf-8"))
-result = zyme_tools.run("efi_gnt", **req)
+result = zymekit.run("efi_gnt", **req)
 ```
 
 ```bash
-python zyme_tools.py run efi_gnt --input tools/evolutionary_analysis/orthology_and_genomic_context/efi_gnt/examples/request.json
+python zymekit.py run efi_gnt --input tools/evolutionary_analysis/orthology_and_genomic_context/efi_gnt/examples/request.json
 ```
 
 ```bash

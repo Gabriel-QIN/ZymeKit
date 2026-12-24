@@ -34,18 +34,18 @@ Python standard library. Set `UNIPROT_FUNCTION_SEARCH_DATA` to the directory con
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("uniprot_function_search", **request)
+result = zymekit.run("uniprot_function_search", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run uniprot_function_search --input examples/request.json
+python zymekit.py run uniprot_function_search --input examples/request.json
 ```
 
 ### Standalone `api.py`

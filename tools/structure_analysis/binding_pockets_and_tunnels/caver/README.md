@@ -29,13 +29,13 @@ The tested 3.0.3 archive identifies itself as 3.01 in readme.txt. Its SHA-256 is
 ## Quickstart
 ```python
 # 1. Unified Python API (from repo root)
-from zyme_tools import call
+from zymekit import call
 result = call("caver", **request)
 ```
 
 ```bash
 # 2. Unified CLI (from repo root)
-python zyme_tools.py call caver --input tools/structure_analysis/binding_pockets_and_tunnels/caver/examples/request.json
+python zymekit.py call caver --input tools/structure_analysis/binding_pockets_and_tunnels/caver/examples/request.json
 
 # 3. Standalone api.py (from this tool directory)
 python api.py < examples/request.json

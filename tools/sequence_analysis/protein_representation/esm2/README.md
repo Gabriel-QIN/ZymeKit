@@ -79,18 +79,18 @@ The [release checks](test_api.py) compare both pooling modes to two independent,
 
 ## Quickstart
 
-### Python (`zyme_tools`)
+### Python (`zymekit`)
 
 ```python
-import zyme_tools
+import zymekit
 
-result = zyme_tools.run("esm2", **request)
+result = zymekit.run("esm2", **request)
 ```
 
-### CLI (`zyme_tools.py`)
+### CLI (`zymekit.py`)
 
 ```bash
-python zyme_tools.py run esm2 --input examples/request.json
+python zymekit.py run esm2 --input examples/request.json
 ```
 
 ### Standalone `api.py`
