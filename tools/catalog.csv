@@ -5,7 +5,6 @@ order,module,categories,category,web_id,id,title,mode,category_order
 4,Sequence Analysis,Sequence Alignment,sequence_alignment,mafft,mafft,MAFFT,local,3
 5,Sequence Analysis,Sequence Alignment,sequence_alignment,muscle,muscle,MUSCLE,local,3
 6,Sequence Analysis,Sequence Alignment,sequence_alignment,clustalo,clustalo,Clustal Omega,local,3
-7,Sequence Analysis,Sequence Alignment,sequence_alignment,biotite_pairwise,biotite_pairwise,Pairwise alignment,local,3
 8,Sequence Analysis,Sequence Clustering,sequence_clustering,cdhit,cdhit,CD-HIT,local,2
 9,Sequence Analysis,Protein Representation,protein_representation,esm2,esm2,ESM-2,legacy,4
 10,Sequence Analysis,Protein Representation,protein_representation,prott5,prott5,ProtT5,native,4
@@ -69,10 +68,7 @@ order,module,categories,category,web_id,id,title,mode,category_order
 70,Structure Analysis,Structure Quality Assessment,structure_quality_assessment,molprobity,molprobity,MolProbity,local,17
 71,Structure Analysis,Protein Structure Analysis,protein_structure_analysis,dssp,dssp,DSSP,local,18
 72,Structure Analysis,Protein Structure Analysis,protein_structure_analysis,freesasa,freesasa,FreeSASA,local,18
-73,Structure Analysis,Protein Structure Analysis,protein_structure_analysis,bio_pdb,bio_pdb,Biopython Bio.PDB,local,18
-74,Structure Analysis,Protein Structure Analysis,protein_structure_analysis,gemmi,gemmi,Gemmi,local,18
 75,Structure Analysis,Protein Structure Analysis,protein_structure_analysis,stride,stride,STRIDE,local,18
-76,Structure Analysis,Protein Structure Analysis,protein_structure_analysis,biotite,biotite,Biotite,local,18
 77,Structure Analysis,Binding Pockets & Tunnels,binding_pockets_and_tunnels,p2rank,p2rank,P2Rank,legacy,19
 78,Structure Analysis,Binding Pockets & Tunnels,binding_pockets_and_tunnels,fpocket,fpocket,fpocket,native,19
 79,Structure Analysis,Binding Pockets & Tunnels,binding_pockets_and_tunnels,caver,caver,CAVER,native,19
@@ -159,8 +155,6 @@ order,module,categories,category,web_id,id,title,mode,category_order
 178,functional_annotation,reaction_informatics,reaction_informatics,,reaction_catalog,Reaction Catalog,standalone,99
 179,functional_annotation,reaction_informatics,reaction_informatics,,reaction_exact,Reaction Exact,standalone,99
 180,functional_annotation,reaction_informatics,reaction_informatics,,reaction_similarity,Reaction Similarity,standalone,99
-181,structure_analysis,protein_structure_analysis,protein_structure_analysis,,cif2pdb,Cif2Pdb,standalone,99
-182,structure_analysis,protein_structure_analysis,protein_structure_analysis,,fetch_pdb,Fetch Pdb,standalone,99
 185,enzyme_properties,thermostability_and_optimal_temperature,thermostability_and_optimal_temperature,,seq2tm,Seq2Tm,standalone,99
 187,data_analysis,ranking_and_selection,ranking_and_selection,,candidate_subset,Candidate Subset,standalone,99
 189,data_analysis,ranking_and_selection,ranking_and_selection,,mutation_rank_fusion,Mutation Rank Fusion,standalone,99
