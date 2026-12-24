@@ -2,6 +2,12 @@
 
 ![MEROPS Banner](assets/banner.jpg)
 
+**MEROPS** is an integrated, manually curated information resource for peptidases (also termed proteases, proteinases, and proteolytic enzymes), their substrates, and the proteins that inhibit them, hosted by EMBL-EBI.
+
+MEROPS organizes proteolytic enzymes using a hierarchical, structure-based classification across three main levels: **protein-species** (orthologous sequences centered on a biochemically characterized holotype), **families** (statistically significant sequence similarity within the catalytic peptidase unit), and **clans** (evolutionarily related families sharing a common tertiary fold).
+
+Spanning animals, plants, fungi, bacteria, archaea, and viruses, MEROPS catalogs catalytic types, active-site residues, substrates, cleavage sites, and inhibitors, with cross-references to major resources such as PANTHER.
+
 MEROPS family and subfamily examples. Original repository: <https://www.ebi.ac.uk/merops/>.
 
 ## What It Does
