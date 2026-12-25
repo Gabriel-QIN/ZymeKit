@@ -1,5 +1,0 @@
-record_id	label	reaction
-r01	Ethanol	CCO>>CC=O
-r02	Acetaldehyde	CC=O>>CCO
-r03	Ethanol	CCO>>CC(=O)O
-r04	ethanol	OCC>>CC=O

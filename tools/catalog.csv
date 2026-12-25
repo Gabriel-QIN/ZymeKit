@@ -120,31 +120,9 @@ order,module,categories,category,web_id,id,title,mode,category_order
 137,Molecular Modeling,Molecular Dynamics,molecular_dynamics,openmm,openmm,OpenMM,local,36
 138,Molecular Modeling,Molecular Dynamics,molecular_dynamics,gromacs,gromacs,GROMACS,local,36
 139,Molecular Modeling,Molecular Dynamics Analysis,molecular_dynamics_analysis,mdanalysis,mdanalysis,MDAnalysis,local,37
-140,Data Analysis,Embedding Analysis,embedding_analysis,pca,pca,PCA,local,38
-141,Data Analysis,Embedding Analysis,embedding_analysis,umap,umap,UMAP,local,38
-142,Data Analysis,Embedding Analysis,embedding_analysis,tsne,tsne,t-SNE,local,38
-143,Data Analysis,Embedding Analysis,embedding_analysis,hdbscan,hdbscan,HDBSCAN,local,38
-144,Data Analysis,Embedding Analysis,embedding_analysis,kmeans,kmeans,K-means,local,38
-145,Data Analysis,Embedding Analysis,embedding_analysis,hierarchical_clustering,hierarchical_clustering,Hierarchical Clustering,local,38
-146,Data Analysis,Embedding Analysis,embedding_analysis,faiss,faiss,FAISS,local,38
-147,Data Analysis,Ranking & Selection,ranking_and_selection,pareto_ranking,pareto_ranking,Pareto Ranking,local,39
-148,Data Analysis,Ranking & Selection,ranking_and_selection,topsis,topsis,TOPSIS,local,39
-149,Data Analysis,Ranking & Selection,ranking_and_selection,weighted_sum,weighted_sum,Weighted Sum,local,39
-150,Data Analysis,Ranking & Selection,ranking_and_selection,reciprocal_rank_fusion,reciprocal_rank_fusion,Reciprocal Rank Fusion,local,39
-151,Data Analysis,Ranking & Selection,ranking_and_selection,maximal_marginal_relevance,maximal_marginal_relevance,Maximal Marginal Relevance,local,39
-152,Data Analysis,Ranking & Selection,ranking_and_selection,nsga_ii,nsga_ii,NSGA-II,local,39
-153,Data Analysis,Scientific Visualization,scientific_visualization,pymol,pymol,PyMOL,local,40
-154,Data Analysis,Scientific Visualization,scientific_visualization,molstar,molstar,Mol*,local,40
-155,Data Analysis,Scientific Visualization,scientific_visualization,logomaker,logomaker,Logomaker,local,40
-156,Data Analysis,MSA Viewer,msa_viewer,dash_bio_alignmentchart,dash_bio_alignmentchart,Dash Bio AlignmentChart,local,41
-157,Data Analysis,MSA Viewer,msa_viewer,pymsaviz,pymsaviz,pyMSAviz,local,41
 172,functional_annotation,catalytic_site_annotation,catalytic_site_annotation,,easifa,EasIFA,standalone,99
 173,functional_annotation,catalytic_site_annotation,catalytic_site_annotation,,mechfind,MechFind,standalone,99
 174,functional_annotation,catalytic_site_annotation,catalytic_site_annotation,,squidly,Squidly,standalone,99
 175,functional_annotation,function_and_ec_prediction,function_and_ec_prediction,,enzgfm,EnzGFM,standalone,99
-178,functional_annotation,reaction_informatics,reaction_informatics,,reaction_catalog,Reaction Catalog,standalone,99
-179,functional_annotation,reaction_informatics,reaction_informatics,,reaction_exact,Reaction Exact,standalone,99
-180,functional_annotation,reaction_informatics,reaction_informatics,,reaction_similarity,Reaction Similarity,standalone,99
 185,enzyme_properties,thermostability_and_optimal_temperature,thermostability_and_optimal_temperature,,seq2tm,Seq2Tm,standalone,99
-187,data_analysis,ranking_and_selection,ranking_and_selection,,candidate_subset,Candidate Subset,standalone,99
 190,structure_analysis,metal_binding_sites,metal_binding_sites,,prime,PRIME,standalone,1

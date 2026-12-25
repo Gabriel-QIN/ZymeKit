@@ -1,5 +1,0 @@
-numpy==2.4.6
-scipy==1.17.1
-scikit-learn==1.8.0
-cupy-cuda12x==14.3.0
-cuml-cu12==26.4.0
