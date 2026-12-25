@@ -1,5 +1,7 @@
 # CataPro
 
+![CataPro Banner](assets/banner.jpg)
+
 Standalone pretrained inference wrapper and JSON report auditor for **CataPro** (10-fold ensemble enzyme kinetic parameter prediction: `kcat`, `km`, and `kcat_over_km`).
 
 **CataPro** is a deep-learning framework for predicting enzyme kinetic parameters directly from amino-acid sequences and substrate structures without requiring 3D crystal structures. By combining pretrained protein and molecular language models in a 10-fold ensemble, it provides robust estimates of turnover number (`kcat`, s⁻¹), Michaelis constant (`km`, mM), and catalytic efficiency (`kcat_over_km`, s⁻¹ mM⁻¹) along with fold-to-fold dispersion to flag uncertain predictions during enzyme screening and metabolic engineering.
