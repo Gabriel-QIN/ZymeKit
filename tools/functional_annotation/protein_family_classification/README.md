@@ -1,15 +1,17 @@
 # Protein Family Classification
 
-Curated domain, fold, and enzyme family databases and scanners.
+Curated domain, CAZyme, plastic-active enzyme, peptidase, and biosynthetic cluster scanners and databases.
 
 | Tool | Key | Capability | Devices | Description |
 |---|---|---|---|---|
-| [InterProScan](interproscan/README.md) | `interproscan` | Report reader | CPU | InterProScan summarizes match locations by member database in InterProScan TSV exports, with optional standalone Nextflow scanning in Python. |
-| [Pfam](pfam/README.md) | `pfam` | Database lookup | CPU | Pfam retrieves Pfam-A 39.0 protein family metadata by accession from a local snapshot without running HMM searches or network requests. |
-| [dbCAN](dbcan/README.md) | `dbcan` | Local inference | CPU | dbCAN annotates carbohydrate-active enzymes from protein FASTA sequences into CAZy families and summarizes consensus counts from overview tables. |
-| [MEROPS](merops/README.md) | `merops` | Database lookup | CPU | MEROPS looks up peptidase family and subfamily reference records by family code from a local MEROPS snapshot. |
-| [ESTHER](esther/README.md) | `esther` | Database lookup | CPU | ESTHER lists alpha/beta-hydrolase superfamily family names matching a given prefix from a local ESTHER catalog snapshot. |
-| [CAZy](cazy/README.md) | `cazy` | Database lookup | CPU | CAZy retrieves carbohydrate-active enzyme family cross-references and substrate mappings from a local dbCAN subset table. |
-| [PANTHER](panther/README.md) | `panther` | Database lookup | CPU | PANTHER reads PANTHER 17.0 PAINT phylogenetic annotation records for three bundled local protein families. |
-| [CATH](cath/README.md) | `cath` | Database lookup | CPU | CATH looks up local CATH 4.3.0 hierarchical structural domain classifications by PDB identifier. |
-| [SCOPe](scope/README.md) | `scope` | Database lookup | CPU | SCOPe retrieves local SCOPe 2.08 structural domain classifications for a given PDB identifier. |
+| [InterProScan](interproscan/README.md) | `interproscan` | Report reader | CPU | Count match locations by analysis in a protein TSV export. |
+| [Pfam](pfam/README.md) | `pfam` | Database lookup | CPU | Read Pfam-A 39.0 family metadata by accession. |
+| [dbCAN](dbcan/README.md) | `dbcan` | Local inference | CPU | Run real dbCAN CAZyme annotation on protein FASTA or summarize an existing overview.tsv report. |
+| [MEROPS](merops/README.md) | `merops` | Database lookup | CPU | MEROPS family and subfamily examples. |
+| [ESTHER](esther/README.md) | `esther` | Database lookup | CPU | ESTHER family names by prefix. |
+| [CAZy](cazy/README.md) | `cazy` | Database lookup | CPU | CAZy family cross-references in the local dbCAN subset. |
+| [PANTHER](panther/README.md) | `panther` | Database lookup | CPU | PAINT annotations for three local PANTHER families only. |
+| [CATH](cath/README.md) | `cath` | Database lookup | CPU | Read local CATH 4.3.0 domain classes. |
+| [SCOPe](scope/README.md) | `scope` | Database lookup | CPU | Read SCOPe domain assignments by PDB ID. |
+| [PAZy](pazy/README.md) | `pazy` | Database lookup | CPU | Offline PAZy (Plastics-Active Enzymes Database) lookup, metadata filter, and sequence similarity search. |
+| [antiSMASH](antismash/README.md) | `antismash` | Local inference | CPU | Detect and annotate biosynthetic gene clusters (BGCs) with antiSMASH 7.x or inspect existing antiSMASH JSON/GenBank reports. |

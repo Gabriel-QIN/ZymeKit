@@ -1,0 +1,16 @@
+biopython
+e3nn==0.5.1
+fair-esm==2.0.0
+jsonschema
+matplotlib
+numpy<2
+pandas
+pillow
+pyyaml
+rdkit
+scikit-learn
+scipy
+spyrmsd==0.5.2
+sympy
+torch>=2.0
+torch-geometric

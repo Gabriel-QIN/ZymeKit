@@ -1,0 +1,14 @@
+{
+  "pdb_path": "examples/1ubi.pdb",
+  "pdb": null,
+  "force_field": "PARSE",
+  "ph": 7.0,
+  "chain": null,
+  "drop_water": true,
+  "run_apbs": true,
+  "ionic_strength": 0.0,
+  "solute_dielectric": 2.0,
+  "solvent_dielectric": 78.54,
+  "output_dir": null,
+  "timeout": 180
+}

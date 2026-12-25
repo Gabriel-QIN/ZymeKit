@@ -1,0 +1,154 @@
+{
+  "description": "Run Uni-Dock GPU/CPU protein-ligand docking or single-pose scoring with automated PDB-to-PDBQT receptor preparation (Open Babel) and SMILES/SDF-to-PDBQT ligand preparation (RDKit + Meeko).",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["dock", "score_only"],
+        "default": "dock",
+        "description": "Docking search ('dock') or single-pose scoring ('score_only')."
+      },
+      "receptor_pdbqt": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 5000000,
+        "default": null,
+        "description": "Inline prepared receptor PDBQT text (mutually exclusive with receptor_pdb)."
+      },
+      "receptor_pdb": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 5000000,
+        "default": null,
+        "description": "Inline receptor PDB text (converted to rigid PDBQT via Open Babel)."
+      },
+      "ligand_pdbqt": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 5000000,
+        "default": null,
+        "description": "Inline prepared ligand PDBQT text."
+      },
+      "ligand_sdf": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 5000000,
+        "default": null,
+        "description": "Inline 3D MDL SDF/MOL ligand text (prepared to PDBQT via RDKit + Meeko)."
+      },
+      "ligand_smiles": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 10000,
+        "default": null,
+        "description": "Inline ligand SMILES string (3D embedded via RDKit ETKDGv3 and prepared via Meeko)."
+      },
+      "center": {
+        "type": ["array", "null"],
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {"type": "number"},
+        "default": null,
+        "description": "Docking box center [x, y, z] in Angstroms."
+      },
+      "size": {
+        "type": ["array", "null"],
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {"type": "number", "exclusiveMinimum": 0},
+        "default": null,
+        "description": "Docking box dimensions [sx, sy, sz] in Angstroms (defaults to [20, 20, 20])."
+      },
+      "scoring": {
+        "type": "string",
+        "enum": ["vina", "vinardo"],
+        "default": "vina",
+        "description": "Uni-Dock scoring function ('vina' or 'vinardo')."
+      },
+      "search_mode": {
+        "type": ["string", "null"],
+        "enum": ["fast", "balance", "detail", null],
+        "default": "fast",
+        "description": "Uni-Dock preset search mode ('fast', 'balance', 'detail'), or null to use exhaustiveness."
+      },
+      "exhaustiveness": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 128,
+        "default": 8,
+        "description": "Monte Carlo exhaustiveness when search_mode is null."
+      },
+      "num_modes": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20,
+        "default": 5,
+        "description": "Maximum number of ranked binding poses to return."
+      },
+      "seed": {
+        "type": "integer",
+        "default": 42,
+        "description": "Random seed for 3D embedding and Monte Carlo docking."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["auto", "cuda", "cpu"],
+        "default": "auto",
+        "description": "Execution device: 'auto' (GPU if visible, else CPU), 'cuda' (require GPU), or 'cpu'."
+      },
+      "timeout": {
+        "type": "integer",
+        "minimum": 5,
+        "maximum": 600,
+        "default": 120,
+        "description": "Subprocess timeout in seconds."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "operation",
+      "backend",
+      "unidock_version",
+      "device",
+      "scoring",
+      "search_mode",
+      "affinity_kcal_mol",
+      "pose_count",
+      "poses",
+      "poses_pdbqt"
+    ],
+    "properties": {
+      "operation": {"type": "string", "enum": ["dock", "score_only"]},
+      "backend": {"type": "string", "const": "unidock"},
+      "unidock_version": {"type": "string"},
+      "device": {"type": "string", "enum": ["cuda", "cpu"]},
+      "scoring": {"type": "string", "enum": ["vina", "vinardo"]},
+      "search_mode": {"type": ["string", "null"]},
+      "affinity_kcal_mol": {"type": ["number", "null"]},
+      "pose_count": {"type": "integer", "minimum": 0},
+      "poses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "affinity_kcal_mol", "rmsd_lb", "rmsd_ub"],
+          "properties": {
+            "mode": {"type": "integer", "minimum": 1},
+            "affinity_kcal_mol": {"type": "number"},
+            "rmsd_lb": {"type": "number"},
+            "rmsd_ub": {"type": "number"}
+          }
+        }
+      },
+      "poses_pdbqt": {"type": ["string", "null"]}
+    }
+  },
+  "assets": [],
+  "binaries": ["unidock", "obabel"]
+}

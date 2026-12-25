@@ -1,0 +1,6 @@
+{
+  "msa_path": "examples/aliBLAT_60.fasta",
+  "mutations": ["S45G", "I70V", "M130A", "V234A", "S45G,I70V"],
+  "n_iter": 1,
+  "max_seqs": 20000
+}

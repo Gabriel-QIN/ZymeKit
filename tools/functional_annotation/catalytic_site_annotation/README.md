@@ -4,8 +4,8 @@ Active-site residue prediction, catalytic motif matching, and mechanistic analys
 
 | Tool | Key | Capability | Devices | Description |
 |---|---|---|---|---|
-| [EnzyMM](enzymm/README.md) | `enzymm` | Local inference | CPU | EnzyMM scans a single PDB structure against M-CSA 3D catalytic site templates using PyJess geometric subgraph matching to return ranked motif hits. |
-| [M-CSA](mcsa/README.md) | `mcsa` | Database lookup | CPU | M-CSA maps an M-CSA identifier to its associated EC number offline using the local EnzyMM M-CSA/EC cross-reference table. |
-| [EasIFA](easifa/README.md) | `easifa` | Report reader | CPU | EasIFA reconciles counts and array lengths in archived EasIFA batch_results.json reports under the schema, with optional standalone inference in api.py. |
-| [MechFind](mechfind/README.md) | `mechfind` | Report reader | CPU | MechFind inspects saved notebook display outputs under the schema without running the solver, with optional standalone mechanism prediction in api.py. |
-| [Squidly](squidly/README.md) | `squidly` | Report reader | CPU | Squidly checks group coverage and F1 arithmetic in archived benchmark CSVs under the schema, with optional standalone residue prediction in api.py. |
+| [EnzyMM](enzymm/README.md) | `enzymm` | Local inference | CPU | Search a single PDB structure against M-CSA catalytic site templates with EnzyMM 0.5.0 (Singularity) and return ranked motif residue assignments and summary counts. |
+| [M-CSA](mcsa/README.md) | `mcsa` | Database lookup | CPU | M-CSA ID to EC number via the EnzyMM cross-reference only. |
+| [EasIFA](easifa/README.md) | `easifa` | Report reader | CPU | Reconcile counts, identifiers and optional array lengths in an archived EasIFA batch report. Only aggregate counts are returned. No model execution. |
+| [MechFind](mechfind/README.md) | `mechfind` | Report reader | CPU | Count the dimensions and repetitions in a saved MechFind notebook display. No code or solver is run and no identifiers are returned. |
+| [Squidly](squidly/README.md) | `squidly` | Report reader | CPU | Check group coverage and F1 arithmetic in an existing Squidly families_results CSV. Returns only aggregate file-quality counts. No inference. |

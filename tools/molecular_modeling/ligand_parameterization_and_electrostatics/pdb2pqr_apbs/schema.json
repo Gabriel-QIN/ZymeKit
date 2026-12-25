@@ -1,0 +1,135 @@
+{
+  "description": "Assign pH-dependent hydrogens, partial charges, and atomic radii using PDB2PQR (with PROPKA3 titration) and solve the Poisson-Boltzmann equation using APBS to obtain electrostatic potential summaries and OpenDX grids.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "pdb_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to input PDB structure file (relative to cwd or the toolkit directory)."
+      },
+      "pdb": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Inline PDB coordinate text (mutually exclusive with pdb_path)."
+      },
+      "force_field": {
+        "type": "string",
+        "enum": ["PARSE", "AMBER", "CHARMM", "TYL06", "PEOEPB", "SWANSON"],
+        "default": "PARSE",
+        "description": "Force field used by PDB2PQR for partial charge and radius assignment."
+      },
+      "ph": {
+        "type": "number",
+        "exclusiveMinimum": 0.0,
+        "maximum": 14.0,
+        "default": 7.0,
+        "description": "Target pH for PROPKA3 residue titration state assignment."
+      },
+      "chain": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional single-character chain ID to isolate before running PDB2PQR."
+      },
+      "drop_water": {
+        "type": "boolean",
+        "default": true,
+        "description": "Strip crystallographic water molecules before PDB2PQR parameterization."
+      },
+      "run_apbs": {
+        "type": "boolean",
+        "default": true,
+        "description": "Run APBS Poisson-Boltzmann solver on the generated PQR structure."
+      },
+      "ionic_strength": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0,
+        "default": 0.0,
+        "description": "Symmetric 1:1 monovalent ionic strength in mol/L (M) for APBS."
+      },
+      "solute_dielectric": {
+        "type": "number",
+        "exclusiveMinimum": 0.0,
+        "default": 2.0,
+        "description": "Interior protein dielectric constant (pdie) passed to APBS."
+      },
+      "solvent_dielectric": {
+        "type": "number",
+        "exclusiveMinimum": 0.0,
+        "default": 78.54,
+        "description": "Exterior solvent dielectric constant (sdie) passed to APBS."
+      },
+      "output_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional directory to save generated .pqr, .in, and .dx files."
+      },
+      "timeout": {
+        "type": "integer",
+        "minimum": 10,
+        "maximum": 600,
+        "default": 180,
+        "description": "Timeout in seconds per PDB2PQR/APBS subprocess call."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "operation",
+      "backend",
+      "pdb2pqr_version",
+      "apbs_version",
+      "force_field",
+      "ph",
+      "chain",
+      "atom_count",
+      "residue_count",
+      "total_charge",
+      "apbs_executed",
+      "global_elec_energy_kj_mol",
+      "grid_counts",
+      "grid_origin",
+      "grid_spacing",
+      "min_potential",
+      "max_potential",
+      "mean_potential",
+      "std_potential",
+      "positive_fraction",
+      "output_dir",
+      "output_pqr",
+      "output_in",
+      "output_dx"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {"type": "string", "const": "electrostatics"},
+      "backend": {"type": "string"},
+      "pdb2pqr_version": {"type": "string"},
+      "apbs_version": {"type": ["string", "null"]},
+      "force_field": {"type": "string"},
+      "ph": {"type": "number"},
+      "chain": {"type": "string"},
+      "atom_count": {"type": "integer", "minimum": 1},
+      "residue_count": {"type": "integer", "minimum": 1},
+      "total_charge": {"type": "number"},
+      "apbs_executed": {"type": "boolean"},
+      "global_elec_energy_kj_mol": {"type": ["number", "null"]},
+      "grid_counts": {"type": ["array", "null"], "items": {"type": "integer"}},
+      "grid_origin": {"type": ["array", "null"], "items": {"type": "number"}},
+      "grid_spacing": {"type": ["array", "null"], "items": {"type": "number"}},
+      "min_potential": {"type": ["number", "null"]},
+      "max_potential": {"type": ["number", "null"]},
+      "mean_potential": {"type": ["number", "null"]},
+      "std_potential": {"type": ["number", "null"]},
+      "positive_fraction": {"type": ["number", "null"]},
+      "output_dir": {"type": ["string", "null"]},
+      "output_pqr": {"type": ["string", "null"]},
+      "output_in": {"type": ["string", "null"]},
+      "output_dx": {"type": ["string", "null"]}
+    }
+  },
+  "assets": []
+}

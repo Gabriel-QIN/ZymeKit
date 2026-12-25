@@ -1,0 +1,100 @@
+{
+  "description": "Scan a 3D protein structure (PDB or mmCIF) for candidate engineered disulfide bond residue pairs using Disulfide by Design 2 (DbD2) C-beta geometry, tetrahedral S-gamma rotamer placement, chi3 dihedral energy, and B-factor ranking.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "pdb_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to input PDB or mmCIF protein structure file (mutually exclusive with pdb)."
+      },
+      "pdb": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Inline PDB structure text."
+      },
+      "chain": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional single-character chain ID to scan."
+      },
+      "min_seq_sep": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 100,
+        "default": 6,
+        "description": "Minimum sequence separation |j - i| required for intra-chain disulfide candidates."
+      },
+      "cb_distance_max": {
+        "type": "number",
+        "minimum": 3.5,
+        "maximum": 8.0,
+        "default": 5.5,
+        "description": "Maximum C-beta to C-beta distance in Angstroms."
+      },
+      "chi3_tolerance_deg": {
+        "type": "number",
+        "minimum": 5.0,
+        "maximum": 90.0,
+        "default": 30.0,
+        "description": "Allowed angular deviation around ideal disulfide chi3 = +/-87 degrees."
+      },
+      "max_energy_kcal": {
+        "type": "number",
+        "minimum": 0.5,
+        "maximum": 20.0,
+        "default": 5.0,
+        "description": "Maximum DbD2 geometric/torsion energy cutoff in kcal/mol."
+      },
+      "allow_interchain": {
+        "type": "boolean",
+        "default": false,
+        "description": "Include inter-chain disulfide bond candidates across distinct chains."
+      },
+      "include_gly": {
+        "type": "boolean",
+        "default": false,
+        "description": "Include Glycine residues via virtual tetrahedral C-beta reconstruction."
+      },
+      "max_results": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "default": 25,
+        "description": "Maximum number of energy-ranked disulfide candidates returned."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "operation",
+      "backend",
+      "residue_count",
+      "chain",
+      "min_seq_sep",
+      "cb_distance_max",
+      "chi3_tolerance_deg",
+      "max_energy_kcal",
+      "total_candidates",
+      "returned_candidates",
+      "candidates"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {"type": "string", "const": "design"},
+      "backend": {"type": "string"},
+      "residue_count": {"type": "integer", "minimum": 2},
+      "chain": {"type": "string"},
+      "min_seq_sep": {"type": "integer"},
+      "cb_distance_max": {"type": "number"},
+      "chi3_tolerance_deg": {"type": "number"},
+      "max_energy_kcal": {"type": "number"},
+      "total_candidates": {"type": "integer", "minimum": 0},
+      "returned_candidates": {"type": "integer", "minimum": 0},
+      "candidates": {"type": "array", "items": {"type": "object"}}
+    }
+  },
+  "assets": []
+}

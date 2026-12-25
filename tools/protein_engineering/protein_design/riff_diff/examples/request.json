@@ -1,0 +1,15 @@
+{
+  "theozyme_pdb_path": "examples/5an7.pdb",
+  "theozyme_resnums": ["A1083", "A1051"],
+  "ligands": ["A5001"],
+  "covalent_bonds": {"A1083": "NZ:A5001-C13"},
+  "add_equivalent_func_groups": false,
+  "max_frags_per_residue": 4,
+  "max_top_out": 5,
+  "max_paths_per_ensemble": 1,
+  "rot_lig_clash_vdw_multiplier": 0.7,
+  "total_length": 150,
+  "flanker_length": 20,
+  "flanking": "split",
+  "cpus": 4
+}

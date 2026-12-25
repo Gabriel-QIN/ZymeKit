@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Fast protein homology alignment using DIAMOND (makedb + blastp) on inline sequences or FASTA files.",
+  "binaries": ["diamond"],
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Inline query protein sequence or multi-record FASTA text (mutually exclusive with 'query_fasta_path')."
+      },
+      "query_fasta_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to a query protein FASTA file (mutually exclusive with 'query')."
+      },
+      "targets": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Inline target protein FASTA text or single sequence used to build a temporary DIAMOND database (mutually exclusive with 'target_fasta_path')."
+      },
+      "target_fasta_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to a target protein FASTA file used to build a temporary DIAMOND database (mutually exclusive with 'targets')."
+      },
+      "evalue": {
+        "type": "number",
+        "minimum": 1e-100,
+        "maximum": 1000,
+        "default": 0.001,
+        "description": "Maximum expectation value (E-value) cutoff to report alignments."
+      },
+      "sensitivity": {
+        "type": "string",
+        "enum": [
+          "fast",
+          "mid-sensitive",
+          "sensitive",
+          "more-sensitive",
+          "very-sensitive",
+          "ultra-sensitive"
+        ],
+        "default": "sensitive",
+        "description": "DIAMOND alignment sensitivity preset."
+      },
+      "max_target_seqs": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10000,
+        "default": 25,
+        "description": "Maximum number of target sequences reported per query."
+      },
+      "threads": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 64,
+        "default": 1,
+        "description": "Number of CPU threads passed to DIAMOND."
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "backend_version": {
+        "type": "string",
+        "description": "Installed DIAMOND binary version string."
+      },
+      "sensitivity": {
+        "type": "string",
+        "enum": [
+          "fast",
+          "mid-sensitive",
+          "sensitive",
+          "more-sensitive",
+          "very-sensitive",
+          "ultra-sensitive"
+        ]
+      },
+      "evalue_cutoff": {"type": "number", "minimum": 0},
+      "max_target_seqs": {"type": "integer", "minimum": 1},
+      "num_queries": {"type": "integer", "minimum": 1},
+      "num_targets": {"type": "integer", "minimum": 1},
+      "num_hits": {"type": "integer", "minimum": 0},
+      "hits": {
+        "type": "array",
+        "description": "Tabular HSP alignment hits ordered by DIAMOND output.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "query_id": {"type": "string"},
+            "target_id": {"type": "string"},
+            "pident": {"type": "number", "minimum": 0, "maximum": 100},
+            "length": {"type": "integer", "minimum": 1},
+            "evalue": {"type": "number", "minimum": 0},
+            "bitscore": {"type": "number"}
+          },
+          "required": [
+            "query_id",
+            "target_id",
+            "pident",
+            "length",
+            "evalue",
+            "bitscore"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "backend_version",
+      "sensitivity",
+      "evalue_cutoff",
+      "max_target_seqs",
+      "num_queries",
+      "num_targets",
+      "num_hits",
+      "hits"
+    ],
+    "additionalProperties": false
+  },
+  "assets": []
+}

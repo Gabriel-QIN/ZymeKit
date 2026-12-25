@@ -268,6 +268,9 @@ from utils_helpers.reaction_catalog import run as reaction_catalog
 from utils_helpers.reaction_exact import run as reaction_exact
 from utils_helpers.reaction_similarity import run as reaction_similarity
 from utils_helpers.uniprot_function_search import run as uniprot_function_search
+from utils_helpers.primer3_mutagenesis import run as primer3_mutagenesis
+from utils_helpers.cloning_assembly_check import run as cloning_assembly_check
+from utils_helpers.swiftlib_library_design import run as swiftlib_library_design
 
 __all__ = [
     "read_fasta",
@@ -294,4 +297,7 @@ __all__ = [
     "reaction_exact",
     "reaction_similarity",
     "uniprot_function_search",
+    "primer3_mutagenesis",
+    "cloning_assembly_check",
+    "swiftlib_library_design",
 ]

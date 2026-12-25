@@ -4,5 +4,5 @@ GPU-accelerated molecular dynamics simulation engines.
 
 | Tool | Key | Capability | Devices | Description |
 |---|---|---|---|---|
-| [OpenMM](openmm/README.md) | `openmm` | Report reader | CPU | OpenMM is a GPU-accelerated molecular simulation toolkit, wrapped here to inspect PDB and mmCIF topologies and coordinate bounds. |
-| [GROMACS](gromacs/README.md) | `gromacs` | Report reader | CPU | GROMACS is a high-performance molecular dynamics suite, wrapped here to audit PDB and GRO frame and box counts via gmx check. |
+| [OpenMM](openmm/README.md) | `openmm` | Report reader | CPU | Read PDB or mmCIF topology and one model’s coordinate bounds in OpenMM. No simulation. |
+| [GROMACS](gromacs/README.md) | `gromacs` | Report reader | CPU | Read GROMACS frame counts for an existing PDB or GRO file with gmx check. |

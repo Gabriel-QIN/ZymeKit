@@ -1,0 +1,4 @@
+# Python 3.10+ standard library; requires xtb (>=6.6) on PATH.
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7

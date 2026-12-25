@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Predict prokaryotic and metagenomic open reading frames (ORFs), completeness flags, GC content, and translated protein sequences using Pyrodigal.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "sequence": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Inline DNA contig sequence or multi-record FASTA text (A/C/G/T/N/ambiguous IUPAC bases)."
+      },
+      "fasta_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to a nucleotide FASTA file (mutually exclusive with 'sequence')."
+      },
+      "meta": {
+        "type": "boolean",
+        "default": true,
+        "description": "Use metagenomic pre-trained models (recommended for short contigs); when false, train a single-genome model on the input."
+      },
+      "closed": {
+        "type": "boolean",
+        "default": false,
+        "description": "Prevent predicted genes from running off contig edges (disallow partial 5'/3' ORFs)."
+      },
+      "mask": {
+        "type": "boolean",
+        "default": false,
+        "description": "Prevent genes from spanning stretches of unknown 'N' bases."
+      },
+      "min_gene": {
+        "type": "integer",
+        "minimum": 30,
+        "maximum": 3000,
+        "default": 90,
+        "description": "Minimum nucleotide length for a complete predicted gene."
+      },
+      "translation_table": {
+        "type": "integer",
+        "enum": [1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 21, 22, 23, 24, 25],
+        "default": 11,
+        "description": "NCBI genetic code translation table (11 = Bacterial, Archaeal, and Plant Plastid)."
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "backend_version": {
+        "type": "string",
+        "description": "Installed Pyrodigal version string."
+      },
+      "mode": {
+        "type": "string",
+        "enum": ["meta", "single"],
+        "description": "Gene-finding mode used ('meta' or 'single')."
+      },
+      "translation_table": {
+        "type": "integer",
+        "description": "NCBI translation table applied during ORF translation."
+      },
+      "num_contigs": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Number of nucleotide contigs processed."
+      },
+      "total_bp": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Total input nucleotide length across all contigs."
+      },
+      "num_genes": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Total number of predicted ORFs."
+      },
+      "complete_genes": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Number of predicted ORFs with intact 5' start and 3' stop codons."
+      },
+      "partial_genes": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Number of predicted ORFs truncated at either contig edge."
+      },
+      "genes": {
+        "type": "array",
+        "description": "Predicted ORFs ordered by contig and genomic start coordinate.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "contig_id": {"type": "string"},
+            "gene_index": {"type": "integer", "minimum": 1},
+            "start": {"type": "integer", "minimum": 1},
+            "end": {"type": "integer", "minimum": 1},
+            "strand": {"type": "string", "enum": ["+", "-"]},
+            "length_nt": {"type": "integer", "minimum": 1},
+            "length_aa": {"type": "integer", "minimum": 1},
+            "partial_5": {"type": "boolean"},
+            "partial_3": {"type": "boolean"},
+            "complete": {"type": "boolean"},
+            "gc_percent": {"type": "number", "minimum": 0, "maximum": 100},
+            "start_type": {"type": "string"},
+            "rbs_motif": {"type": ["string", "null"]},
+            "score": {"type": "number"},
+            "protein_sequence": {"type": "string"}
+          },
+          "required": [
+            "contig_id",
+            "gene_index",
+            "start",
+            "end",
+            "strand",
+            "length_nt",
+            "length_aa",
+            "partial_5",
+            "partial_3",
+            "complete",
+            "gc_percent",
+            "start_type",
+            "rbs_motif",
+            "score",
+            "protein_sequence"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "backend_version",
+      "mode",
+      "translation_table",
+      "num_contigs",
+      "total_bp",
+      "num_genes",
+      "complete_genes",
+      "partial_genes",
+      "genes"
+    ],
+    "additionalProperties": false
+  },
+  "assets": []
+}

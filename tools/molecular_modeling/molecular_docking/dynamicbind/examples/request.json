@@ -1,0 +1,10 @@
+{
+  "pdb_path": "examples/1qg8_cleaned.pdb",
+  "ligand_smiles": "CC(=O)Nc1cc(NC(=O)c2c(Cl)cccc2Cl)ccn1",
+  "samples": 3,
+  "inference_steps": 10,
+  "device": "auto",
+  "seed": 42,
+  "rigid_protein": false,
+  "model_variant": "v1"
+}

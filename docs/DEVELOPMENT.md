@@ -9,12 +9,12 @@ ZymeKit/
 ├── README.md              # Public overview, setup, and 7-module tool catalog
 ├── pyproject.toml         # Editable package metadata (`pip install -e .`) and `zymekit` CLI
 ├── zymekit.py             # Unified Python API and CLI entry point
-├── utils.py               # Shared FASTA / PDB / mmCIF / sequence I/O utilities
+├── utils.py               # Shared FASTA / PDB / mmCIF / wet-lab cloning & primer utilities
 ├── server.py              # Local MCP stdio server
 ├── runtime.py             # Isolated worker selection and execution
 ├── environment.yml        # Base service environment
 ├── tools/
-│   ├── catalog.csv        # Canonical 125-tool registry across 7 modules
+│   ├── catalog.csv        # Canonical 147-tool registry across 7 modules
 │   └── <module>/<category>/<tool_key>/
 │       ├── README.md      # Tool guide (standard 4-paragraph intro + Sources & Citation)
 │       ├── assets/        # Compressed banner image (banner.jpg or banner.png)

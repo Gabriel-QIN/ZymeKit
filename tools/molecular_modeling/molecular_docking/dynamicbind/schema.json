@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Induced-fit flexible protein-ligand docking and binding affinity prediction using DynamicBind.",
+  "inputs": {
+    "type": "object",
+    "required": ["ligand_smiles"],
+    "additionalProperties": false,
+    "properties": {
+      "ligand_smiles": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000,
+        "description": "Ligand SMILES string."
+      },
+      "pdb_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to input receptor PDB file."
+      },
+      "pdb_text": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Inline receptor PDB content (alternative to pdb_path)."
+      },
+      "samples": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 40,
+        "default": 5,
+        "description": "Number of complex diffusion samples to generate."
+      },
+      "inference_steps": {
+        "type": "integer",
+        "minimum": 5,
+        "maximum": 40,
+        "default": 20,
+        "description": "Number of reverse-diffusion coordinate update steps."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["auto", "cuda", "cpu"],
+        "default": "auto",
+        "description": "Compute device ('auto', 'cuda', or 'cpu')."
+      },
+      "seed": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000,
+        "default": 42,
+        "description": "Random seed for deterministic sampling."
+      },
+      "rigid_protein": {
+        "type": "boolean",
+        "default": false,
+        "description": "Keep protein coordinates fixed during the final diffusion step."
+      },
+      "model_variant": {
+        "type": "string",
+        "enum": ["v1", "paper"],
+        "default": "v1",
+        "description": "Pretrained checkpoint variant ('v1' or 'paper')."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "model",
+      "inference_executed",
+      "device",
+      "source_pdb",
+      "ligand_smiles",
+      "samples",
+      "inference_steps",
+      "predicted_affinity",
+      "poses"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "model": {"type": "string"},
+      "inference_executed": {"type": "boolean", "const": true},
+      "device": {"type": "string", "enum": ["cpu", "cuda"]},
+      "source_pdb": {"type": "string"},
+      "ligand_smiles": {"type": "string"},
+      "samples": {"type": "integer", "minimum": 1},
+      "inference_steps": {"type": "integer", "minimum": 5},
+      "predicted_affinity": {"type": "number"},
+      "poses": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["rank", "lddt", "affinity", "ligand_sdf", "receptor_pdb"],
+          "additionalProperties": false,
+          "properties": {
+            "rank": {"type": "integer", "minimum": 1},
+            "lddt": {"type": "number"},
+            "affinity": {"type": "number"},
+            "ligand_sdf": {"type": "string"},
+            "receptor_pdb": {"type": "string"}
+          }
+        }
+      }
+    }
+  },
+  "assets": ["inference.py", "workdir/big_score_model_sanyueqi_with_time/model_parameters.yml"]
+}

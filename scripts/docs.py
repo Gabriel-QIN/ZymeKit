@@ -233,6 +233,46 @@ CATEGORIES = {
         "Interactive views or exported figures",
         "The examples read Stockholm, A3M and aligned FASTA. Projecting A3M onto match columns removes lowercase insertions.",
     ),
+    "metagenomic_gene_prediction": (
+        "Nucleotide FASTA contigs or metagenomic scaffolds",
+        "Predicted ORFs, translated proteins, and 5'/3' completeness flags",
+        "Pyrodigal predicts prokaryotic coding sequences and flags partial edge calls.",
+    ),
+    "ancestral_sequence_reconstruction": (
+        "Aligned homologous protein sequences and a phylogenetic tree",
+        "Reconstructed ancestral sequences and indel/posterior summaries",
+        "GRASP and FireProt-ASR infer ancestral enzyme nodes for thermostability and functional exploration.",
+    ),
+    "domain_segmentation": (
+        "Protein 3D PDB or mmCIF structures",
+        "Domain boundaries, Chothia/CATH annotations, and multi-domain splits",
+        "Merizo and Chainsaw segment catalytic cores from signal peptides, linkers, and accessory domains.",
+    ),
+    "electrostatics_and_pka": (
+        "Protein 3D PDB coordinates and target pH",
+        "Residue pKa estimates, pKa shifts, burial fractions, and protonation states",
+        "PROPKA3 predicts ionizable residue pKa values from 3D microenvironments.",
+    ),
+    "post_translational_modification": (
+        "Protein sequences and optional 3D structures",
+        "N-X-S/T sequons, propensity scores, surface accessibility, and pocket-proximity risk",
+        "NetNGlyc flags eukaryotic N-glycosylation motifs near exposed or active-site regions.",
+    ),
+    "disulfide_engineering": (
+        "Protein 3D PDB or mmCIF coordinates",
+        "Candidate residue pairs for engineered disulfide bonds",
+        "Disulfide by Design 2 evaluates C-beta geometry and chi3 torsional energy to propose thermostabilizing crosslinks.",
+    ),
+    "ligand_parameterization_and_electrostatics": (
+        "Ligand SMILES/SDF/MOL2 or protein PDB coordinates",
+        "AMBER/OpenFF force-field parameters, PQR charges, and Poisson-Boltzmann electrostatic maps",
+        "AmberTools, OpenFF Toolkit, and PDB2PQR + APBS prepare holo-enzyme complexes and electrostatic potentials.",
+    ),
+    "quantum_chemistry": (
+        "Cartesian XYZ coordinates, charge, multiplicity, and solvation model",
+        "GFN2-xTB geometries, total energies, HOMO-LUMO gaps, dipole moments, and frequencies",
+        "xTB runs tight-binding semi-empirical quantum calculations on active-site clusters and ligands.",
+    ),
 }
 
 

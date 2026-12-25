@@ -4,4 +4,4 @@ Prediction of protease-specific substrate cleavage sites.
 
 | Tool | Key | Capability | Devices | Description |
 |---|---|---|---|---|
-| [ProsperousPlus](prosperousplus/README.md) | `prosperousplus` | Local inference | CPU · GPU | ProsperousPlus predicts protease-specific cleavage sites from a protein sequence using 110 pretrained MEROPS AutoML models over 8-mer P4–P4' windows. |
+| [ProsperousPlus](prosperousplus/README.md) | `prosperousplus` | Local inference | CPU · GPU | Predict protease cleavage sites from a single protein sequence using pretrained ProsperousPlus models (CPU-only PyCaret/scikit-learn/AODE), or detect duplicate/conflicting rows in an exported results.csv. |

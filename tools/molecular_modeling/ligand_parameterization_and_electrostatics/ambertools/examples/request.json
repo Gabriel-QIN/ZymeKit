@@ -1,0 +1,15 @@
+{
+  "input_path": "examples/acetic_acid.mol2",
+  "smiles": null,
+  "mol2": null,
+  "sdf": null,
+  "pdb": null,
+  "charge_method": "bcc",
+  "atom_type": "gaff2",
+  "net_charge": 0,
+  "multiplicity": 1,
+  "residue_name": "LIG",
+  "run_tleap": true,
+  "output_dir": null,
+  "timeout": 120
+}

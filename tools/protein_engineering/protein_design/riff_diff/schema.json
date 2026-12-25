@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Prepare catalytic inverse-rotamer motif assemblies, Rosetta ligand params, and RFdiffusion scaffold contigs using Riff-Diff.",
+  "inputs": {
+    "type": "object",
+    "required": ["theozyme_resnums", "ligands"],
+    "additionalProperties": false,
+    "properties": {
+      "theozyme_resnums": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 12,
+        "items": {"type": "string", "pattern": "^[A-Za-z][1-9][0-9]*$"},
+        "description": "Catalytic residue identifiers with chain prefix (e.g., ['A1083', 'A1051'])."
+      },
+      "ligands": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 12,
+        "items": {"type": "string", "pattern": "^[A-Za-z][1-9][0-9]*$"},
+        "description": "Ligand residue identifiers with chain prefix (e.g., ['A5001'])."
+      },
+      "theozyme_pdb_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to input theozyme PDB file (relative to CWD or toolkit root)."
+      },
+      "theozyme_pdb_text": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Inline PDB text of the theozyme structure (alternative to theozyme_pdb_path)."
+      },
+      "covalent_bonds": {
+        "type": ["object", "null"],
+        "default": null,
+        "additionalProperties": {"type": "string"},
+        "description": "Optional mapping from catalytic residue ID to covalent bond spec (e.g., {'A1083': 'NZ:A5001-C13'})."
+      },
+      "add_equivalent_func_groups": {
+        "type": "boolean",
+        "default": false,
+        "description": "Include functionally equivalent residues (ASP/GLU, ASN/GLN, VAL/ILE)."
+      },
+      "rotamer_positions": {
+        "oneOf": [
+          {"type": "string", "const": "auto"},
+          {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 1, "maximum": 7}}
+        ],
+        "default": "auto",
+        "description": "Helical fragment positions for rotamer insertion ('auto' or list of 1-based indices)."
+      },
+      "max_frags_per_residue": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50,
+        "default": 8,
+        "description": "Maximum accepted backbone fragments per catalytic residue."
+      },
+      "max_top_out": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50,
+        "default": 10,
+        "description": "Maximum top-ranked motif assemblies to return."
+      },
+      "max_paths_per_ensemble": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 24,
+        "default": 1,
+        "description": "Maximum chain order permutations kept per non-clashing ensemble."
+      },
+      "rmsd_cutoff": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 5.0,
+        "default": 0.5,
+        "description": "Minimum heavy-atom RMSD diversity cutoff (Angstrom) between retained fragments."
+      },
+      "prob_cutoff": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "default": 0.05,
+        "description": "Minimum Dunbrack rotamer probability threshold."
+      },
+      "rot_lig_clash_vdw_multiplier": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 2.0,
+        "default": 0.7,
+        "description": "Van der Waals clash multiplier between rotamer sidechain and ligand."
+      },
+      "total_length": {
+        "type": "integer",
+        "minimum": 30,
+        "maximum": 600,
+        "default": 150,
+        "description": "Target scaffold length (residues) for RFdiffusion contig generation."
+      },
+      "flanker_length": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 150,
+        "default": 20,
+        "description": "Terminal flanking length (residues) for RFdiffusion contig generation."
+      },
+      "flanking": {
+        "type": "string",
+        "enum": ["split", "nterm", "cterm"],
+        "default": "split",
+        "description": "Flanking geometry for RFdiffusion contigs ('split', 'nterm', or 'cterm')."
+      },
+      "cpus": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 16,
+        "default": 4,
+        "description": "Number of local worker processes for pairwise clash detection."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "model",
+      "execution_mode",
+      "source_pdb",
+      "theozyme_resnums",
+      "ligands",
+      "num_selected_paths",
+      "top_paths",
+      "ligand_params_generated",
+      "ligand_params_text"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "model": {"type": "string", "const": "Riff-Diff (create_fragment_library)"},
+      "execution_mode": {"type": "string", "const": "local_motif_library_and_rfdiffusion_contigs"},
+      "source_pdb": {"type": "string"},
+      "theozyme_resnums": {"type": "array", "items": {"type": "string"}},
+      "ligands": {"type": "array", "items": {"type": "string"}},
+      "num_selected_paths": {"type": "integer", "minimum": 1},
+      "top_paths": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "path_name",
+            "path_order",
+            "chain_id",
+            "rotamer_pos",
+            "frag_length",
+            "path_score",
+            "rotamer_probability_mean",
+            "phi_psi_occurrence_mean",
+            "motif_contigs",
+            "channel_contig",
+            "rfdiffusion_contigs",
+            "rfdiffusion_inpaint_seq",
+            "covalent_bonds",
+            "motif_pdb_text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path_name": {"type": "string"},
+            "path_order": {"type": "string"},
+            "chain_id": {"type": "string"},
+            "rotamer_pos": {"type": "string"},
+            "frag_length": {"type": "string"},
+            "path_score": {"type": "number"},
+            "rotamer_probability_mean": {"type": "number"},
+            "phi_psi_occurrence_mean": {"type": "number"},
+            "motif_contigs": {"type": "string"},
+            "channel_contig": {"type": "string"},
+            "rfdiffusion_contigs": {"type": "string"},
+            "rfdiffusion_inpaint_seq": {"type": "string"},
+            "covalent_bonds": {"type": "string"},
+            "motif_pdb_text": {"type": "string"}
+          }
+        }
+      },
+      "ligand_params_generated": {"type": "boolean"},
+      "ligand_params_text": {"type": ["string", "null"]}
+    }
+  },
+  "assets": ["create_fragment_library.py", "database/backbone_frags/7helix.pdb"]
+}
