@@ -1,5 +1,7 @@
 # Foldseek
 
+![Foldseek Banner](assets/banner.jpg)
+
 Perform ultra-fast protein structure search and pairwise alignment using the 3Di structural alphabet. and [Foldseek Web Server](https://search.foldseek.com).
 
 **Foldseek** is an ultra-fast protein structure search and alignment engine that searches massive structure databases (such as PDB and AlphaFold DB) orders of magnitude faster than traditional aligners like Dali or TM-align while maintaining high fold-retrieval sensitivity. By discretizing local 3D geometry into the compact 3Di alphabet, it makes large-scale remote-homology discovery, structural annotation of uncharacterized enzymes, and hit retrieval practical within seconds.

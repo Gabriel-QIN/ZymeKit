@@ -1,5 +1,7 @@
 # EasIFA 2.0 batch report inspection
 
+![EasIFA Banner](assets/banner.jpg)
+
 
 EasIFA is a deep learning model for annotating enzyme catalytic active sites and reaction centers, supporting batch verification and residue-level inspection.
 

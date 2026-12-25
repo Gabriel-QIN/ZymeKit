@@ -1,5 +1,7 @@
 # DISCODE cofactor classification
 
+![DISCODE Banner](assets/banner.jpg)
+
 Classify a supplied protein record with the local DISCODE cofactor classifier. Return only the two independent NAD and NADP decisions. Original repository: <https://github.com/SBML-Kimlab/DISCODE/blob/af7884d2681549946786b9a4f2bc30de5e1bcabf/LICENSE>.
 
 ![DISCODE cofactor classification overview](assets/DISCODE.png)

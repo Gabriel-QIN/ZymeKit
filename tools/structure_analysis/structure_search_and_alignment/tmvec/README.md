@@ -1,5 +1,7 @@
 # TM-Vec
 
+![TM-Vec Banner](assets/banner.jpg)
+
 Predict pairwise TM-scores directly from protein sequences using protein language model embeddings.
 
 **TM-Vec** is a deep-learning method for predicting pairwise structural similarity (TM-score) directly from primary amino-acid sequences—without requiring 3D structure prediction or geometric alignment. By embedding sequences into a metric space trained to mirror true structural distances, it enables rapid remote-homology discovery and large-scale pre-filtering of unmodeled enzyme candidates at orders of magnitude higher throughput than 3D aligners.
