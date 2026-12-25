@@ -1,5 +1,7 @@
 # HIT-EC
 
+![HitEC Banner](assets/banner.jpg)
+
 Predict level-4 EC numbers from a single protein sequence using HIT-EC v2.0.0 (hierarchical Transformer, max 1,023 residues), or inspect an exported trace with operation='inspect_report'. Original repository: <https://github.com/datax-lab/HIT-EC>.
 
 Predict level-4 Enzyme Commission (EC) numbers from a single protein sequence using the official HIT-EC v2.0.0 hierarchical Transformer checkpoint, or validate an exported trace with `operation="inspect_report"`.

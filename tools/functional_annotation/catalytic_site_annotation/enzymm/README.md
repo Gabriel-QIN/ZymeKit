@@ -1,5 +1,7 @@
 # EnzyMM
 
+![EnzyMM Banner](assets/banner.jpg)
+
 Search a single PDB structure against M-CSA catalytic site templates with EnzyMM 0.5.0 (Singularity) and return ranked motif residue assignments and summary counts. Original repository: <https://github.com/RayHackett/enzymm>.
 
 ![EnzyMM overview](assets/enzymm-abstract.png)

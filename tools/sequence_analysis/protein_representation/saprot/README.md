@@ -1,5 +1,7 @@
 # SaProt
 
+![SaProt Banner](assets/banner.jpg)
+
 Compute a whole-record SaProt embedding or pair similarity. The differences task compares existing equal-length records without a model. Requires paired amino acid and 3Di letters. Inspect local vocabulary IDs with tokenize without running the model. Use alignment_summary on two aligned rows with -- marking one gap. Original repository: <https://github.com/westlake-repl/SaProt>.
 
 SaProt is a structure-aware protein language model trained with a joint vocabulary that pairs each amino acid letter with its Foldseek 3Di structural conformation token (441 combined tokens). Incorporating local 3D geometry directly into the token stream enables strong performance on structure-sensitive tasks such as mutation-effect, stability, and enzyme-function prediction.
