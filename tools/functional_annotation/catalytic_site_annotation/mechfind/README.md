@@ -1,5 +1,7 @@
 # MechFind notebook display reader
 
+![MechFind Banner](assets/banner.jpg)
+
 
 MechFind is an automated tool for mining, checking, and reporting enzymatic catalytic reaction mechanisms from structural and biochemical records.
 

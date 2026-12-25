@@ -267,6 +267,7 @@ from utils_helpers.mutation_rank_fusion import run as mutation_rank_fusion
 from utils_helpers.reaction_catalog import run as reaction_catalog
 from utils_helpers.reaction_exact import run as reaction_exact
 from utils_helpers.reaction_similarity import run as reaction_similarity
+from utils_helpers.uniprot_function_search import run as uniprot_function_search
 
 __all__ = [
     "read_fasta",
@@ -292,4 +293,5 @@ __all__ = [
     "reaction_catalog",
     "reaction_exact",
     "reaction_similarity",
+    "uniprot_function_search",
 ]

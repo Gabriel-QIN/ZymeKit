@@ -1,5 +1,7 @@
 # US-align
 
+![US-align Banner](assets/banner.jpg)
+
 Perform universal structure alignment of proteins, complexes, and nucleic acids with TM-score scoring.
 
 **US-align** (Universal Structure Alignment) extends the TM-align framework into a single unified tool capable of comparing protein monomers, multimeric complexes, RNA/DNA structures, and heterogeneous protein–nucleic acid assemblies. Its key strength is assessing both individual subunit folds and overall quaternary-structure geometry using consistent TM-score scoring, making it ideal for benchmarking oligomer predictions and complex interfaces alongside single-chain alignments.

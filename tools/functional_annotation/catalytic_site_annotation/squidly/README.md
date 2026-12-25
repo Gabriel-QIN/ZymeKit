@@ -1,5 +1,7 @@
 # Squidly family benchmark inspection
 
+![Squidly Banner](assets/banner.jpg)
+
 
 Squidly is a catalytic-residue prediction and coverage verification tool for evaluating active-site annotations across protein families.
 

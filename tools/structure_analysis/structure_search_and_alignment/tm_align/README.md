@@ -1,5 +1,7 @@
 # TM-align
 
+![TM-align Banner](assets/banner.jpg)
+
 Align two protein structures and compute the length-independent TM-score and RMSD.
 
 **TM-align** is the standard sequence-independent pairwise structure alignment tool for comparing two protein folds and quantifying global similarity with the length-normalized **TM-score** (0 to 1). Unlike RMSD, which grows with protein size and is easily skewed by a single flexible loop, the TM-score directly indicates whether two proteins share the same fold (typically ≥ 0.5), making it essential for model evaluation, fold classification, and benchmarking predicted enzyme structures against crystal references.

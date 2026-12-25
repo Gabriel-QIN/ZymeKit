@@ -51,7 +51,6 @@ order,module,categories,category,web_id,id,title,mode,category_order
 51,Functional Annotation,Catalytic Mechanism,catalytic_mechanism,sabio_rk,sabio_rk,SABIO-RK,local,14
 52,Functional Annotation,Catalytic Mechanism,catalytic_mechanism,kegg_reaction,kegg_reaction,KEGG Reaction,local,14
 53,Functional Annotation,Cofactor Prediction & Annotation,cofactor_prediction_and_annotation,discode,discode,DISCODE,legacy,10
-54,Functional Annotation,Cofactor Prediction & Annotation,cofactor_prediction_and_annotation,uniprot,uniprot_function_search,UniProt Function Search,local,10
 55,Structure Analysis,Structure Prediction,structure_prediction,alphafold2,alphafold2,AlphaFold 2,native,15
 56,Structure Analysis,Structure Prediction,structure_prediction,alphafold3,alphafold3,AlphaFold 3,legacy,15
 58,Structure Analysis,Structure Prediction,structure_prediction,boltz2,boltz2,Boltz-2,legacy,15
