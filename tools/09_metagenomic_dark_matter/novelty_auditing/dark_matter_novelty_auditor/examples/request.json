@@ -1,0 +1,44 @@
+{
+  "enzyme_class": "petase_hydrolase",
+  "novel_identity_cutoff": 30.0,
+  "known_identity_cutoff": 60.0,
+  "leakage_identity_cutoff": 90.0,
+  "disorder_plddt_cutoff": 65.0,
+  "golden_plddt_cutoff": 75.0,
+  "candidates": [
+    {
+      "candidate_id": "DARK_PET_GOLD_01_smoke",
+      "max_seq_identity_pct": 21.4,
+      "max_tm_score": 0.74,
+      "core_domain_complete": true,
+      "pdb_path": "examples/smoke_triad.pdb"
+    },
+    {
+      "candidate_id": "DISORDERED_DECOY_02_smoke",
+      "max_seq_identity_pct": 14.2,
+      "max_tm_score": 0.31,
+      "core_domain_complete": true,
+      "mean_plddt": 52.0,
+      "core_plddt": 48.5,
+      "catalytic_gate_passed": false
+    },
+    {
+      "candidate_id": "DIVERGENT_HOMOLOG_03_smoke",
+      "max_seq_identity_pct": 44.8,
+      "max_tm_score": 0.85,
+      "core_domain_complete": true,
+      "mean_plddt": 84.2,
+      "core_plddt": 86.0,
+      "catalytic_gate_passed": true
+    },
+    {
+      "candidate_id": "IS_PETASE_LEAKAGE_04_smoke",
+      "max_seq_identity_pct": 97.5,
+      "max_tm_score": 0.99,
+      "core_domain_complete": true,
+      "mean_plddt": 93.1,
+      "core_plddt": 94.0,
+      "catalytic_gate_passed": true
+    }
+  ]
+}

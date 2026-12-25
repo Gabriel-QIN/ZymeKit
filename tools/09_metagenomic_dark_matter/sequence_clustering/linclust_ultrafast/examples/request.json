@@ -1,0 +1,9 @@
+{
+  "fasta_path": "examples/smoke_proteins.faa",
+  "min_seq_id": 0.5,
+  "cov_mode": 0,
+  "coverage": 0.8,
+  "kmer_per_seq": 21,
+  "min_cluster_size": 1,
+  "threads": 2
+}

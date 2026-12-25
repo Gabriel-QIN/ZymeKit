@@ -1,0 +1,8 @@
+{
+  "query_sequences": ">smoke_query_pet\nGPNPTAASLEASAGPFTVRSFTVSRPSGYGAGTVYYPTNAGGTVGAIAIVPGYTARQSSIK\n",
+  "target_sequences": ">smoke_target_a\nGPNPTAASLEASAGPFTVRSFTVSRPSGYGAGTVYYPTNAGGTVGAIAIVPGYTARQSSIK\n>smoke_target_b\nMSEQNNTEMTFQIQRIYTKDISFEAPNAPHVFQKDWQPEVKLDLDTASSQLADDVYEVVLR\n",
+  "backend": "auto",
+  "allow_hmmer_fallback": true,
+  "device": "cpu",
+  "top_k": 5
+}

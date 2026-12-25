@@ -146,3 +146,12 @@ order,module,categories,category,web_id,id,title,mode,category_order
 220,Molecular Modeling,Ligand Parameterization & Electrostatics,ligand_parameterization_and_electrostatics,openff,openff,OpenFF Toolkit,local,38
 221,Molecular Modeling,Ligand Parameterization & Electrostatics,ligand_parameterization_and_electrostatics,pdb2pqr_apbs,pdb2pqr_apbs,PDB2PQR + APBS,local,38
 222,Molecular Modeling,Quantum Chemistry,quantum_chemistry,xtb,xtb,xTB,local,39
+223,08_wetlab_dbtl,Assay Standardization,assay_standardization,assay_ingestor,assay_ingestor,Assay Ingestor,local,40
+224,08_wetlab_dbtl,Model Calibration,model_calibration,zero_shot_calibrator,zero_shot_calibrator,Zero-Shot Calibrator,local,41
+225,08_wetlab_dbtl,Active Learning,active_learning,active_learning_bo,active_learning_bo,Active Learning BO,local,42
+226,09_metagenomic_dark_matter,ORF Prediction,orf_prediction,pyrodigal_orf,pyrodigal_orf,Pyrodigal ORF Predictor,local,43
+227,09_metagenomic_dark_matter,Sequence Clustering,sequence_clustering,linclust_ultrafast,linclust_ultrafast,Linclust Ultrafast Clustering,local,44
+228,09_metagenomic_dark_matter,Remote Homology,remote_homology,prostt5_3di_search,prostt5_3di_search,ProstT5 3Di Remote Search,local,45
+229,09_metagenomic_dark_matter,Domain Segmentation,domain_segmentation,merizo_domain_split,merizo_domain_split,Merizo Domain Splitter,local,46
+230,09_metagenomic_dark_matter,Genomic Context,genomic_context,operon_pul_context,operon_pul_context,Operon & PUL Context Scanner,local,47
+231,09_metagenomic_dark_matter,Novelty Auditing,novelty_auditing,dark_matter_novelty_auditor,dark_matter_novelty_auditor,Dark Matter Novelty Auditor,local,48

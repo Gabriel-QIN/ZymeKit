@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "modules": [
+    {
+      "index": 1,
+      "id": "01_sequence_analysis",
+      "title": "Sequence Analysis",
+      "status": "active"
+    },
+    {
+      "index": 2,
+      "id": "02_evolutionary_analysis",
+      "title": "Evolutionary Analysis",
+      "status": "active"
+    },
+    {
+      "index": 3,
+      "id": "03_functional_annotation",
+      "title": "Functional Annotation",
+      "status": "active"
+    },
+    {
+      "index": 4,
+      "id": "04_structure_analysis",
+      "title": "Structure Analysis",
+      "status": "active"
+    },
+    {
+      "index": 5,
+      "id": "05_enzyme_properties",
+      "title": "Enzyme Properties",
+      "status": "active"
+    },
+    {
+      "index": 6,
+      "id": "06_protein_engineering",
+      "title": "Protein Engineering",
+      "status": "active"
+    },
+    {
+      "index": 7,
+      "id": "07_molecular_modeling",
+      "title": "Molecular Modeling",
+      "status": "active"
+    },
+    {
+      "index": 8,
+      "id": "08_wetlab_dbtl",
+      "title": "Wet-Lab DBTL & Active Learning",
+      "status": "active"
+    },
+    {
+      "index": 9,
+      "id": "09_metagenomic_dark_matter",
+      "title": "Metagenomic Dark Matter Mining",
+      "status": "active"
+    },
+    {
+      "index": 10,
+      "id": "10_expression_cloning",
+      "title": "Expression & Cloning Optimization",
+      "status": "reserved"
+    },
+    {
+      "index": 11,
+      "id": "11_multi_enzyme_cascade",
+      "title": "Multi-Enzyme Cascade Design",
+      "status": "reserved"
+    },
+    {
+      "index": 12,
+      "id": "12_literature_patent_fto",
+      "title": "Literature & Patent FTO Auditing",
+      "status": "reserved"
+    },
+    {
+      "index": 13,
+      "id": "13_industrial_developability",
+      "title": "Industrial Developability & Formulation",
+      "status": "reserved"
+    }
+  ]
+}

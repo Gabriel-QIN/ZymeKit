@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Ingest and standardize wet-lab plate assay CSV/XLSX tables, subtract same-plate blanks, normalize delta-Tm and activity fold-change to wild type, check replicate CV, and verify SHA-256/mutation lineage alignment.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "assay_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to a .csv, .tsv, .xlsx, or .json wet-lab assay table."
+      },
+      "csv_text": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Inline CSV assay table text (mutually exclusive with assay_path and records)."
+      },
+      "records": {
+        "type": ["array", "null"],
+        "default": null,
+        "items": {"type": "object"},
+        "description": "Inline list of raw assay row objects (mutually exclusive with assay_path and csv_text)."
+      },
+      "wt_sequence": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Reference wild-type amino acid sequence used to verify mutation codes and SHA-256 lineage."
+      },
+      "lineage_manifest": {
+        "type": ["object", "null"],
+        "default": null,
+        "description": "Optional mapping from lineage_id to expected SHA-256 hex digest."
+      },
+      "column_map": {
+        "type": ["object", "null"],
+        "default": null,
+        "description": "Optional mapping from canonical field names to custom table column headers."
+      },
+      "enzyme_system": {
+        "type": "string",
+        "enum": ["xylanase_gh", "petase_hydrolase", "general"],
+        "default": "general",
+        "description": "Enzyme family benchmark context."
+      },
+      "cv_threshold": {
+        "type": "number",
+        "minimum": 0.01,
+        "maximum": 1.0,
+        "default": 0.15,
+        "description": "Replicate coefficient of variation threshold triggering high_cv_warning."
+      },
+      "output_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional directory to write normalized_assay.json, normalized_assay.csv, results.json, and events.ndjson."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "tool",
+      "enzyme_system",
+      "total_rows",
+      "non_blank_variants",
+      "plates",
+      "lineage_verified_count",
+      "lineage_mismatch_count",
+      "high_cv_warning_count",
+      "normalized_records",
+      "lifecycle_events"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "tool": {"type": "string", "const": "assay_ingestor"},
+      "enzyme_system": {"type": "string"},
+      "wt_sequence_sha256": {"type": ["string", "null"]},
+      "total_rows": {"type": "integer", "minimum": 1},
+      "non_blank_variants": {"type": "integer", "minimum": 0},
+      "plates": {"type": "object"},
+      "lineage_verified_count": {"type": "integer", "minimum": 0},
+      "lineage_mismatch_count": {"type": "integer", "minimum": 0},
+      "lineage_mismatches": {"type": "array", "items": {"type": "string"}},
+      "high_cv_warning_count": {"type": "integer", "minimum": 0},
+      "high_cv_warnings": {"type": "array", "items": {"type": "object"}},
+      "normalized_records": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "variant_id",
+            "lineage_id",
+            "plate_id",
+            "control_role",
+            "mutations",
+            "lineage_status"
+          ]
+        }
+      },
+      "lifecycle_events": {"type": "array"}
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Audit metagenomic enzyme candidates across four sequence-novelty tiers, core pLDDT foldability quadrants, TM-score structural homology, and 3D catalytic geometry checks.",
+  "inputs": {
+    "type": "object",
+    "required": ["candidates"],
+    "additionalProperties": false,
+    "properties": {
+      "candidates": {
+        "type": "array",
+        "minItems": 1,
+        "items": {"type": "object"},
+        "description": "List of candidate metrics/PDB records to audit."
+      },
+      "enzyme_class": {"type": "string", "enum": ["petase_hydrolase", "xylanase_gh", "general"], "default": "petase_hydrolase"},
+      "novel_identity_cutoff": {"type": "number", "minimum": 0.0, "maximum": 100.0, "default": 30.0},
+      "known_identity_cutoff": {"type": "number", "minimum": 0.0, "maximum": 100.0, "default": 60.0},
+      "leakage_identity_cutoff": {"type": "number", "minimum": 0.0, "maximum": 100.0, "default": 90.0},
+      "disorder_plddt_cutoff": {"type": "number", "minimum": 0.0, "maximum": 100.0, "default": 65.0},
+      "golden_plddt_cutoff": {"type": "number", "minimum": 0.0, "maximum": 100.0, "default": 75.0},
+      "output_dir": {"type": ["string", "null"], "default": null}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "tool", "enzyme_class", "total_candidates", "golden_dark_candidate_count",
+      "disordered_rejected_count", "leakage_control_count", "tier_counts",
+      "quadrant_counts", "audited_candidates", "lifecycle_events"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "tool": {"type": "string", "const": "dark_matter_novelty_auditor"},
+      "enzyme_class": {"type": "string"},
+      "total_candidates": {"type": "integer"},
+      "golden_dark_candidate_count": {"type": "integer"},
+      "disordered_rejected_count": {"type": "integer"},
+      "leakage_control_count": {"type": "integer"},
+      "tier_counts": {"type": "object"},
+      "quadrant_counts": {"type": "object"},
+      "audited_candidates": {"type": "array", "minItems": 1},
+      "lifecycle_events": {"type": "array"}
+    }
+  }
+}

@@ -6,7 +6,7 @@ from typing import Any
 from mcp.server.fastmcp import FastMCP
 from mcp.types import CallToolResult, TextContent
 
-from tools import api
+from tools import api, databases
 
 service = FastMCP("zymekit")
 scheduler = api.Scheduler()
@@ -16,10 +16,13 @@ scheduler = api.Scheduler()
 def workspace_info() -> dict[str, Any]:
     """Show local capabilities without exposing environment variables."""
     inventory = api.list_tools(deployed_only=False)
+    dbs = databases.list_databases()
     return {
         "backend": "local",
         "deployed": sum(row["deployed"] for row in inventory),
         "catalog": len(inventory),
+        "databases_available": sum(row["available_locally"] for row in dbs),
+        "databases_catalog": len(dbs),
         "parallelism": 4,
         "device_policy": {
             "default": "cpu",
@@ -27,6 +30,32 @@ def workspace_info() -> dict[str, Any]:
             "gpu_parallelism": 1,
         },
     }
+
+
+@service.tool()
+def list_databases(
+    category: str | None = None,
+    search_engine: str | None = None,
+    available_only: bool = False,
+) -> list[dict[str, Any]]:
+    """List ZymeScientist & ZymeKit enzyme mining and reference databases with local availability."""
+    return databases.list_databases(
+        category=category,
+        search_engine=search_engine,
+        available_only=available_only,
+    )
+
+
+@service.tool()
+def search_databases(query: str, limit: int = 10) -> list[dict[str, Any]]:
+    """Search mining and reference databases by name, biome, search engine, or description."""
+    return databases.search_databases(query=query, limit=limit)
+
+
+@service.tool()
+def get_database_info(db_key: str) -> dict[str, Any]:
+    """Read full description, source, download instructions, and local paths for one database."""
+    return databases.get_database_info(db_key)
 
 
 @service.tool()

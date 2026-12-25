@@ -1,0 +1,7 @@
+{
+  "pdb_path": "examples/1ubi.pdb",
+  "sequence_id": "smoke_1ubi",
+  "chain": "A",
+  "mode": "auto",
+  "device": "cpu"
+}

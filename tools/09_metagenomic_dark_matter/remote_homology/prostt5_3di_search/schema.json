@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Translate representative metagenomic sequences into Foldseek 3Di structural alphabet tokens with ProstT5 for <30% identity remote structural homology search, with honest HMMER --max fallback when weights are absent.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "query_fasta_path": {"type": ["string", "null"], "default": null},
+      "query_sequences": {"type": ["string", "null"], "default": null},
+      "target_fasta_path": {"type": ["string", "null"], "default": null},
+      "target_sequences": {"type": ["string", "null"], "default": null},
+      "backend": {"type": "string", "enum": ["auto", "prostt5", "hmmer_max"], "default": "auto"},
+      "allow_hmmer_fallback": {"type": "boolean", "default": true},
+      "device": {"type": "string", "enum": ["auto", "cpu", "cuda"], "default": "auto"},
+      "top_k": {"type": "integer", "minimum": 1, "maximum": 200, "default": 10},
+      "output_dir": {"type": ["string", "null"], "default": null}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "tool", "backend_used", "weights_status", "query_count",
+      "target_count", "hit_count", "query_3di_sequences", "hits", "lifecycle_events"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "tool": {"type": "string", "const": "prostt5_3di_search"},
+      "backend_used": {"type": "string"},
+      "weights_status": {"type": "string"},
+      "query_count": {"type": "integer"},
+      "target_count": {"type": "integer"},
+      "hit_count": {"type": "integer"},
+      "query_3di_sequences": {"type": "object"},
+      "hits": {"type": "array"},
+      "lifecycle_events": {"type": "array"}
+    }
+  }
+}

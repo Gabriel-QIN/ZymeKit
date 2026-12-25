@@ -1,0 +1,10 @@
+##gff-version 3
+contig_xylan_01	prodigal	CDS	100	1100	.	+	0	ID=orf_001;gene=xylR;product=AraC family transcriptional regulator XylR
+contig_xylan_01	prodigal	CDS	1200	4200	.	+	0	ID=orf_002;gene=susC;product=TonB-dependent outer membrane transporter SusC-like
+contig_xylan_01	prodigal	CDS	4250	5800	.	+	0	ID=orf_003;gene=susD;product=RagB/SusD starch-binding outer membrane protein
+contig_xylan_01	prodigal	CDS	5900	6650	.	+	0	ID=cand_xyl_004;gene=xynA;product=hypothetical dark-matter endo-1,4-beta-xylanase candidate
+contig_xylan_01	prodigal	CDS	6700	7900	.	+	0	ID=orf_005;gene=abfA;product=GH43 alpha-L-arabinofuranosidase
+contig_xylan_01	prodigal	CDS	8050	9100	.	-	0	ID=orf_006;gene=ce1;product=CE1 acetylxylan esterase
+contig_pet_02	prodigal	CDS	500	1600	.	+	0	ID=cand_pet_01;gene=hyd1;product=putative alpha/beta hydrolase
+contig_pet_02	prodigal	CDS	1680	3400	.	+	0	ID=orf_p02;gene=mhetase;product=MHETase tannase/feruloyl esterase partner
+contig_pet_02	prodigal	CDS	3500	4750	.	+	0	ID=orf_p03;gene=tphA2;product=terephthalate 1,2-dioxygenase alpha subunit

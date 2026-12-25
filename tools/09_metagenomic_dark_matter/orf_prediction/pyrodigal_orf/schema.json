@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Predict prokaryotic/metagenomic ORFs via Pyrodigal meta mode with partial=00 edge-completeness gating, or filter protein FASTAs by length and canonical residues.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "sequence": {"type": ["string", "null"], "default": null, "description": "Inline DNA contig(s) or protein FASTA text."},
+      "fasta_path": {"type": ["string", "null"], "default": null, "description": "Path to DNA contig or protein FASTA file."},
+      "input_type": {"type": "string", "enum": ["auto", "nucleotide", "protein"], "default": "auto"},
+      "require_complete": {"type": "boolean", "default": true, "description": "Reject 5'/3' truncated ORFs (partial!=00)."},
+      "min_length_aa": {"type": "integer", "minimum": 10, "maximum": 5000, "default": 80},
+      "max_length_aa": {"type": "integer", "minimum": 10, "maximum": 10000, "default": 2000},
+      "translation_table": {"type": "integer", "minimum": 1, "maximum": 25, "default": 11},
+      "output_dir": {"type": ["string", "null"], "default": null}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "tool", "input_type_detected", "require_complete", "num_input_records",
+      "raw_orf_count", "complete_orf_count", "rejected_count",
+      "complete_orfs", "rejected_orfs", "complete_orfs_fasta", "lifecycle_events"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "tool": {"type": "string", "const": "pyrodigal_orf"},
+      "input_type_detected": {"type": "string"},
+      "require_complete": {"type": "boolean"},
+      "num_input_records": {"type": "integer"},
+      "raw_orf_count": {"type": "integer"},
+      "complete_orf_count": {"type": "integer"},
+      "rejected_count": {"type": "integer"},
+      "complete_orfs": {"type": "array"},
+      "rejected_orfs": {"type": "array"},
+      "complete_orfs_fasta": {"type": "string"},
+      "lifecycle_events": {"type": "array"}
+    }
+  }
+}
