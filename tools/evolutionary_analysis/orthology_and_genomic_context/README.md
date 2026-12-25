@@ -1,13 +1,9 @@
-# Orthology And Genomic Context
+# Orthology & Genomic Context
 
-Part of **[Evolutionary Analysis](../README.md)**.
+Phylogenetic orthology inference, eggNOG annotation, and genome neighborhood analysis.
 
-Genes that share a common ancestor via speciation (orthologs) or sit adjacent on the same chromosome (gene neighborhoods) often participate in the same metabolic pathway. **Orthology and genomic-context analysis** transfers functional annotations across species and uncovers enzyme complexes and biosynthetic gene clusters.
-
-## Tools
-
-| Tool | Key | Summary |
+| Tool | Key | Description |
 |---|---|---|
-| [efi_gnt](efi_gnt/README.md) | `efi_gnt` | Count supplied neighbor observations using the EFI-GNT GND reader. Returns one count per input record without inferri... |
-| [eggnog_mapper](eggnog_mapper/README.md) | `eggnog_mapper` | Measure field completeness in an existing eggNOG-mapper annotations file. |
-| [orthofinder](orthofinder/README.md) | `orthofinder` | Run real OrthoFinder orthogroup inference on species FASTA proteomes or inspect an existing GeneCount table. |
+| [OrthoFinder](orthofinder/README.md) | `orthofinder` | OrthoFinder is a fast, accurate, and comprehensive platform for comparative genomics and phylogenetic orthology inference. |
+| [eggNOG-mapper](eggnog_mapper/README.md) | `eggnog_mapper` | eggNOG-mapper performs high-speed functional annotation using precomputed orthology assignments. |
+| [EFI-GNT](efi_gnt/README.md) | `efi_gnt` | EFI-GNT (Enzyme Function Initiative – Genome Neighborhood Tool) pairs directly with EFI-EST to leverage the frequent co-localization of functionally related genes... |

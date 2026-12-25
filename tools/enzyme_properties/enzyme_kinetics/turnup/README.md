@@ -2,8 +2,6 @@
 
 ![TurNuP Banner](assets/banner.jpg)
 
-Standalone pretrained inference wrapper and JSON coverage report auditor for **TurNuP** (enzyme turnover number `kcat` prediction from sequence and complete reaction SMILES).
-
 **TurNuP** is a machine-learning predictor for enzyme turnover numbers (`kcat`, s⁻¹) that accounts for the entire enzymatic reaction—both substrates and products—rather than modeling a single substrate in isolation. Developed to generalize better to unseen enzymes and reactions in genome-scale metabolic modeling, it provides accurate `kcat` estimates when complete reaction stoichiometry is known, making it especially useful for biocatalysis pathway design and enzyme variant screening.
 
 **Supported operations in ZymeKit:**
@@ -25,15 +23,13 @@ $$
 \hat{k}_{\text{cat}} = 10^{\hat{y}}
 $$
 
-**Original repository:** [https://github.com/AlexanderKroll/kcat_prediction_function](https://github.com/AlexanderKroll/kcat_prediction_function)
-
 ## Installation & Model Weights
 
 Set `PYTHON_BIN` to an environment containing PyTorch, NumPy, RDKit, and XGBoost (e.g., `prediction-restored/bin/python3.11`) and `TURNUP_DATA` to the local TurnUp model directory:
 
 ```bash
-export PYTHON_BIN=/data2026/public/ZymeScientist/environments/prediction-restored/bin/python3.11
-export TURNUP_DATA=/data2026/public/ZymeScientist/models/active/TurnUp
+export PYTHON_BIN=/path/to/conda/envs/tool/bin/python3.11
+export TURNUP_DATA=/path/to/model_weights
 bash install.sh --check
 ```
 
@@ -45,10 +41,6 @@ Point `TURNUP_DATA` to a directory containing:
 - `resources/data/saved_models/xgboost/xgboost_train_and_test.pkl`
 
 No weights are stored inside this toolkit directory, and `schema.json` keeps `"assets": []` so `TURNUP_DATA` can reference the full multi-directory bundle directly.
-
-**Local environment (this machine):**
-- Python interpreter: `/data2026/public/ZymeScientist/environments/prediction-restored/bin/python3.11`
-- Assets / weights path: `/data2026/public/ZymeScientist/models/active/TurnUp`
 
 ## Quickstart
 

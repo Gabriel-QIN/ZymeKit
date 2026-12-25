@@ -22,8 +22,6 @@ $$
 P(\text{interact} \mid \mathbf{x}) = \sigma(z) = \frac{1}{1 + e^{-z}}
 $$
 
-**Original repository:** [https://github.com/AlexanderKroll/ESP_prediction_function](https://github.com/AlexanderKroll/ESP_prediction_function)
-
 ## Installation & Model Weights
 
 Run `bash install.sh --check` with `PYTHON_BIN` pointing to a Python 3.10+ environment containing `numpy`, `torch`, `fair-esm`, `rdkit`, and `xgboost`, and `ESP_DATA` pointing to the `ESP_Kroll/data` directory.
@@ -41,10 +39,6 @@ Set `ESP_DATA` to a directory containing the three official Kroll ESP assets:
 - `saved_models/xgboost/xgboost_model_production_mode_gnn_esm1b_ts.dat`
 
 Required Python packages are listed in [requirements.txt](requirements.txt). No external repository checkout is required at inference time.
-
-**Local environment (this machine):**
-- Python interpreter: `/data2026/public/ZymeScientist/environments/zymeforge/bin/python`
-- Assets / weights path: `/data2026/public/ZymeScientist/models/extended/ESP_Kroll/data`
 
 ## Quickstart
 

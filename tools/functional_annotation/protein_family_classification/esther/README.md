@@ -1,6 +1,6 @@
 # ESTHER
 
-![esther Banner](assets/banner.jpg)
+![ESTHER Banner](assets/banner.jpg)
 
 **ESTHER** (ESTerases and α/β-Hydrolase Enzymes and Relatives) is a specialized database dedicated to the comprehensive classification, structural annotation, and phylogenetic analysis of the α/β-hydrolase fold superfamily. It organizes esterases, lipases, peptidases, haloperoxidases, and related non-catalytic proteins into homology-based families and structural blocks, linking sequence alignments, 3D structures, and catalytic triad annotations.
 

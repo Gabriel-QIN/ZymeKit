@@ -1,11 +1,7 @@
 # Structure Quality Assessment
 
-Part of **[Structure Analysis](../README.md)**.
+Stereochemical validation, Ramachandran analysis, and all-atom clash checking.
 
-Predicted or experimental 3D models may contain steric clashes, strained bond geometries, or Ramachandran outliers. **Structure quality assessment** validates stereochemical integrity before downstream docking, design, or simulation.
-
-## Tools
-
-| Tool | Key | Summary |
+| Tool | Key | Description |
 |---|---|---|
-| [molprobity](molprobity/README.md) | `molprobity` | MolProbity geometry only, no overall score. |
+| [MolProbity](molprobity/README.md) | `molprobity` | Validate protein stereochemistry including Ramachandran geometry, rotamers, and steric clashes. |

@@ -1,4 +1,4 @@
-# OphPred (OptimalPh)
+# OpHPred
 
 ![OpHPred Banner](assets/banner.jpg)
 
@@ -21,8 +21,6 @@ $$
 \widehat{\mathrm{pH}}_{\text{opt}} = f_{\text{XGB}}(\bar{\mathbf{e}})
 $$
 
-**Original repository:** [https://github.com/i-Molecule/optimalPh](https://github.com/i-Molecule/optimalPh)
-
 ![OphPred pipeline overview](https://github.com/i-Molecule/optimalPh/blob/e838ee46589996240ecad2e3ebee11ab9bdd0b1e/pictures/img_pipeline.jpeg?raw=true)
 
 ## Installation & Model Weights
@@ -41,10 +39,6 @@ Set `OPHPRED_DATA` to a directory containing:
 - `pretrained/model_xgboost`, `pretrained/model_knn`, and `pretrained/model_kmers`
 
 The predictor is cached in-process keyed by `(root, device)`.
-
-**Local environment (this machine):**
-- Python interpreter: `/data2026/public/ZymeScientist/environments/prediction-restored/bin/python3.11`
-- Assets / weights path: `/data2026/public/ZymeScientist/models/active/OphPred`
 
 ## Quickstart
 

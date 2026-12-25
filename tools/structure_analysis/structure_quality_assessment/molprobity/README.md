@@ -1,6 +1,6 @@
 # MolProbity
 
-![molprobity Banner](assets/banner.jpg)
+![MolProbity Banner](assets/banner.jpg)
 
 Validate protein stereochemistry including Ramachandran geometry, rotamers, and steric clashes.
 

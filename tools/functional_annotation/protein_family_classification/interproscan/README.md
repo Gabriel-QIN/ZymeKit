@@ -1,8 +1,6 @@
-# InterProScan report reader
+# InterProScan
 
 ![InterProScan Banner](assets/banner.jpg)
-
-Count match locations by analysis in a protein TSV export. Original repository: <https://github.com/ebi-pf-team/interproscan6>.
 
 InterProScan combines signature predictions from multiple member databases—including Pfam, PANTHER, SUPERFAMILY, and PRINTS—to assign protein domains, families, and functional sites in a unified TSV format. Reviewing per-database hit counts helps researchers assess annotation breadth and signature redundancy across large protein sets.
 

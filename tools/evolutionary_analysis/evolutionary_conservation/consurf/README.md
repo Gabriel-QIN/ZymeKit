@@ -1,4 +1,4 @@
-# ConSurf alignment summary
+# ConSurf
 
 ![ConSurf Banner](assets/banner.jpg)
 

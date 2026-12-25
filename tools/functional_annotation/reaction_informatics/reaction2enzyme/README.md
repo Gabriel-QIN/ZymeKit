@@ -1,10 +1,6 @@
-# reaction2enzyme
+# Reaction2Enzyme
 
 ![Reaction2Enzyme Banner](assets/banner.jpg)
-
-Search UniProt enzyme accessions by Rhea reaction SMILES (exact and similarity-ranked against rhea-reaction-smiles.tsv) or look up exact accessions by Rhea identifier. Original repository: <https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/function_search/reaction2enzyme>.
-
-Search UniProt enzyme accessions by Rhea reaction SMILES (exact and similarity-ranked against `rhea-reaction-smiles.tsv`) or look up exact UniProt cross-references by Rhea identifier in `rhea2uniprot.tsv`.
 
 **Scientific use cases:**
 

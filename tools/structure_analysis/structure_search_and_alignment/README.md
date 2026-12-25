@@ -1,17 +1,12 @@
-# Structure Search And Alignment
+# Structure Search & Alignment
 
-Part of **[Structure Analysis](../README.md)**.
+Fast 3D structure search, pairwise alignment, and multiple structural alignment.
 
-Protein 3D fold is often conserved long after sequence similarity fades below detection limits. **Structure search and alignment** compares backbones using metrics like TM-score and RMSD to discover remote structural homologs and superimpose active sites.
-
-## Tools
-
-| Tool | Key | Summary |
+| Tool | Key | Description |
 |---|---|---|
-| [dali](dali/README.md) | `dali` | Compare a single chain from each of two PDB inputs. |
-| [foldmason](foldmason/README.md) | `foldmason` | Align two inline PDB or mmCIF structures and return amino acid FASTA. |
-| [foldseek](foldseek/README.md) | `foldseek` | Search protein structures via Foldseek Web API (default), download hit PDB/mmCIF files in parallel from RCSB/AlphaFol... |
-| [protrek_structure_search](protrek_structure_search/README.md) | `protrek_structure_search` | — |
-| [tm_align](tm_align/README.md) | `tm_align` | Compare the first protein segment of two PDB or mmCIF records with TM-align. Return ordered length-normalized TM-scor... |
-| [tmvec](tmvec/README.md) | `tmvec` | Compute TM-Vec cosine similarity and distance between two existing records. No database search. |
-| [usalign](usalign/README.md) | `usalign` | Compare one selected chain from each of two supplied PDB or mmCIF records with US-align. Return TM-scores, model leng... |
+| [Foldseek](foldseek/README.md) | `foldseek` | Perform ultra-fast protein structure search and pairwise alignment using the 3Di structural alphabet. |
+| [DALI](dali/README.md) | `dali` | Compare protein 3D structures via distance-matrix alignment using DaliLite v5. |
+| [TM-align](tm_align/README.md) | `tm_align` | Align two protein structures and compute the length-independent TM-score and RMSD. |
+| [US-align](usalign/README.md) | `usalign` | Perform universal structure alignment of proteins, complexes, and nucleic acids with TM-score scoring. |
+| [TM-Vec](tmvec/README.md) | `tmvec` | Predict pairwise TM-scores directly from protein sequences using protein language model embeddings. |
+| [FoldMason](foldmason/README.md) | `foldmason` | Compute multiple protein structure alignments (MSTA) using 3Di structural alphabets and progressive alignment. |

@@ -21,8 +21,6 @@ $$
 P(\text{interact} \mid \mathbf{E}, \mathbf{S}) = \sigma\!\left(\mathbf{w}^{\top} \mathbf{h}_{\text{CLS}} + b\right) = \frac{1}{1 + e^{-(\mathbf{w}^{\top} \mathbf{h}_{\text{CLS}} + b)}}
 $$
 
-**Original repository:** [https://github.com/AlexanderKroll/ProSmith](https://github.com/AlexanderKroll/ProSmith)
-
 ## Installation & Model Weights
 
 Run `bash install.sh --check` with `PYTHON_BIN` pointing to a Python 3.10+ environment containing `torch`, `fair-esm`, and `transformers`, and `PROSMITH_DATA` pointing to the directory containing `ProSmith/` and `CLEAN/esm/`.
@@ -40,10 +38,6 @@ Set `PROSMITH_DATA` to a directory containing:
 - `ProSmith/hf_cache` (offline Hugging Face cache for `DeepChem/ChemBERTa-77M-MTR`)
 
 Required Python packages are listed in [requirements.txt](requirements.txt). No external repository checkout is required at inference time.
-
-**Local environment (this machine):**
-- Python interpreter: `/data2026/public/ZymeScientist/environments/zymeforge/bin/python`
-- Assets / weights path: `/data2026/public/ZymeScientist/models/active`
 
 ## Quickstart
 

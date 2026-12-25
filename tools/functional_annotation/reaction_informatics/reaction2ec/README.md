@@ -1,10 +1,6 @@
-# reaction2ec
+# Reaction2EC
 
 ![Reaction2EC Banner](assets/banner.jpg)
-
-Search EC numbers by Rhea reaction SMILES (exact and similarity-ranked against rhea-reaction-smiles.tsv) or look up exact EC cross-references by Rhea identifier. Original repository: <https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/EC/reaction2ec>.
-
-Search EC numbers by Rhea reaction SMILES (exact and similarity-ranked against `rhea-reaction-smiles.tsv`) or look up exact EC cross-references by Rhea identifier in `rhea2ec.tsv`.
 
 **Scientific use cases:**
 

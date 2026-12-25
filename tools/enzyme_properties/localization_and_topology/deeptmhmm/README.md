@@ -1,6 +1,6 @@
-# DeepTMHMM 1.0 Academic
+# DeepTMHMM
 
-![deeptmhmm Banner](assets/banner.jpg)
+![DeepTMHMM Banner](assets/banner.jpg)
 
 **DeepTMHMM 1.0** is a widely used deep-learning method for predicting the membrane topology of both alpha-helical and beta-barrel transmembrane proteins directly from sequence, while also distinguishing signal peptides and globular soluble proteins. By combining a pretrained protein language model with structured sequence decoding, it achieves high accuracy across membrane protein classes and helps researchers annotate enzyme localization, domain orientation, and construct boundaries before biochemical or structural studies.
 
@@ -22,8 +22,6 @@ $$
 
 Consensus selects the fold with the highest topology agreement count, breaking ties by CRF log-likelihood.
 
-**Original repository:** [https://services.healthtech.dtu.dk/services/DeepTMHMM-1.0/](https://services.healthtech.dtu.dk/services/DeepTMHMM-1.0/)
-
 ## Installation & Model Weights
 
 Obtain and unpack the academic release separately. From the toolkit directory on Linux x86-64, use a dedicated environment.
@@ -39,10 +37,6 @@ bash install.sh --check
 For an existing installation, activate it and run only the check. For mainline MCP, set the private `local.json` profile's `python` to that interpreter and `assets` to the extracted directory. Use absolute paths and run the catalog and MCP checks for this key.
 
 Keep the original Python modules, five fold archives and three ESM files together. The adapter checks [fold digests](folds.sha256) before loading old PyTorch archives. Only use trusted publisher files. [Dependencies](requirements.txt) target the tested Python 3.11 environment.
-
-**Local environment (this machine):**
-- Python interpreter: `/data2026/zhqin/ZymeScientist_dev/ZymeKit/data/enzyme_properties/localization_and_topology/deeptmhmm/env/bin/python`
-- Assets / weights path: `/data2026/zhqin/ZymeScientist_dev/ZymeKit/data/enzyme_properties/localization_and_topology/deeptmhmm/DeepTMHMM-Academic-License-v1.0`
 
 ## Quickstart
 

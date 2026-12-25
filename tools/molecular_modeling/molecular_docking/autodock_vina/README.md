@@ -1,8 +1,6 @@
-# AutoDock Vina – PDBQT splitting
+# AutoDock Vina
 
 ![AutoDock Vina Banner](assets/banner.jpg)
-
-Split a supplied PDBQT ensemble using AutoDock Vina's vina_split utility.
 
 AutoDock Vina is one of the most widely used open-source molecular docking engines for predicting small-molecule binding poses and estimating binding free energies in protein and enzyme active sites. It achieves fast, accurate pose generation across virtual screening campaigns using a multi-threaded empirical scoring function and iterated local search.
 

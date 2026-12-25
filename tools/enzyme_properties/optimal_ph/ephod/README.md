@@ -21,8 +21,6 @@ $$
 \widehat{\mathrm{pH}}_{\text{opt}} = \frac{\widehat{\mathrm{pH}}_{\text{RLATtr}} + \widehat{\mathrm{pH}}_{\text{SVR}}}{2}
 $$
 
-**Original repository:** [https://github.com/jafetgado/EpHod](https://github.com/jafetgado/EpHod)
-
 ## Installation & Model Weights
 
 Install runtime dependencies listed in [requirements.txt](requirements.txt) in an environment containing `fair-esm` 2.0.0 and PyTorch, then set `EPHOD_DATA` to the local EpHod model directory containing `weight/`.
@@ -39,10 +37,6 @@ Set `EPHOD_DATA` to a directory containing:
 - `weight/ESM1v-SVR.pkl` (SVR regressor and standardization statistics)
 
 Models are cached in-process keyed by `(root, device)`.
-
-**Local environment (this machine):**
-- Python interpreter: `/mnt/data2024/zhqin/miniforge3/envs/zymeforge/bin/python`
-- Assets / weights path: `/data2026/public/ZymeScientist/models/active/OneScience-Group--EpHod`
 
 ## Quickstart
 

@@ -2,10 +2,6 @@
 
 ![EnzymeCAGE Banner](assets/banner.jpg)
 
-Score enzyme-reaction compatibility pairs using pretrained EnzymeCAGE (GVP geometric pocket + ESM-C 600M + DRFP features). Original repository: <https://github.com/GENTEL-lab/EnzymeCAGE>.
-
-Score enzyme-reaction compatibility pairs using pretrained EnzymeCAGE (geometric pocket GVP + ESM-C 600M + DRFP features).
-
 **Scientific use cases:**
 
 Prioritize candidate enzymes for a target biochemical reaction, evaluate domain-specific fine-tuned checkpoints (e.g., P450, phosphatase, terpene), or benchmark pocket-reaction interaction models locally.

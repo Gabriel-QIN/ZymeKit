@@ -1,10 +1,6 @@
-# CLIPZyme
+# ClipZyme
 
 ![ClipZyme Banner](assets/banner.jpg)
-
-Encode an atom-mapped biochemical reaction with pretrained CLIPZyme and rank candidate enzymes from the screening index by cosine similarity. Original repository: <https://github.com/pgmikhael/CLIPZyme>.
-
-Encode an atom-mapped biochemical reaction with pretrained CLIPZyme and rank candidate enzymes from the local screening index by cosine similarity, or return the 1280-dimensional L2-normalized reaction embedding.
 
 **Scientific use cases:**
 
@@ -17,8 +13,6 @@ Screen enzyme libraries for candidate catalysts of a target atom-mapped reaction
 CLIPZyme learns a joint embedding space connecting reaction graphs (reactants and products with atom mappings) and enzyme protein representations via contrastive learning. At inference time, a query reaction $r$ and candidate enzyme $e$ are encoded into 1280-dimensional L2-normalized vectors $\mathbf{u}_r, \mathbf{v}_e \in \mathbb{R}^{1280}$ and scored via cosine similarity:
 
 $$s(r, e) = \frac{\mathbf{u}_r^\top \mathbf{v}_e}{\lVert \mathbf{u}_r \rVert_2 \lVert \mathbf{v}_e \rVert_2} = \hat{\mathbf{u}}_r^\top \hat{\mathbf{v}}_e$$
-
-Official repository: https://github.com/pgmikhael/CLIPZyme
 
 CLIPZyme aligns protein structure embeddings and chemical reaction transition-state embeddings in a shared contrastive space, scoring enzyme–reaction compatibility by cosine similarity.
 

@@ -21,8 +21,6 @@ $$
 \hat{T} = f_{\text{ResDense}}\!\left(\operatorname{MHConvAttn}(\mathbf{E})\right) \quad (^{\circ}\text{C})
 $$
 
-**Original repository:** [https://github.com/SizheQiu/Seq2Topt](https://github.com/SizheQiu/Seq2Topt)
-
 ## Installation & Model Weights
 
 Use a Python environment with PyTorch and `fair-esm`:
@@ -42,10 +40,6 @@ Set `SEQ2TOPT_DATA` to a directory containing:
 - `esm/esm2_t6_8M_UR50D.pt`
 - `model_topt_window.3_r2.0.57.pth` (for `endpoint="topt"`)
 - `model_tm_window.3_r2.0.76.pth` (for `endpoint="tm"`)
-
-**Local environment (this machine):**
-- Python interpreter: `/mnt/data2024/zhqin/miniforge3/envs/zymeforge/bin/python`
-- Assets / weights path: `/data2026/public/ZymeScientist/models/active/Seq2Topt`
 
 ## Quickstart
 

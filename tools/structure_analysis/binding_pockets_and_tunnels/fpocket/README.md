@@ -2,8 +2,6 @@
 
 ![fpocket Banner](assets/banner.jpg)
 
-Detect and summarize ligand-binding cavities in protein structures using Voronoi tessellation and alpha spheres.
-
 **fpocket** is a fast, geometry-based cavity-detection package for identifying and summarizing potential ligand-binding pockets across protein 3D structures. Because it operates purely on atomic geometry without requiring known ligands or training labels, it has become a standard first-pass tool for rapid pocket counting, comparative volume surveys across conformational ensembles, and druggability triage in enzyme and target characterization.
 
 **Supported operations in ZymeKit:**

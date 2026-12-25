@@ -1,17 +1,13 @@
 # Structure Prediction
 
-Part of **[Structure Analysis](../README.md)**.
+Single-sequence and biomolecular complex 3D structure prediction.
 
-Predicting atomic 3D structures directly from amino-acid sequences (and optionally ligands or nucleic acids) bridges the gap between genomic sequencing and structural biology. Modern deep learning models generate monomer and complex models with per-residue confidence (pLDDT, pTM, ipTM).
-
-## Tools
-
-| Tool | Key | Summary |
+| Tool | Key | Description |
 |---|---|---|
-| [alphafold2](alphafold2/README.md) | `alphafold2` | Predict protein structures locally with ColabFold / AlphaFold 2 (colabfold_batch), or summarize saved predicted-LDDT ... |
-| [alphafold3](alphafold3/README.md) | `alphafold3` | Predict biomolecular structures with AlphaFold 3 (operation='predict') or group existing atom confidence values by of... |
-| [boltz2](boltz2/README.md) | `boltz2` | Run Boltz-2 biomolecular structure prediction or aggregate saved PDE logits. |
-| [esmfold](esmfold/README.md) | `esmfold` | Predict single-chain protein 3D structure from an amino-acid sequence using ESMFold v1 (Meta AI / Hugging Face), or s... |
-| [esmfold2](esmfold2/README.md) | `esmfold2` | Reduce saved ESMFold2 confidence logits by atom and token with the installed SDK. |
-| [opendde](opendde/README.md) | `opendde` | Predict all-atom biomolecular structures with OpenDDE v1.2.0 (Apache-2.0, opendde_v1). |
-| [rosettafold3](rosettafold3/README.md) | `rosettafold3` | Verify RF3 assets by default or predict the fixed 5VHT dimer in single or batch mode on CPU or CUDA. |
+| [AlphaFold 2](alphafold2/README.md) | `alphafold2` | Predicts monomeric and multimeric protein 3D structures locally via ColabFold (colabfoldbatch) or reduces saved predicted-LDDT (pLDDT) logits. |
+| [AlphaFold 3](alphafold3/README.md) | `alphafold3` | Predicts all-atom biomolecular complex structures (proteins, nucleic acids, ligands, ions) with AlphaFold 3 or summarizes per-atom pLDDT confidence categories. |
+| [Boltz-2](boltz2/README.md) | `boltz2` | Runs open-source Boltz-2 biomolecular structure prediction (proteins, nucleic acids, ligands) or aggregates saved Predicted Distance Error (PDE) logits. |
+| [ESMFold](esmfold/README.md) | `esmfold` | ESMFold v1 is an ultra-fast, single-sequence protein structure predictor that generates 3D atomic coordinates directly from a primary amino-acid sequence without... |
+| [ESMFold2](esmfold2/README.md) | `esmfold2` | Reduces saved ESMFold2 50-bin atom-level pLDDT confidence logits to atom- and token-level means using the ESM SDK. |
+| [RoseTTAFold3](rosettafold3/README.md) | `rosettafold3` | RoseTTAFold3 (RF3, from RosettaCommons Foundry) is an open-source all-atom biomolecular structure prediction model built on AtomWorks tokenization and diffusion-based coordinate generation. |
+| [OpenDDE](opendde/README.md) | `opendde` | Predicts all-atom biomolecular structures with OpenDDE v1.2.0 (Apache-2.0, openddev1) or inspects the local model manifest. |

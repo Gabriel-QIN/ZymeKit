@@ -1,4 +1,4 @@
-# eggNOG-mapper report reader
+# eggNOG-mapper
 
 ![eggNOG-mapper Banner](assets/banner.jpg)
 

@@ -2,8 +2,6 @@
 
 ![GraphEC Banner](assets/banner.jpg)
 
-Predict EC numbers and catalytic active-site residue scores from a protein chain PDB structure using the pretrained GraphEC 5-fold GNN ensembles (ProtT5-XL + DSSP + 10 A geometric residue graph), or validate a top-five GraphEC text export. Original repository: <https://github.com/biomed-AI/GraphEC>.
-
 GraphEC predicts Enzyme Commission (EC) numbers across 5,106 classes and per-residue catalytic active-site scores from a single-chain PDB structure using the pretrained 5-fold `Active_sites` and 5-fold `EC_number` geometric GNN ensembles powered by `ProtT5-XL-UniRef50` embeddings and DSSP secondary-structure/ASA features. It also preserves `operation="inspect_report"` for validating top-five text exports.
 
 **Scientific use cases:**
@@ -19,8 +17,6 @@ $$\mathbf{h}_i^{(\ell+1)} = \phi\!\left(\mathbf{h}_i^{(\ell)}, \sum_{j \in \math
 
 The 5-fold `Active_sites` ensemble outputs per-residue catalytic probabilities and the 5-fold `EC_number` ensemble predicts probabilities across 5,106 EC classes.
 
-Official repository: https://github.com/biomed-AI/GraphEC
-
 GraphEC uses geometric graph neural networks on protein structures paired with pretrained sequence representations to predict EC numbers and active-site probabilities.
 
 ## Installation & Model Weights
@@ -33,7 +29,7 @@ Use an environment containing PyTorch, `torch_geometric`, `torch_scatter`, `tran
 
 ### Model Weights & Assets
 
-Set `GRAPHEC_DATA` to `/data2026/public/ZymeScientist/models/extended/GraphEC`, containing:
+Set `GRAPHEC_DATA` to `/path/to/model_weights`, containing:
 - `Active_sites/model/fold{0..4}.ckpt`
 - `EC_number/model/fold{0..4}.ckpt`
 - `EC_number/data/EC_idx.pkl`

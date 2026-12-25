@@ -1,11 +1,7 @@
 # Protease Cleavage Prediction
 
-Part of **[Enzyme Properties](../README.md)**.
+Prediction of protease-specific substrate cleavage sites.
 
-Proteases recognize and cleave specific peptide bond motifs. **Cleavage site prediction** identifies vulnerable processing sites for biologics stability engineering and pathway analysis.
-
-## Tools
-
-| Tool | Key | Summary |
+| Tool | Key | Description |
 |---|---|---|
-| [prosperousplus](prosperousplus/README.md) | `prosperousplus` | Predict protease cleavage sites from a single protein sequence using pretrained ProsperousPlus models (CPU-only PyCar... |
+| [ProsperousPlus](prosperousplus/README.md) | `prosperousplus` | ProsperousPlus is a machine-learning toolkit for predicting protease-specific cleavage sites across protein sequences by integrating 110 pretrained MEROPS protease models. |

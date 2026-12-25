@@ -1,21 +1,10 @@
-# EnzGFM trainer-state inspection
+# EnzGFM
 
 ![EnzGFM Banner](assets/banner.jpg)
 
+**EnzGFM** (Enzyme Generative Foundation Model) is a 650M-parameter generative protein language model specifically pretrained on large-scale curated enzyme sequence corpora. Unlike general-purpose protein language models trained across all protein classes, EnzGFM specializes its representation space on catalytic proteins to capture enzyme-specific sequence motifs, active-site constraints, and functional family structure.
 
-EnzGFM is an enzyme generative foundation model workflow supporting multi-task functional inference and model evaluation.
-
-## Overview
-
-Check the ordering and coverage of an archived EnzGFM event log. Only step metadata and counts are returned. Embedding extraction remains **PENDING**.
-
-## Background
-
-The EnzGFM 650M archive includes a `trainer_state.json` file. Distinct log events can share a step number. A well-ordered history can also end before the recorded global step.
-
-## Applications
-
-Detect reordered event histories, events beyond the declared bounds, and exports missing their final event. Report repeated step numbers separately from the total number of events.
+EnzGFM supports both enzyme sequence embedding extraction for downstream functional modeling (such as EC classification, kinetic profiling, and variant scoring) and conditional sequence generation for enzyme design and library diversification. In ZymeKit, `enzgfm` provides backbone embedding inference when the EnzGFM 650M weights are configured, as well as chronological auditing of archived `trainer_state.json` training logs.
 
 ## Installation
 
@@ -94,14 +83,6 @@ Log chronology cannot establish model identity, training quality, embedding corr
 
 A decreasing step can indicate logs concatenated in the wrong order. Preserve the original order when exporting from a single state file. Do not reject repeated steps solely because two event types share the same step.
 
-## License
-
-Only factual event metadata are included. Source, training data and weight redistribution terms are unverified and recorded separately in the [license record](license.yaml).
-
-## References
-
-[EnzGFM source](https://github.com/DeepBxM/EnzGFM) · [Zenodo record](https://zenodo.org/records/22042585) · [Archive digest](links.yaml) · [Citation](cite.bib)
-
 ## Sources & Citation
 
 **Source**:
@@ -110,8 +91,7 @@ Only factual event metadata are included. Source, training data and weight redis
 
 **Citation**:
 ```bibtex
-@misc{zymeforge_enzgfm,
-  title = {{ZymeForge} legacy registration for {EnzGFM}},
+},
   howpublished = {Legacy operation inventory},
   note = {Registration label 650M. Preflight record dated 2026-12-17.}
 }

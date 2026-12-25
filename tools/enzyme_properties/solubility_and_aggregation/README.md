@@ -1,14 +1,10 @@
-# Solubility And Aggregation
+# Solubility & Aggregation
 
-Part of **[Enzyme Properties](../README.md)**.
+Prediction of recombinant protein solubility and 3D aggregation propensity.
 
-Poor solubility and aggregation hotspots are leading causes of failure in recombinant enzyme expression and storage. **Solubility and aggregation prediction** highlights hydrophobic patches and ranks variants for improved soluble yield.
-
-## Tools
-
-| Tool | Key | Summary |
+| Tool | Key | Description |
 |---|---|---|
-| [aggrescan3d](aggrescan3d/README.md) | `aggrescan3d` | Compute structure-based protein aggregation propensity scores (A3D) in static mode using the Python 3 port of Aggresc... |
-| [netsolp](netsolp/README.md) | `netsolp` | Predict E. coli protein solubility and usability probabilities using the official quantized NetSolP-D ONNX models (ES... |
-| [plm_sol](plm_sol/README.md) | `plm_sol` | Predict binary E. coli protein solubility using PLM-Sol (ProtT5-XL-UniRef50 per-residue embeddings plus official biLS... |
-| [protsolm](protsolm/README.md) | `protsolm` | Predict binary protein solubility using ProtSolM (ESM-2 650M embeddings, ProtSSN k20_h512 EGNN, and DSSP/mdtraj struc... |
+| [NetSolP](netsolp/README.md) | `netsolp` | NetSolP (NetSolP-D) is a fast, sequence-based deep-learning predictor of Escherichia coli protein solubility and structural usability (likelihood of being both... |
+| [PLM_Sol](plm_sol/README.md) | `plm_sol` | PLM-Sol is a sequence-based deep-learning classifier that predicts binary E. |
+| [ProtSolM](protsolm/README.md) | `protsolm` | ProtSolM is a multimodal, structure-aware deep-learning predictor for binary protein solubility (soluble vs insoluble). |
+| [Aggrescan3D](aggrescan3d/README.md) | `aggrescan3d` | Aggrescan3D (A3D) is a structure-based method for predicting protein aggregation propensity from 3D coordinates, wrapped here in static mode using the Python 3 port... |

@@ -2,8 +2,6 @@
 
 ![CLEAN Banner](assets/banner.jpg)
 
-Predict EC numbers from a single protein sequence using CLEAN split100 (ESM-1b + LayerNormNet contrastive embeddings, max 1,022 residues), or validate an exported distance CSV with operation='inspect_report'. Original repository: <https://github.com/tttianhao/CLEAN>.
-
 Predict Enzyme Commission (EC) numbers from a single protein sequence using the official CLEAN `split100` contrastive learning model (ESM-1b + LayerNormNet), or inspect an exported CLEAN distance CSV with `operation="inspect_report"`.
 
 **Scientific use cases:**
@@ -17,8 +15,6 @@ CLEAN embeds enzyme sequences with ESM-1b (`esm1b_t33_650M_UR50S`), projects the
 $$d(\mathbf{z}, c) = \lVert \mathbf{z} - \boldsymbol{\mu}_c \rVert_2$$
 
 Sorting distances in ascending order $d_{(1)} \le d_{(2)} \le \dots \le d_{(K)}$, the maximum-separation rule selects the prefix $1, \dots, k^*$ that maximizes the gap between consecutive distances relative to the running mean separation.
-
-Official repository: https://github.com/tttianhao/CLEAN
 
 CLEAN (Contrastive Learning-enabled Enzyme ANnotation) learns a metric space for EC numbers using a triplet/supervised-contrastive loss over ESM-1b representations, ranking candidate EC clusters by Euclidean distance:
 

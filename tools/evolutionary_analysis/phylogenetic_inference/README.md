@@ -1,12 +1,8 @@
 # Phylogenetic Inference
 
-Part of **[Evolutionary Analysis](../README.md)**.
+Maximum-likelihood and approximate-maximum-likelihood phylogenetic tree reconstruction.
 
-Phylogenetic trees reconstruct the evolutionary relationships among homologous enzymes. **Phylogenetic inference** helps distinguish orthologs from paralogs, trace the emergence of novel substrate specificities, and guide ancestral sequence reconstruction.
-
-## Tools
-
-| Tool | Key | Summary |
+| Tool | Key | Description |
 |---|---|---|
-| [fasttree](fasttree/README.md) | `fasttree` | Infer a protein tree with FastTree. Return Newick, branch lengths and available local support. |
-| [iqtree](iqtree/README.md) | `iqtree` | Infer a protein tree with IQ-TREE. Return Newick and branch lengths for the supplied alignment. |
+| [IQ-TREE](iqtree/README.md) | `iqtree` | IQ-TREE is a fast, accurate, stochastic maximum-likelihood (ML) software package for inferring phylogenetic trees from multiple sequence alignments. |
+| [FastTree](fasttree/README.md) | `fasttree` | FastTree infers approximately-maximum-likelihood phylogenetic trees from large multiple sequence alignments (MSAs). |

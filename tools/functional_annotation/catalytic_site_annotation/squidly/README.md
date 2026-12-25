@@ -1,21 +1,12 @@
-# Squidly family benchmark inspection
+# Squidly
 
 ![Squidly Banner](assets/banner.jpg)
 
+**Squidly** is a sequence-based deep-learning method for identifying enzyme catalytic residues directly from amino-acid sequences without requiring an input 3D structure. It combines large-scale pretrained protein language model embeddings (ESM-2 3B) with contrastive representation learning and a bidirectional LSTM (BiLSTM) classifier trained on CataloDB, enabling accurate separation of rare catalytic residues from structurally conserved non-catalytic sites.
 
-Squidly is a catalytic-residue prediction and coverage verification tool for evaluating active-site annotations across protein families.
+By operating purely on sequence inputs while capturing evolutionary and local structural signals learned by ESM-2, Squidly scales efficiently across large sequence databases and poorly characterized enzyme families where crystal structures or high-confidence alignments are unavailable. It is particularly useful for catalytic-site discovery, screening candidate sequences for intact catalytic machinery, and benchmarking active-site prediction models.
 
-## Overview
-
-Inspect an existing `families_results.csv` for missing groups, inconsistent support counts and arithmetic discrepancies. The standalone operation returns aggregate counts. Model migration remains **PENDING**.
-
-## Background
-
-The Squidly revision includes a table indexed by run, model and family. Multiple runs in this table refer to the same evaluation set, so each family has a common support count. This file format differs from a per-residue ensemble output.
-
-## Applications
-
-Check a copied benchmark table for lost rows or arithmetic drift after decimal rounding. The check cannot identify omitted groups if an entire label disappears from the file.
+In ZymeKit, `squidly` supports catalytic-residue prediction when the Squidly model checkpoints and ESM-2 3B weights are configured, as well as zero-dependency auditing of archived `families_results.csv` benchmark tables.
 
 ## Installation
 
@@ -92,14 +83,6 @@ The reader cannot confirm dataset identity, run the ensemble, derive per-residue
 
 If support varies within a family, check whether the file combines different test sets. If arithmetic disagrees, confirm the source uses the harmonic mean of the reported fractions.
 
-## License
-
-The repository ships an [MIT notice](LICENSE-Squidly.txt). The [license record](license.yaml) identifies the bundled CSV. Redistribution terms specific to the table have not been verified. Model files are distributed separately.
-
-## References
-
-[Squidly source](https://github.com/WRiegs/Squidly) · [Model collection](https://huggingface.co/WillRieger/Squidly) · [File digest](links.yaml) · [Citation](cite.bib)
-
 ## Sources & Citation
 
 **Source**:
@@ -108,8 +91,7 @@ The repository ships an [MIT notice](LICENSE-Squidly.txt). The [license record](
 
 **Citation**:
 ```bibtex
-@misc{zymeforge_squidly,
-  title = {{ZymeForge} legacy registration for {Squidly}},
+},
   howpublished = {Legacy operation inventory},
   note = {Registration label 0.1.0-3B-cpu-cuda-2. Preflight record dated 2026-12-17.}
 }

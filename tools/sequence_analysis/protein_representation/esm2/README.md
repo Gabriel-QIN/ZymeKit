@@ -1,7 +1,5 @@
 # ESM-2
 
-Compute a whole-record ESM-2 embedding or pair similarity. The differences task compares existing equal-length records without a model. Inspect local vocabulary IDs with tokenize without running the model. Use alignment_summary on two aligned rows with - marking one gap. Original repository: <https://github.com/facebookresearch/esm>.
-
 ![ESM-2 Banner](assets/banner.jpg)
 
 ESM-2 is a family of Transformer protein language models pretrained with masked language modeling on UniRef50 that captures evolutionary, structural, and functional properties directly from single amino acid sequences. Pooled ESM-2 embeddings are widely used as general-purpose sequence features for remote homology detection, function prediction, and enzyme engineering.

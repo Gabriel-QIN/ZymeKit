@@ -2,8 +2,6 @@
 
 ![PiFold Banner](assets/banner.jpg)
 
-Standalone Python API (`api.py`).
-
 Fast one-shot graph neural network for backbone-conditioned protein inverse folding ([A4Bio/PiFold](https://github.com/A4Bio/PiFold)).
 
 PiFold is a high-speed, one-shot graph neural network for backbone-conditioned protein inverse folding. Instead of generating residues sequentially, it predicts the entire amino-acid sequence in parallel, achieving competitive sequence recovery on standard benchmarks with orders-of-magnitude faster inference than autoregressive models.

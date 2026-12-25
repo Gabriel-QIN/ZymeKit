@@ -1,6 +1,4 @@
-# ESM3 Open Small
-
-Tokenize a supplied sequence with the ESM3 SDK or compare observed differences in two supplied records. Model inference is unavailable in this MCP release. Use alignment_summary on two aligned rows with - marking one gap. Original repository: <https://github.com/evolutionaryscale/esm>.
+# ESM3
 
 ![ESM3 Banner](assets/banner.jpg)
 

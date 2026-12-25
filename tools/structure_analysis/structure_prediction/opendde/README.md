@@ -1,8 +1,8 @@
-# OpenDDE v1
-
-Predicts all-atom biomolecular structures with OpenDDE v1.2.0 (Apache-2.0, `opendde_v1`) or inspects the local model manifest.
+# OpenDDE
 
 ![OpenDDE Banner](assets/banner.jpg)
+
+Predicts all-atom biomolecular structures with OpenDDE v1.2.0 (Apache-2.0, `opendde_v1`) or inspects the local model manifest.
 
 **OpenDDE v1** (v1.2.0, `opendde_v1`) is an Apache-2.0 licensed all-atom biomolecular structure prediction model designed for permissive academic and commercial deployment. Offering both a general-purpose checkpoint (`opendde.pt`) and a specialized antibody–antigen checkpoint (`opendde_abag.pt`), it provides accessible Pairformer-and-diffusion folding for protein engineering, enzyme characterization, and biologics discovery.
 

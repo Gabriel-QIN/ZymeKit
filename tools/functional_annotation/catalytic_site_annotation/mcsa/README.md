@@ -1,6 +1,6 @@
 # M-CSA
 
-![mcsa Banner](assets/banner.jpg)
+![M-CSA Banner](assets/banner.jpg)
 
 **M-CSA** (Mechanism and Catalytic Site Atlas) is a manually curated database detailing the catalytic residues, cofactors, and step-by-step chemical reaction mechanisms of enzymes. Integrating structural information from the Protein Data Bank (PDB) with literature-verified mechanistic pathways, M-CSA serves as a gold-standard reference for studying enzyme catalysis and annotating active sites.
 

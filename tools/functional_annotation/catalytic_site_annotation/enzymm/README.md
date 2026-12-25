@@ -2,8 +2,6 @@
 
 ![EnzyMM Banner](assets/banner.jpg)
 
-Search a single PDB structure against M-CSA catalytic site templates with EnzyMM 0.5.0 (Singularity) and return ranked motif residue assignments and summary counts. Original repository: <https://github.com/RayHackett/enzymm>.
-
 ![EnzyMM overview](assets/enzymm-abstract.png)
 
 EnzyMM (Enzyme Motif Matcher) identifies conserved 3D catalytic site geometries by scanning protein structures against curated templates from the Mechanism and Catalytic Site Atlas (M-CSA). It builds on geometric subgraph matching (PyJess) paired with structural and functional scoring to pinpoint putative active-site residues even when overall sequence identity is low.

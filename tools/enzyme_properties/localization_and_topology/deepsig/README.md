@@ -21,8 +21,6 @@ $$
 \mathbf{y}^* = \arg\max_{\mathbf{y}} \log P(\mathbf{y} \mid \mathbf{x}_{1:96})
 $$
 
-**Original repository:** [https://github.com/BolognaBiocomp/deepsig](https://github.com/BolognaBiocomp/deepsig)
-
 ## Installation & Model Weights
 
 Use the TensorFlow 2.15 CPU runtime (`prediction-restored`) and export `DEEPSIG_DATA`:
@@ -32,10 +30,6 @@ Use the TensorFlow 2.15 CPU runtime (`prediction-restored`) and export `DEEPSIG_
 ```
 
 Set `DEEPSIG_DATA` to the DeepSig deployment directory containing `upstream/deepsig`, `upstream/models/{cnn,dnn,crf}`, and `upstream/tools/biocrf-static`.
-
-**Local environment (this machine):**
-- Python interpreter: `/data2026/public/ZymeScientist/environments/prediction-restored/bin/python3.11`
-- Assets / weights path: `/data2026/public/ZymeScientist/models/active/DeepSig`
 
 ## Quickstart
 
@@ -88,7 +82,7 @@ CPU-only deployment using TensorFlow 2.15 CPU, Keras 2.15, NumPy 1.26, Biopython
 - Uses only the first 96 N-terminal residues for classification, matching original DeepSig.
 - Does not distinguish Sec/Tat/lipoprotein subtypes.
 
-- If `DEEPSIG_DATA is not configured` is raised, export `DEEPSIG_DATA=/data2026/public/ZymeScientist/models/active/DeepSig`.
+- If `DEEPSIG_DATA is not configured` is raised, export `DEEPSIG_DATA=/path/to/model_weights`.
 - Explicit `device="cuda"` fails as expected because DeepSig is CPU-only.
 
 ## Sources & Citation

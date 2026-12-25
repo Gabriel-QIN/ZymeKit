@@ -1,4 +1,4 @@
-# EFI-GNT neighborhood counts
+# EFI-GNT
 
 ![EFI-GNT Banner](assets/banner.jpg)
 

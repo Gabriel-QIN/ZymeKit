@@ -22,8 +22,6 @@ s(\mathbf{u}, \mathbf{v}) = \frac{\mathbf{u}^{\top} \mathbf{v}}{\|\mathbf{u}\|_2
 \hat{y} = \mathbb{I}\!\left[s(\mathbf{u}, \mathbf{v}) \ge 0.5\right]
 $$
 
-**Original repository:** [https://github.com/dzjxzyd/FusionESP_server_1280](https://github.com/dzjxzyd/FusionESP_server_1280)
-
 ![FusionESP-1280 architecture overview](https://github.com/dzjxzyd/FusionESP_server_1280/blob/9507453b0a72ff5d76156686b3eade81a067feda/static/css/Whole%20architecture.png?raw=true)
 
 ## Installation & Model Weights
@@ -42,10 +40,6 @@ Set `FUSIONESP_DATA` to a directory containing:
 - `MoLFormer-XL-both-10pct/` (`config.json`, `tokenizer_config.json`, `vocab.json`, `modeling_molformer.py`, `configuration_molformer.py`, `tokenization_molformer.py`, `model.safetensors`)
 
 The ESM-2 650M checkpoint (`esm2_t33_650M_UR50D.pt`) is located via `FUSIONESP_ESM`, inside `FUSIONESP_DATA`, or in a sibling `shared-esm/` directory. Required Python packages are listed in [requirements.txt](requirements.txt).
-
-**Local environment (this machine):**
-- Python interpreter: `/data2026/public/ZymeScientist/environments/zymeforge/bin/python`
-- Assets / weights path: `/data2026/public/ZymeScientist/models/extended/FusionESP`
 
 ## Quickstart
 

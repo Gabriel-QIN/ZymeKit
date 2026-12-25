@@ -21,8 +21,6 @@ $$
 P(\text{active}) = \sigma(z) = \frac{1}{1 + e^{-z}}
 $$
 
-**Original repository:** [https://github.com/antecede/EZSpecificity](https://github.com/antecede/EZSpecificity)
-
 ## Installation & Model Weights
 
 Run `bash install.sh --check` with `PYTHON_BIN` pointing to a Python 3.10+ environment containing `torch`, `torch_geometric`, `lmdb`, `easydict`, `pyyaml`, and `pandas`, and `EZSPECIFICITY_DATA` pointing to the EZSpecificity (`ESP`) asset directory.
@@ -40,10 +38,6 @@ Set `EZSPECIFICITY_DATA` to a directory containing:
 - `verification/prepared.yml` and its referenced LMDB/structure assets (for `prepared_config="bundled"`)
 
 Required Python packages are listed in [requirements.txt](requirements.txt).
-
-**Local environment (this machine):**
-- Python interpreter: `/data2026/public/ZymeScientist/environments/runtime-env/bin/python`
-- Assets / weights path: `/data2026/public/ZymeScientist/models/extended/ESP`
 
 ## Quickstart
 

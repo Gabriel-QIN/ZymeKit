@@ -1,6 +1,6 @@
 # STRIDE
 
-![stride Banner](assets/banner.jpg)
+![STRIDE Banner](assets/banner.jpg)
 
 Assign secondary structure to protein coordinates using hydrogen-bond energy and backbone torsion-angle propensities.
 

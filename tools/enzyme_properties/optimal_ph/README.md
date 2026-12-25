@@ -1,14 +1,10 @@
-# Optimal Ph
+# Optimal pH
 
-Part of **[Enzyme Properties](../README.md)**.
+Prediction of enzyme optimum catalytic pH and pH-activity profiles.
 
-Every enzyme operates best within a characteristic pH window dictated by the protonation states of its catalytic and surrounding residues. **Optimal pH prediction** helps select or engineer enzymes suited to acidic, neutral, or alkaline industrial conditions.
-
-## Tools
-
-| Tool | Key | Summary |
+| Tool | Key | Description |
 |---|---|---|
-| [ephod](ephod/README.md) | `ephod` | Predict enzyme optimal pH from a single protein sequence using EpHod (ESM-1v + RLATtr and SVR ensemble), or reconcile... |
-| [graph_ec_ph](graph_ec_ph/README.md) | `graph_ec_ph` | Classify enzyme optimum pH into acidic (<5), neutral (5-9), or alkaline (>9) using the five-fold GraphEC-pH geometric... |
-| [ophpred](ophpred/README.md) | `ophpred` | Predict enzyme optimal pH from a single protein sequence using OphPred (OptimalPh: ESM-2 650M with XGBoost, KNN, and ... |
-| [ophreda](ophreda/README.md) | `ophreda` | Predict enzyme optimal pH from a single protein sequence using OpHReda (ESM-2 150M + retrieved embedding augmentation... |
+| [EpHod](ephod/README.md) | `ephod` | EpHod is a deep-learning method for predicting enzyme optimal catalytic pH (pHopt) directly from a single amino-acid sequence, without requiring 3D structures or experimental titration data. |
+| [OpHPred](ophpred/README.md) | `ophpred` | OphPred (OptimalPh) is a sequence-based predictor of continuous enzyme optimal pH that combines pretrained ESM-2 protein language model embeddings with classical... |
+| [OpHReda](ophreda/README.md) | `ophreda` | OpHReda is a retrieval-augmented deep-learning model for predicting continuous enzyme optimal pH directly from a single protein sequence. |
+| [GraphEC-pH](graph_ec_ph/README.md) | `graph_ec_ph` | GraphEC-pH is a structure-aware geometric graph neural network that classifies enzymes into acidic (pH < 5), neutral (5 <= pH <= 9), or alkaline (pH > 9) optimum-pH regimes. |

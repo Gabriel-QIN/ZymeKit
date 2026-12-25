@@ -1,4 +1,4 @@
-# EFI-EST network density
+# EFI-EST
 
 ![EFI-EST Banner](assets/banner.jpg)
 

@@ -8,7 +8,7 @@ MEROPS organizes proteolytic enzymes using a hierarchical, structure-based class
 
 Spanning animals, plants, fungi, bacteria, archaea, and viruses, MEROPS catalogs catalytic types, active-site residues, substrates, cleavage sites, and inhibitors, with cross-references to major resources such as PANTHER.
 
-MEROPS family and subfamily examples. Original repository: <https://www.ebi.ac.uk/merops/>.
+MEROPS family and subfamily examples.
 
 ## Installation & Model Weights
 

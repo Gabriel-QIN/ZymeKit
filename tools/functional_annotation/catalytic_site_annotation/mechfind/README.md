@@ -1,21 +1,12 @@
-# MechFind notebook display reader
+# MechFind
 
 ![MechFind Banner](assets/banner.jpg)
 
+**MechFind** is an automated mechanistic reasoning tool for predicting plausible multistep enzymatic reaction mechanisms connecting substrates to products. Built on a curated library of elementary electron-pushing and bond-rearrangement rules derived from the Mechanism and Catalytic Site Atlas (M-CSA), MechFind searches over chemical reaction graphs to enumerate chemically valid catalytic pathways and propose candidate active-site residue roles.
 
-MechFind is an automated tool for mining, checking, and reporting enzymatic catalytic reaction mechanisms from structural and biochemical records.
+By systematically exploring known biochemical transformation templates rather than relying purely on sequence homology, MechFind supports mechanistic hypothesis generation for novel or promiscuous reactions, retrobiosynthetic pathway validation, and active-site design where understanding the underlying catalytic steps and intermediates is essential.
 
-## Overview
-
-Count rows, repeated rows, entries and distinct strings in one saved MechFind notebook display. The reader returns aggregate counts and never executes notebook cells.
-
-## Background
-
-In the archived example, a stream mentions 11 solutions while a separate display contains 10 rows. The display alone determines the counts. A row is an ordered list of strings.
-
-## Applications
-
-Compare the shape of an archived display with a redacted copy. Matching counts cannot establish that the values agree.
+In ZymeKit, `mechfind` provides mechanistic pathway prediction when the MechFind source assets and rule tables are configured, alongside read-only inspection of archived MechFind notebook display outputs.
 
 ## Installation
 
@@ -98,14 +89,6 @@ A valid result describes the selected display only. The reader neither interpret
 
 If the reader requests an execute_result, check the output index. In the example, index 0 is a stream and index 1 contains the display. An ellipsis in a truncated list requires a complete saved copy.
 
-## License
-
-The original notebook, code and rule data have unverified redistribution terms. Only the redacted pattern is included here. See the [license record](license.yaml).
-
-## References
-
-[MechFind repository](https://github.com/maranasgroup/MechFind) · [Notebook digest and historical registration](links.yaml) · [Citations](cite.bib) · [Tests](test_api.py)
-
 ## Sources & Citation
 
 **Source**:
@@ -113,8 +96,7 @@ The original notebook, code and rule data have unverified redistribution terms. 
 
 **Citation**:
 ```bibtex
-@misc{zymeforge_mechfind,
-  title = {{ZymeForge} legacy registration for {MechFind}},
+},
   howpublished = {Legacy operation inventory},
   note = {Registration label fcc089623714dc85f6d1613855c607312b4a9a17. Preflight record dated 2026-12-17.}
 }

@@ -2,8 +2,6 @@
 
 ![ESM-1v Banner](assets/banner.jpg)
 
-Standalone Python API (`api.py`).
-
 Zero-shot protein language model (`esm1v_t33_650M_UR90S_1`) for scoring single-site mutation effects via log-likelihood ratios ([facebookresearch/esm](https://github.com/facebookresearch/esm)).
 
 ESM-1v (`esm1v_t33_650M_UR90S_1`) is a 650M-parameter protein language model developed specifically for zero-shot prediction of mutation effects on protein function without requiring task-specific experimental training data. Because it learns evolutionary constraints directly from UniRef90, it correlates strongly with deep mutational scanning (DMS) phenotypes across diverse enzymes and binding proteins.

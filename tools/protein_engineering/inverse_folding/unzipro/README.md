@@ -2,8 +2,6 @@
 
 ![unZipro Banner](assets/banner.jpg)
 
-Standalone Python API (`api.py`).
-
 Structure-conditioned inverse-folding model predicting amino-acid sequence probabilities and recovery from a protein PDB structure.
 
 unZipro is a structure-conditioned inverse-folding model that predicts amino-acid probability distributions and sequence recovery directly from a protein 3D backbone structure. It provides an independent, lightweight sequence–structure compatibility evaluator that complements graph- and Transformer-based inverse folders such as ProteinMPNN and ESM-IF1.
@@ -18,7 +16,7 @@ unZipro encodes protein backbone geometry into learned residue-level structural 
 
 ## Installation & Model Weights
 - **Check environment & assets**: `bash install.sh --check`
-- **Conda environment**: `unZipro` (`/mnt/data2024/zhqin/miniforge3/envs/unZipro/bin/python`) when available.
+- **Conda environment**: `unZipro` (`/path/to/local_env`) when available.
 - **Environment variable**: Set `UNZIPRO_DATA` to the directory containing original source and weights.
 
 ## Quickstart
@@ -36,7 +34,7 @@ python3 zymekit.py run unzipro @examples/request.json
 
 ### Standalone `api.py`
 ```bash
-/mnt/data2024/zhqin/miniforge3/envs/unZipro/bin/python tools/protein_engineering/inverse_folding/unzipro/test_api.py
+/path/to/local_env tools/protein_engineering/inverse_folding/unzipro/test_api.py
 ```
 
 ### Interactive Notebook

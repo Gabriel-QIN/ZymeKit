@@ -119,9 +119,9 @@ order,module,categories,category,web_id,id,title,mode,category_order
 137,Molecular Modeling,Molecular Dynamics,molecular_dynamics,openmm,openmm,OpenMM,local,36
 138,Molecular Modeling,Molecular Dynamics,molecular_dynamics,gromacs,gromacs,GROMACS,local,36
 139,Molecular Modeling,Molecular Dynamics Analysis,molecular_dynamics_analysis,mdanalysis,mdanalysis,MDAnalysis,local,37
-172,functional_annotation,catalytic_site_annotation,catalytic_site_annotation,,easifa,EasIFA,standalone,99
-173,functional_annotation,catalytic_site_annotation,catalytic_site_annotation,,mechfind,MechFind,standalone,99
-174,functional_annotation,catalytic_site_annotation,catalytic_site_annotation,,squidly,Squidly,standalone,99
-175,functional_annotation,function_and_ec_prediction,function_and_ec_prediction,,enzgfm,EnzGFM,standalone,99
-185,enzyme_properties,thermostability_and_optimal_temperature,thermostability_and_optimal_temperature,,seq2tm,Seq2Tm,standalone,99
-190,structure_analysis,metal_binding_sites,metal_binding_sites,,prime,PRIME,standalone,1
+172,Functional Annotation,catalytic_site_annotation,catalytic_site_annotation,,easifa,EasIFA,standalone,99
+173,Functional Annotation,catalytic_site_annotation,catalytic_site_annotation,,mechfind,MechFind,standalone,99
+174,Functional Annotation,catalytic_site_annotation,catalytic_site_annotation,,squidly,Squidly,standalone,99
+175,Functional Annotation,function_and_ec_prediction,function_and_ec_prediction,,enzgfm,EnzGFM,standalone,99
+185,Enzyme Properties,thermostability_and_optimal_temperature,thermostability_and_optimal_temperature,,seq2tm,Seq2Tm,standalone,99
+190,Structure Analysis,metal_binding_sites,metal_binding_sites,,prime,PRIME,standalone,1

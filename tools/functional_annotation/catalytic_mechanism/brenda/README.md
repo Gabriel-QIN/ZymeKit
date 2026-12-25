@@ -1,6 +1,6 @@
 # BRENDA
 
-![brenda Banner](assets/banner.jpg)
+![BRENDA Banner](assets/banner.jpg)
 
 **BRENDA** (BRaunschweig ENzyme DAtabase) is one of the most comprehensive enzyme information systems, compiling manually extracted and text-mined biochemical, kinetic, and molecular data from primary literature. Organized by Enzyme Commission (EC) numbers, it covers substrate specificity, kinetic parameters ($K_m$, $k_{cat}$), inhibitors, cofactors, optimal pH/temperature, and organismal distribution.
 

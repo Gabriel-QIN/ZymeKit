@@ -1,4 +1,4 @@
-# OrthoFinder report reader
+# OrthoFinder
 
 ![OrthoFinder Banner](assets/banner.jpg)
 

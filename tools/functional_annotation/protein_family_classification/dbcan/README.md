@@ -1,8 +1,6 @@
-# dbCAN report reader
+# dbCAN
 
 ![dbCAN Banner](assets/banner.jpg)
-
-Run real dbCAN CAZyme annotation on protein FASTA or summarize an existing overview.tsv report. Original repository: <https://github.com/bcb-unl/run_dbcan_new>.
 
 dbCAN integrates complementary annotation methods (such as HMMER profile searches, DIAMOND homology, and dbCAN_sub) to classify carbohydrate-active enzymes (CAZymes) into standardized CAZy families. Comparing consensus calls across multiple tools helps researchers distinguish high-confidence family assignments from marginal hits.
 

@@ -2,8 +2,6 @@
 
 ![UniKP Banner](assets/banner.jpg)
 
-Standalone pretrained inference wrapper and JSON report auditor for **UniKP** (unified enzyme kinetic parameter prediction: `kcat`, `Km`, and `kcat_Km`).
-
 **UniKP** is a unified machine-learning framework for predicting all three core enzyme kinetic constants—turnover number (`kcat`, s⁻¹), Michaelis constant (`Km`, mM), and catalytic efficiency (`kcat_Km`, s⁻¹ mM⁻¹)—from enzyme sequences and substrate SMILES strings. By pairing pretrained protein and chemical language models with tree-based regression, it offers fast, structure-free kinetic screening across diverse enzyme–substrate pairs to guide rational engineering and metabolic modeling.
 
 **Supported operations in ZymeKit:**
@@ -23,8 +21,6 @@ $$
 \hat{y} = \frac{1}{T} \sum_{t=1}^{T} f_t(\mathbf{x}), \qquad \hat{k} = 10^{\hat{y}}
 $$
 
-**Original repository:** [https://github.com/Luo-SynBioLab/UniKP](https://github.com/Luo-SynBioLab/UniKP)
-
 ![UniKP architecture overview](https://github.com/Luo-SynBioLab/UniKP/blob/3ad5576aaa2c8c0dd0e0b6c283c1d365ab23c6ea/Figures/UniKP.png?raw=true)
 
 ## Installation & Model Weights
@@ -32,8 +28,8 @@ $$
 Set `PYTHON_BIN` to an environment containing PyTorch, NumPy, Transformers, and scikit-learn (e.g., `prediction-restored/bin/python3.11`) and `UNIKP_DATA` to the local UniKP model directory:
 
 ```bash
-export PYTHON_BIN=/data2026/public/ZymeScientist/environments/prediction-restored/bin/python3.11
-export UNIKP_DATA=/data2026/public/ZymeScientist/models/active/UniKP
+export PYTHON_BIN=/path/to/conda/envs/tool/bin/python3.11
+export UNIKP_DATA=/path/to/model_weights
 bash install.sh --check
 ```
 
@@ -45,10 +41,6 @@ Point `UNIKP_DATA` to a directory containing:
 - `model/official/UniKP for {kcat,Km,kcat_Km}.pkl`
 
 No weights are stored inside this toolkit directory, and `schema.json` keeps `"assets": []` so `UNIKP_DATA` can reference the full multi-directory bundle directly.
-
-**Local environment (this machine):**
-- Python interpreter: `/data2026/public/ZymeScientist/environments/prediction-restored/bin/python3.11`
-- Assets / weights path: `/data2026/public/ZymeScientist/models/active/UniKP`
 
 ## Quickstart
 

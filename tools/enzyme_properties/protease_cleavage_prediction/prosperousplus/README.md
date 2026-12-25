@@ -21,8 +21,6 @@ $$
 P(\text{cleavage} \mid \mathbf{x}_{\mathcal{S}}) = f_{\text{AutoML}}(\mathbf{x}_{\mathcal{S}}) \in [0, 1]
 $$
 
-**Original repository:** [https://github.com/lifuyi774/ProsperousPlus](https://github.com/lifuyi774/ProsperousPlus)
-
 ## Installation & Model Weights
 
 Use the `zymeforge-prosperousplus` environment (PyCaret 2.3.10, scikit-learn 1.0.2, pandas 1.3.5, numpy 1.19.5):
@@ -31,11 +29,7 @@ Use the `zymeforge-prosperousplus` environment (PyCaret 2.3.10, scikit-learn 1.0
 ./install.sh --check
 ```
 
-Set `PROSPEROUSPLUS_DATA` to `/data2026/public/ZymeScientist/models/extended/sources/lifuyi774--ProsperousPlus`, containing `DataProcessing.py`, `AODE.py`, `Scores.py`, and `finalModels/<protease>/`.
-
-**Local environment (this machine):**
-- Python interpreter: `/data2026/public/ZymeScientist/environments/zymeforge-prosperousplus/bin/python`
-- Assets / weights path: `/data2026/public/ZymeScientist/models/extended/sources/lifuyi774--ProsperousPlus`
+Set `PROSPEROUSPLUS_DATA` to `/path/to/model_weights`, containing `DataProcessing.py`, `AODE.py`, `Scores.py`, and `finalModels/<protease>/`.
 
 ## Quickstart
 

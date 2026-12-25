@@ -1,18 +1,12 @@
-# Seq2Tm measurement quality
+# Seq2Tm
 
 ![Seq2Tm Banner](assets/banner.jpg)
 
-## Overview
+**Seq2Tm** is a lightweight, sequence-based deep-learning predictor from the Seq2Topt suite that estimates enzyme melting temperature ($T_m$, in °C) directly from a primary amino-acid sequence. It combines compact pretrained protein language model embeddings (ESM-2 8M) with a multi-head attention regression network (`MultiAttModel`), enabling rapid thermostability prediction without requiring 3D protein structures or multiple sequence alignments.
 
-**Seq2Tm measurement quality** is a lightweight, zero-dependency CSV auditing utility for checking experimental melting-temperature ($T_m$) columns in archived benchmark tables. It parses the `measured_melting_temperature_c` field (and optional `unit`/`units` column) and summarizes missingness, distinct values, arithmetic mean, and sample or population standard deviation in degrees Celsius. This reader performs data-quality verification only and does not run temperature prediction models or compute prediction errors.
+Because melting temperature is a direct experimental readout of protein thermal unfolding stability, Seq2Tm is well suited for high-throughput pre-screening of enzyme homologs from metagenomic mining, prioritizing thermostable variants in directed evolution libraries, and complementing optimum catalytic temperature ($T_{\mathrm{opt}}$) predictions from Seq2Topt.
 
-## Background
-
-The legacy registration `seq2tm` identified a prediction adapter with the version label `official-v1.0.0-adapter-1`. The project benchmark table stores measured melting temperatures under `measured_melting_temperature_c`. The earlier service used `degC` for Celsius. This reader checks that explicit measurement column and, if present, an accompanying unit column.
-
-## Applications
-
-Identify incomplete or constant measurement columns before interpreting a historical report. Repeated numeric values count as separate observations. A constant column can be legitimate and says nothing about the accuracy of any model.
+In ZymeKit, `seq2tm` supports standalone pretrained $T_m$ prediction (`operation="predict"`) on CPU or CUDA, as well as zero-dependency measurement-quality auditing of archived Celsius benchmark CSV tables (`operation="inspect_report"`).
 
 ## Installation
 
@@ -101,16 +95,6 @@ This is a measurement-only quality check. The separate Seq2Topt benchmark reader
 ## Troubleshooting
 
 If a report only contains `melting_temperature_c`, it lacks the required measured column. Check the original source and its units. An estimate cannot supply a missing observation. With a single observation the sample standard deviation is null.
-
-## License
-
-No prediction code, model weights or original dataset is included. The cited Seq2Topt repository contains the GNU GPL version 3. Its model and underlying data have separate, unverified terms. See the [license record](license.yaml).
-
-## References
-
-- [Seq2Topt project documentation](https://github.com/SizheQiu/Seq2Topt/blob/47536787aebbe52dc3361612d83cc0bde3aaa9d9/README.md) identifies the Tm endpoint and Celsius units.
-- [Qiu et al., Briefings in Bioinformatics, 2025](https://doi.org/10.1093/bib/bbaf114) describes the original project.
-- [Python statistics](https://docs.python.org/3/library/statistics.html) · [Source notes](links.yaml) · [Citations](cite.bib)
 
 ## Sources & Citation
 

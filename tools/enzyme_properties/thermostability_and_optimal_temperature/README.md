@@ -1,14 +1,9 @@
-# Thermostability And Optimal Temperature
+# Thermostability & Optimal Temperature
 
-Part of **[Enzyme Properties](../README.md)**.
+Prediction of melting temperature (Tm), optimum temperature (Topt), and thermostability.
 
-Industrial biocatalysis often requires enzymes that stay folded and active at elevated temperatures. **Thermostability and {	ext{opt}}$ prediction** estimates melting temperature ($) and optimal operating temperature to guide heat-tolerant enzyme discovery.
-
-## Tools
-
-| Tool | Key | Summary |
+| Tool | Key | Description |
 |---|---|---|
-| [seq2tm](seq2tm/README.md) | `seq2tm` | Predict enzyme melting temperature (Tm, in degrees Celsius) from a single protein sequence using standalone Seq2Tm (E... |
-| [seq2topt](seq2topt/README.md) | `seq2topt` | Predict enzyme optimum temperature (Topt) or melting temperature (Tm) in degrees Celsius using Seq2Topt/Seq2Tm (ESM-2... |
-| [temstapro](temstapro/README.md) | `temstapro` | Predict protein thermostability across nine temperature thresholds (40-80 °C) using TemStaPro (ProtT5-XL-UniRef50 emb... |
-| [tm_filter](tm_filter/README.md) | `tm_filter` | — |
+| [TemStaPro](temstapro/README.md) | `temstapro` | TemStaPro is a protein language model framework that predicts enzyme thermostability as calibrated probabilities across nine discrete temperature thresholds from 40... |
+| [Seq2Topt](seq2topt/README.md) | `seq2topt` | Seq2Topt is a lightweight, sequence-based deep-learning predictor of enzyme optimum catalytic temperature (Topt) and, via its companion Seq2Tm checkpoint, protein... |
+| [Seq2Tm](seq2tm/README.md) | `seq2tm` | Seq2Tm is a lightweight, sequence-based deep-learning predictor from the Seq2Topt suite that estimates enzyme melting temperature (Tm, in °C) directly from a primary amino-acid sequence. |
