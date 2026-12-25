@@ -1,4 +1,0 @@
-# Conda environment for the phmmer two-record comparison.
-python=3.11
-pip
-hmmer=3.4
