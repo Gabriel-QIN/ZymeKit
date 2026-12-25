@@ -215,6 +215,10 @@ def worker(
         PYTHONDONTWRITEBYTECODE="1",
         PYTHONOPTIMIZE="",
     )
+    if not visible:
+        env["JAX_PLATFORMS"] = "cpu"
+    else:
+        env.pop("JAX_PLATFORMS", None)
     if "bin" in profile:
         env["PATH"] = profile["bin"] + os.pathsep + env.get("PATH", os.defpath)
     # Some JAX wheels require their matching ptxas and cuDNN. Keep the override

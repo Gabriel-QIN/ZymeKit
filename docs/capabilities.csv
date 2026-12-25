@@ -51,14 +51,14 @@ brenda,BRENDA,Functional Annotation,catalytic_mechanism,Database lookup,CPU,yes,
 sabio_rk,SABIO-RK,Functional Annotation,catalytic_mechanism,Database lookup,CPU,yes,2026-12-18
 kegg_reaction,KEGG Reaction,Functional Annotation,catalytic_mechanism,Database lookup,CPU,yes,2026-12-18
 discode,DISCODE,Functional Annotation,cofactor_prediction_and_annotation,Local inference,CPU · GPU,yes,2026-12-18
-alphafold2,AlphaFold 2,Structure Analysis,structure_prediction,Local inference,CPU · GPU,no,
-alphafold3,AlphaFold 3,Structure Analysis,structure_prediction,Local inference,CPU · GPU,no,
-boltz2,Boltz-2,Structure Analysis,structure_prediction,Local inference,CPU · GPU,no,
+alphafold2,AlphaFold 2,Structure Analysis,structure_prediction,Local inference,CPU · GPU,yes,2026-12-25
+alphafold3,AlphaFold 3,Structure Analysis,structure_prediction,Local inference,CPU · GPU,yes,2026-12-25
+boltz2,Boltz-2,Structure Analysis,structure_prediction,Local inference,CPU · GPU,yes,2026-12-25
 esmfold,ESMFold,Structure Analysis,structure_prediction,Local inference,CPU · GPU,yes,2026-12-23
 esmfold2,ESMFold2,Structure Analysis,structure_prediction,Local inference,CPU · GPU,yes,2026-12-25
 rosettafold3,RoseTTAFold3,Structure Analysis,structure_prediction,Local inference,CPU · GPU,yes,2026-12-23
 opendde,OpenDDE,Structure Analysis,structure_prediction,Local inference,CPU · GPU,yes,2026-12-24
-foldseek,Foldseek,Structure Analysis,structure_search_and_alignment,Local inference,CPU,no,
+foldseek,Foldseek,Structure Analysis,structure_search_and_alignment,Local inference,CPU,yes,2026-12-25
 dali,DALI,Structure Analysis,structure_search_and_alignment,Local inference,CPU,yes,2026-12-19
 tm_align,TM-align,Structure Analysis,structure_search_and_alignment,Local inference,CPU,yes,2026-12-18
 usalign,US-align,Structure Analysis,structure_search_and_alignment,Local inference,CPU,yes,2026-12-18
@@ -89,24 +89,24 @@ seq2topt,Seq2Topt,Enzyme Properties,thermostability_and_optimal_temperature,Loca
 netsolp,NetSolP,Enzyme Properties,solubility_and_aggregation,Local inference,CPU · GPU,yes,2026-12-23
 plm_sol,PLM_Sol,Enzyme Properties,solubility_and_aggregation,Local inference,CPU · GPU,yes,2026-12-23
 protsolm,ProtSolM,Enzyme Properties,solubility_and_aggregation,Local inference,CPU · GPU,yes,2026-12-25
-aggrescan3d,Aggrescan3D,Enzyme Properties,solubility_and_aggregation,Local inference,CPU,no,
+aggrescan3d,Aggrescan3D,Enzyme Properties,solubility_and_aggregation,Local inference,CPU,yes,2026-12-25
 deeptmhmm,DeepTMHMM,Enzyme Properties,localization_and_topology,Local inference,CPU · GPU,yes,2026-12-23
 deepsig,DeepSig,Enzyme Properties,localization_and_topology,Local inference,CPU · GPU,yes,2026-12-23
 prosperousplus,ProsperousPlus,Enzyme Properties,protease_cleavage_prediction,Local inference,CPU · GPU,yes,2026-12-23
 foldx,FoldX,Protein Engineering,mutation_effects,License required,CPU,yes,2026-12-25
 esm1v,ESM-1v,Protein Engineering,mutation_effects,Local inference,CPU · GPU,yes,2026-12-24
-thermompnn,ThermoMPNN,Protein Engineering,mutation_effects,Local inference,CPU · GPU,no,
+thermompnn,ThermoMPNN,Protein Engineering,mutation_effects,Local inference,CPU · GPU,yes,2026-12-25
 saprotdg,SaProtDG,Protein Engineering,mutation_effects,Local inference,CPU · GPU,yes,2026-12-24
 proteinmpnn,ProteinMPNN,Protein Engineering,inverse_folding,Local inference,CPU · GPU,yes,2026-12-24
 ligandmpnn,LigandMPNN,Protein Engineering,inverse_folding,Local inference,CPU · GPU,yes,2026-12-24
 solublempnn,SolubleMPNN,Protein Engineering,inverse_folding,Local inference,CPU · GPU,yes,2026-12-24
-proton_pottsmpnn,Proton-PottsMPNN,Protein Engineering,inverse_folding,Standalone only,CPU,no,
-esm_if1,ESM-IF1,Protein Engineering,inverse_folding,Local inference,CPU · GPU,no,
+proton_pottsmpnn,Proton-PottsMPNN,Protein Engineering,inverse_folding,Local inference,CPU,yes,2026-12-25
+esm_if1,ESM-IF1,Protein Engineering,inverse_folding,Local inference,CPU · GPU,yes,2026-12-25
 pifold,PiFold,Protein Engineering,inverse_folding,Local inference,CPU · GPU,yes,2026-12-24
 unzipro,unZipro,Protein Engineering,inverse_folding,Local inference,CPU · GPU,yes,2026-12-24
 rfdiffusion,RFdiffusion,Protein Engineering,protein_design,Local inference,CPU · GPU,yes,2026-12-24
-rfd4_proteina,RFD4-Proteina,Protein Engineering,protein_design,Catalog entry,CPU,no,
-bindcraft2,BindCraft2,Protein Engineering,protein_design,Standalone only,CPU,no,
+rfd4_proteina,RFD4-Proteina,Protein Engineering,protein_design,Catalog entry,CPU · GPU,yes,2026-12-25
+bindcraft2,BindCraft2,Protein Engineering,protein_design,Local inference,CPU · GPU,yes,2026-12-25
 boltzgen,BoltzGen,Protein Engineering,protein_design,Local inference,CPU,no,
 autodock_vina,AutoDock Vina,Molecular Modeling,molecular_docking,Local inference,CPU,yes,2026-12-23
 gnina,GNINA,Molecular Modeling,molecular_docking,Local inference,CPU · GPU,yes,2026-12-24
@@ -123,4 +123,4 @@ mechfind,MechFind,Functional Annotation,catalytic_site_annotation,Report reader,
 squidly,Squidly,Functional Annotation,catalytic_site_annotation,Report reader,CPU,yes,2026-12-25
 enzgfm,EnzGFM,Functional Annotation,function_and_ec_prediction,Report reader,CPU,yes,2026-12-25
 seq2tm,Seq2Tm,Enzyme Properties,thermostability_and_optimal_temperature,Local inference,CPU · GPU,yes,2026-12-24
-prime,PRIME,Structure Analysis,metal_binding_sites,Local inference,CPU · GPU,no,
+prime,PRIME,Structure Analysis,metal_binding_sites,Local inference,CPU · GPU,yes,2026-12-25

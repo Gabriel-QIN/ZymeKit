@@ -67,10 +67,16 @@ def get_tool_example(tool_key: str) -> dict[str, Any]:
 
 @service.tool()
 async def run_tool(
-    tool_key: str, inputs: dict | None = None, use_example: bool = False
+    tool_key: str,
+    inputs: dict | None = None,
+    use_example: bool = False,
+    device: str | None = None,
+    batch_size: int | str | None = None,
 ) -> CallToolResult:
     """Run one local operation with explicit inputs or its bundled example."""
-    response = await scheduler.invoke(tool_key, inputs, use_example)
+    response = await scheduler.invoke(
+        tool_key, inputs, use_example, device=device, batch_size=batch_size
+    )
     return CallToolResult(
         isError=not response["ok"],
         structuredContent=response,

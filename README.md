@@ -3,7 +3,7 @@
 ![ZymeKit Banner](docs/assets/banner.jpg)
 
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)
-![Tools](https://img.shields.io/badge/Tools-126-046e7a.svg)
+![Tools](https://img.shields.io/badge/Tools-125-046e7a.svg)
 ![MCP Ready](https://img.shields.io/badge/MCP-stdio%20server-046e7a.svg)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![GitHub](https://img.shields.io/badge/GitHub-ZymeKit-181717.svg?logo=github)](https://github.com/Gabriel-QIN/ZymeKit)
@@ -11,9 +11,9 @@
 > [!NOTE]
 > **To add a tool, please fork [ZymeKit](https://github.com/Gabriel-QIN/ZymeKit) and open a pull request!** See [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) for layout, testing, and PR conventions, and [`docs/PRODUCT.md`](docs/PRODUCT.md) for the full product overview and capability breakdown.
 
-**ZymeKit** is a universal computational infrastructure for enzyme discovery and engineering. It gives 126 tools across 7 scientific modules a single typed interface while running every tool in its own isolated environment so conflicting dependencies coexist cleanly.
+**ZymeKit** is a universal computational infrastructure for enzyme discovery and engineering. It gives 125 tools across 7 scientific modules a single typed interface while running every tool in its own isolated environment so conflicting dependencies coexist cleanly.
 
-**Capabilities (126 tools, 113 verified on reference):** **Local inference**: 90 · **Report reader**: 17 · **Database lookup**: 14 · **License required**: 2 · **Standalone only**: 2 · **Catalog entry**: 1. Full per-tool matrix: [`docs/capabilities.csv`](docs/capabilities.csv).
+**Capabilities (125 tools, 124 verified on reference):** **Local inference**: 92 · **Report reader**: 17 · **Database lookup**: 14 · **License required**: 1 · **Catalog entry**: 1. Full per-tool matrix: [`docs/capabilities.csv`](docs/capabilities.csv).
 
 Use ZymeKit in five ways:
 - **Python API** (`zymekit`) — call verified tools directly from scripts and pipelines.
@@ -210,8 +210,7 @@ Add the following entry to your MCP client configuration:
 │   └── <a href="tools/enzyme_properties/enzyme_kinetics/unikp/">unikp/</a>                            # UniKP — UniKP predicts enzyme kcat, Km, and kcat/Km kinetic constants from...
 ├── <a href="tools/enzyme_properties/localization_and_topology/">localization_and_topology/</a>
 │   ├── <a href="tools/enzyme_properties/localization_and_topology/deepsig/">deepsig/</a>                          # DeepSig — DeepSig predicts N-terminal signal peptides, transmembrane regions,...
-│   ├── <a href="tools/enzyme_properties/localization_and_topology/deeptmhmm/">deeptmhmm/</a>                        # DeepTMHMM — DeepTMHMM predicts per-residue alpha-helical and beta-barrel membrane...
-│   └── <a href="tools/enzyme_properties/localization_and_topology/signalp/">signalp/</a>                          # SignalP — SignalP 6.0 predicts all five N-terminal signal peptide types and...
+│   └── <a href="tools/enzyme_properties/localization_and_topology/deeptmhmm/">deeptmhmm/</a>                        # DeepTMHMM — DeepTMHMM predicts per-residue alpha-helical and beta-barrel membrane...
 ├── <a href="tools/enzyme_properties/optimal_ph/">optimal_ph/</a>
 │   ├── <a href="tools/enzyme_properties/optimal_ph/ephod/">ephod/</a>                            # EpHod — EpHod predicts enzyme optimal catalytic pH from a protein sequence...
 │   ├── <a href="tools/enzyme_properties/optimal_ph/graph_ec_ph/">graph_ec_ph/</a>                      # GraphEC-pH — GraphEC-pH classifies enzyme optimum pH into acidic, neutral, or...
@@ -274,7 +273,7 @@ Add the following entry to your MCP client configuration:
 
 ### Shared Utilities, Data Analysis & Visualization
 
-Supporting non-tool helpers are organized separately from the 126 scientific toolkits:
+Supporting non-tool helpers are organized separately from the 125 scientific toolkits:
 
 - **[`utils.py`](utils.py) & [`utils_helpers/`](utils_helpers/)** — FASTA/structure I/O (`Bio.PDB`, `biotite`, `gemmi`, `fetch_pdb`, `fetch_cif`, `cif_to_pdb`), sequence filtering/deduplication, codon optimization, reaction lookup, and UniProt functional search.
 - **[`data_utils/`](data_utils/)** — dimensionality reduction (`pca`, `umap`, `tsne`), clustering (`hdbscan`, `kmeans`, `hierarchical_clustering`), vector indexing (`faiss`), and multi-objective ranking (`pareto_ranking`, `topsis`, `weighted_sum`, `reciprocal_rank_fusion`, `maximal_marginal_relevance`, `nsga_ii`, `candidate_subset`).

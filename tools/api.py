@@ -239,6 +239,31 @@ def metadata(tool_key: str) -> dict:
     }
 
 
+def _recommend_batch_size(device: str = "auto") -> int:
+    if device == "cpu":
+        return 1
+    try:
+        out = subprocess.run(
+            ["nvidia-smi", "-i", "0", "--query-gpu=memory.free", "--format=csv,noheader,nounits"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=True,
+        ).stdout.strip()
+        free_mib = int(out.splitlines()[0].strip()) if out else 0
+    except (OSError, ValueError, IndexError, subprocess.SubprocessError):
+        return 1
+    if free_mib >= 40_000:
+        return 32
+    if free_mib >= 20_000:
+        return 16
+    if free_mib >= 10_000:
+        return 8
+    if free_mib >= 4_000:
+        return 4
+    return 1
+
+
 class Scheduler:
     """Limit concurrent workers within a single asynchronous application."""
 
@@ -249,7 +274,12 @@ class Scheduler:
         self.gpu = asyncio.Lock()
 
     async def invoke(
-        self, tool_key: str, inputs: dict | None = None, use_example: bool = False
+        self,
+        tool_key: str,
+        inputs: dict | None = None,
+        use_example: bool = False,
+        device: str | None = None,
+        batch_size: int | str | None = None,
     ) -> dict:
         """Schedule a single checked request. Never run another tool on its output."""
         try:
@@ -272,16 +302,51 @@ class Scheduler:
                 raise ToolError(
                     "INVALID_INPUT", "Expected a finite JSON object.", "inputs"
                 ) from exc
+            props = spec["inputs"].get("properties", {})
+            if device is not None:
+                if device not in ("cpu", "cuda", "auto"):
+                    raise ToolError(
+                        "INVALID_INPUT",
+                        "device must be 'cpu', 'cuda', or 'auto'.",
+                        "inputs.device",
+                    )
+                if "device" in props:
+                    allowed = props["device"].get("enum") or []
+                    if device == "auto" and allowed and "auto" not in allowed:
+                        payload["device"] = "cpu" if "cpu" in allowed else allowed[0]
+                    else:
+                        payload["device"] = device
+                elif device == "cuda":
+                    raise ToolError(
+                        "BACKEND_UNAVAILABLE",
+                        "This tool only supports CPU execution.",
+                        "inputs.device",
+                    )
+            if batch_size is not None:
+                if batch_size == "auto":
+                    resolved_batch = _recommend_batch_size(
+                        payload.get("device", device or "auto")
+                    )
+                elif type(batch_size) is int and batch_size >= 1:
+                    resolved_batch = batch_size
+                else:
+                    raise ToolError(
+                        "INVALID_INPUT",
+                        "batch_size must be a positive integer or 'auto'.",
+                        "inputs.batch_size",
+                    )
+                if "batch_size" in props:
+                    payload["batch_size"] = resolved_batch
             field = await asyncio.to_thread(invalid_field, spec["inputs"], payload)
             if field:
                 raise ToolError(
                     "INVALID_INPUT", "Input does not match the tool schema.", field
                 )
-            device = payload.get("device", "cpu")
+            resolved_device = payload.get("device", "cpu")
             python, env = await asyncio.to_thread(
                 runtime.worker,
                 key,
-                device,
+                resolved_device,
                 folder=_folders[key],
                 profile=_profiles[key],
             )
@@ -298,7 +363,7 @@ class Scheduler:
                 raise ToolError(
                     "INVALID_OUTPUT", "Worker output does not match the result schema."
                 )
-            if device == "cuda" and response["result"].get("device") != "cuda":
+            if resolved_device == "cuda" and response["result"].get("device") != "cuda":
                 raise ToolError(
                     "BACKEND_UNAVAILABLE",
                     "CUDA execution was not confirmed.",

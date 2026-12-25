@@ -14,7 +14,7 @@ ZymeKit/
 ├── runtime.py             # Isolated worker selection and execution
 ├── environment.yml        # Base service environment
 ├── tools/
-│   ├── catalog.csv        # Canonical 126-tool registry across 7 modules
+│   ├── catalog.csv        # Canonical 125-tool registry across 7 modules
 │   └── <module>/<category>/<tool_key>/
 │       ├── README.md      # Tool guide (standard 4-paragraph intro + Sources & Citation)
 │       ├── assets/        # Compressed banner image (banner.jpg or banner.png)
