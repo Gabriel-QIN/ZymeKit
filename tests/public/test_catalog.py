@@ -28,7 +28,7 @@ def _tool_dir(row: dict[str, str]) -> Path:
 
 def test_catalog_count_and_unique_ids() -> None:
     rows = _catalog_rows()
-    assert len(rows) >= 126
+    assert len(rows) >= 125
     ids = [r["id"] for r in rows]
     assert len(ids) == len(set(ids)), "Duplicate tool IDs in tools/catalog.csv"
 

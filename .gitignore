@@ -38,6 +38,7 @@ __pycache__/
 /.pytest_cache/
 /.ruff_cache/
 /outputs/
+/hydra_outputs/
 /tools/*/*/*/outputs
 /legacy/*/outputs
 /extensions/*/*/*/outputs
@@ -74,7 +75,6 @@ __pycache__/
 /tools/protein_engineering/mutation_effects/foldx/
 /tools/protein_engineering/inverse_folding/proton_pottsmpnn/
 /tools/protein_engineering/protein_design/rfd4_proteina/
-/tools/enzyme_properties/localization_and_topology/signalp/
 /tools/protein_engineering/mutation_effects/thermompnn/
 
 # Local banner staging folder (only per-tool assets/banner.* are published)
