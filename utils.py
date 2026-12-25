@@ -264,6 +264,9 @@ from utils_helpers.sequence_eligibility import run as sequence_eligibility
 from utils_helpers.clean_ec_filter import run as clean_ec_filter
 from utils_helpers.ec_agreement_filter import run as ec_agreement_filter
 from utils_helpers.mutation_rank_fusion import run as mutation_rank_fusion
+from utils_helpers.reaction_catalog import run as reaction_catalog
+from utils_helpers.reaction_exact import run as reaction_exact
+from utils_helpers.reaction_similarity import run as reaction_similarity
 
 __all__ = [
     "read_fasta",
@@ -286,4 +289,7 @@ __all__ = [
     "clean_ec_filter",
     "ec_agreement_filter",
     "mutation_rank_fusion",
+    "reaction_catalog",
+    "reaction_exact",
+    "reaction_similarity",
 ]

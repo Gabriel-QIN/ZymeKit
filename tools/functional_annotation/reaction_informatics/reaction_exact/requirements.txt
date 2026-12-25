@@ -1,3 +1,0 @@
-# Conda environment. The Python API uses only the standard library.
-python=3.13
-pip
