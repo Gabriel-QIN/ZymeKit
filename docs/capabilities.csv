@@ -90,7 +90,6 @@ netsolp,NetSolP,Enzyme Properties,solubility_and_aggregation,Local inference,CPU
 plm_sol,PLM_Sol,Enzyme Properties,solubility_and_aggregation,Local inference,CPU · GPU,yes,2026-12-23
 protsolm,ProtSolM,Enzyme Properties,solubility_and_aggregation,Local inference,CPU · GPU,yes,2026-12-25
 aggrescan3d,Aggrescan3D,Enzyme Properties,solubility_and_aggregation,Local inference,CPU,no,
-signalp,SignalP,Enzyme Properties,localization_and_topology,License required,CPU,no,
 deeptmhmm,DeepTMHMM,Enzyme Properties,localization_and_topology,Local inference,CPU · GPU,yes,2026-12-23
 deepsig,DeepSig,Enzyme Properties,localization_and_topology,Local inference,CPU · GPU,yes,2026-12-23
 prosperousplus,ProsperousPlus,Enzyme Properties,protease_cleavage_prediction,Local inference,CPU · GPU,yes,2026-12-23

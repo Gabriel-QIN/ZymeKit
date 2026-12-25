@@ -90,7 +90,6 @@ order,module,categories,category,web_id,id,title,mode,category_order
 100,Enzyme Properties,Solubility & Aggregation,solubility_and_aggregation,plm_sol,plm_sol,PLM_Sol,legacy,26
 101,Enzyme Properties,Solubility & Aggregation,solubility_and_aggregation,protsolm,protsolm,ProtSolM,legacy,26
 105,Enzyme Properties,Solubility & Aggregation,solubility_and_aggregation,aggrescan3d,aggrescan3d,Aggrescan3D,catalog,26
-106,Enzyme Properties,Localization & Topology,localization_and_topology,signalp,signalp,SignalP,partial,27
 107,Enzyme Properties,Localization & Topology,localization_and_topology,deeptmhmm,deeptmhmm,DeepTMHMM,catalog,27
 108,Enzyme Properties,Localization & Topology,localization_and_topology,deepsig,deepsig,DeepSig,legacy,27
 111,Enzyme Properties,Protease Cleavage Prediction,protease_cleavage_prediction,prosperousplus,prosperousplus,ProsperousPlus,legacy,29

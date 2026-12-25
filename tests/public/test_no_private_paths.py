@@ -19,6 +19,7 @@ EXCLUDED_ROOT_DIRS = {
     "archive",
     "banner",
     "data",
+    "hydra_outputs",
     "legacy",
     "outputs",
     "proto-tools",
