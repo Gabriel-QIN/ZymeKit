@@ -1,4 +1,4 @@
-# DaliLite
+# DALI
 
 ![DALI Banner](assets/banner.jpg)
 

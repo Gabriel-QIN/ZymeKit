@@ -1,12 +1,8 @@
 # Evolutionary Conservation
 
-Part of **[Evolutionary Analysis](../README.md)**.
+Site-specific evolutionary rate estimation and structural conservation mapping.
 
-Functional and structural constraints cause catalytic and core residues to evolve more slowly than exposed variable loops. **Evolutionary conservation analysis** estimates site-specific substitution rates across homologous sequences and projects those scores onto 3D structures to pinpoint critical active-site and interface positions.
-
-## Tools
-
-| Tool | Key | Summary |
+| Tool | Key | Description |
 |---|---|---|
-| [consurf](consurf/README.md) | `consurf` | Summarize alignment columns with the ConSurf MSA parser. Counts describe the input and do not estimate evolutionary r... |
-| [rate4site](rate4site/README.md) | `rate4site` | Summarize relative evolutionary rates from a supplied alignment. |
+| [ConSurf](consurf/README.md) | `consurf` | ConSurf estimates evolutionary conservation at individual amino-acid or nucleotide positions across homologous sequences. |
+| [Rate4Site](rate4site/README.md) | `rate4site` | Rate4Site quantitatively computes site-specific evolutionary rates across a protein family (serving as the core computational engine behind ConSurf). |

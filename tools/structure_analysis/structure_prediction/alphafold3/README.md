@@ -1,8 +1,8 @@
 # AlphaFold 3
 
-Predicts all-atom biomolecular complex structures (proteins, nucleic acids, ligands, ions) with AlphaFold 3 or summarizes per-atom pLDDT confidence categories.
-
 ![AlphaFold 3 Banner](assets/banner.jpg)
+
+Predicts all-atom biomolecular complex structures (proteins, nucleic acids, ligands, ions) with AlphaFold 3 or summarizes per-atom pLDDT confidence categories.
 
 **AlphaFold 3** is a unified all-atom deep-learning framework that jointly predicts 3D structures of biomolecular complexes containing proteins, DNA, RNA, small-molecule ligands, post-translational modifications, and metal ions. By moving beyond protein-only frames to direct all-atom coordinate generation, it substantially improves accuracy on protein–ligand and protein–nucleic acid interfaces, making it well suited for modeling enzyme–substrate, cofactor, and multimer assemblies.
 

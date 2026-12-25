@@ -1,14 +1,10 @@
 # Enzyme Kinetics
 
-Part of **[Enzyme Properties](../README.md)**.
+Machine-learning prediction of kcat, Km, Ki, and catalytic efficiency.
 
-Catalytic turnover ({	ext{cat}}$), substrate affinity ($), and catalytic efficiency ({	ext{cat}}/K_m$) quantify how fast and effectively an enzyme works. **Enzyme kinetics prediction** estimates these parameters from sequence and substrate structure to prioritize high-activity variants.
-
-## Tools
-
-| Tool | Key | Summary |
+| Tool | Key | Description |
 |---|---|---|
-| [catapro](catapro/README.md) | `catapro` | Predict enzyme kinetic parameters (kcat, Km, kcat/Km) from protein sequence and substrate SMILES using CataPro (ProtT... |
-| [catpred](catpred/README.md) | `catpred` | Predict enzyme kinetic parameters (kcat, Km, Ki) and MVE ensemble uncertainty from protein sequence and substrate SMI... |
-| [turnup](turnup/README.md) | `turnup` | Predict enzyme turnover number (kcat, s^-1) from protein sequence and complete substrate-to-product reaction SMILES u... |
-| [unikp](unikp/README.md) | `unikp` | Predict enzyme kinetic parameters (kcat, Km, kcat/Km) from protein sequence and substrate SMILES using UniKP (ProtT5-... |
+| [CatPred](catpred/README.md) | `catpred` | CatPred is a probabilistic deep-learning framework for predicting in vitro enzyme kinetic parameters—turnover number (kcat, s⁻¹), Michaelis constant (km, mM), and... |
+| [UniKP](unikp/README.md) | `unikp` | UniKP is a unified machine-learning framework for predicting all three core enzyme kinetic constants—turnover number (kcat, s⁻¹), Michaelis constant (Km, mM), and... |
+| [CataPro](catapro/README.md) | `catapro` | CataPro is a deep-learning framework for predicting enzyme kinetic parameters directly from amino-acid sequences and substrate structures without requiring 3D crystal structures. |
+| [TurNuP](turnup/README.md) | `turnup` | TurNuP is a machine-learning predictor for enzyme turnover numbers (kcat, s⁻¹) that accounts for the entire enzymatic reaction—both substrates and products—rather... |

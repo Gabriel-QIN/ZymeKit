@@ -21,8 +21,6 @@ $$
 P(\text{target} \mid \mathbf{e}) = \sigma(z) = \frac{1}{1 + e^{-z}}
 $$
 
-**Original repository:** [https://github.com/teevee112/NetSolP-1.0](https://github.com/teevee112/NetSolP-1.0)
-
 ## Installation & Model Weights
 
 Use a Python environment with `numpy` and `onnxruntime`:
@@ -43,10 +41,6 @@ Set `NETSOLP_DATA` to a directory containing (directly or under `models/`):
 - `Usability_ESM1b_distilled_quantized.onnx`
 
 No PyTorch or `fair-esm` installation is required because the ESM-12 token alphabet is embedded in `api.py`.
-
-**Local environment (this machine):**
-- Python interpreter: `/mnt/data2024/zhqin/miniforge3/envs/zymeforge/bin/python`
-- Assets / weights path: `/data2026/public/ZymeScientist/models/active/NetSolP`
 
 ## Quickstart
 

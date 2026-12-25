@@ -1,8 +1,8 @@
-# ProtT5-XL-UniRef50
+# ProtT5
 
 ![ProtT5 Banner](assets/banner.jpg)
 
-Compute a whole-record ProtT5-XL-UniRef50 embedding or pair similarity. The differences task compares existing equal-length records without a model. Inspect local vocabulary IDs with tokenize without running the model. Use alignment_summary on two aligned rows with - marking one gap. Original repository: <https://github.com/agemagician/ProtTrans>.
+Compute a whole-record ProtT5-XL-UniRef50 embedding or pair similarity. The differences task compares existing equal-length records without a model. Inspect local vocabulary IDs with tokenize without running the model. Use alignment_summary on two aligned rows with - marking one gap.
 
 ProtT5-XL is a T5 encoder-decoder protein language model from the ProtTrans project pretrained on BFD and UniRef50, known for producing strong per-residue and global sequence embeddings for secondary-structure, localization, and enzyme-function prediction. Unlike BERT-style models, its tokenizer operates on space-separated uppercase amino acids and maps rare residues (`U`, `Z`, `O`, `B`) to `X`.
 

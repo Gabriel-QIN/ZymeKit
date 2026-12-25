@@ -1,17 +1,11 @@
 # Protein Representation
 
-Part of **[Sequence Analysis](../README.md)**.
+Pretrained protein language models for sequence, structure, and trimodal embeddings.
 
-Protein language models (PLMs) learn evolutionary, structural, and functional patterns directly from millions of unlabeled amino-acid sequences (and optionally 3D structure or text). **Generating protein representations** maps each residue or whole protein into dense numerical embeddings that power homology search, zero-shot mutation scoring, clustering, and downstream property prediction without task-specific retraining.
-
-## Tools
-
-| Tool | Key | Summary |
+| Tool | Key | Description |
 |---|---|---|
-| [esm2](esm2/README.md) | `esm2` | Compute a whole-record ESM-2 embedding or pair similarity. The differences task compares existing equal-length record... |
-| [esm3](esm3/README.md) | `esm3` | Tokenize a supplied sequence with the ESM3 SDK or compare observed differences in two supplied records. Model inferen... |
-| [protrek](protrek/README.md) | `protrek` | Compute a whole-record ProTrek embedding or pair similarity. The differences task compares existing equal-length reco... |
-| [protrek_text](protrek_text/README.md) | `protrek_text` | — |
-| [protrek_text_reference_search](protrek_text_reference_search/README.md) | `protrek_text_reference_search` | — |
-| [prott5](prott5/README.md) | `prott5` | Compute a whole-record ProtT5-XL-UniRef50 embedding or pair similarity. The differences task compares existing equal-... |
-| [saprot](saprot/README.md) | `saprot` | Compute a whole-record SaProt embedding or pair similarity. The differences task compares existing equal-length recor... |
+| [ESM-2](esm2/README.md) | `esm2` | ESM-2 is a family of Transformer protein language models pretrained with masked language modeling on UniRef50 that captures evolutionary, structural, and functional... |
+| [ProtT5](prott5/README.md) | `prott5` | Compute a whole-record ProtT5-XL-UniRef50 embedding or pair similarity. |
+| [SaProt](saprot/README.md) | `saprot` | SaProt is a structure-aware protein language model trained with a joint vocabulary that pairs each amino acid letter with its Foldseek 3Di structural conformation... |
+| [ProTrek](protrek/README.md) | `protrek` | ProTrek is a tri-modal protein language model that aligns protein sequence, 3D structure, and natural-language function encoders into a shared unit-normalized... |
+| [ESM3](esm3/README.md) | `esm3` | ESM3 is a frontier multimodal generative protein language model jointly trained across sequence, 3D structure, and functional annotation tracks. |

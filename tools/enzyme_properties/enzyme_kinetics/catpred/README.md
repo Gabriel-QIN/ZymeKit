@@ -2,8 +2,6 @@
 
 ![CatPred Banner](assets/banner.jpg)
 
-Standalone pretrained inference wrapper and CSV report auditor for **CatPred 1.0.1** (enzyme kinetic parameter prediction: `kcat`, `km`, and `ki` with mean-variance-estimation uncertainty).
-
 **CatPred** is a probabilistic deep-learning framework for predicting *in vitro* enzyme kinetic parameters—turnover number (`kcat`, s⁻¹), Michaelis constant (`km`, mM), and inhibition constant (`ki`, mM)—from protein sequence and substrate SMILES. Its core strength is calibrated uncertainty quantification via a ten-member mean-variance-estimation (MVE) ensemble, which distinguishes intrinsic experimental noise (aleatoric uncertainty) from lack of similarity to the training set (epistemic uncertainty) so researchers can prioritize high-confidence candidates before wet-lab assays.
 
 **Supported operations in ZymeKit:**
@@ -30,15 +28,13 @@ $$
 \hat{k} = 10^{\hat{y}}
 $$
 
-**Original repository:** [https://github.com/maranasgroup/CatPred](https://github.com/maranasgroup/CatPred)
-
 ## Installation & Model Weights
 
 Set `PYTHON_BIN` to an environment containing PyTorch, NumPy, and RDKit (e.g., `prediction-restored/bin/python3.11`) and `CATPRED_DATA` to the local CatPred model directory:
 
 ```bash
-export PYTHON_BIN=/data2026/public/ZymeScientist/environments/prediction-restored/bin/python3.11
-export CATPRED_DATA=/data2026/public/ZymeScientist/models/active/CatPred
+export PYTHON_BIN=/path/to/conda/envs/tool/bin/python3.11
+export CATPRED_DATA=/path/to/model_weights
 bash install.sh --check
 ```
 
@@ -49,10 +45,6 @@ Point `CATPRED_DATA` to a directory containing:
 - `resources/data/pretrained/production/{kcat,km,ki}/`
 
 No weights are stored inside this toolkit directory, and `schema.json` keeps `"assets": []` so `CATPRED_DATA` can reference the full multi-directory bundle directly.
-
-**Local environment (this machine):**
-- Python interpreter: `/data2026/public/ZymeScientist/environments/prediction-restored/bin/python3.11`
-- Assets / weights path: `/data2026/public/ZymeScientist/models/active/CatPred`
 
 ## Quickstart
 

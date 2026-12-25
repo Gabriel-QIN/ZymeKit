@@ -1,15 +1,11 @@
 # Catalytic Site Annotation
 
-Part of **[Functional Annotation](../README.md)**.
+Active-site residue prediction, catalytic motif matching, and mechanistic analysis.
 
-Enzymatic catalysis depends on precise spatial arrangements of a small subset of active-site residues. **Catalytic site annotation** identifies those key residues and matches 3D catalytic motifs against curated references such as M-CSA.
-
-## Tools
-
-| Tool | Key | Summary |
+| Tool | Key | Description |
 |---|---|---|
-| [easifa](easifa/README.md) | `easifa` | Reconcile counts, identifiers and optional array lengths in an archived EasIFA batch report. Only aggregate counts ar... |
-| [enzymm](enzymm/README.md) | `enzymm` | Search a single PDB structure against M-CSA catalytic site templates with EnzyMM 0.5.0 (Singularity) and return ranke... |
-| [mcsa](mcsa/README.md) | `mcsa` | M-CSA ID to EC number via the EnzyMM cross-reference only. |
-| [mechfind](mechfind/README.md) | `mechfind` | Count the dimensions and repetitions in a saved MechFind notebook display. No code or solver is run and no identifier... |
-| [squidly](squidly/README.md) | `squidly` | Check group coverage and F1 arithmetic in an existing Squidly families_results CSV. Returns only aggregate file-quali... |
+| [EnzyMM](enzymm/README.md) | `enzymm` | EnzyMM (Enzyme Motif Matcher) identifies conserved 3D catalytic site geometries by scanning protein structures against curated templates from the Mechanism and Catalytic Site Atlas (M-CSA). |
+| [M-CSA](mcsa/README.md) | `mcsa` | M-CSA (Mechanism and Catalytic Site Atlas) is a manually curated database detailing the catalytic residues, cofactors, and step-by-step chemical reaction mechanisms of enzymes. |
+| [EasIFA](easifa/README.md) | `easifa` | EasIFA (Enzyme active site Identification and Functional Annotation) is a deep-learning framework for predicting residue-level catalytic active sites, binding... |
+| [MechFind](mechfind/README.md) | `mechfind` | MechFind is an automated mechanistic reasoning tool for predicting plausible multistep enzymatic reaction mechanisms connecting substrates to products. |
+| [Squidly](squidly/README.md) | `squidly` | Squidly is a sequence-based deep-learning method for identifying enzyme catalytic residues directly from amino-acid sequences without requiring an input 3D structure. |

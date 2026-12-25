@@ -1,12 +1,8 @@
 # Sequence Similarity Networks
 
-Part of **[Evolutionary Analysis](../README.md)**.
+All-by-all sequence similarity network construction and Markov graph clustering.
 
-Sequence similarity networks (SSNs) represent proteins as nodes and pairwise similarity scores as edges. **SSN construction and graph clustering** let researchers visualize large enzyme superfamilies interactively and partition them into isofunctional subfamilies.
-
-## Tools
-
-| Tool | Key | Summary |
+| Tool | Key | Description |
 |---|---|---|
-| [efi_est](efi_est/README.md) | `efi_est` | Compute network density from node and edge counts with EFI-EST. Assumes one existing simple undirected network. |
-| [mcl](mcl/README.md) | `mcl` | Cluster a nonnegative symmetric adjacency matrix. Returns zero-based vertex groups. |
+| [EFI-EST](efi_est/README.md) | `efi_est` | EFI-EST (Enzyme Function Initiative – Enzyme Similarity Tool) constructs Sequence Similarity Networks (SSNs) for large protein families. |
+| [MCL](mcl/README.md) | `mcl` | The Markov Cluster Algorithm (MCL) is a fast, scalable, unsupervised graph clustering algorithm widely used for protein family partitioning and orthology clustering... |

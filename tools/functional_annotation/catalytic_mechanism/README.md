@@ -1,14 +1,10 @@
-# Catalytic Mechanism
+# Catalytic Mechanism Databases
 
-Part of **[Functional Annotation](../README.md)**.
+Curated biochemical reaction, kinetics, and mechanism databases.
 
-Curated biochemical databases record the exact substrates, products, cofactors, and kinetic measurements for characterized enzymes. **Catalytic mechanism lookup** grounds computational predictions in verified experimental reactions from BRENDA, Rhea, KEGG, and SABIO-RK.
-
-## Tools
-
-| Tool | Key | Summary |
+| Tool | Key | Description |
 |---|---|---|
-| [brenda](brenda/README.md) | `brenda` | Count distinct reaction IDs per EC in EnzymeMap v2 derived from BRENDA 2023. |
-| [kegg_reaction](kegg_reaction/README.md) | `kegg_reaction` | Read a KEGG reaction title and optionally preserve the complete description from a local list. |
-| [rhea](rhea/README.md) | `rhea` | Look up one exact ID in a local Rhea TSV. A blank EC column is preserved. The reviewed snapshot has no populated EC e... |
-| [sabio_rk](sabio_rk/README.md) | `sabio_rk` | Read the name and classification metadata for one SABIO-RK EC key, including provisional codes. No kinetic measuremen... |
+| [Rhea](rhea/README.md) | `rhea` | Rhea is an expert-curated knowledgebase of biochemical and transport reactions that uses the ChEBI (Chemical Entities of Biological Interest) ontology to describe reaction participants. |
+| [BRENDA](brenda/README.md) | `brenda` | BRENDA (BRaunschweig ENzyme DAtabase) is one of the most comprehensive enzyme information systems, compiling manually extracted and text-mined biochemical, kinetic,... |
+| [SABIO-RK](sabio_rk/README.md) | `sabio_rk` | SABIO-RK (System for the Analysis of Biochemical Pathways - Reaction Kinetics) is a curated database focused on biochemical reactions and their quantitative enzyme kinetics. |
+| [KEGG Reaction](kegg_reaction/README.md) | `kegg_reaction` | KEGG REACTION is a core database within the Kyoto Encyclopedia of Genes and Genomes (KEGG) that catalogs biochemical reactions occurring in metabolic and signaling pathways. |

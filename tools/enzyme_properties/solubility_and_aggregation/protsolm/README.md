@@ -39,10 +39,6 @@ Set `PROTSOLM_DATA` to the ProtSolM model directory containing:
 - `model/esmfold_v1` (or sibling `facebook--esmfold_v1`, only required when `pdb_path` is omitted)
 - `tools/mkdssp` (or system `mkdssp` on `PATH`) and `vendor/mdtraj`
 
-**Local environment (this machine):**
-- Python interpreter: `/mnt/data2024/zhqin/miniforge3/envs/zymeforge/bin/python`
-- Assets / weights path: `/data2026/public/ZymeScientist/models/active/ProtSolM`
-
 ## Quickstart
 
 Run `protsolm` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:

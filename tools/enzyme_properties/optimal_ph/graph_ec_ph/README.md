@@ -21,8 +21,6 @@ $$
 p_c = \frac{1}{5} \sum_{m=1}^{5} \frac{\exp(z_c^{(m)})}{\sum_{j=1}^{3} \exp(z_j^{(m)})}, \qquad c \in \{\text{acidic},\, \text{neutral},\, \text{alkaline}\}
 $$
 
-**Original repository:** [https://github.com/biomed-AI/GraphEC](https://github.com/biomed-AI/GraphEC)
-
 ![GraphEC architecture overview](https://github.com/YidongSong/GraphEC/assets/42714970/a4bbacbe-72d3-4884-9d94-7924f63a8aea)
 
 ## Installation & Model Weights
@@ -41,10 +39,6 @@ Set `GRAPH_EC_PH_DATA` to a directory containing:
 - `tools/mkdssp`
 - `data/example.pkl` and `data/official_features/`
 - `model/esmfold_v1` and `model/prot_t5_xl_uniref50` (for fresh uncached sequences)
-
-**Local environment (this machine):**
-- Python interpreter: `/data2026/public/ZymeScientist/environments/prediction-restored/bin/python3.11`
-- Assets / weights path: `/data2026/public/ZymeScientist/models/active/GraphEC-pH`
 
 ## Quickstart
 

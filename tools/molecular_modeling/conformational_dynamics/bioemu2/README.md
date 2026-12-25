@@ -1,8 +1,6 @@
-# BioEmu2 trajectory file reader
+# BioEmu2
 
 ![BioEmu2 Banner](assets/banner.jpg)
-
-Inspect an existing [PDBx/mmCIF topology](examples/topology.cif) and [binary XTC trajectory](examples/samples.xtc).
 
 ![overview asset](assets/emu.png)
 
@@ -104,7 +102,7 @@ The input contains the first four models from the [2K39 NMR ensemble](https://ww
 
 The file operation checks structure and numeric integrity. Equal counts cannot prove that two files use the same atom order. XTC compression can introduce small first-frame differences. The reader performs no alignment, physical validity assessment, simulation, structure prediction or model loading.
 
-The full BioEmu2 runtime remains **MISSING_DEPENDENCY**. Its original package manifest specifies Python 3.12 or newer and additional scientific dependencies. The reader and its tests require none of those model-specific components.
+The full BioEmu2 runtime is not installed by default. Its original package manifest specifies Python 3.12 or newer and additional scientific dependencies. The reader and its tests require none of those model-specific components.
 
 - **Atom count mismatch**. Supply the topology from the same export and check whether alternate-location rows were removed from one file.
 - **Truncated XTC coordinates**. Check the complete binary against its source. Base64 must contain the entire file without line breaks.

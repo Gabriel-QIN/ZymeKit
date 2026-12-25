@@ -1,11 +1,7 @@
-# Metal Binding Sites
+# Metal-Binding Sites
 
-Part of **[Structure Analysis](../README.md)**.
+Probe-based 3D identification of catalytic and structural metal-ion binding sites.
 
-Metalloproteins are essential to many cellular processes. They use metal ions as cofactors to catalyze reactions, stabilize protein structures, and mediate electron transfer. **Identifying metal-binding residues and sites** means predicting the specific 3D positions or coordinating amino-acid side chains (commonly His, Cys, Asp, and Glu) that chelate ions such as Zn²⁺, Ca²⁺, Mg²⁺, Fe²⁺, and Cu²⁺. This remains challenging because of complex protein microenvironments, promiscuous ion binding, and limited training data.
-
-## Tools
-
-| Tool | Key | Summary |
+| Tool | Key | Description |
 |---|---|---|
-| [prime](prime/README.md) | `prime` | Predict protein metal-binding sites for 14 metal ions using PRIME (probe-based deep learning representations). |
+| [PRIME](prime/README.md) | `prime` | PRIME is a probe-based deep-learning predictor for identifying protein metal-binding sites across 14 biologically and catalytically important metal ions (CA, CD,... |

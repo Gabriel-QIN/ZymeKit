@@ -2,8 +2,6 @@
 
 ![PeSTo Banner](assets/banner.png)
 
-Predict protein binding interfaces (and evaluate archived binary classification reports) using an SE(3)-equivariant geometric Transformer.
-
 **PeSTo** (Protein Structure Transformer) is a parameter-free, geometry-first deep-learning method for predicting protein binding interfaces directly from 3D atomic coordinates—covering protein–protein, protein–nucleic acid, protein–lipid, protein–ion, and protein–ligand interactions. Because it operates directly on raw atom positions without hand-crafted surface meshes, voxel grids, or chemical descriptors, it runs rapidly and generalizes well across diverse folds and oligomeric states, making it useful for hotspot discovery and interface annotation on experimental or predicted enzyme structures.
 
 **Supported operations in ZymeKit:**

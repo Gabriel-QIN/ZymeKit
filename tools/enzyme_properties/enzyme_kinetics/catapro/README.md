@@ -2,8 +2,6 @@
 
 ![CataPro Banner](assets/banner.jpg)
 
-Standalone pretrained inference wrapper and JSON report auditor for **CataPro** (10-fold ensemble enzyme kinetic parameter prediction: `kcat`, `km`, and `kcat_over_km`).
-
 **CataPro** is a deep-learning framework for predicting enzyme kinetic parameters directly from amino-acid sequences and substrate structures without requiring 3D crystal structures. By combining pretrained protein and molecular language models in a 10-fold ensemble, it provides robust estimates of turnover number (`kcat`, s⁻¹), Michaelis constant (`km`, mM), and catalytic efficiency (`kcat_over_km`, s⁻¹ mM⁻¹) along with fold-to-fold dispersion to flag uncertain predictions during enzyme screening and metabolic engineering.
 
 **Supported operations in ZymeKit:**
@@ -23,8 +21,6 @@ $$
 \hat{y}_p = \frac{1}{10} \sum_{m=1}^{10} f_{p,m}(\mathbf{x}), \qquad \hat{v}_p = 10^{\hat{y}_p}
 $$
 
-**Original repository:** [https://github.com/zchwang/CataPro](https://github.com/zchwang/CataPro)
-
 ![CataPro architecture overview](assets/catapro.png)
 
 ## Installation & Model Weights
@@ -32,8 +28,8 @@ $$
 Set `PYTHON_BIN` to an environment containing PyTorch, NumPy, RDKit, and Transformers (e.g., `prediction-restored/bin/python3.11`) and `CATAPRO_DATA` to the local CataPro model directory:
 
 ```bash
-export PYTHON_BIN=/data2026/public/ZymeScientist/environments/prediction-restored/bin/python3.11
-export CATAPRO_DATA=/data2026/public/ZymeScientist/models/active/CataPro
+export PYTHON_BIN=/path/to/conda/envs/tool/bin/python3.11
+export CATAPRO_DATA=/path/to/model_weights
 bash install.sh --check
 ```
 
@@ -45,10 +41,6 @@ Point `CATAPRO_DATA` to a directory containing:
 - `model/prot_t5_xl_uniref50/` and `model/molt5-base-smiles2caption/`
 
 No weights are stored inside this toolkit directory, and `schema.json` keeps `"assets": []` so `CATAPRO_DATA` can reference the full multi-directory bundle directly.
-
-**Local environment (this machine):**
-- Python interpreter: `/data2026/public/ZymeScientist/environments/prediction-restored/bin/python3.11`
-- Assets / weights path: `/data2026/public/ZymeScientist/models/active/CataPro`
 
 ## Quickstart
 

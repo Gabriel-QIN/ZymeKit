@@ -23,8 +23,6 @@ $$
 
 A clash flag is raised whenever rounded stability calls are non-monotone with respect to $T$.
 
-**Original repository:** [https://github.com/ievapudz/TemStaPro](https://github.com/ievapudz/TemStaPro)
-
 ## Installation & Model Weights
 
 Use a Python environment with PyTorch, `transformers`, and `sentencepiece`:
@@ -40,10 +38,6 @@ TOOL_PREFIX=/path/to/env bash install.sh
 ```
 
 Set `TEMSTAPRO_DATA` to the TemStaPro directory containing `weight/mean_major_imbal-{threshold}_s{seed}.pt` (45 files). The ProtT5-XL-UniRef50 backbone is resolved from `PROTT5_DATA` if set, otherwise `TEMSTAPRO_DATA/prot_t5_xl_uniref50`, otherwise sibling `Rostlab--prot_t5_xl_uniref50`.
-
-**Local environment (this machine):**
-- Python interpreter: `/mnt/data2024/zhqin/miniforge3/envs/zymeforge/bin/python`
-- Assets / weights path: `/data2026/public/ZymeScientist/models/active/TemStaPro`
 
 ## Quickstart
 

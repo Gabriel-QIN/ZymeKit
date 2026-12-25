@@ -1,4 +1,4 @@
-# PLM-Sol
+# PLM_Sol
 
 ![PLM_Sol Banner](assets/banner.jpg)
 
@@ -21,8 +21,6 @@ $$
 P(\text{soluble} \mid \mathbf{E}) = \sigma\!\left(\mathbf{w}^{\top} \mathbf{h} + b\right) = \frac{1}{1 + e^{-(\mathbf{w}^{\top} \mathbf{h} + b)}}
 $$
 
-**Original repository:** [https://github.com/Violet969/PLM_Sol](https://github.com/Violet969/PLM_Sol)
-
 ![PLM-Sol architecture overview](assets/PLM_Sol_arch.png)
 
 ## Installation & Model Weights
@@ -40,10 +38,6 @@ TOOL_PREFIX=/path/to/env bash install.sh
 ```
 
 Set `PLM_SOL_DATA` to a directory containing `pretrained/model_param.t7`. ProtT5-XL-UniRef50 weights are resolved from `PROTT5_DATA` if set, otherwise `PLM_SOL_DATA/model/prot_t5_xl_uniref50`, otherwise `PLM_SOL_DATA/prot_t5_xl_uniref50`, otherwise sibling `Rostlab--prot_t5_xl_uniref50`.
-
-**Local environment (this machine):**
-- Python interpreter: `/mnt/data2024/zhqin/miniforge3/envs/zymeforge/bin/python`
-- Assets / weights path: `/data2026/public/ZymeScientist/models/active/PLM-Sol`
 
 ## Quickstart
 

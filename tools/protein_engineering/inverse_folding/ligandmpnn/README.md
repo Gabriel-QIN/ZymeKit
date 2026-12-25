@@ -2,10 +2,6 @@
 
 ![LigandMPNN Banner](assets/banner.jpg)
 
-Standalone Python API (`api.py`).
-
-Atomic-context message-passing neural network for designing amino-acid sequences around proteins, small-molecule ligands, nucleotides, and metal ions ([dauparas/LigandMPNN](https://github.com/dauparas/LigandMPNN)).
-
 LigandMPNN is an atomic-context-aware inverse-folding neural network that designs protein sequences explicitly around bound small-molecule ligands, cofactors, nucleotides, and metal ions. By modeling full non-protein atomic environments rather than backbone coordinates alone, it outperforms backbone-only designers in recovering native active-site chemistry and stabilizing functional pockets.
 
 In ZymeKit, the standalone API accepts a protein–ligand or cofactor PDB (`pdb_path`), `chains` to design, optional `fixed_residues`, `num_sequences`, `temperature`, and `seed`. It returns designed amino-acid sequences together with overall confidence scores and sequence recovery relative to the native input sequence.

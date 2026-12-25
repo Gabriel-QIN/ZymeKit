@@ -1,6 +1,6 @@
 # FoldMason
 
-![foldmason Banner](assets/banner.jpg)
+![FoldMason Banner](assets/banner.jpg)
 
 Compute multiple protein structure alignments (MSTA) using 3Di structural alphabets and progressive alignment.
 

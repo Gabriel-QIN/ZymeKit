@@ -2,8 +2,6 @@
 
 ![SolubleMPNN Banner](assets/banner.jpg)
 
-Standalone Python API (`api.py`).
-
 Solubility-biased ProteinMPNN variant trained on soluble PDB structures to improve recombinant expression and solubility ([dauparas/ProteinMPNN](https://github.com/dauparas/ProteinMPNN)).
 
 SolubleMPNN is a solubility-biased variant of ProteinMPNN trained exclusively on soluble protein structures from the PDB (excluding transmembrane proteins). By shifting surface amino-acid preferences away from hydrophobic patches, it substantially improves soluble expression and experimental yield in *E. coli* while preserving the structural fidelity of the original architecture.

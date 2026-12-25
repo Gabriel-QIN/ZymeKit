@@ -1,13 +1,9 @@
-# Localization And Topology
+# Localization & Topology
 
-Part of **[Enzyme Properties](../README.md)**.
+Signal peptide detection and transmembrane topology prediction.
 
-Knowing whether a protein is soluble, secreted (carrying a signal peptide), or membrane-embedded (transmembrane helices) guides expression strategy, purification design, and biological interpretation.
-
-## Tools
-
-| Tool | Key | Summary |
+| Tool | Key | Description |
 |---|---|---|
-| [deepsig](deepsig/README.md) | `deepsig` | Predict signal peptides and cleavage sites from a single protein sequence using DeepSig v1.2.5 (CPU-only 20-CNN + 20-... |
-| [deeptmhmm](deeptmhmm/README.md) | `deeptmhmm` | Predict residue topology for one protein FASTA with local DeepTMHMM 1.0 Academic. Non-commercial academic use only. |
-| [signalp](signalp/README.md) | `signalp` | SignalP 6.0 status wrapper. SignalP 6.0 has no documented public REST API and its standalone package/weights require ... |
+| [SignalP](signalp/README.md) | `signalp` | SignalP 6.0 is a leading protein language model predictor for identifying all five known types of N-terminal signal peptides (Sec/SPI, Sec/SPII, Tat/SPI, Tat/SPII,... |
+| [DeepTMHMM](deeptmhmm/README.md) | `deeptmhmm` | DeepTMHMM 1.0 is a widely used deep-learning method for predicting the membrane topology of both alpha-helical and beta-barrel transmembrane proteins directly from... |
+| [DeepSig](deepsig/README.md) | `deepsig` | DeepSig (v1.2.5) is a fast, CPU-only deep-learning predictor for identifying N-terminal signal peptides, transmembrane regions, and signal-peptidase cleavage sites... |

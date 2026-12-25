@@ -1,6 +1,6 @@
 # KEGG Reaction
 
-![kegg_reaction Banner](assets/banner.jpg)
+![KEGG Reaction Banner](assets/banner.jpg)
 
 **KEGG REACTION** is a core database within the Kyoto Encyclopedia of Genes and Genomes (KEGG) that catalogs biochemical reactions occurring in metabolic and signaling pathways. Each reaction entry links substrates and products (KEGG COMPOUND) with corresponding enzymes (EC numbers), ortholog groups (KEGG ORTHOLOGY), and reaction class patterns (RCLASS) for pathway reconstruction and functional annotation.
 

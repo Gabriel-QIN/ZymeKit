@@ -1,8 +1,8 @@
 # ESMFold2
 
-Reduces saved ESMFold2 50-bin atom-level pLDDT confidence logits to atom- and token-level means using the ESM SDK.
-
 ![ESMFold2 Banner](assets/banner.jpg)
+
+Reduces saved ESMFold2 50-bin atom-level pLDDT confidence logits to atom- and token-level means using the ESM SDK.
 
 **ESMFold2** is the next-generation all-atom structure prediction confidence and folding model distributed through the ESM SDK, emitting fine-grained 50-bin predicted-LDDT (pLDDT) logits at the individual atom level. Reducing those raw distributions cleanly to masked atom- and token-level confidence summaries helps researchers triage predicted models, exclude padded or unresolved atoms, and compare confidence consistency across structural ensembles.
 

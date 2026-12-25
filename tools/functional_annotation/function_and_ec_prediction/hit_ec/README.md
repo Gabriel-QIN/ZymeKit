@@ -1,8 +1,6 @@
-# HIT-EC
+# HitEC
 
 ![HitEC Banner](assets/banner.jpg)
-
-Predict level-4 EC numbers from a single protein sequence using HIT-EC v2.0.0 (hierarchical Transformer, max 1,023 residues), or inspect an exported trace with operation='inspect_report'. Original repository: <https://github.com/datax-lab/HIT-EC>.
 
 Predict level-4 Enzyme Commission (EC) numbers from a single protein sequence using the official HIT-EC v2.0.0 hierarchical Transformer checkpoint, or validate an exported trace with `operation="inspect_report"`.
 
@@ -17,8 +15,6 @@ HIT-EC (Hierarchical Interpretable Transformer for EC prediction) fuses four hie
 $$\mathbf{p} = \sigma\!\left(\beta\,\mathbf{g} + (1 - \beta)\,\mathbf{l}\right), \quad \beta = 0.59$$
 
 where $\sigma(\cdot)$ is the element-wise sigmoid. This package reimplements the inference-only forward pass directly in PyTorch without requiring `pytorch_lightning`, `sklearn`, or `keras_preprocessing`.
-
-Official repository: https://github.com/datax-lab/HIT-EC
 
 HIT-EC performs hierarchical EC number prediction by combining contrastive sequence representations across the four levels of the EC taxonomy.
 

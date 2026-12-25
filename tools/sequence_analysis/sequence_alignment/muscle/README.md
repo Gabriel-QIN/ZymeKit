@@ -1,4 +1,4 @@
-# MUSCLE 5
+# MUSCLE
 
 ![MUSCLE Banner](assets/banner.jpg)
 
@@ -8,7 +8,7 @@ Muscle achieves highest scores on Balibase, Bralibase and Balifam benchmark test
 
 Muscle supports generating an ensemble of alternative alignments with the same high accuracy obtained with default parameters. By comparing downstream predictions from different alignments, such as trees, a biologist can evaluate the robustness of conclusions against alignment variation caused by ambiguities and errors.
 
-Align short protein records with MUSCLE 5 and restore input order after a single replicate. Original repository: <https://github.com/rcedgar/muscle>.
+Align short protein records with MUSCLE 5 and restore input order after a single replicate.
 
 Align short protein records with MUSCLE 5. Choose the standard algorithm or Super5 and obtain a single alignment with the original input order restored.
 

@@ -1,14 +1,9 @@
 # Sequence Alignment
 
-Part of **[Sequence Analysis](../README.md)**.
+Multiple sequence alignment algorithms for protein families.
 
-Sequence alignment compares two or more amino-acid sequences to identify homologous regions, conserved catalytic motifs, and evolutionary insertions or deletions. **Multiple sequence alignment (MSA)** is a foundational step for phylogenetic inference, conservation scoring, family profile building, and structure prediction.
-
-## Tools
-
-| Tool | Key | Summary |
+| Tool | Key | Description |
 |---|---|---|
-| [clustalo](clustalo/README.md) | `clustalo` | Compute an ordered protein alignment with Clustal Omega and optional iterative refinement. |
-| [dali_masked_msa](dali_masked_msa/README.md) | `dali_masked_msa` | Perform conservation and occupancy-based MSA masking and filtering, returning column occupancy, Shannon entropy, cons... |
-| [mafft](mafft/README.md) | `mafft` | Align short protein sequences with MAFFT 7 and return gapped rows in input order. |
-| [muscle](muscle/README.md) | `muscle` | Align short protein records with MUSCLE 5 and restore input order after a single replicate. |
+| [MAFFT](mafft/README.md) | `mafft` | MAFFT (Multiple Alignment using Fast Fourier Transform) is a fast, high-accuracy multiple sequence alignment tool that excels across both closely related families... |
+| [MUSCLE](muscle/README.md) | `muscle` | Muscle is widely-used software for making multiple alignments of biological sequences. |
+| [Clustal Omega](clustalo/README.md) | `clustalo` | Clustal Omega is a scalable progressive multiple sequence alignment (MSA) program that pairs k-tuple/mBed guide trees with hidden Markov model (HMM) profile-profile alignment. |

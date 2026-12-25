@@ -1,6 +1,6 @@
 # Rhea
 
-![rhea Banner](assets/banner.jpg)
+![Rhea Banner](assets/banner.jpg)
 
 **Rhea** is an expert-curated knowledgebase of biochemical and transport reactions that uses the ChEBI (Chemical Entities of Biological Interest) ontology to describe reaction participants. Every reaction in Rhea is stoichiometrically and charge-balanced, providing standardized, machine-readable reaction annotations that link directly to UniProtKB enzyme entries and genome-scale metabolic models.
 

@@ -1,8 +1,6 @@
-# SaProt-ddG
+# SaProtDG
 
 ![SaProtDG Banner](assets/banner.jpg)
-
-Standalone Python API (`api.py`).
 
 Structure-aware protein language model wrapper predicting single-site mutation thermodynamic stability changes ($\Delta\Delta G$).
 

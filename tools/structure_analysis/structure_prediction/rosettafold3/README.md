@@ -1,6 +1,4 @@
-# RoseTTAFold3 (RF3)
-
-Verifies RoseTTAFold3 (RF3) assets or predicts the fixed 5VHT dimer benchmark in single or batch mode on CPU or CUDA.
+# RoseTTAFold3
 
 ![RoseTTAFold3 Banner](assets/banner.jpg)
 

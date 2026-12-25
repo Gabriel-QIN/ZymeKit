@@ -1,21 +1,12 @@
-# EasIFA 2.0 batch report inspection
+# EasIFA
 
 ![EasIFA Banner](assets/banner.jpg)
 
+**EasIFA** (Enzyme active site Identification and Functional Annotation) is a deep-learning framework for predicting residue-level catalytic active sites, binding residues, and functional sites in enzymes directly from enzyme representations and biochemical reaction context. By integrating protein embeddings with reaction-center graph representations through cross-attention, EasIFA distinguishes catalytic residues from surrounding substrate-binding and structural residues across diverse enzyme families.
 
-EasIFA is a deep learning model for annotating enzyme catalytic active sites and reaction centers, supporting batch verification and residue-level inspection.
+Because experimental annotation of active sites covers only a small fraction of known enzymes, EasIFA enables rapid, proteome-scale annotation of catalytic machinery for newly discovered sequences and uncharacterized metagenomic hits. Its residue-level probability profiles help prioritize mutation sites in rational protein engineering, validate functional assignments alongside EC prediction, and guide active-site-constrained enzyme design.
 
-## Overview
-
-Check whether a saved EasIFA batch accounts for every reported record. The reader returns counts only. Sequence annotation remains **PENDING**.
-
-## Background
-
-The original `easifa_predict.py` stores successful records in `batch_results`, stores failed identifiers in `failed_ids` and writes three summary counts. The reader reconciles these lists and can also check array lengths. The previous registration used `2.0-sequence-only-cpu-cuda-2`. Its equivalence to catalog label `2.0-sequence-only-candidate-batch-1` is unverified.
-
-## Applications
-
-Detect incomplete exports, overlapping record IDs and truncated arrays. Check an archive after sensitive fields have been removed.
+In ZymeKit, `easifa` supports active-site inference when the EasIFA 2.0 backend environment and checkpoints are installed, as well as zero-dependency auditing of archived `batch_results.json` exports (`operation="inspect_report"`).
 
 ## Installation
 
@@ -91,14 +82,6 @@ The counts describe the archive. They establish neither model execution nor pred
 
 If a count disagrees, compare the two lists to the original export. If array checks fail on redacted data, omit the entire predictions object and leave `require_arrays` at its default.
 
-## License
-
-The source project supplies an [MIT notice](LICENSE-EasIFA.txt). See the [license record](license.yaml) for the separate scope of weights and metadata.
-
-## References
-
-[EasIFA source](https://github.com/wangxr0526/EasIFA2.0_Core) · [Metadata](https://huggingface.co/xiaoruiwang/EasIFA2.0_Metadata) · [Source records and sample digest](links.yaml) · [Citation](cite.bib)
-
 ## Sources & Citation
 
 **Source**:
@@ -107,8 +90,7 @@ The source project supplies an [MIT notice](LICENSE-EasIFA.txt). See the [licens
 
 **Citation**:
 ```bibtex
-@misc{zymeforge_easifa,
-  title = {{ZymeForge} legacy registration for {EasIFA 2.0}},
+},
   howpublished = {Legacy operation inventory},
   note = {Registration label 2.0-sequence-only-cpu-cuda-2. Preflight record dated 2026-12-17.}
 }

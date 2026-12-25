@@ -1,6 +1,6 @@
 # SelenzymeRF
 
-![selenzymerf Banner](assets/banner.jpg)
+![SelenzymeRF Banner](assets/banner.jpg)
 
 **SelenzymeRF** is a machine learning–based enzyme selection tool tailored for metabolic engineering and synthetic biology pathway design. Utilizing Random Forest models trained on reaction similarity, sequence features, and phylogenetic distance to the target host organism, it ranks candidate enzymes for a given biochemical reaction to streamline pathway construction.
 

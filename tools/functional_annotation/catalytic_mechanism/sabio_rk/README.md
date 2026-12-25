@@ -1,6 +1,6 @@
 # SABIO-RK
 
-![sabio_rk Banner](assets/banner.jpg)
+![SABIO-RK Banner](assets/banner.jpg)
 
 **SABIO-RK** (System for the Analysis of Biochemical Pathways - Reaction Kinetics) is a curated database focused on biochemical reactions and their quantitative enzyme kinetics. It links reaction equations, kinetic rate laws, and experimentally measured parameters ($K_m$, $V_{max}$, $k_{cat}$, $K_i$) with detailed experimental conditions such as pH, temperature, and buffer composition to support systems biology and kinetic modeling.
 

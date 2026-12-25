@@ -23,8 +23,6 @@ $$
 
 Retrieved class frequencies are fused with learned logits and refined by a Transformer calibrator to produce $\widehat{\mathrm{pH}}_{\text{opt}}$.
 
-**Original repository:** [https://github.com/RIA-lab/OpHReda](https://github.com/RIA-lab/OpHReda)
-
 ![OpHReda architecture overview](assets/architecture.png)
 
 ## Installation & Model Weights
@@ -44,10 +42,6 @@ Set `OPHREDA_DATA` to a directory containing:
 - `retrieval/database.pt`
 
 The predictor instance is cached in-process keyed by `(root, device)`.
-
-**Local environment (this machine):**
-- Python interpreter: `/data2026/public/ZymeScientist/environments/prediction-restored/bin/python3.11`
-- Assets / weights path: `/data2026/public/ZymeScientist/models/active/OpHReda`
 
 ## Quickstart
 

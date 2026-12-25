@@ -1,20 +1,23 @@
-# Tool catalog
+# Tool Catalog
 
-The [catalog](catalog.csv) groups 154 toolkits into 8 modules. Each toolkit has one primary directory and local key, even when listed in several categories.
+The [catalog](catalog.csv) organizes **126 enzyme discovery and engineering tools** into **7 scientific modules**. Shared file/sequence I/O helpers live in [`utils.py`](../utils.py) (`utils_helpers/`), tabular analytics live in [`data_utils/`](../data_utils/), and plotting/structure viewers live in [`visualization/`](../visualization/).
 
-| Module | Toolkits | Coverage |
+| Module | Tools | Focus |
 |---|---:|---|
-| [Sequence Analysis](sequence_analysis/README.md) | 13 | Compare protein sequences, align records and interpret numerical representations. |
-| [Evolutionary Analysis](evolutionary_analysis/README.md) | 9 | Read trees, alignment statistics, networks and orthology reports. |
-| [Functional Annotation](functional_annotation/README.md) | 32 | Look up curated records, map reaction atoms, compute fingerprints, classify reactions and cofactors, and check annotation files. |
-| [Structure Analysis](structure_analysis/README.md) | 27 | Explore coordinate files, structural comparisons and geometry reports. |
-| [Enzyme Properties](enzyme_properties/README.md) | 28 | Review the meaning, units and experimental context of reported enzyme properties. |
-| [Protein Engineering](protein_engineering/README.md) | 17 | Review method scope, source provenance and usage restrictions for engineering software. |
-| [Molecular Modeling](molecular_modeling/README.md) | 10 | Inspect molecular files, interaction records and descriptions of structural motion. |
-| [Data Analysis](data_analysis/README.md) | 18 | Project, cluster, rank and visualize numeric tables, structures and alignments. |
+| [Sequence Analysis](sequence_analysis/README.md) | 12 | Search, alignment, clustering, and protein language models |
+| [Evolutionary Analysis](evolutionary_analysis/README.md) | 9 | Conservation, phylogenetics, orthology, and sequence similarity networks |
+| [Functional Annotation](functional_annotation/README.md) | 35 | EC/GO prediction, catalytic sites, protein families, and reaction informatics |
+| [Structure Analysis](structure_analysis/README.md) | 22 | 3D structure prediction, structural search, pockets, interfaces, and metal-binding sites |
+| [Enzyme Properties](enzyme_properties/README.md) | 23 | Kinetics, substrate specificity, optimal pH, thermostability, solubility, and localization |
+| [Protein Engineering](protein_engineering/README.md) | 15 | Inverse folding, mutation stability effects, and de novo protein design |
+| [Molecular Modeling](molecular_modeling/README.md) | 10 | Conformational dynamics, molecular docking, MD simulation, and interaction profiling |
 
-## Finding an operation
+## Using a Tool
 
-Select a category to compare inputs and outputs, then open the toolkit README. The [audit](../TOOL_AUDIT.md) separates installation checks from standalone and MCP tests. The [legacy inventory](../legacy/README.md) also covers registrations outside these modules.
+Open any module and subcategory below to compare methods and inspect each tool's standalone `README.md`, `install.sh`, `api.py`, `schema.json`, and `example.ipynb`.
 
-Use the [format guide](../examples/README.md) for file conventions and the [local MCP instructions](../README.md#local-mcp-service) for worker configuration.
+```bash
+python zymekit.py list --all
+python zymekit.py info <tool_key>
+python zymekit.py run <tool_key> --example --device auto --batch-size auto
+```

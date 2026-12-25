@@ -1,14 +1,10 @@
 # Substrate Specificity
 
-Part of **[Enzyme Properties](../README.md)**.
+Enzyme–substrate compatibility and small-molecule interaction prediction.
 
-Even closely related enzymes can prefer very different substrates. **Substrate specificity prediction** scores enzyme–substrate pairs to match candidate catalysts to target reactions and filter false positives.
-
-## Tools
-
-| Tool | Key | Summary |
+| Tool | Key | Description |
 |---|---|---|
-| [esp](esp/README.md) | `esp` | Predict enzyme-substrate compatibility probability with Alexander Kroll ESP (molecular GNN + task-specific 33-layer E... |
-| [ezspecificity](ezspecificity/README.md) | `ezspecificity` | Predict pairwise enzyme-substrate specificity logits with EZSpecificity (structure_sequence EGNN + cross-attention ch... |
-| [fusionesp](fusionesp/README.md) | `fusionesp` | Predict enzyme-substrate cosine similarity and binary interaction with FusionESP-1280 (ESM-2 650M + MoLFormer-XL-both... |
-| [prosmith](prosmith/README.md) | `prosmith` | Predict enzyme-substrate compatibility probability with ProSmith (ESM-1b + ChemBERTa-77M-MTR + multimodal Transformer... |
+| [ESP](esp/README.md) | `esp` | ESP (Enzyme-Substrate Prediction, Kroll et al., Nature Communications 2023) is a widely benchmarked machine-learning model that predicts whether a given enzyme will... |
+| [ProSmith](prosmith/README.md) | `prosmith` | ProSmith is a multimodal Transformer framework for predicting enzyme–substrate interaction probabilities by allowing protein residues and substrate SMILES tokens to... |
+| [EZSpecificity](ezspecificity/README.md) | `ezspecificity` | EZSpecificity is a structure-and-sequence deep-learning model for predicting pairwise enzyme–substrate specificity by explicitly modeling the 3D active-site pocket around a docked substrate. |
+| [FusionESP](fusionesp/README.md) | `fusionesp` | FusionESP (FusionESP-1280) is a contrastive multimodal framework that predicts enzyme–substrate compatibility by projecting protein sequences and small-molecule... |

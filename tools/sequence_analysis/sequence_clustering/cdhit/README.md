@@ -2,8 +2,6 @@
 
 ![CD-HIT Banner](assets/banner.jpg)
 
-Cluster supplied rows with CD-HIT. Only equal-length records can share a cluster. Original repository: <https://github.com/weizhongli/cdhit>.
-
 CD-HIT is a fast greedy clustering tool widely used to reduce sequence redundancy and construct non-redundant protein benchmark sets. By replacing redundant all-by-all alignments with a short-word filter before banded global alignment, it clusters large protein collections rapidly at a chosen sequence-identity cutoff.
 
 This toolkit clusters supplied protein records locally with CD-HIT and returns groups of zero-based input indices, ensuring every input sequence appears in exactly one cluster.

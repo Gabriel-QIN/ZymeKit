@@ -2,10 +2,6 @@
 
 ![ProteinMPNN Banner](assets/banner.jpg)
 
-Standalone Python API (`api.py`).
-
-Message-passing neural network for robust de novo protein sequence design conditioned on 3D backbone coordinates ([dauparas/ProteinMPNN](https://github.com/dauparas/ProteinMPNN)).
-
 ProteinMPNN is a widely adopted deep-learning inverse-folding method that designs robust, foldable amino-acid sequences for arbitrary 3D protein backbones, including monomers, homo-oligomers, and multi-chain complexes. It has been extensively validated experimentally across de novo folds, cyclic assemblies, and enzyme scaffolds, typically raising both sequence recovery and expression success rates over classical energy-based redesign.
 
 In ZymeKit, the standalone API accepts a protein backbone PDB (`pdb_path`), `chains` to design, optional `fixed_residues`, `num_sequences`, `temperature`, and `seed`. It returns designed amino-acid sequences along with `overall_confidence` scores and `seq_recovery` against the native sequence.

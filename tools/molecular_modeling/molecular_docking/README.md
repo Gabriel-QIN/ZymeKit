@@ -1,12 +1,8 @@
 # Molecular Docking
 
-Part of **[Molecular Modeling](../README.md)**.
+Classical empirical and CNN-scored protein–ligand docking.
 
-Molecular docking predicts how a small-molecule substrate, cofactor, or inhibitor binds inside a protein pocket and estimates relative binding affinity to prioritize poses and candidate ligands.
-
-## Tools
-
-| Tool | Key | Summary |
+| Tool | Key | Description |
 |---|---|---|
-| [autodock_vina](autodock_vina/README.md) | `autodock_vina` | Perform AutoDock Vina 1.2.3 molecular docking, score_only, or local_only minimization on inline PDBQT receptor and li... |
-| [gnina](gnina/README.md) | `gnina` | Run GNINA 1.3.3 CNN scoring, local minimization, or docking on inline receptor and ligand PDBQT files, or inspect bui... |
+| [AutoDock Vina](autodock_vina/README.md) | `autodock_vina` | AutoDock Vina is one of the most widely used open-source molecular docking engines for predicting small-molecule binding poses and estimating binding free energies... |
+| [GNINA](gnina/README.md) | `gnina` | GNINA is a deep-learning molecular docking framework that extends AutoDock Vina with 3D convolutional neural network (CNN) scoring functions to improve pose... |

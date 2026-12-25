@@ -2,8 +2,6 @@
 
 ![RFdiffusion Banner](assets/banner.jpg)
 
-Standalone Python API (`api.py`).
-
 Denoising diffusion probabilistic model on $SE(3)$ for de novo protein backbone design ([RosettaCommons/RFdiffusion](https://github.com/RosettaCommons/RFdiffusion)).
 
 RFdiffusion is a denoising diffusion probabilistic model on $SE(3)$ that generates de novo protein backbones with high experimental designability, ranging from unconditional folds to symmetric assemblies and motif-scaffolded binders. It is a foundational backbone generator in modern protein engineering pipelines, typically paired with inverse-folding tools such as ProteinMPNN for sequence design.

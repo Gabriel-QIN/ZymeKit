@@ -2,8 +2,6 @@
 
 ![Clustal Omega Banner](assets/banner.jpg)
 
-Compute an ordered protein alignment with Clustal Omega and optional iterative refinement. Original repository: <https://www.clustal.org/omega/>.
-
 Clustal Omega is a scalable progressive multiple sequence alignment (MSA) program that pairs k-tuple/mBed guide trees with hidden Markov model (HMM) profile-profile alignment. It delivers accurate protein alignments across both small enzyme families and datasets containing thousands of sequences.
 
 This toolkit aligns a list of unaligned protein records locally with Clustal Omega and returns equal-width aligned rows in the original input order.
