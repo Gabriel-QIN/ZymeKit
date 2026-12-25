@@ -16,7 +16,7 @@ if str(ROOT) not in sys.path:
 from scripts.audit import directory, load
 from tools import api
 
-LICENSE_REQUIRED_IDS = {"foldx", "signalp"}
+LICENSE_REQUIRED_IDS = {"foldx"}
 CATALOG_ONLY_IDS = {"rfd4_proteina"}
 DATABASE_LOOKUP_IDS = {
     "pfam",

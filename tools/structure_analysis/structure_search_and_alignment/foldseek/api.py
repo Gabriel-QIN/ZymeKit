@@ -17,10 +17,6 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
-import requests
-from requests.adapters import HTTPAdapter
-from urllib3.util.retry import Retry
-
 FOLDSEEK_API_BASE = "https://search.foldseek.com/api"
 DEFAULT_WEB_DATABASES = ("afdb50", "pdb100")
 VALID_WEB_MODES = ("3diaa", "tmalign")
@@ -61,7 +57,16 @@ def _validate_pdb_text(text: str, name: str, max_chars: int = 500_000) -> None:
         )
 
 
-def _make_session(retries: int = 3, proxy: str | None = None) -> requests.Session:
+def _make_session(retries: int = 3, proxy: str | None = None) -> Any:
+    try:
+        import requests
+        from requests.adapters import HTTPAdapter
+        from urllib3.util.retry import Retry
+    except ImportError as exc:
+        raise RuntimeError(
+            "The 'requests' package is required for Foldseek web search and structure downloads."
+        ) from exc
+
     session = requests.Session()
     if proxy:
         session.proxies.update({"http": proxy, "https": proxy})
@@ -109,7 +114,7 @@ def _parse_identifier(identifier: str) -> tuple[str, str, str, str]:
 
 
 def _download_file(
-    session: requests.Session,
+    session: Any,
     url: str,
     destination: Path,
     timeout: float = 60.0,
@@ -592,7 +597,6 @@ def call(**kwargs: Any) -> dict[str, Any]:
         OSError,
         TimeoutError,
         subprocess.SubprocessError,
-        requests.RequestException,
         urllib.error.URLError,
     ) as exc:
         return {"ok": False, "tool": "foldseek", "error": str(exc)}

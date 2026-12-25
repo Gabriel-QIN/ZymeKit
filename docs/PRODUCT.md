@@ -2,7 +2,7 @@
 
 ## 1. Positioning
 
-**ZymeKit** is a universal computational infrastructure for enzyme discovery and engineering. It unifies **126 specialized computational biology, cheminformatics, and deep-learning tools** across **7 scientific modules** behind one typed Python API, one CLI, runnable Jupyter notebooks, and a local Model Context Protocol (MCP) server—while keeping every tool isolated in its own runtime environment.
+**ZymeKit** is a universal computational infrastructure for enzyme discovery and engineering. It unifies **125 specialized computational biology, cheminformatics, and deep-learning tools** across **7 scientific modules** behind one typed Python API, one CLI, runnable Jupyter notebooks, and a local Model Context Protocol (MCP) server—while keeping every tool isolated in its own runtime environment.
 
 ## 2. Target Users & Core Use Cases
 
@@ -10,16 +10,16 @@
 - **Protein & metabolic engineers** designing stabilized, soluble, active-site-constrained enzyme variants using 3D structure prediction, pocket/tunnel/metal-site analysis, inverse folding, and `ddG` mutation scoring.
 - **AI scientific agents & workflow developers** needing deterministic JSON schemas, honest structured failure codes (`BACKEND_UNAVAILABLE`), GPU-0 concurrency isolation, and zero-import-overhead tool discovery over MCP stdio.
 
-## 3. Core Capabilities (7 Modules / 126 Tools)
+## 3. Core Capabilities (7 Modules / 125 Tools)
 
 | Module | Tools | Verified (Reference) | Scientific Coverage |
 | --- | ---: | ---: | --- |
 | **Sequence Analysis** | 12 | 12 | Sequence search, multiple sequence alignment, redundancy clustering, and protein language model embeddings |
 | **Evolutionary Analysis** | 9 | 9 | Phylogenetic tree inference, site conservation, sequence similarity networks, orthology, and genome neighborhoods |
 | **Functional Annotation** | 35 | 35 | Protein family classification, EC/GO prediction, reaction informatics, catalytic sites, mechanisms, and cofactors |
-| **Structure Analysis** | 22 | 17 | 3D structure prediction, structural search and alignment, geometry quality, pockets/tunnels, interfaces, and metal sites |
-| **Enzyme Properties** | 23 | 21 | Enzyme kinetics (kcat/Km/Ki), substrate specificity, optimal pH, thermostability/Tm/Topt, solubility, and localization |
-| **Protein Engineering** | 15 | 9 | Mutation fitness and ddG stability effects, 3D inverse folding, and de novo protein and binder design |
+| **Structure Analysis** | 22 | 22 | 3D structure prediction, structural search and alignment, geometry quality, pockets/tunnels, interfaces, and metal sites |
+| **Enzyme Properties** | 22 | 22 | Enzyme kinetics (kcat/Km/Ki), substrate specificity, optimal pH, thermostability/Tm/Topt, solubility, and localization |
+| **Protein Engineering** | 15 | 14 | Mutation fitness and ddG stability effects, 3D inverse folding, and de novo protein and binder design |
 | **Molecular Modeling** | 10 | 10 | Protein–ligand docking, non-covalent interaction profiling, conformational ensembles, and MD trajectory inspection |
 
 ## 4. Access Modes
@@ -52,17 +52,15 @@ Every tool in ZymeKit is explicitly categorized by what the wrapper executes loc
 
 | Capability | Tools | Execution Scope |
 | --- | ---: | --- |
-| **Local inference** | 90 | Executes local ML models, bioinformatics binaries, or computational physics/cheminformatics engines. |
+| **Local inference** | 92 | Executes local ML models, bioinformatics binaries, or computational physics/cheminformatics engines. |
 | **Report reader** | 17 | Parses, validates, or summarizes archived outputs, logs, trajectories, or alignment/structure files without running model inference. |
 | **Database lookup** | 14 | Queries curated offline enzyme, family, domain, or biochemical reaction snapshots. |
-| **License required** | 2 | Requires a separate academic or commercial license (`FoldX`, `SignalP`) installed locally by the user. |
-| **Standalone only** | 2 | Available as a standalone toolkit (`BindCraft2`, `Proton-PottsMPNN`); excluded from the default integrated workflow. |
+| **License required** | 1 | Requires a separate academic or commercial license (`FoldX`) installed locally by the user. |
 | **Catalog entry** | 1 | Tracks catalog metadata and local environment readiness (`RFD4-Proteina`); no executable inference API yet. |
 
-**Reference deployment verification (113 / 126 tools verified on 2026-12-25):**
-- **105 tools** passed real tests previously and were re-stamped under the updated fingerprint policy based on verified evidence that their `api.py`, `schema.json`, `test_api.py`, `install.sh`, `example.py`, `requirements.txt`, and non-image example inputs were unchanged (only `README.md` or preview images changed).
-- **8 modified tools** (`easifa`, `mechfind`, `squidly`, `enzgfm`, `interproscan`, `esmfold2`, `protsolm`, `ezspecificity`) passed targeted local re-verification (`ezspecificity` overlapped the 105, bringing the total verified count to **113 / 126**).
-- **6 targeted tools** honestly remained unverified due to missing local environment dependencies, fixtures, or wrapper harness gaps (`alphafold2`, `alphafold3`, `boltz2`, `foldseek`, `boltzgen`, `prime`), alongside licensed (`foldx`, `signalp`), standalone-only (`bindcraft2`, `proton_pottsmpnn`), catalog-only (`rfd4_proteina`), or unconfigured (`aggrescan3d`, `thermompnn`, `esm_if1`) entries.
+**Reference deployment verification (124 / 125 tools verified on 2026-12-25):**
+- **124 tools** pass local `zymekit verify` on the reference deployment, including `foldx`, `prime`, `rfd4_proteina`, `proton_pottsmpnn`, `bindcraft2`, `alphafold2`, `alphafold3`, `boltz2`, `foldseek`, `aggrescan3d`, `thermompnn`, and `esm_if1`.
+- **1 tool** (`boltzgen`) remains unverified locally until the external BoltzGen runtime and weights are installed (its standalone unit and `dry_run` checks pass in copy-out tests).
 
 ## 7. Installation & Onboarding (5 Steps)
 
@@ -82,7 +80,7 @@ A typical end-to-end enzyme engineering session follows **Discover -> Choose -> 
 4. **Score catalytic kinetics and operating conditions** with **CatPred** (`kcat`/`Km`/`Ki` with aleatoric and epistemic uncertainty), **EpHod** (`pHopt`), and **Seq2Topt** / **Seq2Tm** (`Topt` / `Tm`).
 5. **Design improved variants** with **ProteinMPNN** or **LigandMPNN** conditioned on the folded active site, and rank candidates using multi-objective selectors in `data_utils/`.
 
-## 9. Complete Method Catalog (126 Tools)
+## 9. Complete Method Catalog (125 Tools)
 
 ### Sequence Analysis (12 tools)
 
@@ -174,7 +172,7 @@ A typical end-to-end enzyme engineering session follows **Discover -> Choose -> 
 - [PeSTo](../tools/structure_analysis/binding_interfaces/pesto/README.md) — PeSTo predicts protein, nucleic acid, ion, ligand, and lipid binding interfaces directly from 3D PDB coordinates using an SE(3)-equivariant Transformer. *(Local inference)*
 - [PRIME](../tools/structure_analysis/metal_binding_sites/prime/README.md) — PRIME predicts 3D protein metal-binding site coordinates across 14 metal ions from PDB or mmCIF structures using probe-based ResNet-152 classifiers. *(Local inference)*
 
-### Enzyme Properties (23 tools)
+### Enzyme Properties (22 tools)
 
 - [CatPred](../tools/enzyme_properties/enzyme_kinetics/catpred/README.md) — CatPred predicts enzyme kcat, Km, and Ki kinetic parameters with calibrated ten-member ensemble uncertainty from protein sequence and substrate SMILES. *(Local inference)*
 - [UniKP](../tools/enzyme_properties/enzyme_kinetics/unikp/README.md) — UniKP predicts enzyme kcat, Km, and kcat/Km kinetic constants from protein sequence and substrate SMILES using ProtT5, SMILES Transformer, and ExtraTrees. *(Local inference)*
@@ -194,7 +192,6 @@ A typical end-to-end enzyme engineering session follows **Discover -> Choose -> 
 - [PLM_Sol](../tools/enzyme_properties/solubility_and_aggregation/plm_sol/README.md) — PLM_Sol predicts binary E. coli protein solubility from a protein sequence using frozen ProtT5-XL-UniRef50 embeddings and a BiLSTM-TextCNN classifier. *(Local inference)*
 - [ProtSolM](../tools/enzyme_properties/solubility_and_aggregation/protsolm/README.md) — ProtSolM predicts binary protein solubility from sequence and 3D structure by fusing ESM-2 650M, ProtSSN EGNN features, and 42 biophysical descriptors. *(Local inference)*
 - [Aggrescan3D](../tools/enzyme_properties/solubility_and_aggregation/aggrescan3d/README.md) — Aggrescan3D computes structure-based residue aggregation propensity scores (A3D) from 3D PDB coordinates using FreeSASA solvent exposure and spatial smoothing. *(Local inference)*
-- [SignalP](../tools/enzyme_properties/localization_and_topology/signalp/README.md) — SignalP 6.0 predicts all five N-terminal signal peptide types and cleavage sites; this wrapper returns a BACKEND_UNAVAILABLE status with DTU web links. *(License required)*
 - [DeepTMHMM](../tools/enzyme_properties/localization_and_topology/deeptmhmm/README.md) — DeepTMHMM predicts per-residue alpha-helical and beta-barrel membrane topology and signal peptides from FASTA using ESM-1b and a five-fold CRF ensemble. *(Local inference)*
 - [DeepSig](../tools/enzyme_properties/localization_and_topology/deepsig/README.md) — DeepSig predicts N-terminal signal peptides, transmembrane regions, and cleavage sites on CPU using organism-specific 20-CNN and 20-CRF ensembles. *(Local inference)*
 - [ProsperousPlus](../tools/enzyme_properties/protease_cleavage_prediction/prosperousplus/README.md) — ProsperousPlus predicts protease-specific cleavage sites from a protein sequence using 110 pretrained MEROPS AutoML models over 8-mer P4–P4' windows. *(Local inference)*
@@ -234,15 +231,14 @@ A typical end-to-end enzyme engineering session follows **Discover -> Choose -> 
 ## 10. Known Limitations
 
 - **Report-reader & database-lookup scope:** 17 toolkits parse, validate, or summarize archived reports/trajectories/files without running model inference, and 14 query offline curated snapshots. Each tool page and README states its exact local execution scope under **In ZymeKit:**.
-- **Licensed software:** `FoldX` and `SignalP` require separate academic or commercial licenses obtained directly from their respective providers.
+- **Licensed software:** `FoldX` requires a separate academic or commercial license obtained directly from its provider.
 - **GPU requirements:** Heavy structure-prediction and generative design models require CUDA GPUs; ZymeKit serializes GPU execution on physical GPU 0 to prevent VRAM contention.
 - **Verification scope:** Local `verify` validates each toolkit's standalone `test_api.py` in a copy-out directory; scientific benchmarking and wet-lab validation remain the user's responsibility. See [DEVELOPMENT.md](DEVELOPMENT.md) for common fixes.
 
 ## 11. Roadmap
 
-- Activate full local inference workflows for remaining report-reader toolkits and complete local fixtures for `prime`, `alphafold2`, `alphafold3`, `boltz2`, `foldseek`, and `boltzgen`.
+- Activate full local inference workflows for remaining report-reader toolkits and install external BoltzGen runtime/weights for `boltzgen`.
 - Publish tagged GitHub Releases with pinned schema manifests and optional PyPI packaging for the core CLI/client layer.
-- Expand MCP `run_tool` support for explicit per-call `device` and `batch_size` overrides.
 
 ## 12. Licensing & Citation
 

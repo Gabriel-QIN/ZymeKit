@@ -101,6 +101,8 @@ def run(
     env = os.environ.copy()
     # Avoid host LD_LIBRARY_PATH injecting an older cuDNN that conflicts with PyTorch's bundled cuDNN.
     env.pop("LD_LIBRARY_PATH", None)
+    if no_compile:
+        env["TORCHDYNAMO_DISABLE"] = "1"
     resolved_home = prime_home or os.environ.get("PRIME_HOME") or os.environ.get("PRIME_DATA")
     if resolved_home:
         env["PRIME_HOME"] = str(Path(resolved_home).expanduser().resolve())
