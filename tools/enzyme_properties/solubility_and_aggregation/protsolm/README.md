@@ -1,5 +1,7 @@
 # ProtSolM
 
+![ProtSolM Banner](assets/banner.jpg)
+
 **ProtSolM** is a multimodal, structure-aware deep-learning predictor for binary protein solubility (`soluble` vs `insoluble`). Unlike sequence-only classifiers, it integrates evolutionary sequence embeddings, 3D equivariant graph representations, and biophysical structural descriptors to evaluate how surface exposure, secondary structure, and hydrogen bonding shape solubility in both natural and *de novo* designed enzymes.
 
 **Supported operations in ZymeKit:**
