@@ -1,5 +1,7 @@
 # GraphEC-pH
 
+![GraphEC-pH Banner](assets/banner.jpg)
+
 **GraphEC-pH** is a structure-aware geometric graph neural network that classifies enzymes into **acidic** (`pH < 5`), **neutral** (`5 <= pH <= 9`), or **alkaline** (`pH > 9`) optimum-pH regimes. By modeling the 3D spatial neighborhood around residues alongside evolutionary embeddings and secondary structure, it complements purely sequence-based pH regressors and provides calibrated five-fold ensemble probabilities for identifying extremophilic enzyme candidates.
 
 **Supported operations in ZymeKit:**

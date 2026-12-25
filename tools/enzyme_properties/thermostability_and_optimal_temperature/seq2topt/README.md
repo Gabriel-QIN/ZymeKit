@@ -1,5 +1,7 @@
 # Seq2Topt
 
+![Seq2Topt Banner](assets/banner.jpg)
+
 **Seq2Topt** is a lightweight, sequence-based deep-learning predictor of enzyme optimum catalytic temperature ($T_{\mathrm{opt}}$) and, via its companion **Seq2Tm** checkpoint, protein melting temperature ($T_m$) in degrees Celsius. Because it builds on a compact 8M-parameter ESM-2 encoder, it scales efficiently to large ortholog or mutant libraries, helping researchers discover thermophilic biocatalysts and prioritize high-$T_m$ scaffolds prior to differential scanning fluorimetry (DSF) or DSC assays.
 
 **Supported operations in ZymeKit:**

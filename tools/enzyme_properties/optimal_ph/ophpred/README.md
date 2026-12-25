@@ -1,5 +1,7 @@
 # OphPred (OptimalPh)
 
+![OpHPred Banner](assets/banner.jpg)
+
 **OphPred** (**OptimalPh**) is a sequence-based predictor of continuous enzyme optimal pH that combines pretrained ESM-2 protein language model embeddings with classical gradient-boosted, nearest-neighbor, and k-mer regressors. Reporting predictions from three distinct model families side by side makes it easy to spot consensus versus model disagreement when prioritizing candidate enzymes or variants for acidic, neutral, or alkaline reaction conditions.
 
 **Supported operations in ZymeKit:**
