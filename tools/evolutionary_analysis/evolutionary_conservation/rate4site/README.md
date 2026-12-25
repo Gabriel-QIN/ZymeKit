@@ -2,9 +2,13 @@
 
 ![Rate4Site Banner](assets/banner.jpg)
 
-**Rate4Site** quantitatively computes site-specific evolutionary rates across a protein family (serving as the core computational engine behind ConSurf). Given a multiple sequence alignment and phylogenetic tree, it uses an Empirical Bayesian or maximum-likelihood framework with a Gamma rate distribution to estimate substitution rates at every position.
+**Rate4Site** is a statistical phylogenetics program that computes site-specific evolutionary substitution rates across a multiple sequence alignment of homologous proteins. Serving as the core inference engine behind ConSurf, it accounts for phylogenetic relationships among sequences rather than treating alignment columns as independent observations.
 
-By distinguishing slowly evolving conserved residues from rapidly evolving variable sites, Rate4Site provides rigorous quantitative evidence for active-site prediction, domain evolution, and adaptive analysis.
+Given a protein multiple sequence alignment and an inferred or supplied phylogenetic tree, Rate4Site models amino-acid substitutions with empirical replacement matrices such as JTT or WAG and discrete gamma-distributed rate categories. Site-specific rates and credibility intervals are estimated under an Empirical Bayesian or maximum-likelihood framework.
+
+In enzyme discovery and engineering, Rate4Site quantifies evolutionary constraints at every residue to pinpoint catalytic motifs, substrate-binding hotspots, and structurally conserved scaffolds, informing rational library design and stability engineering.
+
+**In ZymeKit:** This wrapper runs the local `rate4site` binary in Empirical Bayesian mode (`-ib -bn`) on 4 to 32 equal-width aligned protein sequences (20 to 240 columns with an ungapped reference first row) using `JTT` or `WAG` substitution matrices and 4 to 32 discrete rate categories. It returns per-site evolutionary rate scores, confidence intervals, standard deviations, and residue coverage without supporting custom trees or maximum-likelihood mode.
 
 ## Installation & Model Weights
 
@@ -27,56 +31,29 @@ Python 3.10+ and `rate4site` on Linux x86-64. Tested with 3.0.0. No separate mod
 
 ## Quickstart
 
-Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run rate4site --example
+python zymekit.py run rate4site --file tools/evolutionary_analysis/evolutionary_conservation/rate4site/examples/request.json
+```
 
 ```python
 import json
-from pathlib import Path
-import zymekit
+from api import run
 
-req = json.loads(Path("tools/evolutionary_analysis/evolutionary_conservation/rate4site/examples/request.json").read_text(encoding="utf-8"))
-result = zymekit.run("rate4site", **req)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-```bash
-python zymekit.py run rate4site --input tools/evolutionary_analysis/evolutionary_conservation/rate4site/examples/request.json
-```
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/evolutionary_analysis/evolutionary_conservation/rate4site
 python api.py < examples/request.json
 ```
 
-For an interactive walkthrough, open [`example.ipynb`](example.ipynb).
-
-The [Stockholm 1.0](examples/alignment.sto), [A3M](examples/alignment.a3m) and [aligned FASTA](examples/alignment.afa) examples describe the same 4 rows and 20 match columns. File order is preserved. The first row is the ungapped reference. The default format is Stockholm.
-
-```bash
-python example.py --format stockholm
-python example.py --format a3m
-python example.py --format fasta
-```
-
-The example reads one Stockholm block, skips annotations and converts dot gaps to hyphens. For A3M it drops lowercase insertions (the `gt` in row two) and dot padding, keeping match states and deletion gaps. The aligned FASTA file uses hyphen gaps. The API receives the resulting rows. Use the original file if you need insertion residues or Stockholm annotations.
-
-[View the Python input](example.py) · [View the JSON request](examples/request.json)
-
-```python
-from api import run
-from example import request
-
-result = run(**request)
-assert len(result["sites"]) == 20
-```
-
-From the copied toolkit directory run the bundled example and compare the result with the assertions in `test_api.py`.
-
-```bash
-python example.py
-python api.py < examples/request.json
-python test_api.py
-```
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -101,12 +78,18 @@ Use an alignment containing variation with an ungapped reference. Degenerate ali
 **Source**:
 - https://doi.org/10.1093/bioinformatics/18.suppl_1.S71
 
-**License**: GPL-2.0-or-later for the tested distribution
+**License**: GPL-2.0-or-later
 
 **Citation**:
 ```bibtex
-@article{rate4site,
-  title={Rate4Site: an algorithmic tool for the identification of functional regions in proteins by surface mapping of evolutionary determinants within their homologues},
-  doi={10.1093/bioinformatics/18.suppl_1.S71}
+@article{pupko2002rate4site,
+  title = {{Rate4Site}: an algorithmic tool for the identification of functional regions in proteins by surface mapping of evolutionary determinants within their homologues},
+  author = {Pupko, Tal and Bell, Rachel E. and Mayrose, Itay and Glaser, Fabian and Ben-Tal, Nir},
+  journal = {Bioinformatics},
+  year = {2002},
+  volume = {18},
+  number = {Suppl 1},
+  pages = {S71--S77},
+  doi = {10.1093/bioinformatics/18.suppl_1.S71}
 }
 ```

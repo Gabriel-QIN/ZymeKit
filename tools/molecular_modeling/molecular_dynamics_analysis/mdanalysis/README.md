@@ -2,23 +2,15 @@
 
 ![MDAnalysis Banner](assets/banner.jpg)
 
-Check all models of an existing PDB trajectory with MDAnalysis.
+**MDAnalysis** is an object-oriented Python library for reading, slicing, and analyzing molecular dynamics trajectories across a wide range of simulation file formats. It solves the problem of providing a unified, format-independent interface for atom selection, coordinate streaming, and quantitative structural analysis.
 
-MDAnalysis is a leading Python library for reading, slicing, and analyzing molecular dynamics trajectories across a wide range of simulation formats. It provides standardized coordinate access and atom-selection tools used for RMSD/RMSF calculations, distance tracking, and conformational clustering.
-
-In ZymeKit, this standalone API validates all models of an existing PDB trajectory with MDAnalysis and returns per-axis coordinate bounds over a requested frame slice.
-
-**Scientific use cases:**
-- Auditing multi-model PDB trajectories to verify complete frame counts and compare total frames against the subset retained by a frame slice.
-- Checking spatial bounding boxes across selected trajectory frames before downstream alignment or analysis.
-
-The reader iterates through every coordinate frame in the input PDB trajectory to confirm integrity, then reduces only the positions within the requested slice to per-axis minimum and maximum Cartesian bounds.
-
-### Trajectory RMSD and RMSF
-
-For reference, given coordinates $\mathbf{r}_i(t)$ aligned to a reference frame $\mathbf{r}_i^{\mathrm{ref}}$ over $N$ selected atoms, MDAnalysis computes root-mean-square deviation (RMSD) and fluctuation (RMSF):
+MDAnalysis loads structural topologies and trajectory streams into a unified `Universe` object, exposing NumPy-backed atomic coordinates and expressive selection queries across arbitrary frame slices. Given aligned coordinates $\mathbf{r}_i(t)$ and a reference frame $\mathbf{r}_i^{\mathrm{ref}}$ over $N$ selected atoms, standard trajectory metrics such as root-mean-square deviation (RMSD) and fluctuation (RMSF) are computed as:
 
 $$\mathrm{RMSD}(t) = \sqrt{\frac{1}{N}\sum_{i=1}^{N}\bigl\|\mathbf{r}_i(t) - \mathbf{r}_i^{\mathrm{ref}}\bigr\|_2^2}, \qquad \mathrm{RMSF}_i = \sqrt{\frac{1}{T}\sum_{t=1}^{T}\bigl\|\mathbf{r}_i(t) - \bar{\mathbf{r}}_i\bigr\|_2^2}$$
+
+In enzyme discovery and engineering, MDAnalysis is used to quantify active-site conformational stability, track catalytic-residue distances and substrate retention across trajectories, audit multi-model structural ensembles, and extract representative frames for downstream modeling.
+
+**In ZymeKit:** This wrapper performs PDB trajectory inspection and slicing only: it loads inline PDB coordinate text into an `MDAnalysis.Universe`, validates finite coordinates across every frame, and returns atom, residue, and frame counts along with per-axis Cartesian bounds (`min_xyz`, `max_xyz`) over the requested zero-based frame slice.
 
 ## Installation & Model Weights
 
@@ -39,44 +31,29 @@ mdanalysis==2.11.0. No separate data directory is required.
 
 ## Quickstart
 
-Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run mdanalysis --example
+python zymekit.py run mdanalysis --file tools/molecular_modeling/molecular_dynamics_analysis/mdanalysis/examples/request.json
+```
 
 ```python
 import json
-from pathlib import Path
-import zymekit
+from api import run
 
-req = json.loads(Path("tools/molecular_modeling/molecular_dynamics_analysis/mdanalysis/examples/request.json").read_text(encoding="utf-8"))
-result = zymekit.run("mdanalysis", **req)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-```bash
-python zymekit.py run mdanalysis --input tools/molecular_modeling/molecular_dynamics_analysis/mdanalysis/examples/request.json
-```
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/molecular_modeling/molecular_dynamics_analysis/mdanalysis
 python api.py < examples/request.json
 ```
 
-For an interactive walkthrough, open [`example.ipynb`](example.ipynb).
-
-[View the Python input](example.py) · [View the JSON request](examples/request.json)
-
-The bundled [1UBI PDB file](examples/1ubi.pdb) contains ubiquitin from [RCSB PDB](https://www.rcsb.org/structure/1UBI), with Cartesian coordinates in ångströms.
-
-The bundled file has one frame, 157 residues and 683 atoms.
-
-```python
-from api import run
-from example import request
-
-result = run(**request)
-assert result["selected_frames"] == result["frames"] == 1 and result["atoms"] == 683
-```
-
-Run `python example.py` to print the result or `python api.py < examples/request.json` to see the full response.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -107,13 +84,21 @@ For a slice beyond the trajectory, omit `stop` and choose a zero-based start bel
 
 **Source**:
 - https://www.mdanalysis.org/
+- https://github.com/MDAnalysis/mdanalysis
+- https://doi.org/10.1002/jcc.21787
 
 **License**: LGPL-3.0-or-later
 
 **Citation**:
 ```bibtex
-@misc{mdanalysis,
-  title = {MDAnalysis},
-  howpublished = {\url{https://www.mdanalysis.org/}}
+@article{michaud2011mdanalysis,
+  author = {Michaud-Agrawal, Naveen and Denning, Elizabeth J. and Woolf, Thomas B. and Beckstein, Oliver},
+  title = {{MDAnalysis}: A toolkit for the analysis of molecular dynamics simulations},
+  journal = {Journal of Computational Chemistry},
+  year = {2011},
+  volume = {32},
+  number = {10},
+  pages = {2319--2327},
+  doi = {10.1002/jcc.21787}
 }
 ```

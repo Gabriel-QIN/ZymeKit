@@ -2,25 +2,17 @@
 
 ![AutoDock Vina Banner](assets/banner.jpg)
 
-AutoDock Vina is one of the most widely used open-source molecular docking engines for predicting small-molecule binding poses and estimating binding free energies in protein and enzyme active sites. It achieves fast, accurate pose generation across virtual screening campaigns using a multi-threaded empirical scoring function and iterated local search.
+**AutoDock Vina** is an open-source molecular docking engine for predicting small-molecule binding poses and estimating binding free energies in protein and enzyme active sites. It addresses the core structure-based modeling task of placing flexible ligands into a binding pocket and ranking candidate conformations efficiently.
 
-In ZymeKit, this standalone API wraps AutoDock Vina's `vina_split` utility to split an existing PDBQT ensemble file into individual pose records and audit atom counts per model. It does not run docking searches directly.
-
-**Scientific use cases:**
-- Extracting individual docked ligand poses or flexible-residue records from a multi-model PDBQT output file.
-- Auditing atom counts across split PDBQT models before downstream rescoring, interaction profiling, or visualization.
-
-The adapter invokes the `vina_split` executable distributed with AutoDock Vina to separate `MODEL` blocks and flexible-residue entries from a saved PDBQT file while tracking original model numbers independently from generated output filenames.
-
-### Mathematical formulation
-
-AutoDock Vina scores each ligand pose using an empirical free-energy function summing weighted steric, hydrophobic, and hydrogen-bond pairwise terms over inter- and intra-molecular atom pairs $(i, j)$ at distance $r_{ij}$, scaled by the number of rotatable bonds $N_{\text{rot}}$:
+AutoDock Vina combines an iterated local search global optimizer with an empirical scoring function that sums weighted steric, hydrophobic, and hydrogen-bond pairwise terms over inter- and intra-molecular atom pairs $(i, j)$ at distance $r_{ij}$, scaled by the number of rotatable bonds $N_{\text{rot}}$:
 
 $$\Delta G_{\text{Vina}} = \frac{c_{\text{inter}} + c_{\text{intra}}}{1 + w_{\text{rot}} N_{\text{rot}}}, \qquad c = \sum_{i < j} f_{t_i t_j}(r_{ij}).$$
 
-More negative $\Delta G_{\text{Vina}}$ values (in $\mathrm{kcal\,mol^{-1}}$) indicate stronger predicted binding affinity.
+More negative $\Delta G_{\text{Vina}}$ values (in $\mathrm{kcal\,mol^{-1}}$) indicate stronger predicted binding affinity. Prepared receptor and ligand structures are supplied in PDBQT format together with a 3D search box.
 
-- **Original repository**: [ccsb-scripps/AutoDock-Vina](https://github.com/ccsb-scripps/AutoDock-Vina)
+In enzyme discovery and engineering, AutoDock Vina is used to dock substrates, intermediates, and inhibitors into wild-type or mutant active sites, compare binding orientations across engineered variants, and prioritize candidate ligands for downstream interaction profiling or molecular dynamics simulations.
+
+**In ZymeKit:** This wrapper runs AutoDock Vina (`vina`) locally on inline PDBQT receptor and ligand inputs for docking (`dock`), single-pose scoring (`score_only`), or local energy optimization (`local_only`), returning binding affinities, RMSD bounds, and docked PDBQT output. It also supports splitting multi-model PDBQT ensembles into individual pose and flexible-residue records via `vina_split` (`split_pdbqt`).
 
 ## Installation & Model Weights
 
@@ -39,39 +31,29 @@ Tested with vina_split 1.2.3 from package 1.2.3-2. Python 3.10 or later uses onl
 
 ## Quickstart
 
-Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run autodock_vina --example
+python zymekit.py run autodock_vina --file tools/molecular_modeling/molecular_docking/autodock_vina/examples/request.json
+```
 
 ```python
 import json
-from pathlib import Path
-import zymekit
+from api import run
 
-req = json.loads(Path("tools/molecular_modeling/molecular_docking/autodock_vina/examples/request.json").read_text(encoding="utf-8"))
-result = zymekit.run("autodock_vina", **req)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-```bash
-python zymekit.py run autodock_vina --input tools/molecular_modeling/molecular_docking/autodock_vina/examples/request.json
-```
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/molecular_modeling/molecular_docking/autodock_vina
 python api.py < examples/request.json
 ```
 
-For an interactive walkthrough, open [`example.ipynb`](example.ipynb).
-
-The [ethanol file](examples/ethanol.pdbqt) was generated from CCO using Open Babel 3.1 with 2D coordinates and enclosed in a single MODEL block. It demonstrates file splitting only. The [Python example](example.py) and [MCP request](examples/request.json) use the same inputs.
-
-```python
-from api import run
-from example import request
-
-result = run(**request)
-assert result["operation"] == "dock"
-assert result["pose_count"] >= 1
-```
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -102,14 +84,32 @@ Supply a distinct numeric identifier and ENDMDL for each MODEL. An unwrapped lig
 
 **Source**:
 - https://github.com/ccsb-scripps/AutoDock-Vina
-- https://github.com/ccsb-scripps/AutoDock-Vina/releases
+- https://doi.org/10.1021/acs.jcim.1c00203
+- https://doi.org/10.1002/jcc.21334
 
 **License**: Apache-2.0 (Vina 1.2.3)
 
 **Citation**:
 ```bibtex
-@misc{autodock_vina,
-  title = {AutoDock Vina},
-  howpublished = {\url{https://github.com/ccsb-scripps/AutoDock-Vina}}
+@article{eberhardt2021autodock,
+  author = {Eberhardt, Jerome and Santos-Martins, Diogo and Tillack, Andreas F. and Forli, Stefano},
+  title = {{AutoDock Vina} 1.2.0: New Docking Methods, Expanded Force Field, and {Python} Bindings},
+  journal = {Journal of Chemical Information and Modeling},
+  year = {2021},
+  volume = {61},
+  number = {8},
+  pages = {3891--3898},
+  doi = {10.1021/acs.jcim.1c00203}
+}
+
+@article{trott2010autodock,
+  author = {Trott, Oleg and Olson, Arthur J.},
+  title = {{AutoDock Vina}: improving the speed and accuracy of docking with a new scoring function, efficient optimization, and multithreading},
+  journal = {Journal of Computational Chemistry},
+  year = {2010},
+  volume = {31},
+  number = {2},
+  pages = {455--461},
+  doi = {10.1002/jcc.21334}
 }
 ```

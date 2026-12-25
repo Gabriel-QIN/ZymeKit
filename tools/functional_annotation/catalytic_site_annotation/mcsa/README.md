@@ -2,7 +2,13 @@
 
 ![M-CSA Banner](assets/banner.jpg)
 
-**M-CSA** (Mechanism and Catalytic Site Atlas) is a manually curated database detailing the catalytic residues, cofactors, and step-by-step chemical reaction mechanisms of enzymes. Integrating structural information from the Protein Data Bank (PDB) with literature-verified mechanistic pathways, M-CSA serves as a gold-standard reference for studying enzyme catalysis and annotating active sites.
+**M-CSA** (Mechanism and Catalytic Site Atlas) is a manually curated database detailing catalytic residues, cofactors, and step-by-step chemical reaction mechanisms of enzymes.
+
+Integrating structural data from the Protein Data Bank with literature-verified mechanistic pathways, M-CSA links each curated mechanism entry (`M-CSA ID`) to catalytic residue roles, active-site 3D templates, and Enzyme Commission (EC) classifications.
+
+In enzyme discovery and engineering, M-CSA serves as a gold-standard mechanistic reference for validating active-site annotations, benchmarking catalytic-residue predictors, and linking 3D motif matches to enzyme function.
+
+**In ZymeKit:** This wrapper performs an offline lookup mapping one `mcsa_id` to its associated EC number(s) using only the local EnzyMM M-CSA/EC cross-reference table (`MCSA_EC_mapping.json`), without retrieving full mechanistic pathways or making network requests.
 
 ## Installation & Model Weights
 
@@ -20,31 +26,29 @@ Python standard library. Set `MCSA_DATA` to the directory containing `MCSA_EC_ma
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("mcsa", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run mcsa --input examples/request.json
+python zymekit.py run mcsa --example
+python zymekit.py run mcsa --file tools/functional_annotation/catalytic_site_annotation/mcsa/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/catalytic_site_annotation/mcsa
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -70,11 +74,17 @@ Run `./install.sh --check` from the intended environment. Compare fields to [sch
 
 **Source**:
 - https://www.ebi.ac.uk/thornton-srv/m-csa/
+- https://doi.org/10.1093/nar/gkx1012
 
 **Citation**:
 ```bibtex
-@misc{mcsa,
-  title = {M-CSA},
-  howpublished = {\url{https://www.ebi.ac.uk/thornton-srv/m-csa/}}
+@article{ribeiro2018mcsa,
+  title = {Mechanism and Catalytic Site Atlas ({M-CSA}): a database of enzyme reaction mechanisms and active sites},
+  author = {Ribeiro, Ant{\'o}nio J. M. and others},
+  journal = {Nucleic Acids Research},
+  volume = {46},
+  pages = {D618--D623},
+  year = {2017},
+  doi = {10.1093/nar/gkx1012}
 }
 ```

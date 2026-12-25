@@ -2,6 +2,6 @@
 
 Probe-based 3D identification of catalytic and structural metal-ion binding sites.
 
-| Tool | Key | Description |
-|---|---|---|
-| [PRIME](prime/README.md) | `prime` | PRIME is a probe-based deep-learning predictor for identifying protein metal-binding sites across 14 biologically and catalytically important metal ions (CA, CD,... |
+| Tool | Key | Capability | Devices | Description |
+|---|---|---|---|---|
+| [PRIME](prime/README.md) | `prime` | Local inference | CPU · GPU | PRIME predicts 3D protein metal-binding site coordinates across 14 metal ions from PDB or mmCIF structures using probe-based ResNet-152 classifiers. |

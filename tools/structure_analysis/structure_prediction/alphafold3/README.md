@@ -2,27 +2,17 @@
 
 ![AlphaFold 3 Banner](assets/banner.jpg)
 
-Predicts all-atom biomolecular complex structures (proteins, nucleic acids, ligands, ions) with AlphaFold 3 or summarizes per-atom pLDDT confidence categories.
+**AlphaFold 3** is a unified all-atom deep-learning framework for jointly predicting three-dimensional structures of biomolecular complexes containing proteins, DNA, RNA, small-molecule ligands, post-translational modifications, and metal ions. By generating atomic coordinates directly across heterogeneous molecular entities, it substantially improves accuracy on protein–ligand, protein–nucleic acid, and protein–ion interfaces.
 
-**AlphaFold 3** is a unified all-atom deep-learning framework that jointly predicts 3D structures of biomolecular complexes containing proteins, DNA, RNA, small-molecule ligands, post-translational modifications, and metal ions. By moving beyond protein-only frames to direct all-atom coordinate generation, it substantially improves accuracy on protein–ligand and protein–nucleic acid interfaces, making it well suited for modeling enzyme–substrate, cofactor, and multimer assemblies.
-
-**Supported operations in ZymeKit:**
-- `operation='predict'`: runs AlphaFold 3 from a single sequence, AF3 dialect `sequences` list, or `input_json_path`, returning the predicted mmCIF structure and `summary_confidences`.
-- `operation='confidence'`: summarizes per-atom `atom_plddts` (with optional `atom_chain_ids`) into official AF3 confidence bands (`high`, `medium`, `low`, `disordered`) and per-chain means.
-
-**Scientific use cases:**
-1. Joint modeling of enzyme–substrate, protein–DNA/RNA, and protein–ion complexes.
-2. Offline ranking and domain-level confidence auditing of predicted mmCIF complexes.
-3. Comparing per-chain stability across multimeric assemblies using official AF3 pLDDT bands (≥90, 70–90, 50–70, <50).
-
-- **Inputs**: A single sequence, AF3 dialect `sequences` list, or `input_json_path` for `operation='predict'`; or `atom_plddts` with optional `atom_chain_ids` for `operation='confidence'`.
-- **Outputs**: Predicted mmCIF structure (`cif_path`), `summary_confidences`, or official AF3 confidence category counts (`high`, `medium`, `low`, `disordered`) and per-chain means.
-
-AlphaFold 3 replaces AlphaFold 2's MSA-heavy Evoformer with a streamlined **Pairformer** stack that focuses computation on pairwise chemical and structural relationships across all molecular entities. Those representations condition an all-atom **diffusion module** that iteratively denoises atomic coordinates directly from isotropic Gaussian noise, naturally handling arbitrary ligands, ions, and covalent modifications without hand-crafted torsion parameterizations. Confidence is reported as per-atom pLDDT, summarized via its mean and partitioned into the four official AF3 bands:
+AlphaFold 3 replaces the MSA-heavy Evoformer with a streamlined Pairformer stack that focuses computation on single and pairwise chemical and structural relationships across all molecular entities (with optional MSA and template inputs). Those representations condition an all-atom diffusion module that iteratively denoises atomic coordinates directly from isotropic Gaussian noise without hand-crafted torsion parameterizations. Local confidence is reported as per-atom pLDDT and summarized across the four official AF3 confidence bands:
 
 $$
 \overline{\mathrm{pLDDT}} = \frac{1}{N_{\mathrm{atoms}}} \sum_{a=1}^{N_{\mathrm{atoms}}} \mathrm{pLDDT}_a
 $$
+
+In enzyme discovery and engineering, AlphaFold 3 is used to model enzyme–substrate, cofactor, nucleic-acid, and metal-ion complexes jointly, evaluate multimeric enzyme assemblies, and audit domain- and chain-level structural confidence prior to downstream mechanistic analysis or mutagenesis.
+
+**In ZymeKit:** This wrapper runs local AlphaFold 3 (`run_alphafold.py`) with `operation="predict"` from a single protein `sequence`, an AlphaFold 3 dialect `sequences` list, or an `input_json_path` (`run_data_pipeline=False` by default for offline inference) to return `cif_path` and `summary_confidences`, or groups per-atom `atom_plddts` into official AF3 confidence bands (`high`, `medium`, `low`, `disordered`) and per-chain means with `operation="confidence"`.
 
 ## Installation & Model Weights
 
@@ -32,32 +22,29 @@ $$
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-from zymekit import run_tool
-
-result = run_tool("alphafold3", {"operation": "confidence", "by_chain": true, "device": "cpu"})
-print(result)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run alphafold3 --args '{"operation": "confidence", "by_chain": true, "device": "cpu"}'
+python zymekit.py run alphafold3 --example
+python zymekit.py run alphafold3 --file tools/structure_analysis/structure_prediction/alphafold3/examples/request.json
 ```
 
-### Standalone `api.py`
-
 ```python
+import json
 from api import run
 
-result = run(**{"operation": "confidence", "by_chain": true, "device": "cpu"})
+result = run(**json.load(open("examples/request.json")))
 print(result)
 ```
 
-See [`example.ipynb`](example.ipynb) for an executable walkthrough including PyMOL structure visualization.
+Standalone execution from this toolkit directory:
 
+```bash
+cd tools/structure_analysis/structure_prediction/alphafold3
+python api.py < examples/request.json
+```
+
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 ### Inputs
@@ -109,11 +96,7 @@ See [`example.ipynb`](example.ipynb) for an executable walkthrough including PyM
 
 **Source**:
 - https://github.com/google-deepmind/alphafold3
-- https://github.com/google-deepmind/alphafold3/tree/2ffe43f574436e6473bf3ab1c0c61c040edc59fd
-- https://github.com/google-deepmind/alphafold3/blob/2ffe43f574436e6473bf3ab1c0c61c040edc59fd/docs/installation.md#obtaining-genetic-databases
-- https://github.com/google-deepmind/alphafold3/blob/2ffe43f574436e6473bf3ab1c0c61c040edc59fd/README.md#mirrored-and-reference-databases
-- https://github.com/google-deepmind/alphafold3/blob/2ffe43f574436e6473bf3ab1c0c61c040edc59fd/LICENSE
-- https://github.com/google-deepmind/alphafold3/blob/2ffe43f574436e6473bf3ab1c0c61c040edc59fd/WEIGHTS_TERMS_OF_USE.md
+- https://doi.org/10.1038/s41586-024-07487-w
 
 **License**: CC-BY-NC-SA-4.0
 
@@ -127,13 +110,5 @@ See [`example.ipynb`](example.ipynb) for an executable walkthrough including PyM
   volume = {630},
   pages = {493--500},
   doi = {10.1038/s41586-024-07487-w}
-}
-
-@software{alphafold3,
-  title = {{AlphaFold} 3},
-  author = {{Google DeepMind}},
-  version = {3.0.0},
-  year = {2024},
-  url = {https://github.com/google-deepmind/alphafold3/tree/2ffe43f574436e6473bf3ab1c0c61c040edc59fd}
 }
 ```

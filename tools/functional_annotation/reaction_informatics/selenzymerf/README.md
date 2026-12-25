@@ -2,7 +2,13 @@
 
 ![SelenzymeRF Banner](assets/banner.jpg)
 
-**SelenzymeRF** is a machine learning–based enzyme selection tool tailored for metabolic engineering and synthetic biology pathway design. Utilizing Random Forest models trained on reaction similarity, sequence features, and phylogenetic distance to the target host organism, it ranks candidate enzymes for a given biochemical reaction to streamline pathway construction.
+**SelenzymeRF** is a reaction-driven enzyme selection tool that retrieves and ranks candidate enzymes for a target biochemical reaction to support metabolic engineering and synthetic biology pathway design.
+
+Given a query reaction SMILES, SelenzymeRF applies RXNMapper atom-to-atom mapping to identify reacting centers, computes Morgan and reacting-fragment chemical similarity against curated biochemical reactions in MetaNetX, and ranks candidate enzymes using reaction and sequence-derived features.
+
+In enzyme discovery and engineering, SelenzymeRF streamlines retrobiosynthesis and pathway construction by prioritizing known or closely related enzymes capable of catalyzing target or non-natural biochemical transformations.
+
+**In ZymeKit:** This wrapper runs local SelenzymeRF enzyme retrieval on a query `reaction_smiles` (`operation="predict"`, default) using vendored reaction tables and RXNMapper to return top-k ranked enzyme hits, and also supports `operation="lookup_reaction"` for exact MetaNetX reaction cross-reference lookup.
 
 ## Installation & Model Weights
 
@@ -19,31 +25,29 @@ The minimal SelenzymeRF inference runtime is bundled in `selenzy_runtime/`. Requ
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("selenzymerf", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run selenzymerf --input examples/request.json
+python zymekit.py run selenzymerf --example
+python zymekit.py run selenzymerf --file tools/functional_annotation/reaction_informatics/selenzymerf/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/reaction_informatics/selenzymerf
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -77,8 +81,13 @@ Ensure `SELENZYMERF_DATA` contains all nine required files and `LD_LIBRARY_PATH`
 
 **Citation**:
 ```bibtex
-@misc{selenzymerf,
-  title = {Selenzyme},
-  howpublished = {\url{https://github.com/RuthStoney/selenzyme2023}}
+@article{stoney2023selenzymerf,
+  author = {Stoney, Ruth A. and Hanko, Erik K. R. and Carbonell, Pablo and Breitling, Rainer},
+  title = {{SelenzymeRF}: updated enzyme suggestion software for unbalanced biochemical reactions},
+  journal = {Computational and Structural Biotechnology Journal},
+  year = {2023},
+  volume = {21},
+  pages = {5868--5876},
+  doi = {10.1016/j.csbj.2023.11.039}
 }
 ```

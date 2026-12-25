@@ -2,21 +2,15 @@
 
 ![TM-Vec Banner](assets/banner.jpg)
 
-Predict pairwise TM-scores directly from protein sequences using protein language model embeddings.
+**TM-Vec** is a deep-learning method for predicting pairwise structural similarity (TM-score) directly from primary amino acid sequences without requiring 3D structure prediction or geometric alignment. By embedding sequences into a metric space trained to mirror true structural distances, it enables fast remote-homology triage for unmodeled proteins at high throughput.
 
-**TM-Vec** is a deep-learning method for predicting pairwise structural similarity (TM-score) directly from primary amino-acid sequences—without requiring 3D structure prediction or geometric alignment. By embedding sequences into a metric space trained to mirror true structural distances, it enables rapid remote-homology discovery and large-scale pre-filtering of unmodeled enzyme candidates at orders of magnitude higher throughput than 3D aligners.
-
-**Supported operations in ZymeKit:**
-- Accepts protein sequences in FASTA format and returns predicted pairwise TM-scores or nearest structural neighbors.
-
-**Scientific use cases:**
-- Detecting remote structural homology directly from sequence before running 3D folding.
-- Fast pre-filtering of large metagenomic enzyme libraries prior to Foldseek, Dali, or TM-align verification.
-- Annotating unmodeled or low-sequence-identity proteins against structurally characterized families.
-
-TM-Vec encodes each amino-acid sequence using the pretrained ProtT5 protein language model and projects its representations through a neural pooling head trained with pairs of structures and their ground-truth TM-scores. Because the resulting fixed-size vectors $\mathbf{z}$ are learned so that their cosine similarity approximates the true pairwise TM-score, comparing two proteins reduces to a single fast vector dot product. This enables near-instant all-against-all structural triage across large sequence collections.
+TM-Vec encodes each amino acid sequence with the pretrained ProtT5 protein language model and projects residue representations through a neural pooling head trained on pairs of protein structures with ground-truth TM-scores. Because the resulting fixed-size vectors $\mathbf{z}_q, \mathbf{z}_t$ are trained so their cosine similarity approximates the pairwise TM-score, comparing two proteins reduces to a fast vector dot product:
 
 $$\widehat{\text{TM}}(q, t) = \frac{\mathbf{z}_q^\top \mathbf{z}_t}{\|\mathbf{z}_q\|_2 \|\mathbf{z}_t\|_2}$$
+
+In enzyme discovery and engineering, TM-Vec is used to detect remote structural homology directly from sequence before running 3D structure prediction, pre-filter large metagenomic enzyme libraries prior to Foldseek, DALI, or TM-align confirmation, and group low-identity enzyme candidates by predicted fold similarity.
+
+**In ZymeKit:** This wrapper computes TM-Vec embedding cosine similarity (`cosine`) and `cosine_distance` between two supplied amino acid sequences (`sequence_a` and `sequence_b`, 1–511 residues each, with `batch_size` 1 or 2 on `cpu`, `cuda`, or `auto`), returning `lengths`, `batch_size`, `cosine`, `cosine_distance`, and `device` without performing database search.
 
 ## Installation & Model Weights
 With `TOOL_PREFIX` set, both `bash install.sh` and `bash install.sh --check` use Python from that prefix. Relative prefixes resolve from the calling directory. Existing prefixes are checked without package downloads. Use a new prefix for installation if dependencies are missing. Without a prefix, `--check` uses `PYTHON_BIN`.
@@ -41,23 +35,30 @@ Use existing directories or local symbolic links below `TMVEC_DATA` (default `da
 The process caches one checkpoint pair by resolved directory and device. Switching devices replaces the cached pair. Restart after replacing a file in place.
 
 ## Quickstart
-```python
-# 1. Unified Python API (from repo root)
-from zymekit import call
-result = call("tmvec", **request)
-```
+
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-# 2. Unified CLI (from repo root)
-python zymekit.py call tmvec --input tools/structure_analysis/structure_search_and_alignment/tmvec/examples/request.json
-
-# 3. Standalone api.py (from this tool directory)
-python api.py < examples/request.json
-
-# 4. Interactive notebook
-jupyter notebook example.ipynb
+python zymekit.py run tmvec --example
+python zymekit.py run tmvec --file tools/structure_analysis/structure_search_and_alignment/tmvec/examples/request.json
 ```
 
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
+
+```bash
+cd tools/structure_analysis/structure_search_and_alignment/tmvec
+python api.py < examples/request.json
+```
+
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|

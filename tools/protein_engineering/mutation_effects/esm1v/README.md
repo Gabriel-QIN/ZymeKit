@@ -2,22 +2,17 @@
 
 ![ESM-1v Banner](assets/banner.jpg)
 
-Zero-shot protein language model (`esm1v_t33_650M_UR90S_1`) for scoring single-site mutation effects via log-likelihood ratios ([facebookresearch/esm](https://github.com/facebookresearch/esm)).
+**ESM-1v** is a 650M-parameter protein language model that predicts the functional effects of amino-acid mutations in a zero-shot manner directly from protein sequences without task-specific experimental training data.
 
-ESM-1v (`esm1v_t33_650M_UR90S_1`) is a 650M-parameter protein language model developed specifically for zero-shot prediction of mutation effects on protein function without requiring task-specific experimental training data. Because it learns evolutionary constraints directly from UniRef90, it correlates strongly with deep mutational scanning (DMS) phenotypes across diverse enzymes and binding proteins.
-
-In ZymeKit, the standalone API accepts a wild-type amino-acid `sequence` and a list of single-site `mutations` (for example, `["M1A", "Q2K"]`). It returns per-mutation log-likelihood ratio (LLR) scores comparing the mutant residue probability against the wild-type residue probability at each queried site.
-
-**Scientific use cases:**
-- Zero-shot ranking of deep mutational scanning (DMS) libraries and single-variant panels.
-- Filtering evolutionarily deleterious substitutions prior to gene synthesis and assay screening.
-- Prioritizing conserved functional positions versus mutation-tolerant loops in an enzyme.
-
-ESM-1v is a 33-layer Transformer trained with a masked language modeling objective on UniRef90 sequences. For a single-site substitution $x_i \to y_i$ at position $i$, the masked-marginal log-likelihood ratio is computed as:
+ESM-1v is a 33-layer Transformer trained with a masked language modeling objective on UniRef90 sequences, learning evolutionary and biophysical constraints directly from natural sequence diversity. For a single-site substitution $x_i \to y_i$ at position $i$, it scores variant fitness via the masked-marginal log-likelihood ratio:
 
 $$\mathrm{LLR}(x_i \to y_i) = \log p_\theta(y_i \mid x_{\setminus i}) - \log p_\theta(x_i \mid x_{\setminus i}).$$
 
 Positive scores indicate substitutions favored by the learned evolutionary context, whereas negative scores indicate likely deleterious mutations.
+
+In enzyme discovery and engineering, ESM-1v supports zero-shot ranking of deep mutational scanning libraries and single-variant panels, filtering out evolutionarily deleterious substitutions prior to gene synthesis and assay screening, and distinguishing conserved catalytic sites from mutation-tolerant regions.
+
+**In ZymeKit:** The standalone wrapper runs local inference with the `esm1v_t33_650M_UR90S_1` checkpoint on a wild-type `sequence` (up to 1,022 residues) and a list of single-site `mutations`, supporting `wt_marginal` or `masked_marginal` `scoring_mode` and selectable compute `device`. It returns per-mutation log-likelihood ratio scores together with position, residue identity, and score semantics.
 
 ## Installation & Model Weights
 - **Check environment & assets**: `bash install.sh --check`
@@ -25,26 +20,30 @@ Positive scores indicate substitutions favored by the learned evolutionary conte
 - **Environment variable**: Set `ESM1V_DATA` or `TORCH_HOME` to point to the cached `esm1v_t33_650M_UR90S_1.pt` checkpoint.
 
 ## Quickstart
-### Python (`zymekit`)
+
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run esm1v --example
+python zymekit.py run esm1v --file tools/protein_engineering/mutation_effects/esm1v/examples/request.json
+```
+
 ```python
-import zymekit
+import json
+from api import run
 
-result = zymekit.run("esm1v", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-### CLI (`zymekit.py`)
+Standalone execution from this toolkit directory:
+
 ```bash
-python3 zymekit.py run esm1v @examples/request.json
+cd tools/protein_engineering/mutation_effects/esm1v
+python api.py < examples/request.json
 ```
 
-### Standalone `api.py`
-```bash
-python3 tools/protein_engineering/mutation_effects/esm1v/test_api.py
-```
-
-### Interactive Notebook
-See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -73,12 +72,16 @@ See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
 **Source**:
 - https://github.com/facebookresearch/esm
 
-**License**: MIT for original ESM code
+**License**: MIT
 
 **Citation**:
 ```bibtex
-@misc{esm1v,
-  title = {ESM-1v},
-  howpublished = {\url{https://github.com/facebookresearch/esm}}
+@inproceedings{meier2021language,
+  title = {Language models enable zero-shot prediction of the effects of mutations on protein function},
+  author = {Meier, Joshua and Rao, Roshan and Verkuil, Robert and Liu, Jason and Sercu, Tom and Rives, Alexander},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume = {34},
+  pages = {29287--29303},
+  year = {2021}
 }
 ```

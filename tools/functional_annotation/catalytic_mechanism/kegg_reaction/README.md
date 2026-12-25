@@ -2,7 +2,13 @@
 
 ![KEGG Reaction Banner](assets/banner.jpg)
 
-**KEGG REACTION** is a core database within the Kyoto Encyclopedia of Genes and Genomes (KEGG) that catalogs biochemical reactions occurring in metabolic and signaling pathways. Each reaction entry links substrates and products (KEGG COMPOUND) with corresponding enzymes (EC numbers), ortholog groups (KEGG ORTHOLOGY), and reaction class patterns (RCLASS) for pathway reconstruction and functional annotation.
+**KEGG Reaction** is a core database within the Kyoto Encyclopedia of Genes and Genomes (KEGG) cataloging biochemical reactions that occur across metabolic and signaling pathways.
+
+Each KEGG Reaction entry (identified by an uppercase `R` followed by five digits, such as `R00001`) connects KEGG Compound substrates and products with Enzyme Commission (EC) numbers, KEGG Orthology groups, and reaction class patterns (RCLASS).
+
+In enzyme discovery and engineering, KEGG Reaction entries link pathway steps to standardized reaction names, synonyms, and equations for metabolic reconstruction and functional cross-referencing.
+
+**In ZymeKit:** This wrapper performs an offline lookup of one KEGG reaction `accession` (such as `R00001`) in a local reaction list export, returning its title and optionally preserving the complete description field (`include_description`) including synonyms and equation.
 
 ## Installation & Model Weights
 
@@ -22,31 +28,29 @@ Python standard library. Set `KEGG_REACTION_DATA` to the directory containing `k
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("kegg_reaction", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run kegg_reaction --input examples/request.json
+python zymekit.py run kegg_reaction --example
+python zymekit.py run kegg_reaction --file tools/functional_annotation/catalytic_mechanism/kegg_reaction/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/catalytic_mechanism/kegg_reaction
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -76,7 +80,7 @@ Use the bare uppercase ID in requests. Supply `R00001` for a stored `rn:R00001`.
 **Citation**:
 ```bibtex
 @misc{kegg_reaction,
-  title = {KEGG Reaction},
+  title = {{KEGG Reaction}},
   howpublished = {\url{https://www.genome.jp/kegg/reaction/}}
 }
 ```

@@ -2,26 +2,19 @@
 
 ![TurNuP Banner](assets/banner.jpg)
 
-**TurNuP** is a machine-learning predictor for enzyme turnover numbers (`kcat`, s⁻¹) that accounts for the entire enzymatic reaction—both substrates and products—rather than modeling a single substrate in isolation. Developed to generalize better to unseen enzymes and reactions in genome-scale metabolic modeling, it provides accurate `kcat` estimates when complete reaction stoichiometry is known, making it especially useful for biocatalysis pathway design and enzyme variant screening.
+**TurNuP** is a machine-learning predictor of enzyme turnover numbers (`kcat`, s⁻¹) that models the complete enzymatic reaction—both substrates and products—rather than considering a single substrate in isolation. Trained on wild-type natural enzyme–reaction pairs, it is designed to generalize to kinetically uncharacterized enzymes and reactions when complete reaction stoichiometry is available.
 
-**Supported operations in ZymeKit:**
-- `operation="predict"` (default): runs pretrained inference combining a fine-tuned ESM-1b CLS/BOS enzyme representation (1,280-dim) with a 2,048-dim RDKit difference reaction fingerprint inside the XGBoost regressor.
-- `operation="inspect_report"`: performs a zero-dependency audit of modeled-length coverage in archived TurNuP JSON exports.
-
-**Scientific use cases:**
-- Predicting enzyme turnover numbers (`kcat`, s⁻¹) for complete substrate-to-product reactions.
-- Screening enzyme variants when reaction stoichiometry is known.
-- Auditing exported TurNuP JSON reports for sequence truncation coverage.
-
-Unlike substrate-only predictors, TurNuP explicitly encodes the chemical transformation between reactants and products using RDKit `CreateDifferenceFingerprintForReaction`, which captures bond changes and functional group rearrangements across the balanced reaction. On the protein side, it extracts the layer-33 CLS/BOS representation from a fine-tuned ESM-1b model (`esm1b_t33_650M_UR50S`) to summarize evolutionary and catalytic context. Concatenating the reaction difference fingerprint with the enzyme embedding yields a compact feature vector scored by a gradient-boosted decision tree (XGBoost) regressor in $\log_{10} k_{\text{cat}}$ space.
-
-The reaction difference fingerprint $\mathbf{r}_{\text{diff}}$ is formed from product and substrate fingerprints, concatenated with the fine-tuned ESM-1b CLS embedding $\mathbf{e}_{\text{CLS}}$, and mapped to $\log_{10} k_{\text{cat}}$:
+TurNuP encodes the chemical transformation between reactants and products with a 2,048-dimensional RDKit difference reaction fingerprint $\mathbf{r}_{\text{diff}}$ (`CreateDifferenceFingerprintForReaction`), capturing bond changes and functional-group rearrangements across the balanced reaction. On the protein side, it extracts a 1,280-dimensional layer-33 CLS/BOS representation $\mathbf{e}_{\text{CLS}}$ from a fine-tuned ESM-1b (`esm1b_t33_650M_UR50S`) model, concatenates both vectors, and scores them with a gradient-boosted decision tree (XGBoost) regressor in $\log_{10} k_{\text{cat}}$ space:
 
 $$
 \mathbf{x} = [\mathbf{e}_{\text{CLS}};\, \mathbf{r}_{\text{diff}}], \qquad
 \hat{y} = f(\mathbf{x}), \qquad
 \hat{k}_{\text{cat}} = 10^{\hat{y}}
 $$
+
+In enzyme discovery and engineering, TurNuP is used to estimate turnover numbers for genome-scale metabolic models, evaluate candidate enzymes for multi-step biocatalytic pathways with known reaction stoichiometry, and screen uncharacterized orthologs.
+
+**In ZymeKit:** This wrapper runs pretrained TurNuP inference (`operation="predict"`) from a protein sequence and substrate/product SMILES using fine-tuned ESM-1b embeddings, RDKit difference reaction fingerprints, and XGBoost. It also supports zero-dependency auditing of modeled-length coverage in archived TurNuP JSON exports (`operation="inspect_report"`).
 
 ## Installation & Model Weights
 
@@ -44,30 +37,29 @@ No weights are stored inside this toolkit directory, and `schema.json` keeps `"a
 
 ## Quickstart
 
-Run `turnup` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run turnup --example
+python zymekit.py run turnup --file tools/enzyme_properties/enzyme_kinetics/turnup/examples/request.json
+```
 
 ```python
-# Unified Python API (from repository root)
-import zymekit
-from pathlib import Path
 import json
+from api import run
 
-request = json.loads(Path("tools/enzyme_properties/enzyme_kinetics/turnup/examples/request.json").read_text()) if Path("tools/enzyme_properties/enzyme_kinetics/turnup/examples/request.json").exists() else {}
-result = zymekit.run("turnup", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
+
+Standalone execution from this toolkit directory:
 
 ```bash
-# Unified CLI (from repository root)
-python3 zymekit.py run turnup --input tools/enzyme_properties/enzyme_kinetics/turnup/examples/request.json
+cd tools/enzyme_properties/enzyme_kinetics/turnup
+python api.py < examples/request.json
 ```
 
-```bash
-# Standalone API (from this tool directory)
-python3 api.py < examples/request.json
-```
-
-Interactive notebook: [example.ipynb](example.ipynb).
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -102,8 +94,6 @@ Interactive notebook: [example.ipynb](example.ipynb).
 
 **Source**:
 - https://github.com/AlexanderKroll/kcat_prediction_function
-- https://github.com/AlexanderKroll/kcat_prediction_function/tree/164a646385e333a984886ac9eef44320c8ddfdef
-- https://github.com/AlexanderKroll/kcat_prediction_function/blob/164a646385e333a984886ac9eef44320c8ddfdef/LICENSE
 - https://doi.org/10.5281/zenodo.8038678
 
 **License**: MIT
@@ -111,9 +101,9 @@ Interactive notebook: [example.ipynb](example.ipynb).
 **Citation**:
 ```bibtex
 @misc{turnup,
-  title = {{TurNup}},
-  author = {{AlexanderKroll}},
-  howpublished = {\url{https://github.com/AlexanderKroll/kcat_prediction_function/tree/164a646385e333a984886ac9eef44320c8ddfdef}},
-  note = {Source revision 164a646385e333a984886ac9eef44320c8ddfdef}
+  author = {Kroll, Alexander and others},
+  title = {Turnover number predictions for kinetically uncharacterized enzymes using machine and deep learning},
+  howpublished = {\url{https://github.com/AlexanderKroll/kcat_prediction_function}},
+  note = {Model weights and data: Zenodo DOI 10.5281/zenodo.8038678}
 }
 ```

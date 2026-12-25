@@ -2,9 +2,9 @@
 
 Zero-shot fitness scoring and mutation-induced stability change (ΔΔG) prediction.
 
-| Tool | Key | Description |
-|---|---|---|
-| [FoldX](foldx/README.md) | `foldx` | FoldX is an established empirical force-field suite for quantifying protein thermodynamic stability, mutation-induced folding free-energy changes (ΔΔG), and... |
-| [ESM-1v](esm1v/README.md) | `esm1v` | Zero-shot protein language model (esm1vt33650MUR90S1) for scoring single-site mutation effects via log-likelihood ratios (facebookresearch/esm). |
-| [ThermoMPNN](thermompnn/README.md) | `thermompnn` | ThermoMPNN is a transfer-learned graph neural network built on ProteinMPNN that predicts single-mutation thermodynamic stability changes (ΔΔG, in kcal/mol) directly... |
-| [SaProtDG](saprotdg/README.md) | `saprotdg` | Structure-aware protein language model wrapper predicting single-site mutation thermodynamic stability changes (ΔΔG). |
+| Tool | Key | Capability | Devices | Description |
+|---|---|---|---|---|
+| [FoldX](foldx/README.md) | `foldx` | License required | CPU | FoldX is an empirical force-field suite that predicts protein stability, mutation ddG, and complex binding energetics from 3D structures. |
+| [ESM-1v](esm1v/README.md) | `esm1v` | Local inference | CPU · GPU | ESM-1v is a 650M-parameter protein language model that scores single-site mutation effects zero-shot using evolutionary log-likelihood ratios. |
+| [ThermoMPNN](thermompnn/README.md) | `thermompnn` | Local inference | CPU · GPU | ThermoMPNN is a transfer-learned graph neural network that predicts single-mutation thermodynamic stability changes (ddG) from 3D protein structures. |
+| [SaProtDG](saprotdg/README.md) | `saprotdg` | Local inference | CPU · GPU | SaProtDG is a structure-aware protein language model fine-tuned on mega-scale folding data to predict absolute stability (dG) and mutation ddG. |

@@ -2,22 +2,17 @@
 
 ![SolubleMPNN Banner](assets/banner.jpg)
 
-Solubility-biased ProteinMPNN variant trained on soluble PDB structures to improve recombinant expression and solubility ([dauparas/ProteinMPNN](https://github.com/dauparas/ProteinMPNN)).
+**SolubleMPNN** is a solubility-biased inverse-folding model trained exclusively on soluble protein structures to design sequences with improved recombinant expression and aqueous solubility.
 
-SolubleMPNN is a solubility-biased variant of ProteinMPNN trained exclusively on soluble protein structures from the PDB (excluding transmembrane proteins). By shifting surface amino-acid preferences away from hydrophobic patches, it substantially improves soluble expression and experimental yield in *E. coli* while preserving the structural fidelity of the original architecture.
-
-In ZymeKit, the standalone API accepts a protein backbone PDB (`pdb_path`), `chains` to design, optional `fixed_residues`, `num_sequences`, `temperature`, and `seed`. It returns soluble-biased designed sequences along with `overall_confidence` and `seq_recovery` against the native sequence.
-
-**Scientific use cases:**
-- Solubilizing membrane-derived or aggregation-prone enzymes for biochemical characterization.
-- Improving recombinant *E. coli* soluble expression yields.
-- Redesigning solvent-exposed surfaces while preserving a buried catalytic core.
-
-SolubleMPNN shares the exact ProteinMPNN autoregressive graph neural network architecture over backbone coordinates ($N, C_\alpha, C, O$), retrained solely on soluble protein structures with transmembrane proteins omitted. Sequences are decoded over a random permutation $\pi$:
+SolubleMPNN uses the ProteinMPNN autoregressive graph neural network architecture over backbone atom coordinates ($N, C_\alpha, C, O$), retrained solely on soluble PDB structures with transmembrane proteins excluded. Sequences are decoded over a random permutation $\pi$:
 
 $$\log p_\theta(x \mid X) = \sum_{t=1}^{L} \log p_\theta\!\left(x_{\pi(t)} \mid x_{\pi(<t)}, X\right).$$
 
-Training exclusively on soluble folds biases the learned conditional distributions toward polar and charged solvent-exposed residues without changing inference speed or API behavior.
+Restricting training to soluble folds biases the learned conditional distributions toward polar and charged solvent-exposed residues, reducing surface hydrophobic patches while preserving structural fidelity.
+
+In enzyme discovery and engineering, SolubleMPNN is used to solubilize membrane-derived or aggregation-prone enzymes for biochemical characterization, improve recombinant soluble expression yields in *E. coli*, and redesign solvent-exposed surfaces while preserving buried catalytic cores.
+
+**In ZymeKit:** The standalone wrapper runs local inference with the `SolubleMPNN v_48_020` checkpoint given an input `pdb_path`, optional target `chains`, `fixed_residues`, `num_sequences`, `temperature`, `seed`, and `device`. It returns soluble-biased designed sequences along with `overall_confidence` scores and native `seq_recovery`.
 
 ## Installation & Model Weights
 - **Check environment & assets**: `bash install.sh --check`
@@ -25,26 +20,30 @@ Training exclusively on soluble folds biases the learned conditional distributio
 - **Environment variable**: Set `SOLUBLEMPNN_DATA` (or `LIGANDMPNN_DATA`).
 
 ## Quickstart
-### Python (`zymekit`)
+
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run solublempnn --example
+python zymekit.py run solublempnn --file tools/protein_engineering/inverse_folding/solublempnn/examples/request.json
+```
+
 ```python
-import zymekit
+import json
+from api import run
 
-result = zymekit.run("solublempnn", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-### CLI (`zymekit.py`)
+Standalone execution from this toolkit directory:
+
 ```bash
-python3 zymekit.py run solublempnn @examples/request.json
+cd tools/protein_engineering/inverse_folding/solublempnn
+python api.py < examples/request.json
 ```
 
-### Standalone `api.py`
-```bash
-python3 tools/protein_engineering/inverse_folding/solublempnn/test_api.py
-```
-
-### Interactive Notebook
-See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -77,13 +76,20 @@ See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
 
 **Source**:
 - https://github.com/dauparas/LigandMPNN
+- https://doi.org/10.1038/s41586-024-07601-y
 
-**License**: MIT for the inspected parent code only
+**License**: MIT
 
 **Citation**:
 ```bibtex
-@misc{solublempnn,
-  title = {SolubleMPNN},
-  howpublished = {\url{https://github.com/dauparas/LigandMPNN}}
+@article{goverde2024computational,
+  title = {Computational design of soluble and functional membrane protein analogues},
+  author = {Goverde, Casper A. and Pacesa, Martin and Goldbach, Nicolas and Dornfeld, Lars J. and Balbi, Petra E. M. and Georgeon, Sandrine and Rosset, St{\'e}phane and Kapoor, Srajan and Choudhury, Jagrity and Dauparas, Justas and Schellhaas, Christian and Kozlov, Simon and Baker, David and Ovchinnikov, Sergey and Vecchio, Alex J. and Correia, Bruno E.},
+  journal = {Nature},
+  volume = {631},
+  number = {8020},
+  pages = {449--458},
+  year = {2024},
+  doi = {10.1038/s41586-024-07601-y}
 }
 ```

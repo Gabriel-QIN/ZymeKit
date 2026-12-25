@@ -2,31 +2,15 @@
 
 ![ProTrek Banner](assets/banner.jpg)
 
-ProTrek is a tri-modal protein language model that aligns protein sequence, 3D structure, and natural-language function encoders into a shared unit-normalized embedding space via contrastive learning. Its sequence branch enables fast representation-based homology comparison and cross-modal retrieval without running costly alignments or external servers.
+**ProTrek** is a tri-modal protein language model that aligns protein sequence, 3D structure, and natural-language function encoders into a shared unit-normalized embedding space. Its unified representation enables fast similarity comparison and cross-modal retrieval without running explicit sequence or structure alignments.
 
-This toolkit compares two protein sequences using the trained ProTrek sequence branch—returning cosine similarity and an optional temperature-scaled score—and also supports `embedding`, `tokenize`, `differences`, and `alignment_summary`.
+Trained with a symmetric tri-modal InfoNCE contrastive loss over paired sequence, structure, and functional text annotations, ProTrek projects the first-token (CLS) hidden state of its ESM-2 sequence encoder through a learned linear layer and L2 normalization into a 1,024-dimensional unit vector. Pairwise similarity between two sequence embeddings $\mathbf{u}$ and $\mathbf{v}$ is computed via cosine similarity, optionally scaled by the checkpoint's learned temperature $\tau$:
 
-**Scientific use cases:**
+$$s(\mathbf{u}, \mathbf{v}) = \frac{1}{\tau} \cdot \frac{\mathbf{u}\cdot \mathbf{v}}{\|\mathbf{u}\|\|\mathbf{v}\|}.$$
 
-Evaluate pairwise similarity between protein records in ProTrek's contrastive sequence space, extract 1024-dimensional unit-normalized embeddings, or inspect tokenization and literal sequence differences locally.
+In enzyme discovery and engineering, ProTrek embeddings enable rapid representation-based homology comparison, clustering enzymes within a function-aligned latent space, and building downstream retrieval pipelines linking sequences to functional descriptions.
 
-- **Inputs:** `sequence_a`, `sequence_b`, `scale_by_temperature`, `task`, `device`, `checkpoint`.
-
-The first token of the final encoder layer passes through the checkpoint's trained linear projection and L2 normalization to produce a 1024-dimensional unit vector. The dot product of two normalized embeddings yields the unscaled cosine similarity, which can optionally be scaled by the model's learned temperature.
-
-### Mathematical formulation
-
-ProTrek aligns protein sequence ($e_q$), protein structure ($e_s$), and natural-language function ($e_t$) encoders in a shared unit-normalized embedding space using a symmetric tri-modal InfoNCE contrastive loss. For a mini-batch of $B$ paired items $(u_i, v_i)$ from any two modalities with temperature $\tau$:
-
-$$\mathcal{L}_{u \leftrightarrow v} = -\frac{1}{2B}\sum_{i=1}^{B} \left[ \log \frac{\exp\!\left(\langle e(u_i), e(v_i) \rangle / \tau\right)}{\sum_{j=1}^{B} \exp\!\left(\langle e(u_i), e(v_j) \rangle / \tau\right)} + \log \frac{\exp\!\left(\langle e(v_i), e(u_i) \rangle / \tau\right)}{\sum_{j=1}^{B} \exp\!\left(\langle e(v_i), e(u_j) \rangle / \tau\right)} \right].$$
-
-Retrieval ranks candidates by cosine similarity $s(u, v) = \langle \hat{e}(u), \hat{e}(v) \rangle$ in the shared space.
-
-- **Original repository**: [westlake-repl/ProTrek](https://github.com/westlake-repl/ProTrek)
-
-ProTrek is a tri-modal contrastive protein language model aligning sequence, structure, and text representations. Similarity is scored with temperature-scaled cosine similarity:
-
-$$s(\mathbf{u}, \mathbf{v}) = \frac{1}{\tau} \cdot \frac{\mathbf{u}\cdot \mathbf{v}}{\|\mathbf{u}\|\|\mathbf{v}\|}$$
+**In ZymeKit:** This wrapper evaluates only the local ProTrek sequence branch (35M or 650M checkpoint) on CPU or CUDA to compute 1,024-dimensional unit-normalized embeddings (`embedding`) and pairwise cosine or temperature-scaled similarity (`similarity`), along with model-free `tokenize`, `differences`, and `alignment_summary` utilities (and a Python-only `inspect_index` verification helper).
 
 ## Installation & Model Weights
 
@@ -64,31 +48,29 @@ Each invocation reads the full archive. The sequence track contains 569,792 vect
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("protrek", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run protrek --input examples/request.json
+python zymekit.py run protrek --example
+python zymekit.py run protrek --file tools/sequence_analysis/protein_representation/protrek/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/sequence_analysis/protein_representation/protrek
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -120,16 +102,21 @@ Keep the original checkpoint filename and matching encoder configuration. A plai
 
 **Source**:
 - https://github.com/westlake-repl/ProTrek
+- https://doi.org/10.1038/s41587-025-02836-0
 - https://huggingface.co/westlake-repl/ProTrek_35M
 - https://huggingface.co/westlake-repl/ProTrek_650M
-- https://huggingface.co/datasets/westlake-repl/faiss_index/tree/897d3661620e991653bba48cc2dac12bc54fa5e1/SwissProt/ProTrek_650M_UniRef50
 
 **License**: MIT
 
 **Citation**:
 ```bibtex
-@misc{protrek,
-  title = {ProTrek},
-  howpublished = {\url{https://github.com/westlake-repl/ProTrek}}
+@article{su2026protrek,
+  author = {Su, Jin and He, Yan and You, Shiyang and Jiang, Shiyu and Zhou, Xibin and Zhang, Xuting and Wang, Yuxuan and Su, Xining and Tolstoy, Igor and Chang, Xing and Lu, Hongyuan and Yuan, Fajie},
+  title = {A trimodal protein language model enables advanced protein searches},
+  journal = {Nature Biotechnology},
+  year = {2026},
+  volume = {44},
+  pages = {1310--1316},
+  doi = {10.1038/s41587-025-02836-0}
 }
 ```

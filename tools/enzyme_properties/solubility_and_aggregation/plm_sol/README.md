@@ -2,26 +2,17 @@
 
 ![PLM_Sol Banner](assets/banner.jpg)
 
-**PLM-Sol** is a sequence-based deep-learning classifier that predicts binary *E. coli* protein solubility (`soluble` vs `insoluble`) from a single amino-acid sequence. By pairing rich ProtT5-XL-UniRef50 residue embeddings with both recurrent and multi-scale convolutional layers, it captures both global sequence context and short local aggregation motifs, providing an effective second opinion alongside ESM-based solubility predictors when screening enzyme candidates.
+**PLM_Sol** is a sequence-based deep-learning classifier that predicts binary *Escherichia coli* protein solubility (`soluble` vs. `insoluble`) from a single amino-acid sequence. By combining ProtT5-XL residue embeddings with recurrent and multi-scale convolutional layers, it captures both long-range sequence context and local aggregation-prone motifs.
 
-**Supported operations in ZymeKit:**
-- `operation="predict"` (default): runs frozen `Rostlab/prot_t5_xl_uniref50` embedding extraction followed by the `biLSTM_TextCNN` classifier.
-- `operation="inspect_report"`: audits exported PLM_Sol JSON reports for threshold consistency.
-
-**Scientific use cases:**
-- Screening enzyme candidates and variants for soluble expression in *E. coli*.
-- Complementing distilled ESM-1b models (e.g., NetSolP-D) with a ProtT5-XL-based classifier.
-- Auditing exported PLM_Sol JSON reports for threshold consistency (`operation="inspect_report"`).
-
-PLM-Sol starts by computing frozen 1,024-dimensional per-residue representations with ProtT5-XL-UniRef50, preserving evolutionary and physicochemical information at every sequence position. Those representations flow through a bidirectional LSTM (256 units per direction) to model long-range sequence dependencies and then into three parallel 1D TextCNN branches (kernel sizes 9, 6, and 3; 512 channels each) designed to detect local soluble or hydrophobic motifs of varying length. Global max-pooling aggregates the strongest motif signals across the chain before a linear layer and sigmoid activation output the solubility probability.
-
-Frozen ProtT5-XL-UniRef50 embeddings $\mathbf{E} \in \mathbb{R}^{L \times 1024}$ pass through a BiLSTM and three parallel TextCNN branches ($k \in \{9, 6, 3\}$). The max-pooled concatenation $\mathbf{h}$ is mapped to a solubility probability via the sigmoid function:
+PLM_Sol extracts frozen 1,024-dimensional per-residue embeddings $\mathbf{E} \in \mathbb{R}^{L \times 1024}$ using `Rostlab/prot_t5_xl_uniref50`, passes them through a bidirectional LSTM (256 units per direction) to model long-range dependencies, and applies three parallel 1D TextCNN branches (kernel sizes $k \in \{9, 6, 3\}$; 512 channels each) to detect local soluble or hydrophobic motifs. Global max-pooling forms a summary vector $\mathbf{h}$ that is mapped to a solubility probability via a linear layer and sigmoid activation:
 
 $$
 P(\text{soluble} \mid \mathbf{E}) = \sigma\!\left(\mathbf{w}^{\top} \mathbf{h} + b\right) = \frac{1}{1 + e^{-(\mathbf{w}^{\top} \mathbf{h} + b)}}
 $$
 
-![PLM-Sol architecture overview](assets/PLM_Sol_arch.png)
+In enzyme discovery and engineering, PLM_Sol is used to screen enzyme candidates and mutant panels for soluble expression in *E. coli* and to provide an independent ProtT5-based complement to ESM-based solubility predictors such as NetSolP.
+
+**In ZymeKit:** This wrapper runs frozen `Rostlab/prot_t5_xl_uniref50` embedding extraction followed by the `biLSTM_TextCNN` classifier (`operation="predict"`) for protein sequences of at least 9 residues. It also supports offline auditing of exported PLM_Sol JSON reports for threshold consistency (`operation="inspect_report"`).
 
 ## Installation & Model Weights
 
@@ -41,30 +32,29 @@ Set `PLM_SOL_DATA` to a directory containing `pretrained/model_param.t7`. ProtT5
 
 ## Quickstart
 
-Run `plm_sol` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run plm_sol --example
+python zymekit.py run plm_sol --file tools/enzyme_properties/solubility_and_aggregation/plm_sol/examples/request.json
+```
 
 ```python
-# Unified Python API (from repository root)
-import zymekit
-from pathlib import Path
 import json
+from api import run
 
-request = json.loads(Path("tools/enzyme_properties/solubility_and_aggregation/plm_sol/examples/request.json").read_text()) if Path("tools/enzyme_properties/solubility_and_aggregation/plm_sol/examples/request.json").exists() else {}
-result = zymekit.run("plm_sol", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
+
+Standalone execution from this toolkit directory:
 
 ```bash
-# Unified CLI (from repository root)
-python3 zymekit.py run plm_sol --input tools/enzyme_properties/solubility_and_aggregation/plm_sol/examples/request.json
+cd tools/enzyme_properties/solubility_and_aggregation/plm_sol
+python api.py < examples/request.json
 ```
 
-```bash
-# Standalone API (from this tool directory)
-python3 api.py < examples/request.json
-```
-
-Interactive notebook: [example.ipynb](example.ipynb).
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -96,16 +86,21 @@ ProtT5-XL-UniRef50 is ~11 GB on disk. GPU execution uses fp16 for the encoder an
 
 **Source**:
 - https://github.com/Violet969/PLM_Sol
-- https://github.com/Violet969/PLM_Sol/blob/697eb6699d4f7fa66129ec36f8575e8c921070c0/LICENSE
 - https://doi.org/10.1093/bib/bbae404
-- https://github.com/Violet969/PLM_Sol/blob/697eb6699d4f7fa66129ec36f8575e8c921070c0/PLM_Sol_arch.png
 
 **License**: MIT
 
 **Citation**:
 ```bibtex
-@misc{plm_sol,
-  title = {PLM_Sol},
-  howpublished = {\url{https://github.com/Violet969/PLM_Sol}}
+@article{zhang2024plm_sol,
+  author = {Zhang, Xuechun and Hu, Xiaoxuan and Zhang, Tongtong and Yang, Ling and Liu, Chunhong and Xu, Ning and Wang, Haoyi and Sun, Wen},
+  title = {{PLM\_Sol}: predicting protein solubility by benchmarking multiple protein language models with the updated {Escherichia coli} protein solubility dataset},
+  journal = {Briefings in Bioinformatics},
+  volume = {25},
+  number = {5},
+  pages = {bbae404},
+  year = {2024},
+  doi = {10.1093/bib/bbae404},
+  url = {https://doi.org/10.1093/bib/bbae404}
 }
 ```

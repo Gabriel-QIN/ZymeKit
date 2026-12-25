@@ -1,0 +1,9 @@
+{
+  "pdb_path": "examples/1znf.pdb",
+  "chain": "A",
+  "metal": "ZN",
+  "operation": "predict",
+  "batch_size": 16,
+  "no_compile": true,
+  "device": "cuda"
+}

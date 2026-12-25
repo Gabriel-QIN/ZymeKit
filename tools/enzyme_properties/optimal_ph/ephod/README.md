@@ -2,24 +2,17 @@
 
 ![EpHod Banner](assets/banner.jpg)
 
-**EpHod** is a deep-learning method for predicting enzyme optimal catalytic pH (`pHopt`) directly from a single amino-acid sequence, without requiring 3D structures or experimental titration data. Trained on curated enzyme kinetics databases, it combines residue-level protein language model embeddings with attention-based and kernel regression heads to generalize across diverse enzyme families, making it well suited for discovering acidophilic or alkaliphilic biocatalysts and ranking engineered variants.
+**EpHod** is a deep-learning method for predicting enzyme optimal catalytic pH (`pHopt`) directly from a single amino-acid sequence, without requiring 3D protein structures or experimental titration measurements. Trained on curated enzyme kinetics databases, it generalizes across diverse enzyme families to estimate continuous pH optima.
 
-**Supported operations in ZymeKit:**
-- `operation="predict"` (default): runs pretrained EpHod inference using ESM-1v embeddings paired with the `RLATtr` and `SVR` regressors.
-- `operation="inspect_report"`: reconciles archived EpHod CSV exports containing `RLATtr`, `SVR`, and `Ensemble` columns.
-
-**Scientific use cases:**
-- Ranking enzyme candidates by predicted optimal catalytic pH.
-- Screening sequence libraries for acidic or alkaline biocatalysts.
-- Reconciling archived EpHod CSV exports containing `RLATtr`, `SVR`, and `Ensemble` columns.
-
-EpHod extracts layer-33 per-residue representations from the pretrained `esm1v_t33_650M_UR90S_1` protein language model, capturing evolutionary and physicochemical context across the active site and surface residues. Those representations are scored independently by a Residual Light Attention neural network (`RLATtr`)—which weights catalytically informative positions—and by a standardized support vector regressor (`SVR`) operating on global pooled features. Averaging the two complementary estimates yields the final `optimal_ph` prediction.
-
-Given the ESM-1v layer-33 representation $\mathbf{E}$, the residual light attention head (`RLATtr`) and standardized `SVR` model produce independent estimates $\widehat{\mathrm{pH}}_{\text{RLATtr}}$ and $\widehat{\mathrm{pH}}_{\text{SVR}}$. The reported optimal pH is their arithmetic mean:
+EpHod extracts layer-33 per-residue representations $\mathbf{E}$ from the pretrained `esm1v_t33_650M_UR90S_1` protein language model to capture evolutionary and physicochemical context across catalytic and surface residues. Those representations are scored independently by a Residual Light Attention neural network (`RLATtr`), which weights catalytically informative positions, and by a standardized support vector regressor (`SVR`) on global pooled features; their arithmetic mean yields the ensemble optimal pH:
 
 $$
 \widehat{\mathrm{pH}}_{\text{opt}} = \frac{\widehat{\mathrm{pH}}_{\text{RLATtr}} + \widehat{\mathrm{pH}}_{\text{SVR}}}{2}
 $$
+
+In enzyme discovery and engineering, EpHod is used to mine sequence libraries for acidophilic or alkaliphilic biocatalysts, rank engineered variants by predicted optimal catalytic pH, and match candidate enzymes to industrial process pH windows.
+
+**In ZymeKit:** This wrapper runs pretrained EpHod inference (`operation="predict"`) from a single protein sequence using ESM-1v embeddings paired with the `RLATtr` and `SVR` regressors to return component and ensemble `optimal_ph` values. It also reconciles archived EpHod CSV exports containing `RLATtr`, `SVR`, and `Ensemble` columns (`operation="inspect_report"`).
 
 ## Installation & Model Weights
 
@@ -40,30 +33,29 @@ Models are cached in-process keyed by `(root, device)`.
 
 ## Quickstart
 
-Run `ephod` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run ephod --example
+python zymekit.py run ephod --file tools/enzyme_properties/optimal_ph/ephod/examples/request.json
+```
 
 ```python
-# Unified Python API (from repository root)
-import zymekit
-from pathlib import Path
 import json
+from api import run
 
-request = json.loads(Path("tools/enzyme_properties/optimal_ph/ephod/examples/request.json").read_text()) if Path("tools/enzyme_properties/optimal_ph/ephod/examples/request.json").exists() else {}
-result = zymekit.run("ephod", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
+
+Standalone execution from this toolkit directory:
 
 ```bash
-# Unified CLI (from repository root)
-python3 zymekit.py run ephod --input tools/enzyme_properties/optimal_ph/ephod/examples/request.json
+cd tools/enzyme_properties/optimal_ph/ephod
+python api.py < examples/request.json
 ```
 
-```bash
-# Standalone API (from this tool directory)
-python3 api.py < examples/request.json
-```
-
-Interactive notebook: [example.ipynb](example.ipynb).
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -94,27 +86,19 @@ CPU inference is supported for single sequences; a CUDA GPU is recommended for h
 
 **Source**:
 - https://github.com/jafetgado/EpHod
-- https://github.com/jafetgado/EpHod/tree/e823cd2f1172258dc1e81cc00326e6975f22d10a
-- https://github.com/jafetgado/EpHod/blob/e823cd2f1172258dc1e81cc00326e6975f22d10a/README.rst
-- https://github.com/jafetgado/EpHod/blob/e823cd2f1172258dc1e81cc00326e6975f22d10a/LICENSE
-- https://doi.org/10.5281/zenodo.15015124
 - https://doi.org/10.1038/s42256-025-01026-6
+- https://doi.org/10.5281/zenodo.15015124
 
 **License**: MIT
 
 **Citation**:
 ```bibtex
-@misc{ephod,
-  title = {{EpHod}},
-  howpublished = {\url{https://github.com/jafetgado/EpHod/tree/e823cd2f1172258dc1e81cc00326e6975f22d10a}},
-  note = {Software repository jafetgado/EpHod, revision e823cd2f1172258dc1e81cc00326e6975f22d10a}
-}
-
 @article{gado2025ephod,
   author = {Gado, J. E. and Knotts, M. and Shaw, A. Y. and others},
   title = {Machine learning prediction of enzyme optimum {pH}},
   journal = {Nature Machine Intelligence},
   year = {2025},
-  doi = {10.1038/s42256-025-01026-6}
+  doi = {10.1038/s42256-025-01026-6},
+  url = {https://doi.org/10.1038/s42256-025-01026-6}
 }
 ```

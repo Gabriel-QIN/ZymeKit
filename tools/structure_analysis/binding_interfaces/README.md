@@ -2,6 +2,6 @@
 
 Geometric deep-learning prediction of protein interaction interfaces.
 
-| Tool | Key | Description |
-|---|---|---|
-| [PeSTo](pesto/README.md) | `pesto` | PeSTo (Protein Structure Transformer) is a parameter-free, geometry-first deep-learning method for predicting protein binding interfaces directly from 3D atomic... |
+| Tool | Key | Capability | Devices | Description |
+|---|---|---|---|---|
+| [PeSTo](pesto/README.md) | `pesto` | Local inference | CPU · GPU | PeSTo predicts protein, nucleic acid, ion, ligand, and lipid binding interfaces directly from 3D PDB coordinates using an SE(3)-equivariant Transformer. |

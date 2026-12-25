@@ -2,19 +2,15 @@
 
 ![FreeSASA Banner](assets/banner.jpg)
 
-**FreeSASA** is a fast, open-source C library and CLI for calculating the solvent-accessible surface area (SASA) of proteins and other biomolecules from 3D atomic coordinates. It accurately decomposes total surface exposure into polar and apolar contributions, providing essential quantitative readouts for buried interface analysis, hydrophobic patch detection, and selecting surface-exposed residues for solubility or stability mutagenesis.
+**FreeSASA** is an open-source C library and command-line tool for calculating the solvent-accessible surface area (SASA) of proteins and other biomolecules from 3D atomic coordinates. By decomposing total surface exposure into polar and apolar contributions, it provides quantitative readouts for buried interface analysis, hydrophobic patch detection, and residue solvent-exposure profiling.
 
-**Supported operations in ZymeKit:**
-- Accepts a PDB coordinate block and optional solvent probe radius, and returns total, polar, and apolar SASA values (along with optional per-residue or per-chain breakdowns).
-
-**Scientific use cases:**
-- Estimating buried surface area upon oligomerization or ligand/substrate binding.
-- Inspecting polar versus apolar surface ratios to evaluate hydrophobic patch exposure.
-- Filtering buried core versus solvent-exposed residues prior to rational surface engineering.
-
-FreeSASA models each atom $i$ as a sphere whose van der Waals radius $r_i$ is expanded by the solvent probe radius $r_p$ (default $1.4\,\text{\AA}$ for water). Using either the Shrake–Rupley test-point algorithm or the Lee–Richards slice-integration algorithm, it computes the fraction of each expanded sphere that is not occluded by neighboring atoms. Summing the exposed surface areas across all atoms—and partitioning by atom polarity—yields total, polar, and apolar SASA values.
+FreeSASA models each atom $i$ as a sphere whose van der Waals radius $r_i$ (from ProtOr or NACCESS parameter sets) is expanded by a solvent probe radius $r_p$ (default $1.4\,\text{\AA}$ for water). Using either the Lee–Richards slice-integration algorithm or the Shrake–Rupley test-point algorithm, it computes the fraction of each expanded sphere unoccluded by neighboring atoms and sums areas across all atoms and polarity classes:
 
 $$\text{SASA} = \sum_{i=1}^{N} 4\pi (r_i + r_p)^2 \frac{n_i^{\text{exposed}}}{n_i^{\text{total}}}$$
+
+In enzyme discovery and engineering, FreeSASA is used to estimate buried surface area upon oligomerization or ligand binding, inspect polar versus apolar surface ratios to identify exposed hydrophobic patches affecting solubility or aggregation, and separate buried core residues from solvent-exposed positions prior to rational surface mutagenesis.
+
+**In ZymeKit:** This wrapper runs local `freesasa` on inline PDB or mmCIF coordinate text (`file_format="pdb"` or `"mmcif"`) with configurable `algorithm` (`lee-richards` or `shrake-rupley`), `probe_radius`, `resolution`, `radii` (`protor` or `naccess`), `include_hetero`, `include_hydrogen`, `unknown`, `separate_models`, and `threads`, returning the native `report`, aggregate `area_angstrom2`, `atom_counts`, and `warnings`.
 
 ## Installation & Model Weights
 On Linux x86-64, run `./install.sh --check` to check the active interpreter and FreeSASA 2.1.4 on `PATH`. This prints the version and runs the real calculations in [test_api.py](test_api.py). To install a dedicated Conda environment, set `HTTPS_PROXY` for downloads or set `CONDA_OFFLINE=true` with cached packages. Run these commands in the toolkit directory.
@@ -30,23 +26,30 @@ Set `TOOL_PREFIX` to use a specific environment for both installation and `--che
 The installer requests `freesasa-c=2.1.4` and Python 3.13. The Python code uses the standard library. The executable must support `--cif` for mmCIF input and threading for multi-threaded calls. No external checkpoint or reference database is required.
 
 ## Quickstart
-```python
-# 1. Unified Python API (from repo root)
-from zymekit import call
-result = call("freesasa", **request)
-```
+
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-# 2. Unified CLI (from repo root)
-python zymekit.py call freesasa --input tools/structure_analysis/protein_structure_analysis/freesasa/examples/request.json
-
-# 3. Standalone api.py (from this tool directory)
-python api.py < examples/request.json
-
-# 4. Interactive notebook
-jupyter notebook example.ipynb
+python zymekit.py run freesasa --example
+python zymekit.py run freesasa --file tools/structure_analysis/protein_structure_analysis/freesasa/examples/request.json
 ```
 
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
+
+```bash
+cd tools/structure_analysis/protein_structure_analysis/freesasa
+python api.py < examples/request.json
+```
+
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -69,9 +72,8 @@ Run `./install.sh --check` in the intended environment. The Python bindings alon
 - https://freesasa.github.io/
 - https://github.com/mittinatten/freesasa
 - https://doi.org/10.12688/f1000research.7931.1
-- https://www.rcsb.org/structure/1UBI
 
-**License**: MIT (FreeSASA 2.1.4, verified with freesasa --version)
+**License**: MIT
 
 **Citation**:
 ```bibtex

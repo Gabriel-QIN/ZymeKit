@@ -2,21 +2,17 @@
 
 ![ProteinMPNN Banner](assets/banner.jpg)
 
-ProteinMPNN is a widely adopted deep-learning inverse-folding method that designs robust, foldable amino-acid sequences for arbitrary 3D protein backbones, including monomers, homo-oligomers, and multi-chain complexes. It has been extensively validated experimentally across de novo folds, cyclic assemblies, and enzyme scaffolds, typically raising both sequence recovery and expression success rates over classical energy-based redesign.
+**ProteinMPNN** is a deep-learning inverse-folding model that designs foldable amino-acid sequences for arbitrary 3D protein backbones, including monomers, homo-oligomers, and multi-chain complexes.
 
-In ZymeKit, the standalone API accepts a protein backbone PDB (`pdb_path`), `chains` to design, optional `fixed_residues`, `num_sequences`, `temperature`, and `seed`. It returns designed amino-acid sequences along with `overall_confidence` scores and `seq_recovery` against the native sequence.
-
-**Scientific use cases:**
-- Sequence design for RFdiffusion-generated or other de novo backbones.
-- Fixed-residue active-site and motif scaffolding.
-- Consensus-biased redesign to improve folding stability and robustness.
-- Generating diverse candidate libraries for enzyme screening.
-
-ProteinMPNN represents each protein backbone as a $k$-nearest-neighbor graph built from backbone atom coordinates ($N, C_\alpha, C, O$) and inter-residue distance and orientation features. It passes messages through an encoder–decoder network and decodes sequences autoregressively over a random permutation $\pi$ so any subset of residues can be held fixed or tied:
+ProteinMPNN represents a protein backbone as a $k$-nearest-neighbor graph built from backbone atom coordinates ($N, C_\alpha, C, O$) and inter-residue distance and orientation features, trained on experimental PDB structures. Its encoder–decoder message-passing network decodes sequences autoregressively over a random permutation $\pi$ so any subset of residues can be held fixed or tied:
 
 $$\log p_\theta(x \mid X) = \sum_{t=1}^{L} \log p_\theta\!\left(x_{\pi(t)} \mid x_{\pi(<t)}, X\right).$$
 
-At sampling temperature $T > 0$, each residue is drawn from $p_T(a) \propto \exp(\ell_a / T)$, trading off recovery against sequence diversity.
+Sampling at temperature $T > 0$ draws each residue from $p_T(a) \propto \exp(\ell_a / T)$, trading off sequence recovery against candidate diversity.
+
+In enzyme discovery and engineering, ProteinMPNN is widely used to design sequences for de novo backbones from generators such as RFdiffusion, scaffold catalytic motifs while holding active-site residues fixed, improve folding stability and recombinant expression over classical energy-based redesign, and generate diverse variant libraries for screening.
+
+**In ZymeKit:** The standalone wrapper runs local inference with the `ProteinMPNN v_48_020` model given an input `pdb_path`, optional target `chains`, `fixed_residues`, `num_sequences`, `temperature`, `seed`, and `device`. It returns designed amino-acid sequences along with `overall_confidence` scores and `seq_recovery` against the native sequence.
 
 ## Installation & Model Weights
 - **Check environment & assets**: `bash install.sh --check`
@@ -24,26 +20,30 @@ At sampling temperature $T > 0$, each residue is drawn from $p_T(a) \propto \exp
 - **Environment variable**: Set `PROTEINMPNN_DATA` (or `LIGANDMPNN_DATA`).
 
 ## Quickstart
-### Python (`zymekit`)
+
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run proteinmpnn --example
+python zymekit.py run proteinmpnn --file tools/protein_engineering/inverse_folding/proteinmpnn/examples/request.json
+```
+
 ```python
-import zymekit
+import json
+from api import run
 
-result = zymekit.run("proteinmpnn", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-### CLI (`zymekit.py`)
+Standalone execution from this toolkit directory:
+
 ```bash
-python3 zymekit.py run proteinmpnn @examples/request.json
+cd tools/protein_engineering/inverse_folding/proteinmpnn
+python api.py < examples/request.json
 ```
 
-### Standalone `api.py`
-```bash
-python3 tools/protein_engineering/inverse_folding/proteinmpnn/test_api.py
-```
-
-### Interactive Notebook
-See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -76,16 +76,12 @@ See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
 
 **Source**:
 - https://github.com/dauparas/ProteinMPNN
+- https://doi.org/10.1126/science.add2187
 
 **License**: MIT
 
 **Citation**:
 ```bibtex
-@misc{proteinmpnn,
-  title = {ProteinMPNN},
-  howpublished = {\url{https://github.com/dauparas/ProteinMPNN}}
-}
-
 @article{dauparas2022robust,
   title = {Robust deep learning--based protein sequence design using {ProteinMPNN}},
   author = {Dauparas, Justas and Anishchenko, Ivan and Bennett, Nathaniel and Bai, Hua and Ragotte, Robert J. and Milles, Lukas F. and Wicky, Basile I. M. and Courbet, Alexis and de Haas, Rob J. and Bethel, Neville and others},
@@ -93,6 +89,7 @@ See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
   volume = {378},
   number = {6615},
   pages = {49--56},
-  year = {2022}
+  year = {2022},
+  doi = {10.1126/science.add2187}
 }
 ```

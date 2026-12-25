@@ -2,35 +2,17 @@
 
 ![ESM-2 Banner](assets/banner.jpg)
 
-ESM-2 is a family of Transformer protein language models pretrained with masked language modeling on UniRef50 that captures evolutionary, structural, and functional properties directly from single amino acid sequences. Pooled ESM-2 embeddings are widely used as general-purpose sequence features for remote homology detection, function prediction, and enzyme engineering.
+**ESM-2** is a family of Transformer protein language models that learn evolutionary, structural, and functional representations directly from single amino acid sequences. By encoding contextual residue features without requiring multiple sequence alignments, it serves as a general-purpose sequence encoder across protein bioinformatics.
 
-This toolkit computes local ESM-2 pooled embeddings (`task="embedding"`) and pairwise cosine/Euclidean similarity (`task="similarity"`), alongside lightweight inspection tasks (`tokenize`, `differences`, and `alignment_summary`) that require no model forward pass.
-
-**Scientific use cases:**
-
-Compare global sequence representations of enzyme variants or homologs, extract fixed-length embeddings for downstream modeling, or inspect tokenization and literal residue differences before running inference.
-
-- **Inputs:** `sequence_a`, `sequence_b`, `pooling`, `task`, `device`, `checkpoint`.
-
-The final Transformer hidden layer produces one contextualized vector per amino acid residue. Padding and special start/end tokens are stripped before pooling (mean or other configured reduction) to yield a fixed-length sequence representation.
-
-### Mathematical formulation
-
-Given a protein sequence $x = (x_1, \dots, x_L)$ over the amino acid alphabet $\mathcal{A}$, ESM-2 is trained with the masked language modeling (MLM) objective over a randomly masked index set $\mathcal{M} \subset \{1, \dots, L\}$:
+Pretrained on UniRef50 protein sequences across parameter scales from 8M to 15B using rotary positional embeddings, ESM-2 optimizes a masked language modeling (MLM) objective over a randomly masked residue set $\mathcal{M} \subset \{1, \dots, L\}$:
 
 $$\mathcal{L}_{\text{MLM}}(\theta) = -\sum_{i \in \mathcal{M}} \log p_\theta\!\left(x_i \mid x_{\setminus \mathcal{M}}\right).$$
 
-Per-residue hidden states $h_i \in \mathbb{R}^d$ from the final Transformer layer are mean-pooled to yield a fixed-length sequence embedding, and two proteins $u, v$ are compared via cosine similarity:
+At inference time, per-residue hidden states from the final Transformer layer (excluding padding and special start/end tokens) are pooled into fixed-length protein embeddings for representation extraction and pairwise similarity comparison.
 
-$$\bar{h}(x) = \frac{1}{L}\sum_{i=1}^{L} h_i, \qquad \mathrm{sim}(u, v) = \frac{\bar{h}(u)^\top \bar{h}(v)}{\lVert \bar{h}(u) \rVert_2 \,\lVert \bar{h}(v) \rVert_2}.$$
+In enzyme discovery and engineering, ESM-2 embeddings are widely used as input features for enzyme function and EC classification, remote homology retrieval, family clustering, and comparing sequence representations across engineered variants.
 
-- **Original repository**: [facebookresearch/esm](https://github.com/facebookresearch/esm)
-
-ESM-2 is a masked-language-model Transformer trained on UniRef50. Mean-pooled embeddings average the final hidden states $h_i \in \mathbb{R}^d$ over sequence length $L$:
-
-$$\mathbf{e} = \frac{1}{L}\sum_{i=1}^{L} h_i$$
-
-Pairwise similarity is computed via cosine similarity $\cos(\mathbf{e}_a, \mathbf{e}_b)$.
+**In ZymeKit:** This wrapper runs local ESM-2 checkpoints (Transformers 8M/650M or native `fair-esm` 35M/650M/15B) on CPU or CUDA to compute mean- or max-pooled sequence embeddings (`embedding`) and pairwise cosine similarity and Euclidean distance (`similarity`), alongside model-free `tokenize`, `differences`, and `alignment_summary` utilities.
 
 ## Installation & Model Weights
 
@@ -74,31 +56,29 @@ The [release checks](test_api.py) compare both pooling modes to two independent,
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("esm2", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run esm2 --input examples/request.json
+python zymekit.py run esm2 --example
+python zymekit.py run esm2 --file tools/sequence_analysis/protein_representation/esm2/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/sequence_analysis/protein_representation/esm2
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -132,16 +112,22 @@ Remove FASTA labels and whitespace. Use gaps only in alignment_summary. Only the
 
 **Source**:
 - https://github.com/facebookresearch/esm
+- https://doi.org/10.1126/science.ade2574
 - https://huggingface.co/facebook/esm2_t6_8M_UR50D
 - https://huggingface.co/facebook/esm2_t33_650M_UR50D
-- https://github.com/facebookresearch/esm/blob/v2.0.0/esm/pretrained.py
 
 **License**: Apache-2.0 (Transformers), MIT (fair-esm)
 
 **Citation**:
 ```bibtex
-@misc{esm2,
-  title = {ESM-2},
-  howpublished = {\url{https://github.com/facebookresearch/esm}}
+@article{lin2023esm2,
+  author = {Lin, Zeming and Akin, Halil and Rao, Roshan and Hie, Brian and Zhu, Zhongkai and Lu, Wenting and Smetanin, Nikita and Verkuil, Robert and Kabeli, Ori and Shmueli, Yaniv and Dos Santos Costa, Allan and Fazel-Zarandi, Maryam and Sercu, Tom and Candido, Salvatore and Rives, Alexander},
+  title = {Evolutionary-scale prediction of atomic-level protein structure with a language model},
+  journal = {Science},
+  year = {2023},
+  volume = {379},
+  number = {6637},
+  pages = {1123--1130},
+  doi = {10.1126/science.ade2574}
 }
 ```

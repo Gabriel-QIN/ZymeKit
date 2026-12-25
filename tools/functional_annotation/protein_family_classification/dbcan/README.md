@@ -2,21 +2,13 @@
 
 ![dbCAN Banner](assets/banner.jpg)
 
-dbCAN integrates complementary annotation methods (such as HMMER profile searches, DIAMOND homology, and dbCAN_sub) to classify carbohydrate-active enzymes (CAZymes) into standardized CAZy families. Comparing consensus calls across multiple tools helps researchers distinguish high-confidence family assignments from marginal hits.
+**dbCAN** is an automated annotation pipeline for identifying and classifying carbohydrate-active enzymes (CAZymes) into standardized CAZy families and subfamilies from protein sequences.
 
-This toolkit parses and summarizes an existing dbCAN overview table, counting normalized family calls and gene-level agreement across evidence columns. Only the report reader is integrated; de novo dbCAN inference is not executed.
+dbCAN combines complementary annotation methods—including HMMER profile searches against curated CAZyme domain HMMs, DIAMOND sequence homology searches, and dbCAN_sub substrate-informed subfamily profiling—and aggregates per-gene consensus calls in a unified `overview.tsv` summary table.
 
-**Scientific use cases:**
+In enzyme discovery and engineering, dbCAN enables genome- and metagenome-scale discovery of glycoside hydrolases, polysaccharide lyases, carbohydrate esterases, and auxiliary-activity enzymes, as well as filtering candidate hits by multi-tool consensus support.
 
-Audit consensus family coverage across completed dbCAN runs, filter genes by the minimum number of agreeing annotation tools, and inspect normalized family distributions before downstream enzyme selection.
-
-- **Inputs:** `fasta`, `report`, `operation`, `min_tools`, `methods`, `threads`.
-
-- **Outputs:** `operation`, `inference_executed`, `device`, `methods`, `overview_tsv`, `genes`, `selected`, `family_counts`.
-
-The reader splits each evidence column on `+` and strips coordinate suffixes beginning at `(`, treating empty cells and lone hyphens as missing evidence. Each gene is counted once per distinct family across its three evidence columns even when the same family matches multiple domains or positions.
-
-Genes meeting the `min_tools` threshold across the selected `methods` are tallied into `family_counts` while explicitly recording `inference_executed: false`.
+**In ZymeKit:** This wrapper runs local `run_dbcan` CAZyme annotation on a supplied protein FASTA input (`operation="annotate"`, default, with configurable `methods`, `min_tools`, and `threads`) and also supports `operation="inspect_report"` to summarize consensus family counts from an existing `overview.tsv` report.
 
 ## Installation & Model Weights
 
@@ -43,31 +35,29 @@ python -c 'from test_api import check_sdk_parity; check_sdk_parity()'
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("dbcan", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run dbcan --input examples/request.json
+python zymekit.py run dbcan --example
+python zymekit.py run dbcan --file tools/functional_annotation/protein_family_classification/dbcan/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/protein_family_classification/dbcan
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -104,11 +94,18 @@ For a header error, include Gene ID, EC#, dbCAN_hmm, dbCAN_sub, DIAMOND and #ofT
 
 **Source**:
 - https://github.com/bcb-unl/run_dbcan_new
+- https://doi.org/10.1093/nar/gkad328
 
 **Citation**:
 ```bibtex
-@misc{dbcan,
-  title = {dbCAN 5.2.9},
-  howpublished = {\url{https://github.com/bcb-unl/run_dbcan_new}}
+@article{zheng2023dbcan3,
+  author = {Zheng, Jinfang and Ge, Qiwei and Yan, Yuchen and Zhang, Xinpeng and Huang, Le and Yin, Yanbin},
+  title = {{dbCAN3}: automated carbohydrate-active enzyme and substrate annotation},
+  journal = {Nucleic Acids Research},
+  year = {2023},
+  volume = {51},
+  number = {W1},
+  pages = {W115--W121},
+  doi = {10.1093/nar/gkad328}
 }
 ```

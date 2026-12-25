@@ -2,24 +2,17 @@
 
 ![ProSmith Banner](assets/banner.jpg)
 
-**ProSmith** is a multimodal Transformer framework for predicting enzyme–substrate interaction probabilities by allowing protein residues and substrate SMILES tokens to attend to each other directly inside a shared network. Unlike late-fusion models that compress each molecule into a single fixed vector before interaction, token-level cross-modality attention lets ProSmith learn fine-grained associations between conserved motifs and chemical substructures, supporting accurate enzyme ranking and substrate discovery.
+**ProSmith** is a multimodal Transformer framework for predicting enzyme–substrate interaction probabilities by enabling direct token-level cross-attention between protein residues and substrate SMILES tokens inside a shared network. Rather than compressing each molecule into a single fixed vector before interaction, it learns fine-grained associations between conserved sequence motifs and chemical substructures.
 
-**Supported operations in ZymeKit:**
-- `operation="predict"` (default): runs pretrained ProSmith inference (ESM-1b + ChemBERTa-77M-MTR + 6-layer `MM_TN` ESP checkpoint) from protein sequence and substrate SMILES.
-- `operation="inspect_report"`: audits exported ProSmith JSON prediction tables for duplicate IDs and score dispersion.
-
-**Scientific use cases:**
-- Scoring candidate enzyme–substrate pairs from protein sequences and substrate SMILES strings.
-- Ranking enzyme candidates against a target substrate prior to experimental characterization.
-- Auditing exported ProSmith prediction tables for duplicate IDs and score dispersion.
-
-ProSmith extracts token-level protein embeddings from `esm1b_t33_650M_UR50S` (1,280 dimensions, padded to 1,018 residues) and token-level SMILES representations from `DeepChem/ChemBERTa-77M-MTR` (600-dimensional MLM logits, padded to 256 tokens). Both sequences are projected into a shared 768-dimensional space and concatenated inside a 6-layer multimodal Transformer (`MM_TN`) trained on the ESP binary enzyme–substrate interaction dataset, enabling deep bidirectional attention across protein and ligand tokens. The final `[CLS]` representation is passed to a linear classification head and sigmoid activation to yield an interaction probability.
-
-ProSmith projects token-level protein embeddings $\mathbf{E} \in \mathbb{R}^{L_p \times 1280}$ and SMILES logits $\mathbf{S} \in \mathbb{R}^{L_s \times 600}$ into a shared 768-D space inside the multimodal Transformer (`MM_TN`). The final CLS representation yields the interaction probability:
+ProSmith extracts token-level protein embeddings $\mathbf{E} \in \mathbb{R}^{L_p \times 1280}$ from `esm1b_t33_650M_UR50S` (padded to 1,018 residues) and token-level SMILES representations $\mathbf{S} \in \mathbb{R}^{L_s \times 600}$ from `DeepChem/ChemBERTa-77M-MTR` (600-dimensional MLM logits, padded to 256 tokens). Both sequences are projected into a shared 768-dimensional space and concatenated inside a 6-layer multimodal Transformer (`MM_TN`) trained on the ESP binary enzyme–substrate dataset, whose final `[CLS]` representation $\mathbf{h}_{\text{CLS}}$ yields the interaction probability:
 
 $$
 P(\text{interact} \mid \mathbf{E}, \mathbf{S}) = \sigma\!\left(\mathbf{w}^{\top} \mathbf{h}_{\text{CLS}} + b\right) = \frac{1}{1 + e^{-(\mathbf{w}^{\top} \mathbf{h}_{\text{CLS}} + b)}}
 $$
+
+In enzyme discovery and engineering, ProSmith is used to score candidate enzyme–substrate pairs directly from sequence and SMILES strings, rank enzyme libraries against target substrates before wet-lab characterization, and complement late-fusion specificity predictors.
+
+**In ZymeKit:** This wrapper executes pretrained ProSmith inference (`operation="predict"`) using ESM-1b, ChemBERTa-77M-MTR, and the 6-layer `MM_TN` ESP checkpoint from a protein sequence and substrate SMILES. It also supports offline auditing of exported ProSmith JSON prediction tables for duplicate IDs and score dispersion (`operation="inspect_report"`).
 
 ## Installation & Model Weights
 
@@ -41,30 +34,29 @@ Required Python packages are listed in [requirements.txt](requirements.txt). No 
 
 ## Quickstart
 
-Run `prosmith` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run prosmith --example
+python zymekit.py run prosmith --file tools/enzyme_properties/substrate_specificity/prosmith/examples/request.json
+```
 
 ```python
-# Unified Python API (from repository root)
-import zymekit
-from pathlib import Path
 import json
+from api import run
 
-request = json.loads(Path("tools/enzyme_properties/substrate_specificity/prosmith/examples/request.json").read_text()) if Path("tools/enzyme_properties/substrate_specificity/prosmith/examples/request.json").exists() else {}
-result = zymekit.run("prosmith", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
+
+Standalone execution from this toolkit directory:
 
 ```bash
-# Unified CLI (from repository root)
-python3 zymekit.py run prosmith --input tools/enzyme_properties/substrate_specificity/prosmith/examples/request.json
+cd tools/enzyme_properties/substrate_specificity/prosmith
+python api.py < examples/request.json
 ```
 
-```bash
-# Standalone API (from this tool directory)
-python3 api.py < examples/request.json
-```
-
-Interactive notebook: [example.ipynb](example.ipynb).
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -93,23 +85,16 @@ Ensure `PROSMITH_DATA` contains `ProSmith/files/data 2/training_data/ESP/saved_m
 
 **Source**:
 - https://github.com/AlexanderKroll/ProSmith
-- https://github.com/AlexanderKroll/ProSmith/tree/d051e1379c3e5bb2062112321be13e7228b7fab0
-- https://github.com/AlexanderKroll/ProSmith/blob/d051e1379c3e5bb2062112321be13e7228b7fab0/README.md
-- https://github.com/AlexanderKroll/ProSmith/blob/d051e1379c3e5bb2062112321be13e7228b7fab0/LICENSE
+- https://doi.org/10.5281/zenodo.10986299
 
 **License**: MIT
 
 **Citation**:
 ```bibtex
 @misc{prosmith,
-  title = {{ProSmith}},
-  howpublished = {\url{https://github.com/AlexanderKroll/ProSmith/tree/d051e1379c3e5bb2062112321be13e7228b7fab0}},
-  note = {Software repository AlexanderKroll/ProSmith, revision d051e1379c3e5bb2062112321be13e7228b7fab0}
-}
-
-@misc{prosmith_manuscript,
+  author = {Kroll, Alexander and others},
   title = {A multimodal transformer network for protein-small molecule interactions enhances predictions of drug-target affinities and enzyme substrates},
-  note = {Manuscript title as given in the {ProSmith} repository README},
-  howpublished = {\url{https://github.com/AlexanderKroll/ProSmith/blob/d051e1379c3e5bb2062112321be13e7228b7fab0/README.md}}
+  howpublished = {\url{https://github.com/AlexanderKroll/ProSmith}},
+  note = {Data and weights: Zenodo DOI 10.5281/zenodo.10986299}
 }
 ```

@@ -11,14 +11,14 @@ Conservation, phylogenetics, orthology, and sequence similarity networks. Contai
 
 ## Tools
 
-| Tool | Key | Subcategory | Description |
-|---|---|---|---|
-| [ConSurf](evolutionary_conservation/consurf/README.md) | `consurf` | Evolutionary Conservation | ConSurf estimates evolutionary conservation at individual amino-acid or nucleotide positions across homologous sequences. |
-| [Rate4Site](evolutionary_conservation/rate4site/README.md) | `rate4site` | Evolutionary Conservation | Rate4Site quantitatively computes site-specific evolutionary rates across a protein family (serving as the core computational engine behind ConSurf). |
-| [OrthoFinder](orthology_and_genomic_context/orthofinder/README.md) | `orthofinder` | Orthology & Genomic Context | OrthoFinder is a fast, accurate, and comprehensive platform for comparative genomics and phylogenetic orthology inference. |
-| [eggNOG-mapper](orthology_and_genomic_context/eggnog_mapper/README.md) | `eggnog_mapper` | Orthology & Genomic Context | eggNOG-mapper performs high-speed functional annotation using precomputed orthology assignments. |
-| [EFI-GNT](orthology_and_genomic_context/efi_gnt/README.md) | `efi_gnt` | Orthology & Genomic Context | EFI-GNT (Enzyme Function Initiative – Genome Neighborhood Tool) pairs directly with EFI-EST to leverage the frequent co-localization of functionally related genes... |
-| [IQ-TREE](phylogenetic_inference/iqtree/README.md) | `iqtree` | Phylogenetic Inference | IQ-TREE is a fast, accurate, stochastic maximum-likelihood (ML) software package for inferring phylogenetic trees from multiple sequence alignments. |
-| [FastTree](phylogenetic_inference/fasttree/README.md) | `fasttree` | Phylogenetic Inference | FastTree infers approximately-maximum-likelihood phylogenetic trees from large multiple sequence alignments (MSAs). |
-| [EFI-EST](sequence_similarity_networks/efi_est/README.md) | `efi_est` | Sequence Similarity Networks | EFI-EST (Enzyme Function Initiative – Enzyme Similarity Tool) constructs Sequence Similarity Networks (SSNs) for large protein families. |
-| [MCL](sequence_similarity_networks/mcl/README.md) | `mcl` | Sequence Similarity Networks | The Markov Cluster Algorithm (MCL) is a fast, scalable, unsupervised graph clustering algorithm widely used for protein family partitioning and orthology clustering... |
+| Tool | Key | Capability | Subcategory | Description |
+|---|---|---|---|---|
+| [ConSurf](evolutionary_conservation/consurf/README.md) | `consurf` | Report reader | Evolutionary Conservation | Parses aligned protein sequences with ConSurf's MSA parser to count rows, columns, invariant columns, and gapped columns without rate estimation. |
+| [Rate4Site](evolutionary_conservation/rate4site/README.md) | `rate4site` | Local inference | Evolutionary Conservation | Estimates site-specific evolutionary rates and credibility intervals across aligned proteins using Rate4Site in Empirical Bayesian mode. |
+| [OrthoFinder](orthology_and_genomic_context/orthofinder/README.md) | `orthofinder` | Local inference | Orthology & Genomic Context | Infers cross-species orthogroups from protein FASTA proteomes with OrthoFinder or validates and summarizes an existing Orthogroups.GeneCount.tsv report. |
+| [eggNOG-mapper](orthology_and_genomic_context/eggnog_mapper/README.md) | `eggnog_mapper` | Report reader | Orthology & Genomic Context | Parses existing eggNOG-mapper 2.1 annotation tables to count populated and missing entries across Description, GOs, EC, Preferred_name, and PFAMs. |
+| [EFI-GNT](orthology_and_genomic_context/efi_gnt/README.md) | `efi_gnt` | Report reader | Orthology & Genomic Context | Reads supplied Genome Neighborhood Diagram records with the EFI-GNT Perl GND reader to count neighbor observations per item without database lookup. |
+| [IQ-TREE](phylogenetic_inference/iqtree/README.md) | `iqtree` | Local inference | Phylogenetic Inference | Infers maximum-likelihood protein phylogenetic trees with IQ-TREE using fixed LG, JTT, or WAG models with optional empirical frequencies and gamma rates. |
+| [FastTree](phylogenetic_inference/fasttree/README.md) | `fasttree` | Local inference | Phylogenetic Inference | Infers approximately-maximum-likelihood protein phylogenetic trees with FastTree using JTT, WAG, or LG models, CAT rates, and SH-like local support. |
+| [EFI-EST](sequence_similarity_networks/efi_est/README.md) | `efi_est` | Report reader | Sequence Similarity Networks | Computes sequence similarity network density (convergence ratio) from node and edge counts using EFI-EST's pyEFI statistics module. |
+| [MCL](sequence_similarity_networks/mcl/README.md) | `mcl` | Local inference | Sequence Similarity Networks | Partitions weighted symmetric adjacency matrices into vertex clusters using the Markov Cluster Algorithm with configurable inflation and expansion. |

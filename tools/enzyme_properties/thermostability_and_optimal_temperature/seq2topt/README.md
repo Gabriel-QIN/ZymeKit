@@ -2,24 +2,17 @@
 
 ![Seq2Topt Banner](assets/banner.jpg)
 
-**Seq2Topt** is a lightweight, sequence-based deep-learning predictor of enzyme optimum catalytic temperature ($T_{\mathrm{opt}}$) and, via its companion **Seq2Tm** checkpoint, protein melting temperature ($T_m$) in degrees Celsius. Because it builds on a compact 8M-parameter ESM-2 encoder, it scales efficiently to large ortholog or mutant libraries, helping researchers discover thermophilic biocatalysts and prioritize high-$T_m$ scaffolds prior to differential scanning fluorimetry (DSF) or DSC assays.
+**Seq2Topt** is a lightweight, sequence-based deep-learning predictor of enzyme optimum catalytic temperature ($T_{\mathrm{opt}}$) and, via its companion Seq2Tm checkpoint, protein melting temperature ($T_m$) in degrees Celsius. Built on a compact 8M-parameter protein language model, it scales efficiently to large sequence libraries without requiring 3D structures or multiple sequence alignments.
 
-**Supported operations in ZymeKit:**
-- `operation="predict"` (default): runs pretrained Seq2Topt / Seq2Tm inference using ESM-2 (`esm2_t6_8M_UR50D`) embeddings and multi-attention residual 1D-CNN heads.
-- `operation="inspect_report"`: scores historical temperature benchmark CSV exports offline.
-
-**Scientific use cases:**
-- Screening enzyme orthologs and variants for thermophilic or mesophilic optimum temperatures.
-- Prioritizing high-$T_m$ scaffolds prior to differential scanning fluorimetry (DSF) or DSC assays.
-- Scoring historical temperature benchmark CSV exports (`operation="inspect_report"`).
-
-Thermal optima and melting temperatures determine both an enzyme's active operating window and its stability during expression, storage, and catalysis. Seq2Topt and Seq2Tm encode each sequence with the fast, compact 8M-parameter ESM-2 protein language model (layer-6 representations, 320 dimensions), capturing evolutionary thermoadaptation signals without heavy compute requirements. A multi-head convolutional attention module aggregates local sequence motifs across the chain, and four residual dense blocks regress the scalar temperature endpoint in degrees Celsius.
-
-Multi-head convolutional attention aggregates local motif vectors from ESM-2 layer-6 embeddings $\mathbf{E} \in \mathbb{R}^{L \times 320}$, and four residual dense blocks regress the scalar temperature endpoint:
+Seq2Topt encodes each protein sequence (up to 1,022 residues) into 320-dimensional layer-6 residue embeddings $\mathbf{E} \in \mathbb{R}^{L \times 320}$ using `esm2_t6_8M_UR50D`, capturing evolutionary thermoadaptation signals at low compute cost. A multi-head convolutional attention module aggregates local sequence motifs across the chain, and four residual dense blocks regress the scalar temperature endpoint in degrees Celsius:
 
 $$
 \hat{T} = f_{\text{ResDense}}\!\left(\operatorname{MHConvAttn}(\mathbf{E})\right) \quad (^{\circ}\text{C})
 $$
+
+In enzyme discovery and engineering, Seq2Topt is used to screen enzyme orthologs and directed-evolution libraries for thermophilic or mesophilic catalytic optima and to prioritize thermally stable scaffolds prior to differential scanning fluorimetry (DSF) or DSC assays.
+
+**In ZymeKit:** This wrapper executes pretrained Seq2Topt (`endpoint="topt"`) or Seq2Tm (`endpoint="tm"`) inference (`operation="predict"`) using ESM-2 8M embeddings and multi-attention residual 1D-CNN heads. It also supports offline scoring of paired temperature benchmark CSV exports (`operation="inspect_report"`).
 
 ## Installation & Model Weights
 
@@ -43,30 +36,29 @@ Set `SEQ2TOPT_DATA` to a directory containing:
 
 ## Quickstart
 
-Run `seq2topt` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run seq2topt --example
+python zymekit.py run seq2topt --file tools/enzyme_properties/thermostability_and_optimal_temperature/seq2topt/examples/request.json
+```
 
 ```python
-# Unified Python API (from repository root)
-import zymekit
-from pathlib import Path
 import json
+from api import run
 
-request = json.loads(Path("tools/enzyme_properties/thermostability_and_optimal_temperature/seq2topt/examples/request.json").read_text()) if Path("tools/enzyme_properties/thermostability_and_optimal_temperature/seq2topt/examples/request.json").exists() else {}
-result = zymekit.run("seq2topt", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
+
+Standalone execution from this toolkit directory:
 
 ```bash
-# Unified CLI (from repository root)
-python3 zymekit.py run seq2topt --input tools/enzyme_properties/thermostability_and_optimal_temperature/seq2topt/examples/request.json
+cd tools/enzyme_properties/thermostability_and_optimal_temperature/seq2topt
+python api.py < examples/request.json
 ```
 
-```bash
-# Standalone API (from this tool directory)
-python3 api.py < examples/request.json
-```
-
-Interactive notebook: [example.ipynb](example.ipynb).
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -98,21 +90,12 @@ Because the backbone is `esm2_t6_8M_UR50D`, inference runs in ~2 seconds on CPU 
 
 **Source**:
 - https://github.com/SizheQiu/Seq2Topt
-- https://github.com/SizheQiu/Seq2Topt/tree/47536787aebbe52dc3361612d83cc0bde3aaa9d9
-- https://github.com/SizheQiu/Seq2Topt/blob/47536787aebbe52dc3361612d83cc0bde3aaa9d9/README.md
-- https://github.com/SizheQiu/Seq2Topt/blob/47536787aebbe52dc3361612d83cc0bde3aaa9d9/LICENSE
 - https://doi.org/10.1093/bib/bbaf114
 
 **License**: GNU GPL version 3
 
 **Citation**:
 ```bibtex
-@misc{seq2topt,
-  title = {{Seq2Topt}},
-  howpublished = {\url{https://github.com/SizheQiu/Seq2Topt/tree/47536787aebbe52dc3361612d83cc0bde3aaa9d9}},
-  note = {Software repository SizheQiu/Seq2Topt, revision 47536787aebbe52dc3361612d83cc0bde3aaa9d9}
-}
-
 @article{qiu2025seq2topt,
   author = {Qiu, S. and Hu, B. and Zhao, J. and Xu, W. and Yang, A.},
   title = {{Seq2Topt}: A Sequence-Based Deep Learning Predictor of Enzyme Optimal Temperature},
@@ -120,6 +103,7 @@ Because the backbone is `esm2_t6_8M_UR50D`, inference runs in ~2 seconds on CPU 
   volume = {26},
   number = {2},
   year = {2025},
-  doi = {10.1093/bib/bbaf114}
+  doi = {10.1093/bib/bbaf114},
+  url = {https://doi.org/10.1093/bib/bbaf114}
 }
 ```

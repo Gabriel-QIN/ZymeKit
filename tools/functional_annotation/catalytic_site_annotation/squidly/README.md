@@ -2,11 +2,13 @@
 
 ![Squidly Banner](assets/banner.jpg)
 
-**Squidly** is a sequence-based deep-learning method for identifying enzyme catalytic residues directly from amino-acid sequences without requiring an input 3D structure. It combines large-scale pretrained protein language model embeddings (ESM-2 3B) with contrastive representation learning and a bidirectional LSTM (BiLSTM) classifier trained on CataloDB, enabling accurate separation of rare catalytic residues from structurally conserved non-catalytic sites.
+**Squidly** is a sequence-based deep-learning method for identifying enzyme catalytic residues directly from amino acid sequences without requiring an input 3D protein structure.
 
-By operating purely on sequence inputs while capturing evolutionary and local structural signals learned by ESM-2, Squidly scales efficiently across large sequence databases and poorly characterized enzyme families where crystal structures or high-confidence alignments are unavailable. It is particularly useful for catalytic-site discovery, screening candidate sequences for intact catalytic machinery, and benchmarking active-site prediction models.
+Squidly combines ESM-2 3B protein language model residue embeddings with a biology-informed contrastive representation learning framework and a bidirectional LSTM (BiLSTM) classifier trained on CataloDB, separating rare catalytic residues from structurally conserved non-catalytic sites.
 
-In ZymeKit, `squidly` supports catalytic-residue prediction when the Squidly model checkpoints and ESM-2 3B weights are configured, as well as zero-dependency auditing of archived `families_results.csv` benchmark tables.
+In enzyme discovery and engineering, Squidly scales catalytic-residue discovery across large uncharacterized sequence databases where experimental structures or close homologs are unavailable, helping verify intact catalytic machinery in candidate sequences.
+
+**In ZymeKit:** The registered schema and default interface audit an archived Squidly `families_results.csv` benchmark table (`report`, `atol`), checking group coverage and F1 arithmetic to return aggregate file-quality counts with no model inference. Standalone Python usage in `api.py` also provides an optional `predict_residues` function when Squidly checkpoints and ESM-2 3B weights are configured.
 
 ## Installation
 
@@ -88,18 +90,17 @@ If support varies within a family, check whether the file combines different tes
 **Source**:
 - https://github.com/WRiegs/Squidly
 - https://huggingface.co/WillRieger/Squidly
+- https://doi.org/10.1101/2025.06.13.659624
+
+**License**: MIT
 
 **Citation**:
 ```bibtex
-},
-  howpublished = {Legacy operation inventory},
-  note = {Registration label 0.1.0-3B-cpu-cuda-2. Preflight record dated 2026-12-17.}
-}
-
-@misc{squidly_benchmark,
-  author = {Rieger, William},
-  title = {{Squidly} family benchmark},
-  url = {https://github.com/WRiegs/Squidly},
-  note = {revision/output/families\_results.csv}
+@article{rieger2025squidly,
+  author = {Rieger, William J. F. and Boden, Mikael and Arnold, Frances and Mora, Ariane},
+  title = {{Squidly}: Enzyme Catalytic Residue Prediction Harnessing a Biology-Informed Contrastive Learning Framework},
+  journal = {bioRxiv},
+  year = {2025},
+  doi = {10.1101/2025.06.13.659624}
 }
 ```

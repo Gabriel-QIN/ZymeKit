@@ -2,23 +2,15 @@
 
 ![EnzymeCAGE Banner](assets/banner.jpg)
 
-**Scientific use cases:**
+**EnzymeCAGE** is a geometric foundation model for enzyme retrieval that predicts catalytic compatibility between enzyme active-site pockets and target biochemical reactions.
 
-Prioritize candidate enzymes for a target biochemical reaction, evaluate domain-specific fine-tuned checkpoints (e.g., P450, phosphatase, terpene), or benchmark pocket-reaction interaction models locally.
-
-- **Inputs:** `reaction_smiles`, `enzyme_ids`, `feature_dir`, `checkpoint`, `batch_size`, `device`.
-
-- **Outputs:** `model`, `inference_executed`, `device`, `score_type`, `num_pairs`, `predictions`.
-
-EnzymeCAGE combines 3D catalytic pocket geometry encoded via a Geometric Vector Perceptron (GVP), protein language model representations (ESM-C 600M), and differential reaction fingerprints (DRFP) with geometric interaction modules to predict enzyme-reaction compatibility probabilities. Given the learned enzyme representation $\mathbf{z}_e$ and reaction representation $\mathbf{z}_r$, the compatibility score is computed via temperature-scaled contrastive cosine similarity / sigmoid:
+EnzymeCAGE combines 3D catalytic pocket geometry encoded via a Geometric Vector Perceptron (GVP), ESM-C 600M protein language model representations, and differential reaction fingerprints (DRFP) with geometric interaction modules to compute enzyme–reaction compatibility scores:
 
 $$s(e, r) = \frac{\mathbf{z}_e^\top \mathbf{z}_r}{\lVert \mathbf{z}_e \rVert_2 \lVert \mathbf{z}_r \rVert_2}, \quad \hat{p}(e, r) = \sigma\!\left(f_{\mathrm{int}}(\mathbf{z}_e, \mathbf{z}_r)\right)$$
 
-![EnzymeCAGE architecture overview](https://raw.githubusercontent.com/GENTEL-lab/EnzymeCAGE/84997aab938d1c93fee21501ddc5325b5a15402d/image/EnzymeCAGE.jpg)
+In enzyme discovery and engineering, EnzymeCAGE prioritizes candidate biocatalysts for specific reactions, supports evaluation of family-specific fine-tuned checkpoints (such as P450s, phosphatases, and terpene synthases), and enables pocket-aware virtual enzyme screening.
 
-*Image source: official [EnzymeCAGE repository](https://github.com/GENTEL-lab/EnzymeCAGE).*
-
-EnzymeCAGE integrates enzyme active-site representations with reaction SMILES features to predict enzyme–reaction catalytic compatibility.
+**In ZymeKit:** This wrapper runs local PyTorch Geometric inference with a pretrained EnzymeCAGE checkpoint on CPU or CUDA over precomputed pocket and reaction feature bundles (defaulting to the bundled demo feature set, with optional filtering by `reaction_smiles`, `enzyme_ids`, `feature_dir`, and `checkpoint`) to return ranked enzyme–reaction compatibility predictions.
 
 ## Installation & Model Weights
 
@@ -35,31 +27,29 @@ The minimal EnzymeCAGE runtime is bundled in `enzymecage_runtime/` and the compa
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("enzymecage", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run enzymecage --input examples/request.json
+python zymekit.py run enzymecage --example
+python zymekit.py run enzymecage --file tools/functional_annotation/reaction_informatics/enzymecage/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/reaction_informatics/enzymecage
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -94,23 +84,13 @@ Ensure `ENZYMECAGE_DATA` contains `checkpoints/pretrain/seed_42/epoch_19.pth` an
 
 **Source**:
 - https://github.com/GENTEL-lab/EnzymeCAGE
-- https://github.com/GENTEL-lab/EnzymeCAGE/tree/84997aab938d1c93fee21501ddc5325b5a15402d
-- https://github.com/GENTEL-lab/EnzymeCAGE/blob/84997aab938d1c93fee21501ddc5325b5a15402d/LICENSE
-- https://github.com/GENTEL-lab/EnzymeCAGE/blob/84997aab938d1c93fee21501ddc5325b5a15402d/README.md#citation
-- https://github.com/GENTEL-lab/EnzymeCAGE/blob/84997aab938d1c93fee21501ddc5325b5a15402d/image/EnzymeCAGE.jpg
 
-**License**: The original license includes custom restrictions beyond its CC BY-NC 4.0 heading. The CSV audit uses independent code.
+**License**: Custom non-commercial license (custom restrictions beyond CC BY-NC 4.0; see repository LICENSE)
 
 **Citation**:
 ```bibtex
-@misc{enzymecage,
-  title = {{EnzymeCAGE}},
-  howpublished = {\url{https://github.com/GENTEL-lab/EnzymeCAGE/tree/84997aab938d1c93fee21501ddc5325b5a15402d}},
-  note = {Source revision 84997aab938d1c93fee21501ddc5325b5a15402d}
-}
-
 @article{enzymecage_paper,
-  title = {{A geometric foundation model for enzyme retrieval with evolutionary insights}},
+  title = {A geometric foundation model for enzyme retrieval with evolutionary insights},
   author = {Liu, Yong and Hua, Chenqing and Xu, Menglong and Zeng, Tao and Rao, Jiahua and Zhang, Zhongyue and Wu, Ruibo and Weng, Jing-Ke and Coley, Connor W. and Zheng, Shuangjia},
   journal = {Nature Catalysis},
   year = {2026}

@@ -2,22 +2,17 @@
 
 ![PLIP Banner](assets/banner.jpg)
 
-Count sites and interactions in a PLIP XML report for one existing PDB model.
+**PLIP** is an automated Protein–Ligand Interaction Profiler that detects and characterizes non-covalent interactions in 3D biomolecular complexes. It solves the problem of systematically identifying binding-site contacts—including hydrogen bonds, hydrophobic contacts, salt bridges, $\pi$-stacking, $\pi$-cation interactions, halogen bonds, water bridges, and metal coordination—directly from atomic coordinates.
 
-PLIP (Protein–Ligand Interaction Profiler) automatically detects and classifies non-covalent interactions—including hydrogen bonds, hydrophobic contacts, salt bridges, $\pi$-stacking, $\pi$-cation interactions, and metal coordination—in 3D protein–ligand complexes. It is widely used to compare binding modes across crystal structures, docked poses, and designed enzyme–substrate models.
-
-In ZymeKit, this standalone API runs PLIP locally on a single requested model from an existing PDB file and summarizes binding-site counts, interaction totals, and XML report metadata.
-
-**Scientific use cases:**
-- Checking binding-site counts, interaction-type totals, and report metadata for an existing protein–ligand complex model.
-
-The adapter first verifies that the requested model number exists in the input PDB, executes PLIP to generate a local XML interaction report, confirms the reported model identifier matches, and aggregates site and interaction counts.
-
-### Geometric non-covalent interaction criteria
-
-PLIP detects non-covalent protein-ligand contacts from 3D coordinates using distance and angular thresholds. For a hydrogen bond between donor $D$, hydrogen $H$, and acceptor $A$:
+Starting from a 3D PDB complex structure, PLIP perceives chemical connectivity and functional groups via Open Babel, isolates ligands and surrounding binding-site residues, and evaluates geometric distance and angular thresholds for each interaction class. For a hydrogen bond between donor $D$, hydrogen $H$, and acceptor $A$, contacts satisfy:
 
 $$d(D, A) \le d_{\max}, \qquad \theta(D\text{--}H\text{--}A) = \arccos\!\left(\frac{\mathbf{v}_{HD}\cdot\mathbf{v}_{HA}}{\|\mathbf{v}_{HD}\|\,\|\mathbf{v}_{HA}\|}\right) \ge \theta_{\min}$$
+
+Detected binding sites and atom-level contacts are exported as structured XML reports.
+
+In enzyme discovery and engineering, PLIP is used to map substrate-, cofactor-, and inhibitor-recognition contacts across crystal structures, docked poses, and designed active sites, helping researchers verify catalytic geometry and compare interaction networks across variants.
+
+**In ZymeKit:** This wrapper runs PLIP locally on a single requested model from inline PDB text, parses the generated XML report, and returns aggregate summary counts (`binding_sites` and total `interaction_count`) alongside report metadata (`version` and `model`).
 
 ## Installation & Model Weights
 
@@ -42,44 +37,29 @@ plip==3.0.1 and plip on PATH. No separate data directory is required.
 
 ## Quickstart
 
-Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run plip --example
+python zymekit.py run plip --file tools/molecular_modeling/molecular_interactions/plip/examples/request.json
+```
 
 ```python
 import json
-from pathlib import Path
-import zymekit
+from api import run
 
-req = json.loads(Path("tools/molecular_modeling/molecular_interactions/plip/examples/request.json").read_text(encoding="utf-8"))
-result = zymekit.run("plip", **req)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-```bash
-python zymekit.py run plip --input tools/molecular_modeling/molecular_interactions/plip/examples/request.json
-```
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/molecular_modeling/molecular_interactions/plip
 python api.py < examples/request.json
 ```
 
-For an interactive walkthrough, open [`example.ipynb`](example.ipynb).
-
-[View the Python input](example.py) · [View the JSON request](examples/request.json)
-
-The bundled [1UBI PDB file](examples/1ubi.pdb) contains ubiquitin from [RCSB PDB](https://www.rcsb.org/structure/1UBI), with Cartesian coordinates in ångströms.
-
-The bundled file has no recognized ligand. Both totals are zero and the reported model is the string `"1"`.
-
-```python
-from api import run
-from example import request
-
-result = run(**request)
-assert result["binding_sites"] == result["interaction_count"] == 0
-```
-
-Run `python example.py` to print the result or `python api.py < examples/request.json` to see the full response.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -106,13 +86,20 @@ If the requested model is absent, inspect the MODEL records for the actual seria
 
 **Source**:
 - https://github.com/pharmai/plip
+- https://doi.org/10.1093/nar/gkab294
 
 **License**: GPL-2.0-only
 
 **Citation**:
 ```bibtex
-@misc{plip,
-  title = {PLIP},
-  howpublished = {\url{https://github.com/pharmai/plip}}
+@article{adasme2021plip,
+  author = {Adasme, Melissa F. and Linnemann, Katja L. and Bolz, Sarah Naomi and Kaiser, Florian and Salentin, Sebastian and Haupt, V. Joachim and Schroeder, Michael},
+  title = {{PLIP} 2021: expanding the scope of the protein--ligand interaction profiler to {DNA} and {RNA}},
+  journal = {Nucleic Acids Research},
+  year = {2021},
+  volume = {49},
+  number = {W1},
+  pages = {W530--W534},
+  doi = {10.1093/nar/gkab294}
 }
 ```

@@ -2,19 +2,13 @@
 
 ![Clustal Omega Banner](assets/banner.jpg)
 
-Clustal Omega is a scalable progressive multiple sequence alignment (MSA) program that pairs k-tuple/mBed guide trees with hidden Markov model (HMM) profile-profile alignment. It delivers accurate protein alignments across both small enzyme families and datasets containing thousands of sequences.
+**Clustal Omega** is a scalable progressive multiple sequence alignment program built to produce accurate protein alignments across both small homologous families and datasets containing thousands of sequences. It maintains high alignment quality while avoiding quadratic guide-tree bottlenecks on large sequence collections.
 
-This toolkit aligns a list of unaligned protein records locally with Clustal Omega and returns equal-width aligned rows in the original input order.
+Clustal Omega constructs guide trees from pairwise $k$-tuple sequence distances using modified mBed clustering—or an optional full distance matrix (`--full`)—and progressively aligns clusters using hidden Markov model (HMM) profile-profile alignment. Optional combined iterations (`--iterations`) refine both the guide tree and profile HMMs for improved alignment accuracy.
 
-**Scientific use cases:**
+In enzyme discovery and engineering, Clustal Omega is widely used to align homologous enzyme panels for residue conservation analysis, active-site motif comparison, and preparing standardized input alignments for phylogenetic tree inference.
 
-Align a set of homologous protein sequences for conservation inspection or downstream tree building, and tune optional tree and HMM iteration controls to reproduce earlier Clustal Omega runs.
-
-- **Inputs:** `rows`, `timeout`, `threads`, `iterations`, `full`, `full_iter`.
-
-- **Outputs:** `rows`.
-
-Clustal Omega constructs a guide tree from pairwise sequence distances and progressively aligns sequences using HMM profile-profile scoring, with optional additional iterations to refine both the guide tree and profile HMM. The adapter explicitly enforces protein input mode and streams FASTA directly through standard input and output.
+**In ZymeKit:** This wrapper runs local `clustalo` in protein mode (`--seqtype=Protein --output-order=input-order`) on 2 to 32 ungapped standard protein sequences (1–1,000 residues each) with optional distance-matrix (`full`, `full_iter`) and iterative refinement (`iterations`) controls, returning equal-width aligned `rows` in input order.
 
 ## Installation & Model Weights
 
@@ -37,31 +31,29 @@ The Python adapter uses the standard library and invokes `clustalo` on `PATH`. T
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("clustalo", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run clustalo --input examples/request.json
+python zymekit.py run clustalo --example
+python zymekit.py run clustalo --file tools/sequence_analysis/sequence_alignment/clustalo/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/sequence_analysis/sequence_alignment/clustalo
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |

@@ -7,9 +7,7 @@ import os
 import sys
 from pathlib import Path
 
-DEFAULT_ASSET_DIR = Path(
-    "/data2026/public/ZymeScientist/models/extended/sources/maranasgroup--MechFind"
-)
+DEFAULT_ASSET_DIR = os.environ.get("MECHFIND_ASSET_DIR") or os.environ.get("MECHFIND_DATA")
 LOCAL_SITE_PACKAGES = Path(__file__).resolve().parents[2] / "data" / "legacy" / "mechfind" / "site-packages"
 if LOCAL_SITE_PACKAGES.is_dir() and str(LOCAL_SITE_PACKAGES) not in sys.path:
     sys.path.insert(0, str(LOCAL_SITE_PACKAGES))
@@ -101,7 +99,12 @@ def inspect_report(report: str, cell_index: int = 2, output_index: int = 1) -> d
 
 
 def _resolve_asset_dir(asset_dir: str | None) -> Path:
-    path = Path(asset_dir) if asset_dir else Path(os.environ.get("MECHFIND_ASSET_DIR", DEFAULT_ASSET_DIR))
+    raw = asset_dir or os.environ.get("MECHFIND_ASSET_DIR") or os.environ.get("MECHFIND_DATA") or DEFAULT_ASSET_DIR
+    if not raw:
+        raise FileNotFoundError(
+            "MechFind asset directory is not configured. Set asset_dir, MECHFIND_ASSET_DIR, or MECHFIND_DATA."
+        )
+    path = Path(raw)
     if not path.is_dir():
         raise FileNotFoundError(f"MechFind asset directory not found: {path}")
     missing = [rel for rel in REQUIRED_FILES if not (path / rel).is_file()]

@@ -2,24 +2,15 @@
 
 ![PRIME Banner](assets/banner.jpg)
 
-**PRIME** is a probe-based deep-learning predictor for identifying protein metal-binding sites across 14 biologically and catalytically important metal ions (`CA`, `CD`, `CO`, `CU`, `CU1`, `FE`, `FE2`, `HG`, `K`, `MG`, `MN`, `NA`, `NI`, and `ZN`). Because metalloenzymes rely on precisely coordinated ions for both catalysis and structural stability, PRIME predicts exact 3D ion-binding coordinates directly from experimental or predicted protein structures—including *apo* models lacking bound metals—to support active-site annotation and metalloprotein engineering.
+**PRIME** is a probe-based deep-learning predictor for identifying three-dimensional protein metal-binding sites across 14 biologically and catalytically important metal ions (`CA`, `CD`, `CO`, `CU`, `CU1`, `FE`, `FE2`, `HG`, `K`, `MG`, `MN`, `NA`, `NI`, and `ZN`). By predicting exact 3D ion-binding coordinates directly from experimental or predicted structures—including *apo* models lacking bound metals—it supports metalloprotein annotation and active-site characterization.
 
-**Supported operations in ZymeKit:**
-- Predicts binding coordinates for a specified target metal ion on a `PDB` or `mmCIF` structure and chain ID.
-- `operation="predict_all"`: screens a protein structure across all 14 supported metal ions in a single workflow.
-
-**Scientific use cases:**
-- Identifying catalytic or structural Zn²⁺, Ca²⁺, Mg²⁺, Fe²⁺, or Cu²⁺ sites directly from experimental or predicted structures.
-- Screening an uncharacterized enzyme across all 14 supported metal ions with `operation="predict_all"`.
-
-- **Inputs**: A protein structure (`PDB` or `mmCIF`), chain ID, and target metal ion (`CA`, `CD`, `CO`, `CU`, `CU1`, `FE`, `FE2`, `HG`, `K`, `MG`, `MN`, `NA`, `NI`, `ZN`) or `predict_all`.
-- **Outputs**: Predicted metal-ion coordinates written as `<name>-prime-<metal>.pdb`.
-
-PRIME evaluates candidate 3D probe coordinates distributed around the protein structure rather than classifying individual residues in isolation. At each probe position $\mathbf{x}$, it encodes the surrounding structural and sequence environment $\mathcal{S}$ using pretrained representations and scores it with a metal-specific ResNet-152 classifier trained with hard mining and false-positive penalties to suppress spurious surface contacts. High-scoring spatial peaks are exported as predicted ion coordinates in PDB format.
+Rather than classifying residues in isolation, PRIME evaluates candidate 3D probe coordinates distributed around the protein structure. At each probe position $\mathbf{x}$, it encodes the surrounding structural and sequence environment $\mathcal{S}$ using pretrained representations and scores it with a metal-specific ResNet-152 classifier trained with hard mining and false-positive penalties, exporting high-scoring spatial peaks as predicted ion coordinates in PDB format:
 
 $$s_m(\mathbf{x}) = P_\theta(\text{metal } m \text{ binds at } \mathbf{x} \mid \mathcal{S})$$
 
-where $\mathcal{S}$ is the local protein representation around probe coordinate $\mathbf{x}$.
+In enzyme discovery and engineering, PRIME is used to identify catalytic or structural $\mathrm{Zn}^{2+}$, $\mathrm{Ca}^{2+}$, $\mathrm{Mg}^{2+}$, $\mathrm{Fe}^{2+}$, or $\mathrm{Cu}^{2+}$ binding sites from *apo* crystal structures or predicted models, screen uncharacterized metalloenzymes across all 14 supported metal ions, and guide coordination-shell engineering.
+
+**In ZymeKit:** This wrapper runs the local `prime` binary on a PDB or mmCIF structure file (`pdb_path`) and target `chain` for either a single specified `metal` (`operation="predict"`) or all 14 supported metal ions (`operation="predict_all"`), with configurable `out_dir`, `batch_size`, `no_compile`, and `device`, returning the list of generated `predicted_pdbs`.
 
 ## Installation & Model Weights
 
@@ -41,26 +32,18 @@ Set `PRIME_HOME` to a directory containing `weights/` and `checkpoints/` to use 
 
 ## Quickstart
 
-**CLI (`zymekit.py`)**
+Run via the unified CLI (`--json`) or Python API:
 
 ```bash
-python zymekit.py run prime --pdb_path 12ca.cif --chain A --metal ZN
+python zymekit.py run prime --json '{"pdb_path": "12ca.cif", "chain": "A", "metal": "ZN"}'
 ```
-
-**Python (`zymekit`)**
 
 ```python
 from zymekit import run
+
 result = run("prime", pdb_path="12ca.cif", chain="A", metal="ZN")
+print(result)
 ```
-
-**Standalone `api.py`**
-
-```python
-from api import call
-resp = call(pdb_path="12ca.cif", chain="A", metal="ZN")
-```
-
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -92,17 +75,17 @@ resp = call(pdb_path="12ca.cif", chain="A", metal="ZN")
 **Source**:
 - https://github.com/xu-shi-jie/prime
 - https://huggingface.co/xushijie/prime
-- https://www.biorxiv.org/content/10.1101/2025.10.04.680417
+- https://doi.org/10.1101/2025.10.04.680417
 
 **License**: MIT
 
 **Citation**:
 ```bibtex
 @article{xu2025prime,
-  title={Probe-Based Identification of Metal-Binding Sites Using Deep Learning Representations},
-  author={Xu, Shijie and Onoda, Akira},
-  journal={bioRxiv},
-  year={2025},
-  doi={10.1101/2025.10.04.680417}
+  title = {Probe-Based Identification of Metal-Binding Sites Using Deep Learning Representations},
+  author = {Xu, Shijie and Onoda, Akira},
+  journal = {bioRxiv},
+  year = {2025},
+  doi = {10.1101/2025.10.04.680417}
 }
 ```

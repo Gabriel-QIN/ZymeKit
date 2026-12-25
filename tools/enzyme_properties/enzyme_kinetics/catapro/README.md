@@ -2,26 +2,17 @@
 
 ![CataPro Banner](assets/banner.jpg)
 
-**CataPro** is a deep-learning framework for predicting enzyme kinetic parameters directly from amino-acid sequences and substrate structures without requiring 3D crystal structures. By combining pretrained protein and molecular language models in a 10-fold ensemble, it provides robust estimates of turnover number (`kcat`, s⁻¹), Michaelis constant (`km`, mM), and catalytic efficiency (`kcat_over_km`, s⁻¹ mM⁻¹) along with fold-to-fold dispersion to flag uncertain predictions during enzyme screening and metabolic engineering.
+**CataPro** is a deep-learning framework for predicting enzyme kinetic parameters—turnover number (`kcat`, s⁻¹), Michaelis constant (`km`, mM), and catalytic efficiency (`kcat_over_km`, s⁻¹ mM⁻¹)—directly from amino-acid sequences and substrate SMILES without requiring 3D protein structures. Using a 10-fold neural network ensemble, it delivers both point estimates and fold-to-fold dispersion to indicate prediction stability.
 
-**Supported operations in ZymeKit:**
-- `operation="predict"` (default): runs pretrained 10-fold ensemble inference using ProtT5-XL-UniRef50 protein embeddings, MolT5-base SMILES embeddings, and RDKit MACCS fingerprints.
-- `operation="inspect_report"`: performs a zero-dependency audit of archived CataPro JSON exports to verify ensemble size and mean consistency.
-
-**Scientific use cases:**
-- Predicting enzyme turnover number (`kcat`, s⁻¹), Michaelis constant (`km`, mM), and catalytic efficiency (`kcat_over_km`, s⁻¹ mM⁻¹).
-- Measuring fold-to-fold ensemble dispersion across the 10-fold predictions to gauge prediction stability.
-- Auditing exported CataPro JSON reports for mean and ensemble completeness errors.
-
-CataPro represents each enzyme sequence with mean-pooled ProtT5-XL-UniRef50 residue embeddings and encodes each substrate by concatenating a MolT5-base SMILES embedding with a 167-bit RDKit MACCS structural fingerprint. Fusing pretrained language representations with explicit substructure keys allows the model to generalize across both diverse protein families and varied small-molecule scaffolds. For each kinetic endpoint (`kcat`, `km`, `kcat_over_km`), 10 fold-specific neural networks score the fused vector independently, and their $\log_{10}$ predictions are averaged and back-transformed to linear units.
-
-For each endpoint $p \in \{k_{\text{cat}},\, K_m,\, k_{\text{cat}}/K_m\}$, 10 fold-specific neural networks $f_{p,m}$ score the fused ProtT5, MolT5, and 167-bit MACCS representation $\mathbf{x}$. The ensemble prediction in $\log_{10}$ units and linear scale is:
+CataPro represents each enzyme sequence with mean-pooled ProtT5-XL-UniRef50 residue embeddings and encodes each substrate by concatenating a MolT5-base SMILES embedding with a 167-bit RDKit MACCS structural fingerprint, trained on curated kinetic data from BRENDA and SABIO-RK. For each kinetic endpoint $p \in \{k_{\text{cat}},\, K_m,\, k_{\text{cat}}/K_m\}$, 10 fold-specific neural networks $f_{p,m}$ independently score the fused vector $\mathbf{x}$, and their $\log_{10}$ predictions are averaged and back-transformed to linear scale:
 
 $$
 \hat{y}_p = \frac{1}{10} \sum_{m=1}^{10} f_{p,m}(\mathbf{x}), \qquad \hat{v}_p = 10^{\hat{y}_p}
 $$
 
-![CataPro architecture overview](assets/catapro.png)
+In enzyme discovery and engineering, CataPro is used to screen enzyme–substrate pairs across diverse protein families and small-molecule scaffolds, gauge prediction consistency from 10-fold ensemble dispersion, and prioritize candidates for kinetic characterization and metabolic engineering.
+
+**In ZymeKit:** This wrapper runs pretrained 10-fold CataPro ensemble inference (`operation="predict"`) using ProtT5-XL-UniRef50 embeddings, MolT5-base SMILES embeddings, and RDKit MACCS fingerprints for `kcat`, `km`, or `kcat_over_km`. It also supports zero-dependency auditing of archived CataPro JSON exports for ensemble size and mean consistency (`operation="inspect_report"`).
 
 ## Installation & Model Weights
 
@@ -44,30 +35,29 @@ No weights are stored inside this toolkit directory, and `schema.json` keeps `"a
 
 ## Quickstart
 
-Run `catapro` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run catapro --example
+python zymekit.py run catapro --file tools/enzyme_properties/enzyme_kinetics/catapro/examples/request.json
+```
 
 ```python
-# Unified Python API (from repository root)
-import zymekit
-from pathlib import Path
 import json
+from api import run
 
-request = json.loads(Path("tools/enzyme_properties/enzyme_kinetics/catapro/examples/request.json").read_text()) if Path("tools/enzyme_properties/enzyme_kinetics/catapro/examples/request.json").exists() else {}
-result = zymekit.run("catapro", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
+
+Standalone execution from this toolkit directory:
 
 ```bash
-# Unified CLI (from repository root)
-python3 zymekit.py run catapro --input tools/enzyme_properties/enzyme_kinetics/catapro/examples/request.json
+cd tools/enzyme_properties/enzyme_kinetics/catapro
+python api.py < examples/request.json
 ```
 
-```bash
-# Standalone API (from this tool directory)
-python3 api.py < examples/request.json
-```
-
-Interactive notebook: [example.ipynb](example.ipynb).
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -102,9 +92,6 @@ Interactive notebook: [example.ipynb](example.ipynb).
 
 **Source**:
 - https://github.com/zchwang/CataPro
-- https://github.com/zchwang/CataPro/tree/cc89b2c81768665cf6fd76dfda607ce88691f601
-- https://github.com/zchwang/CataPro/blob/cc89b2c81768665cf6fd76dfda607ce88691f601/LICENSE
-- https://github.com/zchwang/CataPro/blob/cc89b2c81768665cf6fd76dfda607ce88691f601/models/catapro.png
 
 **License**: MIT
 
@@ -113,7 +100,6 @@ Interactive notebook: [example.ipynb](example.ipynb).
 @misc{catapro,
   title = {{CataPro}},
   author = {{zchwang}},
-  howpublished = {\url{https://github.com/zchwang/CataPro/tree/cc89b2c81768665cf6fd76dfda607ce88691f601}},
-  note = {Source revision cc89b2c81768665cf6fd76dfda607ce88691f601}
+  howpublished = {\url{https://github.com/zchwang/CataPro}}
 }
 ```

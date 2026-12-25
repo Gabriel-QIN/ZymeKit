@@ -2,22 +2,15 @@
 
 ![OpenMM Banner](assets/banner.jpg)
 
-Read PDB or mmCIF topology and one model’s coordinate bounds in OpenMM.
+**OpenMM** is a high-performance, extensible molecular simulation toolkit designed for GPU-accelerated biomolecular modeling, energy minimization, and custom classical or machine-learning-potential molecular dynamics. It addresses the need for flexible, scriptable simulation engines capable of integrating molecular mechanics force fields and custom energy terms at scale.
 
-OpenMM is a flexible, GPU-accelerated molecular simulation library commonly used for biomolecular system preparation, energy minimization, and custom classical or hybrid MD workflows. Its clean Python topology model also makes it reliable for validating macromolecular structure representations across standard file formats.
-
-In ZymeKit, this standalone API uses OpenMM strictly for topology inspection: it reads a PDB or mmCIF structure, builds its bond and chain topology, and reports one model's coordinate bounds. It runs no simulation.
-
-**Scientific use cases:**
-- Comparing chain, residue, atom, and bond counts alongside Cartesian coordinate ranges after converting between PDB and mmCIF formats.
-
-OpenMM parses the input structure, assigns standard residue bonds, and constructs an in-memory topology object. Each topology chain is counted individually—even when chain identifiers repeat—and coordinate bounds are computed across the selected model.
-
-### Molecular dynamics potential energy
-
-For reference, OpenMM integrates Newton's equations of motion $m_i \ddot{\mathbf{r}}_i = -\nabla_{\mathbf{r}_i} U(\mathbf{r})$ under a classical force field potential:
+OpenMM constructs an in-memory molecular topology from standard structure files such as PDB or PDBx/mmCIF, assigns force-field parameters, and integrates Newton's equations of motion $m_i \ddot{\mathbf{r}}_i = -\nabla_{\mathbf{r}_i} U(\mathbf{r})$ under a classical potential energy function combining bonded and nonbonded terms:
 
 $$U(\mathbf{r}) = U_{\mathrm{bond}} + U_{\mathrm{angle}} + U_{\mathrm{torsion}} + \sum_{i<j}\left[4\varepsilon_{ij}\!\left(\left(\frac{\sigma_{ij}}{r_{ij}}\right)^{12} - \left(\frac{\sigma_{ij}}{r_{ij}}\right)^6\right) + \frac{q_i q_j}{4\pi\varepsilon_0 r_{ij}}\right]$$
+
+In enzyme discovery and engineering, OpenMM is used to prepare solvated enzyme–substrate systems, relax designed or mutated structures, sample active-site dynamics, and evaluate free-energy perturbations across candidate variants.
+
+**In ZymeKit:** This wrapper performs structure and topology inspection only: it parses inline PDB or PDBx/mmCIF text using OpenMM's `PDBFile` or `PDBxFile` reader, validates finite coordinates across all frames, and returns atom, chain, residue, bond, and frame counts along with one model's Cartesian bounds (`min_xyz`, `max_xyz`). It creates no simulation context and runs no molecular dynamics.
 
 ## Installation & Model Weights
 
@@ -38,49 +31,29 @@ openmm==8.6.0. No separate data directory is required.
 
 ## Quickstart
 
-Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run openmm --example
+python zymekit.py run openmm --file tools/molecular_modeling/molecular_dynamics/openmm/examples/request.json
+```
 
 ```python
 import json
-from pathlib import Path
-import zymekit
+from api import run
 
-req = json.loads(Path("tools/molecular_modeling/molecular_dynamics/openmm/examples/request.json").read_text(encoding="utf-8"))
-result = zymekit.run("openmm", **req)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-```bash
-python zymekit.py run openmm --input tools/molecular_modeling/molecular_dynamics/openmm/examples/request.json
-```
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/molecular_modeling/molecular_dynamics/openmm
 python api.py < examples/request.json
 ```
 
-For an interactive walkthrough, open [`example.ipynb`](example.ipynb).
-
-[View the Python input](example.py) · [View the JSON request](examples/request.json)
-
-The bundled [1UBI PDB file](examples/1ubi.pdb) contains ubiquitin from [RCSB PDB](https://www.rcsb.org/structure/1UBI), with Cartesian coordinates in ångströms.
-
-Gemmi 0.7.5 converted the PDB file to [PDBx/mmCIF](examples/1ubi.cif). Both encodings yield 608 bonds and two chain objects. The PDB chain IDs are A and A, while the mmCIF IDs are Axp and Axw. The default format is `pdb`.
-
-```bash
-python example.py --format pdb
-python example.py --format mmcif
-```
-
-```python
-from api import run
-from example import request
-
-result = run(**request)
-assert result["atoms"] == 683 and result["bonds"] == 608
-```
-
-Run `python example.py` to print the result or `python api.py < examples/request.json` to see the full response.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -113,13 +86,21 @@ If an mmCIF file fails the PDB atom check, pass its text as `pdb` and set `file_
 
 **Source**:
 - https://openmm.org/
+- https://github.com/openmm/openmm
+- https://doi.org/10.1021/acs.jpcb.3c06662
 
 **License**: MIT (API, Reference and CPU), LGPL (CUDA and OpenCL)
 
 **Citation**:
 ```bibtex
-@misc{openmm,
-  title = {OpenMM},
-  howpublished = {\url{https://openmm.org/}}
+@article{eastman2024openmm,
+  author = {Eastman, Peter and Galvelis, Raimondas and Pel{\'a}ez, Ra{\'u}l P. and others},
+  title = {{OpenMM} 8: Molecular Dynamics Simulation with Machine Learning Potentials},
+  journal = {The Journal of Physical Chemistry B},
+  year = {2024},
+  volume = {128},
+  number = {1},
+  pages = {109--116},
+  doi = {10.1021/acs.jpcb.3c06662}
 }
 ```

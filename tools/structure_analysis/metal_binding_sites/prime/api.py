@@ -2,8 +2,8 @@
 
 Wraps the official `prime-metal` CLI/package (https://github.com/xu-shi-jie/prime)
 supporting 14 metal ions: CA, CD, CO, CU, CU1, FE, FE2, HG, K, MG, MN, NA, NI, ZN.
-Returns an honest BACKEND_UNAVAILABLE error if the `prime` executable or model
-checkpoints are not installed locally.
+Returns an honest BACKEND_UNAVAILABLE error if the `prime` executable, CUDA GPU,
+or model checkpoints are not available locally.
 """
 
 from __future__ import annotations
@@ -16,6 +16,8 @@ import sys
 import tempfile
 from pathlib import Path
 from typing import Any
+
+TOOL_DIR = Path(__file__).resolve().parent
 
 SUPPORTED_METALS = (
     "CA", "CD", "CO", "CU", "CU1", "FE", "FE2",
@@ -33,10 +35,23 @@ def _find_prime_bin() -> str | None:
     return shutil.which("prime")
 
 
+def _resolve_pdb(pdb_path: str) -> Path:
+    cand = Path(pdb_path).expanduser()
+    if cand.is_file():
+        return cand.resolve()
+    if not cand.is_absolute():
+        rel = TOOL_DIR / cand
+        if rel.is_file():
+            return rel.resolve()
+    return cand.resolve()
+
+
 def _resolve_device(device: str) -> str:
     if device not in ("cpu", "cuda", "auto"):
         raise ValueError("device must be 'cpu', 'cuda', or 'auto'.")
-    return device
+    if device == "cpu":
+        raise RuntimeError("PRIME requires CUDA; CPU-only execution is not supported by upstream prime-metal.")
+    return "cuda"
 
 
 def run(
@@ -48,17 +63,17 @@ def run(
     prime_home: str | None = None,
     batch_size: int = 32,
     no_compile: bool = True,
-    device: str = "auto",
+    device: str = "cuda",
 ) -> dict[str, Any]:
     """Run PRIME prediction for one metal ion or all 14 metal ions."""
-    _resolve_device(device)
+    resolved_device = _resolve_device(device)
     if operation not in ("predict", "predict_all"):
         raise ValueError("operation must be 'predict' or 'predict_all'.")
     m = metal.strip().upper()
     if operation == "predict" and m not in SUPPORTED_METALS:
         raise ValueError(f"Unsupported metal '{metal}'. Choose from: {', '.join(SUPPORTED_METALS)}.")
 
-    src = Path(pdb_path).expanduser().resolve()
+    src = _resolve_pdb(pdb_path)
     if not src.is_file():
         raise FileNotFoundError(f"Structure file not found: {src}")
 
@@ -84,9 +99,14 @@ def run(
             cmd.append("--no_compile")
 
     env = os.environ.copy()
-    resolved_home = prime_home or os.environ.get("PRIME_HOME")
+    # Avoid host LD_LIBRARY_PATH injecting an older cuDNN that conflicts with PyTorch's bundled cuDNN.
+    env.pop("LD_LIBRARY_PATH", None)
+    resolved_home = prime_home or os.environ.get("PRIME_HOME") or os.environ.get("PRIME_DATA")
     if resolved_home:
         env["PRIME_HOME"] = str(Path(resolved_home).expanduser().resolve())
+    hf_home = os.environ.get("PRIME_HF_HOME")
+    if hf_home:
+        env["HF_HOME"] = str(Path(hf_home).expanduser().resolve())
 
     proc = subprocess.run(cmd, env=env, capture_output=True, text=True, check=False)
     if proc.returncode != 0:
@@ -100,6 +120,7 @@ def run(
         "input": spec,
         "out_dir": str(target_dir),
         "predicted_pdbs": outputs,
+        "device": resolved_device,
         "inference_executed": True,
     }
 
@@ -109,7 +130,7 @@ def call(**kwargs: Any) -> dict[str, Any]:
         return {"ok": True, "tool": "prime", "result": run(**kwargs)}
     except RuntimeError as exc:
         msg = str(exc)
-        code = "BACKEND_UNAVAILABLE" if "not found" in msg else "EXECUTION_FAILED"
+        code = "BACKEND_UNAVAILABLE" if ("not found" in msg or "requires CUDA" in msg) else "EXECUTION_FAILED"
         return {"ok": False, "tool": "prime", "code": code, "error": msg}
     except (ValueError, FileNotFoundError, TypeError) as exc:
         return {"ok": False, "tool": "prime", "code": "INVALID_INPUT", "error": str(exc)}

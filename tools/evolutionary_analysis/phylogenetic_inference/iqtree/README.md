@@ -2,9 +2,13 @@
 
 ![IQ-TREE Banner](assets/banner.jpg)
 
-**IQ-TREE** is a fast, accurate, stochastic maximum-likelihood (ML) software package for inferring phylogenetic trees from multiple sequence alignments. It combines an efficient hill-climbing and stochastic perturbation tree search with **ModelFinder** (automatic substitution model selection) and **UFBoot** (ultrafast bootstrap approximation) to assess branch support.
+**IQ-TREE** is a stochastic maximum-likelihood (ML) software package for inferring phylogenetic trees from multiple sequence alignments of proteins or nucleotides. It addresses the combinatorial challenge of exploring tree space accurately and efficiently across both small gene families and large phylogenomic datasets.
 
-Widely regarded as a gold standard in phylogenetics, IQ-TREE scales gracefully from small enzyme subfamilies to large phylogenomic supermatrices.
+The algorithm maintains a pool of candidate trees and alternates nearest-neighbor interchange (NNI) hill-climbing with stochastic perturbations to escape local optima. In full workflows, IQ-TREE pairs tree search with empirical and parametric substitution models, discrete gamma rate heterogeneity, automatic model selection via ModelFinder, and ultrafast bootstrap (UFBoot) branch support.
+
+In enzyme discovery and protein engineering, IQ-TREE reconstructs family phylogenies to trace functional divergence, define subfamily clades, guide ancestral sequence reconstruction, and prioritize distant homologs for experimental characterization.
+
+**In ZymeKit:** This wrapper runs the local `iqtree` binary on 4 to 40 equal-width aligned protein sequences using fixed `LG`, `JTT`, or `WAG` substitution models with optional `+F` empirical frequencies and `+G` discrete gamma rate categories. It returns the inferred unrooted Newick tree, terminal leaf lengths, and internal branch lengths without running ModelFinder or bootstrap support.
 
 ## Installation & Model Weights
 
@@ -23,48 +27,29 @@ Python standard library and the `iqtree` executable. The installer requests IQ-T
 
 ## Quickstart
 
-Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run iqtree --example
+python zymekit.py run iqtree --file tools/evolutionary_analysis/phylogenetic_inference/iqtree/examples/request.json
+```
 
 ```python
 import json
-from pathlib import Path
-import zymekit
+from api import run
 
-req = json.loads(Path("tools/evolutionary_analysis/phylogenetic_inference/iqtree/examples/request.json").read_text(encoding="utf-8"))
-result = zymekit.run("iqtree", **req)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-```bash
-python zymekit.py run iqtree --input tools/evolutionary_analysis/phylogenetic_inference/iqtree/examples/request.json
-```
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/evolutionary_analysis/phylogenetic_inference/iqtree
 python api.py < examples/request.json
 ```
 
-For an interactive walkthrough, open [`example.ipynb`](example.ipynb).
-
-The default command `python example.py` reads Stockholm input.
-
-[Stockholm](examples/alignment.sto), [A3M](examples/alignment.a3m) and [aligned FASTA](examples/alignment.afa) encode the same four rows and 20 match columns. The [Python example](example.py) maps IDs to labels, discards A3M insertions and dot padding, and converts Stockholm dot gaps to hyphens. Check the resulting [JSON request](examples/request.json).
-
-```bash
-python example.py --format stockholm
-python example.py --format a3m
-python example.py --format fasta
-python api.py < examples/request.json
-```
-
-```python
-from api import run
-from example import request
-
-tree = run(**request, empirical_frequencies=True, gamma_categories=4)
-assert list(tree["leaf_lengths"]) == request["labels"]
-print(tree["newick"])
-```
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |

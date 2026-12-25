@@ -2,23 +2,13 @@
 
 ![DISCODE Banner](assets/banner.jpg)
 
-![DISCODE cofactor classification overview](assets/DISCODE.png)
+**DISCODE** (Deep learning-based Iterative pipeline to analyze Specificity of COfactors and to Design Enzyme) is a sequence-based deep-learning classifier for predicting NAD and NADP cofactor binding specificity in enzymes.
 
-DISCODE is a deep-learning classifier that predicts NAD and NADP cofactor binding directly from protein amino acid sequences using a fine-tuned pretrained protein language model backbone. Cofactor specificity is critical for distinguishing oxidoreductase subfamilies and guiding enzyme engineering toward alternative redox partners.
+DISCODE extracts final-layer per-residue hidden states from an ESM-2 35M protein language model encoder (excluding start and end tokens) and passes them through a trained Transformer classification head with two independent sigmoid outputs evaluated at a 0.5 probability threshold for NAD and NADP binding.
 
-This toolkit runs the local DISCODE 1.0.1 model on a single supplied sequence and returns two independent whole-record binary predictions (`nad_positive`, `nadp_positive`) alongside the execution device and evidence metadata.
+In enzyme discovery and engineering, DISCODE rapidly annotates candidate oxidoreductases for putative NAD or NADP preference during enzyme discovery, library triage, and cofactor-specificity switching studies.
 
-**Scientific use cases:**
-
-Rapidly annotate candidate oxidoreductase sequences for putative NAD or NADP preference during enzyme discovery, library triage, or specificity-switch design. Both returned labels are computational model predictions rather than experimental binding measurements.
-
-- **Inputs:** `sequence`, `device`.
-
-- **Outputs:** `length`, `device`, `nad_positive`, `nadp_positive`, `evidence`.
-
-The ESM-2 35M encoder generates final-layer per-residue hidden states for the input sequence after removing start and end tokens. The installed DISCODE 1.0.1 classifier passes those representations through its trained transformer head and applies two independent sigmoid outputs corresponding to NAD and NADP binding.
-
-Each binary call applies the model's original 0.5 probability threshold, so a single sequence may be predicted positive for neither, one, or both cofactors.
+**In ZymeKit:** This wrapper runs the local DISCODE 1.0.1 classifier on CPU or CUDA for a single standard amino acid sequence (1–1,022 residues) and returns the two independent whole-record binary decisions (`nad_positive`, `nadp_positive`), sequence length, resolved device, and evidence metadata.
 
 ## Installation & Model Weights
 
@@ -48,31 +38,29 @@ Place or locally link the following files under `DISCODE_DATA`, which defaults t
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("discode", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run discode --input examples/request.json
+python zymekit.py run discode --example
+python zymekit.py run discode --file tools/functional_annotation/cofactor_prediction_and_annotation/discode/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/cofactor_prediction_and_annotation/discode
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -104,15 +92,19 @@ The adapter loads only the reviewed `discode/models.py` from the installed distr
 
 **Source**:
 - https://github.com/SBML-Kimlab/DISCODE
-- https://github.com/facebookresearch/esm
-- https://github.com/SBML-Kimlab/DISCODE/blob/af7884d2681549946786b9a4f2bc30de5e1bcabf/LICENSE
-- https://github.com/SBML-Kimlab/DISCODE/blob/af7884d2681549946786b9a4f2bc30de5e1bcabf/pyproject.toml
-- https://github.com/SBML-Kimlab/DISCODE/blob/af7884d2681549946786b9a4f2bc30de5e1bcabf/DISCODE.png
+- https://doi.org/10.1016/j.ymben.2024.11.007
+
+**License**: MIT
 
 **Citation**:
 ```bibtex
-@misc{discode,
-  title = {DISCODE},
-  howpublished = {\url{https://github.com/SBML-Kimlab/DISCODE}}
+@article{kim2025discode,
+  author = {Kim, J. and Woo, J. and Park, J. Y. and Kim, K. J. and Kim, D.},
+  title = {Deep learning for {NAD}/{NADP} cofactor prediction and engineering using transformer attention analysis in enzymes},
+  journal = {Metabolic Engineering},
+  year = {2025},
+  volume = {87},
+  pages = {86--94},
+  doi = {10.1016/j.ymben.2024.11.007}
 }
 ```

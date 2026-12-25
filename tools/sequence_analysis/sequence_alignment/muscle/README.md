@@ -2,27 +2,13 @@
 
 ![MUSCLE Banner](assets/banner.jpg)
 
-Muscle is widely-used software for making multiple alignments of biological sequences.
+**MUSCLE** is a widely used multiple sequence alignment program designed for high alignment accuracy and scalability across biological sequence datasets. Version 5 introduces randomized alignment replicates so researchers can evaluate how sensitive downstream evolutionary conclusions are to alignment uncertainty.
 
-Muscle achieves highest scores on Balibase, Bralibase and Balifam benchmark tests and scales to thousands of sequences or structures on a commodity desktop computer.
+MUSCLE 5 provides its standard alignment algorithm (`-align`) alongside the scalable Super5 algorithm (`-super5`) for larger sequence sets. By perturbing hidden Markov model alignment parameters (`-perturb`) and permuting guide-tree branching orders (`-perm`), it generates diverse alternative alignments of comparable accuracy from unaligned amino acid sequences.
 
-Muscle supports generating an ensemble of alternative alignments with the same high accuracy obtained with default parameters. By comparing downstream predictions from different alignments, such as trees, a biologist can evaluate the robustness of conclusions against alignment variation caused by ambiguities and errors.
+In enzyme discovery and engineering, MUSCLE is used to construct multiple sequence alignments for catalytic-residue conservation analysis, phylogenetic tree reconstruction, and testing whether evolutionary inferences across an enzyme family remain robust to alignment variation.
 
-Align short protein records with MUSCLE 5 and restore input order after a single replicate.
-
-Align short protein records with MUSCLE 5. Choose the standard algorithm or Super5 and obtain a single alignment with the original input order restored.
-
-**Scientific use cases:**
-
-Use the default alignment for a small set of protein records. Supply a specific algorithm, guide tree permutation and perturbation seed to reproduce one previously configured replicate.
-
-- **Inputs:** `rows`, `timeout`, `threads`, `mode`, `perm`, `perturb`.
-
-- **Outputs:** `rows`.
-
-MUSCLE can perturb its alignment parameters and permute its guide tree to produce different replicates. Super5 groups records before alignment. Its output order may differ from the input order, so the adapter tracks each sequence with a generated FASTA ID.
-
-MUSCLE 5 constructs an ensemble of diverse multiple sequence alignments by perturbing HMM parameters and guide-tree permutation orders (`perm`, `perturb`).
+**In ZymeKit:** This wrapper runs a single local MUSCLE 5 replicate (`-align` or `-super5`) on 2 to 32 ungapped standard protein sequences (1–1,000 residues each) with configurable `perm` and `perturb` settings, restoring and returning the aligned `rows` in original input order.
 
 ## Installation & Model Weights
 
@@ -45,31 +31,29 @@ The Python adapter uses the standard library. The `muscle` executable must be on
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("muscle", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run muscle --input examples/request.json
+python zymekit.py run muscle --example
+python zymekit.py run muscle --file tools/sequence_analysis/sequence_alignment/muscle/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/sequence_analysis/sequence_alignment/muscle
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |

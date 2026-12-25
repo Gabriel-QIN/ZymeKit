@@ -90,9 +90,9 @@ def _reason(key: str) -> str | None:
     try:
         # Check the tested files before interpreting any resource declarations.
         if record["standalone_sha256"] != operation_digest(folder):
-            return "The operation changed. Repeat the standalone check."
+            return f"The operation changed. Run 'python zymekit.py verify {key}' to re-verify."
         if record["package_sha256"] != package_digest(folder):
-            return "The package changed. Repeat the standalone check."
+            return f"The package changed. Run 'python zymekit.py verify {key}' to re-verify."
         reason = runtime.unavailable_reason(
             key, folder=folder, profile=_profiles.get(key, {})
         )
@@ -180,15 +180,16 @@ def info(tool_key: str) -> dict:
     key = _key(tool_key)
     folder = _folders[key]
     row = _summary(key)
+    record = _audit.get(key, {})
     return dict(
         row,
-        scope=_audit[key]["reason"],
+        scope=record.get("reason", "Not yet verified locally."),
         readme=str((folder / "README.md").relative_to(ROOT)),
         data=str(resource_dir(folder).relative_to(ROOT)),
-        installation=_audit[key].get("install", "Unverified")
+        installation=record.get("install", "Unverified")
         if row["deployed"]
         else "Unavailable",
-        standalone=_audit[key].get("real", "Unverified")
+        standalone=record.get("real", "Unverified")
         if row["deployed"]
         else "Unavailable",
     )
@@ -232,7 +233,7 @@ def metadata(tool_key: str) -> dict:
                     pass
     return {
         "current": info(key),
-        "audit": _audit[key].copy(),
+        "audit": _audit.get(key, {}).copy(),
         "links": links,
         "license": license_info,
     }

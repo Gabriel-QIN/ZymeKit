@@ -2,24 +2,17 @@
 
 ![ProsperousPlus Banner](assets/banner.jpg)
 
-**ProsperousPlus** is a machine-learning toolkit for predicting protease-specific cleavage sites across protein sequences by integrating 110 pretrained MEROPS protease models. By combining diverse sequence encodings with automated feature selection and classification over 8-mer P4–P4' substrate windows, it helps researchers flag proteolysis liabilities in therapeutic or industrial enzymes and compare cleavage specificity across protease families.
+**ProsperousPlus** is a machine-learning toolkit for predicting protease-specific cleavage sites across protein sequences using 110 pretrained MEROPS protease models. By combining multi-scheme sequence encodings with automated feature selection over substrate windows, it estimates cleavage probabilities across diverse protease families on CPU.
 
-**Supported operations in ZymeKit:**
-- `operation="predict"` (default): scores candidate cleavage sites using the 110 pretrained MEROPS protease models (PyCaret/scikit-learn classifiers and AODE models).
-- `operation="inspect_report"`: checks exported `results.csv` files for duplicate or conflicting cleavage-site rows.
-
-**Scientific use cases:**
-- Screening enzyme substrates for putative protease cleavage liabilities.
-- Comparing cleavage profiles across MEROPS protease families (e.g., `A01.001`, `C14.003`).
-- Auditing exported ProsperousPlus `results.csv` tables for duplicate or conflicting labels.
-
-ProsperousPlus (Li et al., *Bioinformatics* 2023) extracts sliding 8-mer (P4–P4') windows around each potential scissile bond and encodes them using nine complementary sequence-based feature schemes (`WLS`, `IC50`, `AAF`, `PWM`, `PPM`, `NNS`, `KNN`, `BSI`, and `PAM`). Automated machine-learning feature selection isolates the most discriminative physicochemical and positional signals for each individual MEROPS protease. The selected features are then scored by each protease's trained classifier to output a calibrated cleavage probability.
-
-ProsperousPlus concatenates multi-scheme sequence encodings $\mathbf{x} = [\mathbf{x}_{\text{WLS}};\, \mathbf{x}_{\text{IC50}};\, \dots;\, \mathbf{x}_{\text{PAM}}]$, applies automated feature selection $\mathcal{S}$, and outputs the cleavage-site probability:
+ProsperousPlus extracts sliding 8-mer (P4–P4') windows around each candidate scissile bond and encodes them with nine complementary sequence feature schemes (`WLS`, `IC50`, `AAF`, `PWM`, `PPM`, `NNS`, `KNN`, `BSI`, and `PAM`). For each MEROPS protease, automated feature selection $\mathcal{S}$ isolates the most discriminative physicochemical and positional features from $\mathbf{x} = [\mathbf{x}_{\text{WLS}};\, \mathbf{x}_{\text{IC50}};\, \dots;\, \mathbf{x}_{\text{PAM}}]$, which are scored by a trained PyCaret/scikit-learn or AODE classifier:
 
 $$
 P(\text{cleavage} \mid \mathbf{x}_{\mathcal{S}}) = f_{\text{AutoML}}(\mathbf{x}_{\mathcal{S}}) \in [0, 1]
 $$
+
+In enzyme discovery and engineering, ProsperousPlus is used to flag putative proteolysis liabilities in therapeutic or industrial enzymes, compare cleavage specificity profiles across MEROPS protease families, and guide stabilizing mutations around vulnerable surface loops.
+
+**In ZymeKit:** This wrapper runs CPU-only pretrained ProsperousPlus models (`operation="predict"`) across 110 MEROPS proteases on a single protein sequence with optional protease selection, probability `threshold`, and `top_k` filtering. It also checks exported `results.csv` tables for duplicate or conflicting cleavage-site rows (`operation="inspect_report"`).
 
 ## Installation & Model Weights
 
@@ -33,30 +26,29 @@ Set `PROSPEROUSPLUS_DATA` to `/path/to/model_weights`, containing `DataProcessin
 
 ## Quickstart
 
-Run `prosperousplus` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run prosperousplus --example
+python zymekit.py run prosperousplus --file tools/enzyme_properties/protease_cleavage_prediction/prosperousplus/examples/request.json
+```
 
 ```python
-# Unified Python API (from repository root)
-import zymekit
-from pathlib import Path
 import json
+from api import run
 
-request = json.loads(Path("tools/enzyme_properties/protease_cleavage_prediction/prosperousplus/examples/request.json").read_text()) if Path("tools/enzyme_properties/protease_cleavage_prediction/prosperousplus/examples/request.json").exists() else {}
-result = zymekit.run("prosperousplus", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
+
+Standalone execution from this toolkit directory:
 
 ```bash
-# Unified CLI (from repository root)
-python3 zymekit.py run prosperousplus --input tools/enzyme_properties/protease_cleavage_prediction/prosperousplus/examples/request.json
+cd tools/enzyme_properties/protease_cleavage_prediction/prosperousplus
+python api.py < examples/request.json
 ```
 
-```bash
-# Standalone API (from this tool directory)
-python3 api.py < examples/request.json
-```
-
-Interactive notebook: [example.ipynb](example.ipynb).
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -95,7 +87,8 @@ CPU-only deployment using the legacy `zymeforge-prosperousplus` Python 3.8 envir
 **Citation**:
 ```bibtex
 @misc{prosperousplus,
-  title = {ProsperousPlus},
-  howpublished = {\url{https://github.com/lifuyi774/ProsperousPlus}}
+  title = {{ProsperousPlus}},
+  howpublished = {\url{https://github.com/lifuyi774/ProsperousPlus}},
+  doi = {10.1093/bib/bbad372}
 }
 ```

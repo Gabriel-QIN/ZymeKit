@@ -2,25 +2,17 @@
 
 ![RoseTTAFold3 Banner](assets/banner.jpg)
 
-**RoseTTAFold3** (RF3, from RosettaCommons Foundry) is an open-source all-atom biomolecular structure prediction model built on AtomWorks tokenization and diffusion-based coordinate generation. It is designed to model proteins, complexes, and non-protein entities within a unified framework, and in this toolkit it provides reproducible asset verification and reference benchmarking on the 5VHT homodimer with and without MSAs across CPU and CUDA environments.
+**RoseTTAFold3** is an open-source all-atom biomolecular structure prediction model (RF3, from RosettaCommons Foundry) designed to predict three-dimensional structures of proteins, multimeric complexes, and non-protein biomolecules within a unified framework. Built on AtomWorks tokenization and diffusion-based coordinate generation, it provides a reproducible open architecture for biomolecular complex modeling.
 
-**Supported operations in ZymeKit:**
-- `mode='verify'`: checks integrity of local RF3 checkpoint and benchmark input assets.
-- `mode='single'` / `mode='batch'`: runs the fixed 5VHT dimer benchmark (`with_msa` or `without_msa`) on `cpu`, `cuda`, or `auto`, returning `ptm`, `iptm`, `overall_plddt`, `ranking_score`, `ca_counts`, and `meets_reference`.
-
-**Scientific use cases:**
-1. Verifying integrity of local RF3 checkpoint and benchmark input assets before large runs.
-2. Reproducing the 5VHT homodimer reference benchmark with and without MSAs.
-3. Validating CPU versus CUDA numerical consistency in Foundry/AtomWorks deployments.
-
-- **Inputs**: `mode` (`verify`, `single`, or `batch`), optional `case` (`with_msa` or `without_msa` when `mode='single'`), and `device` (`cpu`, `cuda`, `auto`).
-- **Outputs**: Verified asset list (`verify`), or per-case `ptm`, `iptm`, `overall_plddt`, `ranking_score`, `ca_counts`, and `meets_reference` (`single`/`batch`).
-
-RoseTTAFold3 (RF3) within RosettaCommons Foundry represents biomolecular complexes via AtomWorks tokenization and generates all-atom 3D coordinates through a conditioned diffusion architecture. Each benchmark evaluation tracks chain-level and interface confidence metrics—pTM, ipTM, and overall pLDDT—along with the standard composite ranking score weighting interface accuracy heavily for multimeric assemblies:
+RoseTTAFold3 represents biomolecular assemblies via AtomWorks tokenization and generates all-atom 3D coordinates through a conditioned diffusion model with optional multiple sequence alignment (MSA) inputs. Model evaluation tracks chain-level pTM, interface ipTM, overall pLDDT, and the standard composite ranking score that weights interface accuracy for multimeric assemblies:
 
 $$
 S_{\mathrm{rank}} = 0.8 \cdot \mathrm{ipTM} + 0.2 \cdot \mathrm{pTM}
 $$
+
+In enzyme discovery and engineering, RoseTTAFold3 targets all-atom modeling of oligomeric enzymes and protein–biomolecule complexes, while deterministic reference benchmarks verify checkpoint integrity and CPU versus CUDA numerical consistency across Foundry and AtomWorks deployments before production runs.
+
+**In ZymeKit:** This wrapper verifies local RF3 checkpoint and benchmark fixture integrity by default (`mode="verify"`), or runs the fixed 5VHT homodimer reference benchmark (`with_msa`, `without_msa`, or both via `mode="single"` or `mode="batch"`) on `cpu`, `cuda`, or `auto` to report `ptm`, `iptm`, `overall_plddt`, `ranking_score`, `ca_counts`, and `meets_reference`.
 
 ## Installation & Model Weights
 
@@ -30,32 +22,29 @@ $$
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-from zymekit import run_tool
-
-result = run_tool("rosettafold3", {"mode": "verify", "device": "cpu"})
-print(result)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run rosettafold3 --args '{"mode": "verify", "device": "cpu"}'
+python zymekit.py run rosettafold3 --example
+python zymekit.py run rosettafold3 --file tools/structure_analysis/structure_prediction/rosettafold3/examples/request.json
 ```
 
-### Standalone `api.py`
-
 ```python
+import json
 from api import run
 
-result = run(**{"mode": "verify", "device": "cpu"})
+result = run(**json.load(open("examples/request.json")))
 print(result)
 ```
 
-See [`example.ipynb`](example.ipynb) for an executable walkthrough including PyMOL structure visualization.
+Standalone execution from this toolkit directory:
 
+```bash
+cd tools/structure_analysis/structure_prediction/rosettafold3
+python api.py < examples/request.json
+```
+
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 ### Inputs
@@ -86,21 +75,12 @@ See [`example.ipynb`](example.ipynb) for an executable walkthrough including PyM
 
 **Source**:
 - https://github.com/RosettaCommons/foundry
-- https://github.com/RosettaCommons/foundry/tree/9bb95da2defaf4c690d18b5e710d59fb17ae1f1b/models/rf3
-- https://github.com/RosettaCommons/foundry/blob/9bb95da2defaf4c690d18b5e710d59fb17ae1f1b/LICENSE.md
 - https://doi.org/10.1101/2025.08.14.670328
-- https://github.com/RosettaCommons/foundry/blob/9bb95da2defaf4c690d18b5e710d59fb17ae1f1b/docs/_static/prot_dna.png
 
 **License**: BSD-3-Clause
 
 **Citation**:
 ```bibtex
-@misc{rosettafold3,
-  title = {{RoseTTAFold3}},
-  howpublished = {\url{https://github.com/RosettaCommons/foundry/tree/9bb95da2defaf4c690d18b5e710d59fb17ae1f1b/models/rf3}},
-  note = {Source revision 9bb95da2defaf4c690d18b5e710d59fb17ae1f1b}
-}
-
 @misc{rosettafold3_paper,
   author = {Corley, Nathaniel and others},
   title = {{Accelerating Biomolecular Modeling with AtomWorks and RF3}},

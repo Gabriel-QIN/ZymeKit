@@ -2,25 +2,18 @@
 
 ![ESP Banner](assets/banner.jpg)
 
-**ESP** (Enzyme-Substrate Prediction, Kroll et al., *Nature Communications* 2023) is a widely benchmarked machine-learning model that predicts whether a given enzyme will accept a specific small-molecule substrate directly from protein sequence and chemical structure. Trained on broad experimental enzyme–substrate pairs with chemically realistic negative sampling, it achieves high generalization across diverse enzyme families and is commonly used for substrate screening, enzyme discovery, and functional annotation of orphan proteins.
+**ESP** (Enzyme-Substrate Prediction) is a general machine-learning model that predicts whether an enzyme accepts a given small-molecule substrate directly from protein sequence and chemical structure. Trained on broad experimental enzyme–substrate pairs with chemically realistic negative sampling, it provides a sequence-based compatibility probability across diverse enzyme families.
 
-**Supported operations in ZymeKit:**
-- `operation="predict"` (default): scores candidate enzyme–substrate pairs from amino-acid sequences and substrate SMILES/InChI strings (or local KEGG IDs) using the molecular GNN, fine-tuned ESM-1b encoder, and XGBoost classifier.
-- `operation="inspect_report"`: audits archived ESP JSON prediction exports.
-
-**Scientific use cases:**
-- Screening candidate enzymes against a target small-molecule substrate prior to wet-lab assays.
-- Annotating putative natural or promiscuous substrates for uncharacterized enzyme sequences.
-- Validating archived ESP JSON exports for consistency.
-
-ESP pairs a 100-dimensional substrate representation from a pretrained molecular graph neural network (GNN, operating on padded 70-node RDKit molecular graphs) with a 1,280-dimensional CLS embedding extracted from a task-specific 33-layer ESM-1b protein language model. Because the protein encoder is fine-tuned specifically for enzyme–substrate interaction recognition, the fused 1,380-dimensional representation captures active-site specificity cues alongside substrate chemistry. A pretrained XGBoost classifier scores the pair and outputs an interaction probability via the logistic sigmoid.
-
-ESP concatenates the 100-D pretrained GNN substrate vector $\mathbf{s}_{\text{GNN}}$ with the 1,280-D fine-tuned ESM-1b CLS vector $\mathbf{e}_{\text{CLS}}$, and converts the XGBoost margin $z$ to an interaction probability via the logistic sigmoid:
+ESP combines a 100-dimensional substrate vector $\mathbf{s}_{\text{GNN}}$ from a pretrained molecular graph neural network (operating on padded 70-node RDKit molecular graphs) with a 1,280-dimensional CLS embedding $\mathbf{e}_{\text{CLS}}$ from a task-specific 33-layer ESM-1b protein language model fine-tuned for enzyme–substrate recognition. A pretrained XGBoost classifier scores the fused 1,380-dimensional feature vector and converts its margin $z$ into an interaction probability via the logistic sigmoid:
 
 $$
 \mathbf{x} = [\mathbf{s}_{\text{GNN}};\, \mathbf{e}_{\text{CLS}}] \in \mathbb{R}^{1380}, \qquad
 P(\text{interact} \mid \mathbf{x}) = \sigma(z) = \frac{1}{1 + e^{-z}}
 $$
+
+In enzyme discovery and engineering, ESP is widely used to screen candidate enzymes against target small-molecule substrates prior to biochemical assays, annotate putative natural or promiscuous substrates for orphan sequences, and prioritize functional homologs.
+
+**In ZymeKit:** This wrapper runs pretrained ESP inference (`operation="predict"`) on an amino-acid sequence and substrate SMILES, InChI, or local KEGG ID using the molecular GNN, fine-tuned ESM-1b encoder, and XGBoost classifier. It also supports offline auditing of archived ESP JSON prediction exports (`operation="inspect_report"`).
 
 ## Installation & Model Weights
 
@@ -42,30 +35,29 @@ Required Python packages are listed in [requirements.txt](requirements.txt). No 
 
 ## Quickstart
 
-Run `esp` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run esp --example
+python zymekit.py run esp --file tools/enzyme_properties/substrate_specificity/esp/examples/request.json
+```
 
 ```python
-# Unified Python API (from repository root)
-import zymekit
-from pathlib import Path
 import json
+from api import run
 
-request = json.loads(Path("tools/enzyme_properties/substrate_specificity/esp/examples/request.json").read_text()) if Path("tools/enzyme_properties/substrate_specificity/esp/examples/request.json").exists() else {}
-result = zymekit.run("esp", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
+
+Standalone execution from this toolkit directory:
 
 ```bash
-# Unified CLI (from repository root)
-python3 zymekit.py run esp --input tools/enzyme_properties/substrate_specificity/esp/examples/request.json
+cd tools/enzyme_properties/substrate_specificity/esp
+python api.py < examples/request.json
 ```
 
-```bash
-# Standalone API (from this tool directory)
-python3 api.py < examples/request.json
-```
-
-Interactive notebook: [example.ipynb](example.ipynb).
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -94,24 +86,19 @@ Ensure `ESP_DATA` points to the directory containing `GNN/` and `saved_models/`.
 
 **Source**:
 - https://github.com/AlexanderKroll/ESP_prediction_function
-- https://github.com/AlexanderKroll/ESP_prediction_function/tree/e2080ca2e0f3a335062210c18ffe8b95f6d82dd2
-- https://github.com/AlexanderKroll/ESP_prediction_function/blob/e2080ca2e0f3a335062210c18ffe8b95f6d82dd2/README.md
-- https://github.com/AlexanderKroll/ESP_prediction_function/blob/e2080ca2e0f3a335062210c18ffe8b95f6d82dd2/LICENSE
 - https://doi.org/10.1038/s41467-023-38347-2
+- https://doi.org/10.5281/zenodo.8046233
 
 **License**: MIT
 
 **Citation**:
 ```bibtex
-@misc{esp,
-  title = {{ESP}},
-  howpublished = {\url{https://github.com/AlexanderKroll/ESP_prediction_function/tree/e2080ca2e0f3a335062210c18ffe8b95f6d82dd2}},
-  note = {Software repository AlexanderKroll/ESP\_prediction\_function, revision e2080ca2e0f3a335062210c18ffe8b95f6d82dd2}
-}
-
-@misc{esp_article,
+@article{kroll2023esp,
+  author = {Kroll, Alexander and others},
   title = {A general model to predict small molecule substrates of enzymes based on machine and deep learning},
+  journal = {Nature Communications},
+  year = {2023},
   doi = {10.1038/s41467-023-38347-2},
-  howpublished = {\url{https://doi.org/10.1038/s41467-023-38347-2}}
+  url = {https://doi.org/10.1038/s41467-023-38347-2}
 }
 ```

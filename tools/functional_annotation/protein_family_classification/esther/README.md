@@ -2,7 +2,13 @@
 
 ![ESTHER Banner](assets/banner.jpg)
 
-**ESTHER** (ESTerases and α/β-Hydrolase Enzymes and Relatives) is a specialized database dedicated to the comprehensive classification, structural annotation, and phylogenetic analysis of the α/β-hydrolase fold superfamily. It organizes esterases, lipases, peptidases, haloperoxidases, and related non-catalytic proteins into homology-based families and structural blocks, linking sequence alignments, 3D structures, and catalytic triad annotations.
+**ESTHER** (ESTerases and alpha/beta-Hydrolase Enzymes and Relatives) is a specialized database dedicated to the classification, structural annotation, and evolutionary analysis of the alpha/beta-hydrolase fold superfamily.
+
+ESTHER organizes esterases, lipases, peptidases, haloperoxidases, epoxide hydrolases, and related non-catalytic proteins into homology-based families and structural blocks linking sequence alignments, 3D structures, and catalytic triad annotations.
+
+In enzyme discovery and engineering, ESTHER supports systematic family classification of alpha/beta-hydrolases, aiding the selection of biocatalysts for ester hydrolysis, transesterification, and stereoselective synthesis.
+
+**In ZymeKit:** This wrapper queries a local ESTHER catalog snapshot by name `prefix` and returns matching family names alongside the catalog source identifier without network requests.
 
 ## Installation & Model Weights
 
@@ -20,31 +26,29 @@ Python standard library. Set `ESTHER_DATA` to the directory containing `esther.j
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("esther", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run esther --input examples/request.json
+python zymekit.py run esther --example
+python zymekit.py run esther --file tools/functional_annotation/protein_family_classification/esther/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/protein_family_classification/esther
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -74,7 +78,7 @@ Run `./install.sh --check` from the intended environment. Compare fields to [sch
 **Citation**:
 ```bibtex
 @misc{esther,
-  title = {ESTHER},
+  title = {{ESTHER}},
   howpublished = {\url{https://bioweb.supagro.inra.fr/ESTHER/}}
 }
 ```

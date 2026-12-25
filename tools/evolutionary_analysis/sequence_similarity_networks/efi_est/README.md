@@ -2,9 +2,13 @@
 
 ![EFI-EST Banner](assets/banner.jpg)
 
-**EFI-EST** (Enzyme Function Initiative – Enzyme Similarity Tool) constructs Sequence Similarity Networks (SSNs) for large protein families. Using all-by-all BLAST comparisons on Pfam/InterPro families or custom sequence sets, it builds nodes and edges filtered by alignment score or E-value thresholds, partitioning large superfamilies into putative isofunctional clusters.
+**EFI-EST** is the Enzyme Function Initiative Enzyme Similarity Tool, a sequence similarity network (SSN) platform for visualizing and partitioning large protein superfamilies. It enables researchers to map sequence-function relationships across thousands of homologous proteins where phylogenetic trees become difficult to interpret.
 
-Resulting SSNs can be explored interactively in Cytoscape, making EFI-EST a staple tool for large-scale enzyme discovery and classification.
+In the full EFI-EST workflow, all-by-all BLAST comparisons are performed over Pfam or InterPro families or user-supplied FASTA collections to compute pairwise alignment scores. Edges are filtered across alignment-score thresholds to generate Cytoscape-compatible SSNs whose global connectivity is monitored by convergence ratio (network density) statistics.
+
+In enzyme discovery and engineering, EFI-EST separates broad enzyme superfamilies into putative isofunctional clusters, highlighting uncharacterized subfamilies, guiding target selection for biochemical screening, and revealing sequence-space boundaries between catalytic activities.
+
+**In ZymeKit:** This wrapper is a standalone statistics helper that loads EFI's `pyEFI/statistics.py` module (`compute_conv_ratio`) to compute the dimensionless network density (convergence ratio) from supplied node and edge counts of an existing simple undirected SSN. It does not perform sequence searches or construct similarity networks.
 
 ## Installation & Model Weights
 
@@ -23,46 +27,29 @@ The [Conda package list](requirements.txt) selects Python 3.10. Only the statist
 
 ## Quickstart
 
-Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run efi_est --example
+python zymekit.py run efi_est --file tools/evolutionary_analysis/sequence_similarity_networks/efi_est/examples/request.json
+```
 
 ```python
 import json
-from pathlib import Path
-import zymekit
+from api import run
 
-req = json.loads(Path("tools/evolutionary_analysis/sequence_similarity_networks/efi_est/examples/request.json").read_text(encoding="utf-8"))
-result = zymekit.run("efi_est", **req)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-```bash
-python zymekit.py run efi_est --input tools/evolutionary_analysis/sequence_similarity_networks/efi_est/examples/request.json
-```
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/evolutionary_analysis/sequence_similarity_networks/efi_est
 python api.py < examples/request.json
 ```
 
-For an interactive walkthrough, open [`example.ipynb`](example.ipynb).
-
-This operation accepts two integer counts directly. For the path A–B–C–D,
-supply four nodes and three edges. The six possible undirected pairs give a
-density of 3/6. No adjacency file is needed. Count each edge once and include
-isolated nodes in the node total.
-
-[View the Python input](example.py) · [View the JSON request](examples/request.json)
-
-```bash
-"$PYTHON_BIN" example.py
-"$PYTHON_BIN" api.py < examples/request.json
-```
-
-```python
-from api import run
-
-assert run(nodes=4, edges=3) == {"density": 0.5}
-```
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -84,16 +71,21 @@ If a graph has too many edges, check for duplicated pairs and loops. If Python c
 
 **Source**:
 - https://efi.igb.illinois.edu/efi-est/
-- https://github.com/EnzymeFunctionInitiative/EST/tree/8d14bd156d53137e0ea8ca8a39a8f98791caefcf
+- https://github.com/EnzymeFunctionInitiative/EST
+- https://doi.org/10.1021/acs.biochem.9b00735
 
-**License**: spdx: GPL-3.0-only
+**License**: GPL-3.0-only
 
 **Citation**:
 ```bibtex
-@misc{efi_est,
-  author = {{Enzyme Function Initiative, University of Illinois}},
-  title = {{EFI-EST software}},
-  howpublished = {\url{https://efi.igb.illinois.edu/efi-est/}},
-  note = {Software snapshot 8d14bd156d53137e0ea8ca8a39a8f98791caefcf}
+@article{zallot2019efi,
+  title = {The {EFI} Web Resource for Genomic Enzymology Tools: Leveraging Protein, Genome, and Metagenome Databases to Discover Novel Enzymes and Metabolic Pathways},
+  author = {Zallot, R{\'e}mi and Oberg, Nils and Gerlt, John A.},
+  journal = {Biochemistry},
+  year = {2019},
+  volume = {58},
+  number = {41},
+  pages = {4169--4182},
+  doi = {10.1021/acs.biochem.9b00735}
 }
 ```

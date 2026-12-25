@@ -2,7 +2,13 @@
 
 ![ProteInfer Banner](assets/banner.jpg)
 
-**ProteInfer** is a deep learning framework that uses dilated convolutional neural networks to predict protein functional properties directly from unaligned amino acid sequences. Capable of accurately inferring Enzyme Commission (EC) numbers and Gene Ontology (GO) terms at high speed, it also provides per-residue attribution maps that highlight the specific sequence regions driving each functional prediction.
+**ProteInfer** is a deep-learning framework that uses dilated convolutional neural networks to predict protein functional properties directly from unaligned amino acid sequences.
+
+Trained on curated sequence-function datasets, ProteInfer infers Enzyme Commission (EC) numbers, Gene Ontology (GO) terms, and Pfam domain labels at high throughput while generating per-residue attribution maps that highlight sequence motifs driving each prediction.
+
+In enzyme discovery and engineering, ProteInfer enables rapid proteome-scale functional annotation and cross-validation of sequence-derived EC and GO assignments alongside homology-based methods.
+
+**In ZymeKit:** This wrapper performs read-only inspection of an existing tab-separated ProteInfer export (`report`, with optional `strict_namespace`), tallying predicted labels by ontology namespace and description coverage (`inference_executed: false`) without running model inference.
 
 ## Installation & Model Weights
 
@@ -21,31 +27,29 @@ The file reader uses only the Python standard library. It installs no model or c
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("proteinfer", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run proteinfer --input examples/request.json
+python zymekit.py run proteinfer --example
+python zymekit.py run proteinfer --file tools/functional_annotation/function_and_ec_prediction/proteinfer/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/function_and_ec_prediction/proteinfer
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -75,11 +79,17 @@ Compare line breaks, column delimiters and identifiers with the [schema](schema.
 
 **Source**:
 - https://github.com/google-research/proteinfer
+- https://doi.org/10.7554/eLife.80942
 
 **Citation**:
 ```bibtex
-@misc{proteinfer,
-  title = {ProteInfer},
-  howpublished = {\url{https://github.com/google-research/proteinfer}}
+@article{sanderson2023proteinfer,
+  author = {Sanderson, Theo and Bileschi, Maxwell L. and Belanger, David and Colwell, Lucy J.},
+  title = {{ProteInfer}, deep neural networks for protein functional inference},
+  journal = {eLife},
+  year = {2023},
+  volume = {12},
+  pages = {e80942},
+  doi = {10.7554/eLife.80942}
 }
 ```

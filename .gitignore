@@ -3,7 +3,8 @@
 /archive/
 /legacy/
 /tmp/
-/tests/
+/tests/*
+!/tests/public/
 /.agent-local/
 /.nfs*
 /CLAUDE.md

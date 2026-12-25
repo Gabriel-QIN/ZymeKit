@@ -12,15 +12,15 @@ Conformational dynamics, molecular docking, MD simulation, and interaction profi
 
 ## Tools
 
-| Tool | Key | Subcategory | Description |
-|---|---|---|---|
-| [ProDy](conformational_dynamics/prody/README.md) | `prody` | Conformational Dynamics | Count atoms, chains and residues from one PDB model using ProDy chain and atom filters. |
-| [BioEmu](conformational_dynamics/bioemu/README.md) | `bioemu` | Conformational Dynamics | BioEmu is a generative equilibrium ensemble model that samples thousands of statistically independent protein conformations from a single amino-acid sequence,... |
-| [BioEmu2](conformational_dynamics/bioemu2/README.md) | `bioemu2` | Conformational Dynamics | BioEmu2 extends score-based generative equilibrium ensemble modeling with improved sampling efficiency and conditioning, enabling faster exploration of alternative... |
-| [AutoDock Vina](molecular_docking/autodock_vina/README.md) | `autodock_vina` | Molecular Docking | AutoDock Vina is one of the most widely used open-source molecular docking engines for predicting small-molecule binding poses and estimating binding free energies... |
-| [GNINA](molecular_docking/gnina/README.md) | `gnina` | Molecular Docking | GNINA is a deep-learning molecular docking framework that extends AutoDock Vina with 3D convolutional neural network (CNN) scoring functions to improve pose... |
-| [OpenMM](molecular_dynamics/openmm/README.md) | `openmm` | Molecular Dynamics | Read PDB or mmCIF topology and one model’s coordinate bounds in OpenMM. |
-| [GROMACS](molecular_dynamics/gromacs/README.md) | `gromacs` | Molecular Dynamics | Read GROMACS frame counts for an existing PDB or GRO file with gmx check. |
-| [MDAnalysis](molecular_dynamics_analysis/mdanalysis/README.md) | `mdanalysis` | Molecular Dynamics Analysis | Check all models of an existing PDB trajectory with MDAnalysis. |
-| [PLIP](molecular_interactions/plip/README.md) | `plip` | Molecular Interactions | Count sites and interactions in a PLIP XML report for one existing PDB model. |
-| [ProLIF](molecular_interactions/prolif/README.md) | `prolif` | Molecular Interactions | Count ProLIF contacts between two supplied MOL2 or SDF molecules sharing one coordinate frame. |
+| Tool | Key | Capability | Subcategory | Description |
+|---|---|---|---|---|
+| [ProDy](conformational_dynamics/prody/README.md) | `prody` | Report reader | Conformational Dynamics | ProDy analyzes protein structural dynamics via elastic network models and parses PDB models with chain and atom-subset filters. |
+| [BioEmu](conformational_dynamics/bioemu/README.md) | `bioemu` | Report reader | Conformational Dynamics | BioEmu emulates protein equilibrium conformational ensembles from sequence, wrapped here as a plain protein FASTA validator and rewrapper. |
+| [BioEmu2](conformational_dynamics/bioemu2/README.md) | `bioemu2` | Report reader | Conformational Dynamics | BioEmu2 is a biomolecular dynamics foundation model, wrapped here as a CPU reader and validator for paired mmCIF and XTC trajectories. |
+| [AutoDock Vina](molecular_docking/autodock_vina/README.md) | `autodock_vina` | Local inference | Molecular Docking | AutoDock Vina predicts small-molecule binding poses and free energies in protein active sites and splits multi-model PDBQT files. |
+| [GNINA](molecular_docking/gnina/README.md) | `gnina` | Local inference | Molecular Docking | GNINA performs deep-learning molecular docking, minimization, and 3D CNN pose scoring alongside empirical Vina affinity estimation. |
+| [OpenMM](molecular_dynamics/openmm/README.md) | `openmm` | Report reader | Molecular Dynamics | OpenMM is a GPU-accelerated molecular simulation toolkit, wrapped here to inspect PDB and mmCIF topologies and coordinate bounds. |
+| [GROMACS](molecular_dynamics/gromacs/README.md) | `gromacs` | Report reader | Molecular Dynamics | GROMACS is a high-performance molecular dynamics suite, wrapped here to audit PDB and GRO frame and box counts via gmx check. |
+| [MDAnalysis](molecular_dynamics_analysis/mdanalysis/README.md) | `mdanalysis` | Report reader | Molecular Dynamics Analysis | MDAnalysis reads and analyzes molecular dynamics trajectories, wrapped here to validate PDB frames and compute sliced coordinate bounds. |
+| [PLIP](molecular_interactions/plip/README.md) | `plip` | Report reader | Molecular Interactions | PLIP detects and classifies non-covalent protein-ligand interactions in 3D PDB complexes and reports binding-site and contact counts. |
+| [ProLIF](molecular_interactions/prolif/README.md) | `prolif` | Local inference | Molecular Interactions | ProLIF encodes non-covalent protein-ligand interactions into geometric fingerprints and counts residue-pair contacts across 3D structures. |

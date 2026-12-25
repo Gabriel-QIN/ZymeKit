@@ -11,17 +11,17 @@ Search, alignment, clustering, and protein language models. Contains **12 tools*
 
 ## Tools
 
-| Tool | Key | Subcategory | Description |
-|---|---|---|---|
-| [ESM-2](protein_representation/esm2/README.md) | `esm2` | Protein Representation | ESM-2 is a family of Transformer protein language models pretrained with masked language modeling on UniRef50 that captures evolutionary, structural, and functional... |
-| [ProtT5](protein_representation/prott5/README.md) | `prott5` | Protein Representation | Compute a whole-record ProtT5-XL-UniRef50 embedding or pair similarity. |
-| [SaProt](protein_representation/saprot/README.md) | `saprot` | Protein Representation | SaProt is a structure-aware protein language model trained with a joint vocabulary that pairs each amino acid letter with its Foldseek 3Di structural conformation... |
-| [ProTrek](protein_representation/protrek/README.md) | `protrek` | Protein Representation | ProTrek is a tri-modal protein language model that aligns protein sequence, 3D structure, and natural-language function encoders into a shared unit-normalized... |
-| [ESM3](protein_representation/esm3/README.md) | `esm3` | Protein Representation | ESM3 is a frontier multimodal generative protein language model jointly trained across sequence, 3D structure, and functional annotation tracks. |
-| [MAFFT](sequence_alignment/mafft/README.md) | `mafft` | Sequence Alignment | MAFFT (Multiple Alignment using Fast Fourier Transform) is a fast, high-accuracy multiple sequence alignment tool that excels across both closely related families... |
-| [MUSCLE](sequence_alignment/muscle/README.md) | `muscle` | Sequence Alignment | Muscle is widely-used software for making multiple alignments of biological sequences. |
-| [Clustal Omega](sequence_alignment/clustalo/README.md) | `clustalo` | Sequence Alignment | Clustal Omega is a scalable progressive multiple sequence alignment (MSA) program that pairs k-tuple/mBed guide trees with hidden Markov model (HMM) profile-profile alignment. |
-| [CD-HIT](sequence_clustering/cdhit/README.md) | `cdhit` | Sequence Clustering | CD-HIT is a fast greedy clustering tool widely used to reduce sequence redundancy and construct non-redundant protein benchmark sets. |
-| [BLASTp](sequence_search/blastp/README.md) | `blastp` | Sequence Search | BLASTp (Basic Local Alignment Search Tool for proteins) is the standard heuristic algorithm for detecting local regions of amino acid sequence similarity between... |
-| [MMseqs2](sequence_search/mmseqs/README.md) | `mmseqs` | Sequence Search | MMseqs2 (Many-against-Many sequence searching) is an ultra-fast, sensitive sequence search and clustering suite designed to scale homology detection to massive... |
-| [HMMER](sequence_search/hmmsearch/README.md) | `hmmsearch` | Sequence Search | HMMER (hmmsearch) builds probabilistic profile hidden Markov models (profile HMMs) from multiple sequence alignments and searches protein target sequences for... |
+| Tool | Key | Capability | Subcategory | Description |
+|---|---|---|---|---|
+| [ESM-2](protein_representation/esm2/README.md) | `esm2` | Local inference | Protein Representation | ESM-2 computes pooled protein language model embeddings and pairwise cosine or Euclidean similarity from amino acid sequences. |
+| [ProtT5](protein_representation/prott5/README.md) | `prott5` | Local inference | Protein Representation | ProtT5 computes 1,024-dimensional mean-pooled T5 encoder embeddings and pairwise sequence similarity with rare-residue normalization. |
+| [SaProt](protein_representation/saprot/README.md) | `saprot` | Local inference | Protein Representation | SaProt encodes paired amino acid and Foldseek 3Di structural tokens into structure-aware protein embeddings and pairwise similarity. |
+| [ProTrek](protein_representation/protrek/README.md) | `protrek` | Local inference | Protein Representation | ProTrek computes 1,024-dimensional contrastive sequence embeddings and temperature-scaled pairwise similarity using its sequence encoder. |
+| [ESM3](protein_representation/esm3/README.md) | `esm3` | Local inference | Protein Representation | ESM3 provides local sequence-track tokenization and comparison via MCP, with pooled Open Small embeddings available in Python when weights are installed. |
+| [MAFFT](sequence_alignment/mafft/README.md) | `mafft` | Local inference | Sequence Alignment | MAFFT computes fast, accurate multiple sequence alignments of protein sequences using FFT-based homology detection and iterative refinement. |
+| [MUSCLE](sequence_alignment/muscle/README.md) | `muscle` | Local inference | Sequence Alignment | MUSCLE 5 aligns protein sequences using its standard or Super5 algorithm with optional guide-tree permutation and parameter perturbation. |
+| [Clustal Omega](sequence_alignment/clustalo/README.md) | `clustalo` | Local inference | Sequence Alignment | Clustal Omega produces scalable protein multiple sequence alignments using mBed guide trees and HMM profile-profile alignment. |
+| [CD-HIT](sequence_clustering/cdhit/README.md) | `cdhit` | Local inference | Sequence Clustering | CD-HIT clusters equal-length protein sequences by sequence identity using a greedy short-word filter and returns index groups. |
+| [BLASTp](sequence_search/blastp/README.md) | `blastp` | Local inference | Sequence Search | BLASTp performs local pairwise protein sequence alignment to report HSP identity, length, E-value, and bit score. |
+| [MMseqs2](sequence_search/mmseqs/README.md) | `mmseqs` | Local inference | Sequence Search | MMseqs2 searches a query protein against an inline target collection using fast k-mer prefiltering and local alignment. |
+| [HMMER](sequence_search/hmmsearch/README.md) | `hmmsearch` | Local inference | Sequence Search | HMMER builds a temporary profile HMM from an aligned protein set and scores target sequences for remote homology. |

@@ -2,27 +2,17 @@
 
 ![OpenDDE Banner](assets/banner.jpg)
 
-Predicts all-atom biomolecular structures with OpenDDE v1.2.0 (Apache-2.0, `opendde_v1`) or inspects the local model manifest.
+**OpenDDE** is an Apache-2.0 licensed all-atom biomolecular structure prediction engine designed for permissive academic and commercial deployment. Providing both a general-purpose checkpoint (`opendde.pt`) and an antibody–antigen checkpoint (`opendde_abag.pt`), it offers accessible diffusion-based structural modeling without non-commercial weight restrictions.
 
-**OpenDDE v1** (v1.2.0, `opendde_v1`) is an Apache-2.0 licensed all-atom biomolecular structure prediction model designed for permissive academic and commercial deployment. Offering both a general-purpose checkpoint (`opendde.pt`) and a specialized antibody–antigen checkpoint (`opendde_abag.pt`), it provides accessible Pairformer-and-diffusion folding for protein engineering, enzyme characterization, and biologics discovery.
-
-**Supported operations in ZymeKit:**
-- `operation='predict'`: runs all-atom structure prediction from a single amino-acid `sequence` using `opendde.pt` or `opendde_abag.pt`, returning `cif_text`, `num_atoms`, `confidence`, and `elapsed_seconds`.
-- `operation='inspect_manifest'`: inspects the local model manifest metadata to verify checkpoint availability without loading weights.
-
-**Scientific use cases:**
-1. Apache-2.0 licensed all-atom structure prediction for commercial or academic drug discovery.
-2. Antibody–antigen complex modeling using the specialized `opendde_abag.pt` checkpoint.
-3. Lightweight manifest inspection to verify local checkpoint availability before GPU jobs.
-
-- **Inputs**: A single amino acid `sequence`, `checkpoint` (`opendde.pt` or `opendde_abag.pt`), `n_cycle`, `n_step`, `n_sample`, and `seed` for `operation='predict'`; or `operation='inspect_manifest'`.
-- **Outputs**: `cif_text`, `num_atoms`, `confidence` dictionary, `elapsed_seconds`, or the local `manifest` metadata.
-
-OpenDDE v1 pairs a recycled **Pairformer** trunk (`n_cycle` iterations) that builds rich single-residue and pairwise representations $s^{(R)}, z^{(R)}$ with a diffusion denoising decoder. Starting from noisy atomic coordinates, the decoder runs `n_step` reverse diffusion steps across `n_sample` independent trajectories to generate all-atom mmCIF structures and accompanying confidence metrics:
+OpenDDE v1 pairs a recycled Pairformer trunk (`n_cycle` iterations) that builds single-residue and pairwise representations $s^{(R)}, z^{(R)}$ with a diffusion denoising decoder. Starting from noisy atomic coordinates, the decoder runs `n_step` reverse diffusion steps across `n_sample` independent trajectories to generate all-atom mmCIF structures and accompanying confidence metrics:
 
 $$
 x_{t-1} = \mathcal{D}_\theta\bigl(x_t, \, s^{(R)}, \, z^{(R)}, \, t\bigr), \quad t = n_{\mathrm{step}}, \dots, 1
 $$
+
+In enzyme discovery and engineering, OpenDDE enables permissively licensed 3D structure prediction for candidate enzymes, designed variants, and protein–protein complexes, supporting commercial and academic workflows that require open model checkpoints and local execution.
+
+**In ZymeKit:** This wrapper runs OpenDDE v1.2.0 (`opendde_v1`) with `operation="predict"` on a single amino acid `sequence` using `opendde.pt` or `opendde_abag.pt` (with configurable `n_cycle`, `n_step`, `n_sample`, `seed`, `use_msa`, and `device`) to return `cif_text`, `num_atoms`, `confidence`, and `elapsed_seconds`, or checks local checkpoint metadata without loading weights via `operation="inspect_manifest"`.
 
 ## Installation & Model Weights
 
@@ -32,32 +22,29 @@ $$
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-from zymekit import run_tool
-
-result = run_tool("opendde", {"operation": "inspect_manifest", "device": "cpu"})
-print(result)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run opendde --args '{"operation": "inspect_manifest", "device": "cpu"}'
+python zymekit.py run opendde --example
+python zymekit.py run opendde --file tools/structure_analysis/structure_prediction/opendde/examples/request.json
 ```
 
-### Standalone `api.py`
-
 ```python
+import json
 from api import run
 
-result = run(**{"operation": "inspect_manifest", "device": "cpu"})
+result = run(**json.load(open("examples/request.json")))
 print(result)
 ```
 
-See [`example.ipynb`](example.ipynb) for an executable walkthrough including PyMOL structure visualization.
+Standalone execution from this toolkit directory:
 
+```bash
+cd tools/structure_analysis/structure_prediction/opendde
+python api.py < examples/request.json
+```
+
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 ### Inputs
@@ -105,22 +92,12 @@ See [`example.ipynb`](example.ipynb) for an executable walkthrough including PyM
 
 **Source**:
 - https://github.com/aurekaresearch/OpenDDE
-- https://github.com/aurekaresearch/OpenDDE/tree/bc9ebfa96f775b882e401cec708200b11ecb9588
-- https://github.com/aurekaresearch/OpenDDE/blob/bc9ebfa96f775b882e401cec708200b11ecb9588/LICENSE
-- https://github.com/aurekaresearch/OpenDDE/blob/bc9ebfa96f775b882e401cec708200b11ecb9588/LICENSE-OpenDDE-v2.md
-- https://github.com/aurekaresearch/OpenDDE/blob/bc9ebfa96f775b882e401cec708200b11ecb9588/README.md#license
 - https://arxiv.org/abs/2607.03787
 
-**License**: Apache-2.0 for the code and documentation identified in the original license table.
+**License**: Apache-2.0 (OpenDDE v1 code and documentation)
 
 **Citation**:
 ```bibtex
-@misc{opendde,
-  title = {{OpenDDE}},
-  howpublished = {\url{https://github.com/aurekaresearch/OpenDDE/tree/bc9ebfa96f775b882e401cec708200b11ecb9588}},
-  note = {Source revision bc9ebfa96f775b882e401cec708200b11ecb9588}
-}
-
 @misc{opendde_paper,
   author = {{Aureka AI OpenDDE project}},
   title = {{Folding, Reasoning, and Scaling with Open-source Drug Discovery Engine}},

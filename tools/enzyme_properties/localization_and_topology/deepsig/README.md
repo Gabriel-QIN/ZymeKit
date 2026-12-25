@@ -2,24 +2,17 @@
 
 ![DeepSig Banner](assets/banner.jpg)
 
-**DeepSig** (v1.2.5) is a fast, CPU-only deep-learning predictor for identifying N-terminal signal peptides, transmembrane regions, and signal-peptidase cleavage sites directly from a single protein sequence. Trained separately for eukaryotic (`euk`), Gram-negative (`gramn`), and Gram-positive (`gramp`) organisms, it helps distinguish truly secreted enzymes from membrane-anchored proteins and informs accurate mature-chain construct design prior to heterologous expression.
+**DeepSig** (v1.2.5) is a fast, CPU-only deep-learning predictor for detecting N-terminal signal peptides, distinguishing them from N-terminal transmembrane helices, and locating signal-peptidase cleavage sites from a single protein sequence. Separate models trained for eukaryotic (`euk`), Gram-negative (`gramn`), and Gram-positive (`gramp`) organisms provide organism-tailored secretion annotation.
 
-**Supported operations in ZymeKit:**
-- `operation="predict"` (default): runs the released 20-CNN and 20-CRF ensemble for `euk`, `gramn`, or `gramp` source organisms.
-- `operation="inspect_report"`: audits interval coverage in archived DeepSig JSON feature exports.
-
-**Scientific use cases:**
-- Screening candidate enzymes for native N-terminal signal peptides.
-- Estimating cleavage positions prior to mature-chain construct design.
-- Auditing interval coverage in archived DeepSig JSON exports.
-
-DeepSig (Savojardo et al., *Bioinformatics* 2018) inspects the first 96 N-terminal residues using an ensemble of deep convolutional neural networks (CNNs) trained to recognize the characteristic tripartite architecture (n-, h-, and c-regions) of signal peptides while discriminating them from N-terminal transmembrane helices. When a signal peptide is detected, a conditional random field (`biocrf-static`) decodes the most probable per-residue state sequence to pinpoint the exact cleavage site. Because it relies solely on compact CNN and CRF models without large language models, inference runs rapidly on CPU.
-
-A deep CNN encodes the first 96 N-terminal residues to produce a signal-peptide probability $P(\text{SP} \mid \mathbf{x}_{1:96}) = \sigma(z)$, and a CRF (`biocrf-static`) decodes the optimal cleavage-site state path:
+DeepSig inspects the first 96 N-terminal residues $\mathbf{x}_{1:96}$ using an ensemble of 20 deep convolutional neural networks (CNNs) trained to recognize the tripartite n-, h-, and c-region structure of signal peptides and output a signal-peptide probability $P(\text{SP} \mid \mathbf{x}_{1:96}) = \sigma(z)$. When a signal peptide is detected, an ensemble of 20 conditional random fields (`biocrf-static`) decodes the most probable per-residue state sequence to pinpoint the cleavage site:
 
 $$
 \mathbf{y}^* = \arg\max_{\mathbf{y}} \log P(\mathbf{y} \mid \mathbf{x}_{1:96})
 $$
+
+In enzyme discovery and engineering, DeepSig is used to screen candidate enzymes for native N-terminal signal peptides, separate secreted biocatalysts from membrane-anchored proteins, and estimate cleavage positions for mature-chain expression constructs without requiring GPU resources.
+
+**In ZymeKit:** This wrapper runs the CPU-only DeepSig v1.2.5 20-CNN and 20-CRF ensemble (`operation="predict"`) for `euk`, `gramn`, or `gramp` organisms on a single protein sequence. It also supports offline auditing of interval coverage in archived DeepSig JSON feature exports (`operation="inspect_report"`).
 
 ## Installation & Model Weights
 
@@ -33,30 +26,29 @@ Set `DEEPSIG_DATA` to the DeepSig deployment directory containing `upstream/deep
 
 ## Quickstart
 
-Run `deepsig` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run deepsig --example
+python zymekit.py run deepsig --file tools/enzyme_properties/localization_and_topology/deepsig/examples/request.json
+```
 
 ```python
-# Unified Python API (from repository root)
-import zymekit
-from pathlib import Path
 import json
+from api import run
 
-request = json.loads(Path("tools/enzyme_properties/localization_and_topology/deepsig/examples/request.json").read_text()) if Path("tools/enzyme_properties/localization_and_topology/deepsig/examples/request.json").exists() else {}
-result = zymekit.run("deepsig", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
+
+Standalone execution from this toolkit directory:
 
 ```bash
-# Unified CLI (from repository root)
-python3 zymekit.py run deepsig --input tools/enzyme_properties/localization_and_topology/deepsig/examples/request.json
+cd tools/enzyme_properties/localization_and_topology/deepsig
+python api.py < examples/request.json
 ```
 
-```bash
-# Standalone API (from this tool directory)
-python3 api.py < examples/request.json
-```
-
-Interactive notebook: [example.ipynb](example.ipynb).
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -89,15 +81,21 @@ CPU-only deployment using TensorFlow 2.15 CPU, Keras 2.15, NumPy 1.26, Biopython
 
 **Source**:
 - https://github.com/BolognaBiocomp/deepsig
-- https://github.com/BolognaBiocomp/deepsig/blob/727941b1b0caad580de47c17caabcf0354afcc84/LICENSE
 - https://doi.org/10.1093/bioinformatics/btx818
 
 **License**: GNU GPL version 3
 
 **Citation**:
 ```bibtex
-@misc{deepsig,
-  title = {DeepSig},
-  howpublished = {\url{https://github.com/BolognaBiocomp/deepsig}}
+@article{savojardo2018deepsig,
+  author = {Savojardo, Castrense and Martelli, Pier Luigi and Fariselli, Piero and Casadio, Rita},
+  title = {{DeepSig}: deep learning improves signal peptide detection in proteins},
+  journal = {Bioinformatics},
+  volume = {34},
+  number = {10},
+  pages = {1690--1696},
+  year = {2018},
+  doi = {10.1093/bioinformatics/btx818},
+  url = {https://doi.org/10.1093/bioinformatics/btx818}
 }
 ```

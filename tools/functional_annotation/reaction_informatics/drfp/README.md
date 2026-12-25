@@ -2,7 +2,13 @@
 
 ![DRFP Banner](assets/banner.jpg)
 
-**DRFP** (Differential Reaction Fingerprint) is an alignment-free, binary molecular fingerprint representation designed specifically for chemical reactions. By computing the symmetric difference between circular molecular substructures (shingles) of reactants and products and hashing the resulting set into a fixed-length bit vector, DRFP enables fast and competitive performance in reaction classification, similarity searching, and yield prediction.
+**DRFP** (Differential Reaction Fingerprint) is an alignment-free binary molecular fingerprint representation designed specifically for chemical and biochemical reactions.
+
+DRFP extracts circular molecular substructures (shingles) around atoms up to a configurable bond radius for reactants and products, computes the symmetric difference between the reactant and product shingle sets to isolate changed chemical environments, and hashes the resulting set into a fixed-length binary vector.
+
+In enzyme discovery and engineering, DRFP provides fast reaction descriptors for reaction similarity searching, clustering enzymatic transformations, and featurizing biochemical reactions for machine learning models such as EnzymeCAGE.
+
+**In ZymeKit:** This wrapper runs the local `DrfpEncoder` SDK on one reaction SMILES (`A>>B`, without name or agent fields) with configurable `bits`, `radius`, `min_radius`, `rings`, `root_central_atom`, and `include_hydrogens` options and returns the binary `fingerprint` vector.
 
 ## Installation & Model Weights
 
@@ -26,31 +32,29 @@ python test_api.py
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("drfp", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run drfp --input examples/request.json
+python zymekit.py run drfp --example
+python zymekit.py run drfp --file tools/functional_annotation/reaction_informatics/drfp/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/reaction_informatics/drfp
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |

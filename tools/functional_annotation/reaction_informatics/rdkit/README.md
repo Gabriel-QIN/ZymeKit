@@ -2,7 +2,13 @@
 
 ![RDKit Banner](assets/banner.jpg)
 
-**RDKit** is a widely adopted open-source cheminformatics and machine learning software toolkit written in C++ and Python. It provides comprehensive functionality for reading, writing, and manipulating molecular structures, computing 2D/3D descriptors and fingerprints, performing substructure and similarity searches, and handling chemical reaction transformations.
+**RDKit** is an open-source cheminformatics toolkit written in C++ and Python for parsing, validating, manipulating, and computing molecular descriptors from chemical structures.
+
+RDKit converts standardized chemical representations such as SMILES strings and V2000/V3000 SDF records into molecular graph objects, enabling deterministic calculation of elemental composition, isotope-resolved molecular formulas, average molecular weight, and monoisotopic exact mass.
+
+In enzyme discovery and engineering, RDKit supports substrate and product structure validation, formula and mass verification for reaction balancing and mass-spectrometry workflows, and general small-molecule preprocessing.
+
+**In ZymeKit:** This wrapper parses one inline ASCII `smiles` string or one inline V2000/V3000 `sdf` record using local RDKit and returns its molecular `formula` and average mass (`mass_da`), with optional isotope separation (`separate_isotopes`) and monoisotopic `exact_mass_da`.
 
 ## Installation & Model Weights
 
@@ -23,31 +29,29 @@ The [pinned wheel](requirements.txt) is RDKit 2026.9.3. The reference checks use
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("rdkit", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run rdkit --input examples/request.json
+python zymekit.py run rdkit --example
+python zymekit.py run rdkit --file tools/functional_annotation/reaction_informatics/rdkit/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/reaction_informatics/rdkit
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -77,13 +81,12 @@ For disconnected structures, descriptors include all components. Dummy and query
 
 **Source**:
 - https://www.rdkit.org/
-- https://www.rdkit.org/docs/source/rdkit.Chem.rdmolfiles.html
-- https://www.rdkit.org/docs/source/rdkit.Chem.rdMolDescriptors.html
+- https://github.com/rdkit/rdkit
 
 **Citation**:
 ```bibtex
 @misc{rdkit,
-  title = {RDKit},
+  title = {{RDKit}: Open-source cheminformatics},
   howpublished = {\url{https://www.rdkit.org/}}
 }
 ```

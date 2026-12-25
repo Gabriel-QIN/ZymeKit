@@ -2,9 +2,13 @@
 
 ![MCL Banner](assets/banner.jpg)
 
-The **Markov Cluster Algorithm (MCL)** is a fast, scalable, unsupervised graph clustering algorithm widely used for protein family partitioning and orthology clustering (such as TribeMCL and OrthoMCL). Based on simulated random walks over a graph, it alternates **expansion** (matrix multiplication for multi-step walks) and **inflation** (element-wise exponentiation and normalization to strengthen dense intra-cluster ties while pruning sparse edges).
+**MCL** is the Markov Cluster Algorithm, a fast, unsupervised graph clustering method designed to partition weighted or unweighted networks into natural communities without requiring a pre-specified cluster count. It is widely used in bioinformatics pipelines such as TribeMCL and OrthoMCL to group homologous proteins from sequence similarity graphs.
 
-MCL requires no pre-specified cluster count and exhibits high robustness and accuracy on large sequence similarity networks.
+MCL simulates stochastic flow across a graph by converting an adjacency matrix with self-loops into a column-stochastic Markov transition matrix and iteratively alternating two matrix operators until convergence. Expansion raises the matrix to a power to model multi-step random walks, while inflation raises entries element-wise to an exponent and renormalizes columns to amplify dense intra-cluster transitions and prune sparse inter-cluster edges.
+
+In enzyme discovery and engineering, MCL partitions sequence similarity networks and all-by-all homology graphs into coherent enzyme families and subfamilies, supporting orthogroup delineation, functional annotation transfer, and representative sequence selection.
+
+**In ZymeKit:** This wrapper runs the Python `markov_clustering` implementation (`run_mcl` and `get_clusters`) on a supplied square, symmetric, nonnegative adjacency matrix of 2 to 256 vertices with configurable inflation, expansion, self-loop, iteration, and pruning parameters. It returns zero-based vertex index clusters together with any unassigned vertex indices.
 
 ## Installation & Model Weights
 
@@ -21,48 +25,29 @@ The [requirements](requirements.txt) specify NumPy 2.5.5 and markov-clustering 0
 
 ## Quickstart
 
-Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run mcl --example
+python zymekit.py run mcl --file tools/evolutionary_analysis/sequence_similarity_networks/mcl/examples/request.json
+```
 
 ```python
 import json
-from pathlib import Path
-import zymekit
+from api import run
 
-req = json.loads(Path("tools/evolutionary_analysis/sequence_similarity_networks/mcl/examples/request.json").read_text(encoding="utf-8"))
-result = zymekit.run("mcl", **req)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-```bash
-python zymekit.py run mcl --input tools/evolutionary_analysis/sequence_similarity_networks/mcl/examples/request.json
-```
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/evolutionary_analysis/sequence_similarity_networks/mcl
 python api.py < examples/request.json
 ```
 
-For an interactive walkthrough, open [`example.ipynb`](example.ipynb).
-
-[adjacency.tsv](examples/adjacency.tsv) is a UTF-8 tab-separated table with
-the node labels A, B, C and D on both axes in the same order. The first column
-contains the row label. The remaining columns form a symmetric numeric matrix
-with two unit-weight edges. The example submits only the numbers and retains
-the header labels for interpreting the returned indices.
-
-[View the Python input](example.py) · [View the JSON request](examples/request.json)
-
-```python
-from example import request, nodes
-from api import run
-
-result = run(**request)
-groups = [[nodes[i] for i in cluster] for cluster in result["clusters"]]
-assert groups == [["A", "B"], ["C", "D"]]
-print(groups)
-```
-
-Run `python example.py` or `python api.py < examples/request.json`. The [regression test](test_api.py) checks the expected result.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -90,12 +75,20 @@ If a matrix is rejected, check row order, diagonal handling and weights in both 
 ## Sources & Citation
 
 **Source**:
+- https://micans.org/mcl/
 - https://github.com/GuyAllard/markov_clustering
+- https://doi.org/10.1137/040608635
 
 **Citation**:
 ```bibtex
-@misc{mcl,
-  title = {MCL},
-  howpublished = {\url{https://github.com/GuyAllard/markov_clustering}}
+@article{vandongen2008mcl,
+  title = {Graph Clustering via a Discrete Uncoupling Process},
+  author = {van Dongen, Stijn},
+  journal = {SIAM Journal on Matrix Analysis and Applications},
+  year = {2008},
+  volume = {30},
+  number = {1},
+  pages = {121--141},
+  doi = {10.1137/040608635}
 }
 ```

@@ -1,19 +1,21 @@
-"""Distinctive public Python and CLI entry point for enzyme-tools.
+"""Distinctive public Python and CLI entry point for ZymeKit.
 
 Python usage:
-    import zyme_tools
+    import zymekit
 
-    tools = zyme_tools.list_tools()
-    result = zyme_tools.run("pca", matrix=[[0, 1], [1, 2], [3, 4]], n_components=1)
+    tools = zymekit.list_tools()
+    result = zymekit.run("blastp", **zymekit.example("blastp"))
 
 CLI usage:
-    python zyme_tools.py list [--all] [--module ...] [--category ...]
-    python zyme_tools.py search <query>
-    python zyme_tools.py info <tool_key>
-    python zyme_tools.py schema <tool_key>
-    python zyme_tools.py example <tool_key>
-    python zyme_tools.py run <tool_key> --example [--device cpu|cuda|auto] [--batch-size N|auto] [--output out.json]
-    python zyme_tools.py run <tool_key> --param top_k=10 --param threshold=0.5 --sequence MKT...
+    python zymekit.py list [--all] [--module ...] [--category ...]
+    python zymekit.py search <query>
+    python zymekit.py info <tool_key>
+    python zymekit.py schema <tool_key>
+    python zymekit.py example <tool_key>
+    python zymekit.py verify <tool_key> [<tool_key> ...] [--timeout 900]
+    python zymekit.py run <tool_key> --example [--device cpu|cuda|auto] [--batch-size N|auto] [--output out.json]
+    python zymekit.py run <tool_key> --file path/to/request.json
+    python zymekit.py run <tool_key> --param top_k=10 --param threshold=0.5 --sequence MKT...
 
 All ``tool_key`` lookups are strictly case-sensitive.
 """
@@ -151,8 +153,8 @@ def _parse_extra_flags(extras: list[str], props: dict[str, Any]) -> dict[str, An
 
 def _cli_main(argv: list[str]) -> tuple[Any, Path | None]:
     parser = argparse.ArgumentParser(
-        prog="zyme_tools",
-        description="Unified enzyme-tools Python and CLI runner (case-sensitive tool_key).",
+        prog="zymekit",
+        description="Unified ZymeKit Python and CLI runner (case-sensitive tool_key).",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -179,7 +181,7 @@ def _cli_main(argv: list[str]) -> tuple[Any, Path | None]:
     src = run_p.add_mutually_exclusive_group()
     src.add_argument("--example", action="store_true", help="Start from the tool's bundled example request.")
     src.add_argument("--json", metavar="OBJECT", help="JSON object input.")
-    src.add_argument("--file", metavar="PATH", help="Read JSON object input from file or '-' for stdin.")
+    src.add_argument("--file", "--input", dest="file", metavar="PATH", help="Read JSON object input from file or '-' for stdin.")
     run_p.add_argument("--output", metavar="PATH", help="Write the full JSON response to PATH.")
     run_p.add_argument("--device", choices=["cpu", "cuda", "auto"], help="Target compute device.")
     run_p.add_argument(
@@ -195,11 +197,21 @@ def _cli_main(argv: list[str]) -> tuple[Any, Path | None]:
         help="Override any schema input field (repeatable).",
     )
 
+    verify_p = sub.add_parser("verify", help="Verify one or more installed tools locally.")
+    verify_p.add_argument("keys", nargs="+", help="One or more case-sensitive tool keys to verify.")
+    verify_p.add_argument("--timeout", type=int, default=900, help="Per-tool verification timeout in seconds.")
+
     res_p = sub.add_parser("resources", help="Inspect or sync the local data mirror.")
     res_p.add_argument("mode", choices=["plan", "check", "sync"])
     res_p.add_argument("keys", nargs="*")
 
     args, extras = parser.parse_known_args(argv)
+    if args.command == "verify":
+        if extras:
+            parser.error(f"unrecognized arguments: {' '.join(extras)}")
+        from scripts.verify import verify
+
+        return verify(args.keys, timeout=args.timeout), "__VERIFY__"
     if args.command == "resources":
         from scripts.resources import sync
 
@@ -207,7 +219,8 @@ def _cli_main(argv: list[str]) -> tuple[Any, Path | None]:
     if args.command == "list":
         if extras:
             parser.error(f"unrecognized arguments: {' '.join(extras)}")
-        return list_tools(not args.all, args.category, args.module), (None if args.json else "__TABLE_LIST__")
+        fmt = None if args.json else ("__TABLE_LIST__" if args.all else "__TABLE_LIST_VERIFIED__")
+        return list_tools(not args.all, args.category, args.module), fmt
     if args.command == "search":
         if extras:
             parser.error(f"unrecognized arguments: {' '.join(extras)}")
@@ -272,8 +285,13 @@ def _cli_main(argv: list[str]) -> tuple[Any, Path | None]:
     return response, out_path
 
 
-def _format_tool_table(rows: list[dict[str, Any]]) -> str:
+def _format_tool_table(rows: list[dict[str, Any]], *, verified_only: bool = False) -> str:
     if not rows:
+        if verified_only:
+            return (
+                "No verified tools yet. Run 'python zymekit.py list --all' to see the catalog, "
+                "install a toolkit, then 'python zymekit.py verify <tool_key>'."
+            )
         return "No matching tools found."
     key_w = max(8, *(len(str(r.get("tool_key", ""))) for r in rows))
     mod_w = max(6, *(len(str(r.get("module", ""))) for r in rows))
@@ -313,8 +331,16 @@ def main(argv: list[str] | None = None) -> int:
         result, out_path = exc.response(), None
     except (OSError, RuntimeError, ValueError, ImportError, subprocess.SubprocessError) as exc:
         result, out_path = {"ok": False, "code": "CONFIGURATION_ERROR", "error": str(exc)}, None
-    if out_path == "__TABLE_LIST__" and isinstance(result, list):
-        print(_format_tool_table(result))
+    if out_path == "__VERIFY__" and isinstance(result, list):
+        failed = False
+        for item in result:
+            status = "PASS" if item.get("ok") else f"FAIL: {item.get('reason', 'unknown error')}"
+            print(f"{item.get('tool_key', '')}: {status}")
+            if not item.get("ok"):
+                failed = True
+        return 1 if failed else 0
+    if out_path in ("__TABLE_LIST__", "__TABLE_LIST_VERIFIED__") and isinstance(result, list):
+        print(_format_tool_table(result, verified_only=(out_path == "__TABLE_LIST_VERIFIED__")))
         return 0
     if out_path == "__TABLE_INFO__" and isinstance(result, dict):
         print(_format_info(result))

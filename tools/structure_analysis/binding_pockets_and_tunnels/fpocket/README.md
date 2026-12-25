@@ -2,19 +2,15 @@
 
 ![fpocket Banner](assets/banner.jpg)
 
-**fpocket** is a fast, geometry-based cavity-detection package for identifying and summarizing potential ligand-binding pockets across protein 3D structures. Because it operates purely on atomic geometry without requiring known ligands or training labels, it has become a standard first-pass tool for rapid pocket counting, comparative volume surveys across conformational ensembles, and druggability triage in enzyme and target characterization.
+**fpocket** is a fast, geometry-based cavity-detection package for identifying, sizing, and ranking potential ligand-binding pockets in protein 3D structures. Because it relies purely on atomic coordinates without requiring bound ligands or training labels, it serves as a standard first-pass tool for pocket counting, volume comparisons across conformational ensembles, and druggability triage.
 
-**Supported operations in ZymeKit:**
-- Accepts a single-model PDB coordinate string and a minimum $\alpha$-sphere threshold, and returns the atom count, detected pocket count, total $\alpha$-sphere count, and mean pocket volume ($\text{\AA}^3$).
-
-**Scientific use cases:**
-- Rapidly counting and sizing ligand-binding cavities in experimental or predicted enzyme structures.
-- Surveying pocket volume changes across apo/holo pairs, mutants, or molecular dynamics snapshots.
-- Triaging candidate cavities before running docking or machine-learning binding-site scorers.
-
-fpocket computes a Voronoi tessellation of the protein's atomic coordinates to construct $\alpha$-spheres—empty spheres that are tangent to four protein atoms and contain no interior atoms. Spheres outside the radius window $r_{\min} \le r \le r_{\max}$ are discarded to reject overly tight cracks and flat open surfaces, and the remaining spheres are clustered spatially into candidate pockets. Each pocket is characterized by geometric and physicochemical descriptors $\mathbf{f}(P)$ (including volume and apolar density) to estimate druggability and summarize cavity size.
+fpocket computes a Voronoi tessellation of the protein's atomic coordinates to construct $\alpha$-spheres—empty spheres tangent to four protein atoms containing no interior atoms—and filters out spheres outside a configured radius window to reject overly tight cracks and flat surfaces. Remaining $\alpha$-spheres are spatially clustered into candidate pockets, and each pocket's geometric and physicochemical descriptors $\mathbf{f}(P)$ (including volume, SASA, and hydrophobicity) are combined to score druggability:
 
 $$D(P) = \sigma\!\left(\mathbf{w}^\top \mathbf{f}(P) + b\right) \in [0, 1]$$
+
+In enzyme discovery and engineering, fpocket is used to detect and size active-site and allosteric cavities in experimental or predicted enzyme structures, track pocket volume changes across *apo*/*holo* pairs, mutants, or molecular dynamics snapshots, and triage cavities prior to docking or machine-learning pocket scoring.
+
+**In ZymeKit:** This wrapper runs local `fpocket` on one inline PDB model with a configurable `min_spheres` threshold (default `15`) and returns `atom_count`, `pocket_count`, `alpha_sphere_count`, `mean_volume_a3`, and ranked `pockets` with `score`, `druggability_score`, `volume_a3`, `total_sasa_a2`, `hydrophobicity_score`, `center`, and `lining_residues`.
 
 ## Installation & Model Weights
 With `TOOL_PREFIX` set, both `bash install.sh` and `bash install.sh --check` use Python and `fpocket` from that prefix. Relative prefixes resolve from the calling directory. Existing prefixes are checked without package downloads. Use a new prefix for installation if dependencies are missing. Without a prefix, `--check` uses `PYTHON_BIN` and finds `fpocket` on `PATH`.
@@ -31,23 +27,30 @@ python example.py
 The tested conda-forge package is 4.2.2. Its help banner reads 4.0. Python 3.10 or later uses only the standard library. This operation needs no model weights or database.
 
 ## Quickstart
-```python
-# 1. Unified Python API (from repo root)
-from zymekit import call
-result = call("fpocket", **request)
-```
+
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-# 2. Unified CLI (from repo root)
-python zymekit.py call fpocket --input tools/structure_analysis/binding_pockets_and_tunnels/fpocket/examples/request.json
-
-# 3. Standalone api.py (from this tool directory)
-python api.py < examples/request.json
-
-# 4. Interactive notebook
-jupyter notebook example.ipynb
+python zymekit.py run fpocket --example
+python zymekit.py run fpocket --file tools/structure_analysis/binding_pockets_and_tunnels/fpocket/examples/request.json
 ```
 
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
+
+```bash
+cd tools/structure_analysis/binding_pockets_and_tunnels/fpocket
+python api.py < examples/request.json
+```
+
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -70,7 +73,7 @@ An empty report is accepted when the native log confirms no pockets and no cavit
 - https://github.com/Discngine/fpocket
 - https://anaconda.org/conda-forge/fpocket
 
-**License**: MIT (Conda package metadata)
+**License**: MIT
 
 **Citation**:
 ```bibtex

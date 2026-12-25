@@ -2,19 +2,13 @@
 
 ![HMMER Banner](assets/banner.jpg)
 
-HMMER (`hmmsearch`) builds probabilistic profile hidden Markov models (profile HMMs) from multiple sequence alignments and searches protein target sequences for remote homologs with far greater sensitivity than pairwise methods. Position-specific match, insertion, and deletion probabilities allow profile HMMs to capture conserved catalytic motifs and family signatures across divergent lineages.
+**HMMER** is a probabilistic sequence search suite that builds profile hidden Markov models (profile HMMs) from multiple sequence alignments to detect remote protein homologs with far greater sensitivity than pairwise methods. By modeling position-specific evolutionary conservation across a family alignment, it identifies distant members sharing low overall sequence identity.
 
-This toolkit constructs a temporary profile HMM from a supplied protein alignment and scores a list of inline target sequences against it, returning whole-sequence scores and domain counts offline.
+From an aligned protein family, `hmmbuild` estimates position-specific match, insertion, and deletion probabilities, and `hmmsearch` scores target protein sequences against the resulting profile using accelerated heuristic filters followed by probabilistic Forward/Viterbi scoring. Reported bit scores and E-values measure how much better the profile explains a target than a random null model, alongside whole-target composition bias and domain counts.
 
-**Scientific use cases:**
+In enzyme discovery and engineering, HMMER is widely used to screen candidate libraries for enzymes carrying conserved catalytic motifs, classify divergent sequences into curated protein families, and mine remote homologs across evolutionary lineages.
 
-Screen a small collection of candidate enzyme sequences against a curated family alignment, detect remote homologs with conserved motifs, or compare bit scores across related target sets.
-
-- **Inputs:** `rows`, `targets`, `evalue`, `threads`, `timeout`.
-
-- **Outputs:** `hits`.
-
-The adapter runs `hmmbuild` to convert the input alignment into a temporary profile HMM and then executes `hmmsearch` against the supplied targets, parsing whole-sequence scores and domain counts from `--tblout`. Statistical significance reflects how much better the profile model explains a target than a random null sequence model.
+**In ZymeKit:** This wrapper runs `hmmbuild --amino` on 2 to 32 inline aligned protein rows (20–1,000 columns) to construct a temporary profile HMM and executes `hmmsearch` against 1 to 32 inline target sequences, returning whole-target `target_index`, `evalue`, `bits`, `bias`, and `reported_domains` from `--tblout`.
 
 ## Installation & Model Weights
 
@@ -35,31 +29,29 @@ Python 3.10+ and `hmmbuild hmmsearch` on Linux x86-64. Tested with HMMER 3.3.2 a
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("hmmsearch", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run hmmsearch --input examples/request.json
+python zymekit.py run hmmsearch --example
+python zymekit.py run hmmsearch --file tools/sequence_analysis/sequence_search/hmmsearch/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/sequence_analysis/sequence_search/hmmsearch
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -87,14 +79,22 @@ Install both executables from the same HMMER3 release. The reader rejects multip
 ## Sources & Citation
 
 **Source**:
+- http://hmmer.org/
+- https://github.com/EddyRivasLab/hmmer
 - https://doi.org/10.1371/journal.pcbi.1002195
 
-**License**: BSD for HMMER 3.3.2
+**License**: BSD
 
 **Citation**:
 ```bibtex
-@article{hmmsearch,
-  title={Accelerated Profile HMM Searches},
-  doi={10.1371/journal.pcbi.1002195}
+@article{eddy2011accelerated,
+  author = {Eddy, Sean R.},
+  title = {Accelerated Profile {HMM} Searches},
+  journal = {PLOS Computational Biology},
+  year = {2011},
+  volume = {7},
+  number = {10},
+  pages = {e1002195},
+  doi = {10.1371/journal.pcbi.1002195}
 }
 ```
