@@ -6,7 +6,7 @@
 /tests/*
 !/tests/public/
 /.agent-local/
-/.nfs*
+.nfs*
 /CLAUDE.md
 /AGENTS.md
 /GEMINI.md
