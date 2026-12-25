@@ -1,5 +1,7 @@
 # ProSmith
 
+![ProSmith Banner](assets/banner.jpg)
+
 **ProSmith** is a multimodal Transformer framework for predicting enzyme–substrate interaction probabilities by allowing protein residues and substrate SMILES tokens to attend to each other directly inside a shared network. Unlike late-fusion models that compress each molecule into a single fixed vector before interaction, token-level cross-modality attention lets ProSmith learn fine-grained associations between conserved motifs and chemical substructures, supporting accurate enzyme ranking and substrate discovery.
 
 **Supported operations in ZymeKit:**

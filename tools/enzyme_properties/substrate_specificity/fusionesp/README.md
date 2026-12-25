@@ -1,5 +1,7 @@
 # FusionESP
 
+![FusionESP Banner](assets/banner.jpg)
+
 **FusionESP** (FusionESP-1280) is a contrastive multimodal framework that predicts enzyme–substrate compatibility by projecting protein sequences and small-molecule substrates into a shared embedding space. Because compatibility is evaluated via cosine similarity on the unit hypersphere, it is fast and scalable for all-against-all virtual screening of candidate substrates against enzyme libraries without requiring 3D structures or docking.
 
 **Supported operations in ZymeKit:**
