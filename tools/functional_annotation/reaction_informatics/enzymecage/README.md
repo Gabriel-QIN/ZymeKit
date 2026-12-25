@@ -1,5 +1,7 @@
 # EnzymeCAGE
 
+![EnzymeCAGE Banner](assets/banner.jpg)
+
 Score enzyme-reaction compatibility pairs using pretrained EnzymeCAGE (GVP geometric pocket + ESM-C 600M + DRFP features). Original repository: <https://github.com/GENTEL-lab/EnzymeCAGE>.
 
 Score enzyme-reaction compatibility pairs using pretrained EnzymeCAGE (geometric pocket GVP + ESM-C 600M + DRFP features).

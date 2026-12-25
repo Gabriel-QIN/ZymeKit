@@ -1,5 +1,7 @@
 # HMMER profile search
 
+![HMMER Banner](assets/banner.jpg)
+
 Score supplied targets against a temporary profile built from an existing alignment. Original repository: <https://github.com/EddyRivasLab/hmmer>.
 
 HMMER (`hmmsearch`) builds probabilistic profile hidden Markov models (profile HMMs) from multiple sequence alignments and searches protein target sequences for remote homologs with far greater sensitivity than pairwise methods. Position-specific match, insertion, and deletion probabilities allow profile HMMs to capture conserved catalytic motifs and family signatures across divergent lineages.

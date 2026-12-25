@@ -1,5 +1,7 @@
 # ProTrek
 
+![ProTrek Banner](assets/banner.jpg)
+
 Compute a whole-record ProTrek embedding or pair similarity. The differences task compares existing equal-length records without a model. Inspect local vocabulary IDs with tokenize without running the model. Use alignment_summary on two aligned rows with - marking one gap. Original repository: <https://github.com/westlake-repl/ProTrek>.
 
 ProTrek is a tri-modal protein language model that aligns protein sequence, 3D structure, and natural-language function encoders into a shared unit-normalized embedding space via contrastive learning. Its sequence branch enables fast representation-based homology comparison and cross-modal retrieval without running costly alignments or external servers.

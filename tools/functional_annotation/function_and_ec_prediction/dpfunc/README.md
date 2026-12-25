@@ -1,5 +1,7 @@
 # DPFunc
 
+![DPFunc Banner](assets/banner.jpg)
+
 Predict Gene Ontology (GO) terms (CC, BP, MF) from a protein chain PDB structure and optional InterPro domain accessions using the pretrained DPFunc 3-fold ensemble (ESM-2 t33 + GCN + domain-guided attention), run the fixed 1UBI-A reference benchmark, or validate a DPFunc manifest. Original repository: <https://github.com/CSUBioGroup/DPFunc>.
 
 DPFunc predicts Gene Ontology (GO) terms across Cellular Component (`cc`, 2,492 terms), Biological Process (`bp`, 19,674 terms), and Molecular Function (`mf`, 6,086 terms) by combining ESM-2 (`esm2_t33_650M_UR50D`, layer 31) residue embeddings, a 12 A C-alpha residue graph, and InterPro domain-guided attention across a 3-fold PyTorch ensemble. It also preserves `operation="predict_reference"` (bundled `1UBI-A` regression check) and `operation="inspect_manifest"` (manifest validator).
