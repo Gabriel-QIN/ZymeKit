@@ -8,6 +8,27 @@ version = "0.1.0"
 description = "A universal computational infrastructure for enzyme discovery and engineering."
 readme = "README.md"
 license = {text = "Apache-2.0"}
+authors = [
+    {name = "ZymeKit Contributors"},
+]
+keywords = [
+    "enzyme-engineering",
+    "bioinformatics",
+    "protein-design",
+    "structural-biology",
+    "computational-biology",
+    "mcp",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
 requires-python = ">=3.11"
 dependencies = [
     "pyyaml>=6",
@@ -18,9 +39,65 @@ dependencies = [
 mcp = ["mcp==1.30.0"]
 test = ["pytest>=8"]
 
+[project.urls]
+Homepage = "https://github.com/Gabriel-QIN/ZymeKit"
+Repository = "https://github.com/Gabriel-QIN/ZymeKit"
+Issues = "https://github.com/Gabriel-QIN/ZymeKit/issues"
+Releases = "https://github.com/Gabriel-QIN/ZymeKit/releases"
+
 [project.scripts]
 zymekit = "zymekit:main"
 
 [tool.setuptools]
+include-package-data = false
 py-modules = ["zymekit", "runtime", "utils", "server"]
 packages = ["tools", "scripts", "utils_helpers", "data_utils", "visualization"]
+
+[tool.setuptools.package-data]
+tools = [
+    "catalog.csv",
+    "README.md",
+    "*/*/*/api.py",
+    "*/*/*/schema.json",
+    "*/*/*/README.md",
+    "*/*/*/install.sh",
+    "*/*/*/requirements.txt",
+    "*/*/*/examples/*.json",
+    "*/*/*/examples/*.fasta",
+    "*/*/*/examples/*.fa",
+    "*/*/*/examples/*.csv",
+    "*/*/*/examples/*.tsv",
+    "*/*/*/examples/*.txt",
+    "*/*/*/examples/*.pdb",
+    "*/*/*/examples/*.cif",
+    "*/*/*/examples/*.pdbqt",
+    "*/*/*/examples/*.gff",
+    "*/*/*/examples/*.sdf",
+    "*/*/*/examples/*.yaml",
+    "*/*/*/examples/*.yml",
+    "*/*/*/examples/*.gro",
+]
+
+[tool.setuptools.exclude-package-data]
+"*" = [
+    "*.pt",
+    "*.pth",
+    "*.ckpt",
+    "*.bin",
+    "*.safetensors",
+    "*.onnx",
+    "*.hdf5",
+    "*.h5",
+    "*.pb",
+    "*.pkl",
+    "*.joblib",
+    "*.ipynb",
+    "*.jpg",
+    "*.jpeg",
+    "*.png",
+    "*.webp",
+    "*.gif",
+    "*.mp4",
+    "*.tar.gz",
+    "*.zip",
+]

@@ -77,5 +77,10 @@ __pycache__/
 /tools/protein_engineering/protein_design/rfd4_proteina/
 /tools/protein_engineering/mutation_effects/thermompnn/
 
+# Packaging / build artifacts
+/dist/
+/build/
+*.egg-info/
+
 # Local banner staging folder (only per-tool assets/banner.* are published)
 /banner/

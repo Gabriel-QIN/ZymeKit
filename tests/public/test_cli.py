@@ -35,3 +35,15 @@ def test_cli_info_blastp_json() -> None:
     assert proc.returncode == 0, proc.stderr or proc.stdout
     payload = json.loads(proc.stdout)
     assert payload.get("tool_key") == "blastp"
+
+
+def test_cli_version() -> None:
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "zymekit.py"), "--version"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stderr or proc.stdout
+    assert proc.stdout.strip() == "zymekit 0.1.0"
