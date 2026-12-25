@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Detect and annotate biosynthetic gene clusters (BGCs) with antiSMASH 7.x or inspect existing antiSMASH JSON/GenBank reports.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "sequence_input": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "description": "DNA sequence in FASTA or GenBank format (inline text or readable file path) for operation='annotate'."
+      },
+      "operation": {
+        "type": "string",
+        "default": "annotate",
+        "enum": [
+          "annotate",
+          "inspect_report"
+        ],
+        "description": "Run local antiSMASH BGC annotation ('annotate') or parse an existing JSON/GenBank report ('inspect_report')."
+      },
+      "input_format": {
+        "type": "string",
+        "default": "auto",
+        "enum": [
+          "auto",
+          "fasta",
+          "genbank"
+        ],
+        "description": "Input file format ('auto', 'fasta', or 'genbank')."
+      },
+      "taxon": {
+        "type": "string",
+        "default": "bacteria",
+        "enum": [
+          "bacteria",
+          "fungi"
+        ],
+        "description": "Taxonomic classification passed to antiSMASH --taxon."
+      },
+      "genefinding_tool": {
+        "type": "string",
+        "default": "prodigal",
+        "enum": [
+          "prodigal",
+          "prodigal-m",
+          "glimmerhmm",
+          "none"
+        ],
+        "description": "Gene-finding algorithm passed to --genefinding-tool."
+      },
+      "minimal": {
+        "type": "boolean",
+        "default": true,
+        "description": "Pass --minimal to run core BGC detection modules quickly."
+      },
+      "cb_knownclusters": {
+        "type": "boolean",
+        "default": false,
+        "description": "Enable --cb-knownclusters (KnownClusterBlast vs MIBiG) when not using minimal-only mode."
+      },
+      "cpus": {
+        "type": "integer",
+        "default": 2,
+        "minimum": 1,
+        "maximum": 32,
+        "description": "Number of CPU workers passed to antiSMASH --cpus."
+      },
+      "timeout": {
+        "type": "integer",
+        "default": 300,
+        "minimum": 10,
+        "maximum": 1800,
+        "description": "Subprocess timeout in seconds."
+      },
+      "report": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "description": "Existing antiSMASH JSON or GenBank report (inline text or readable file path) for operation='inspect_report'."
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "operation",
+      "tool",
+      "antismash_version",
+      "inference_executed",
+      "taxon",
+      "record_count",
+      "region_count",
+      "product_counts",
+      "regions"
+    ],
+    "properties": {
+      "operation": {
+        "type": "string"
+      },
+      "tool": {
+        "type": "string",
+        "const": "antiSMASH"
+      },
+      "antismash_version": {
+        "type": "string"
+      },
+      "inference_executed": {
+        "type": "boolean"
+      },
+      "taxon": {
+        "type": "string"
+      },
+      "record_count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "region_count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "product_counts": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "regions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "record_id",
+            "region_id",
+            "region_number",
+            "product_types",
+            "start",
+            "end",
+            "length",
+            "most_similar_cluster",
+            "enzymes"
+          ],
+          "properties": {
+            "record_id": {
+              "type": "string"
+            },
+            "region_id": {
+              "type": "string"
+            },
+            "region_number": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "product_types": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "length": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "most_similar_cluster": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "accession": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "cluster_type": {
+                  "type": "string"
+                },
+                "similarity_pct": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false
+            },
+            "enzymes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "locus_tag",
+                  "gene",
+                  "product",
+                  "gene_kind",
+                  "gene_functions",
+                  "location",
+                  "protein_length"
+                ],
+                "properties": {
+                  "locus_tag": {
+                    "type": "string"
+                  },
+                  "gene": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "product": {
+                    "type": "string"
+                  },
+                  "gene_kind": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "gene_functions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "location": {
+                    "type": "string"
+                  },
+                  "protein_length": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "binaries": [
+    "antismash"
+  ]
+}

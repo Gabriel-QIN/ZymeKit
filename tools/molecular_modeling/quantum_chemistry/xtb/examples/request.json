@@ -1,0 +1,12 @@
+{
+  "xyz": null,
+  "input_path": "examples/glycine.xyz",
+  "operation": "opt",
+  "method": "gfn2",
+  "charge": 0,
+  "uhf": 0,
+  "solvent": "water",
+  "opt_level": "normal",
+  "threads": 2,
+  "timeout": 120
+}

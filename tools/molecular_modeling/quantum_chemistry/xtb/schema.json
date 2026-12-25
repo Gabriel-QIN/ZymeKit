@@ -1,0 +1,127 @@
+{
+  "description": "Run semi-empirical GFN2-xTB, GFN1-xTB, or GFN-FF geometry optimization, single-point energy, or Hessian frequency calculations with optional ALPB implicit solvation.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+      "xyz": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 1000000,
+        "default": null,
+        "description": "Inline XYZ coordinate block (mutually exclusive with input_path)."
+      },
+      "input_path": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "default": null,
+        "description": "Path to an input .xyz file relative to cwd or the toolkit directory."
+      },
+      "operation": {
+        "type": "string",
+        "enum": ["opt", "sp", "hess", "ohess"],
+        "default": "opt",
+        "description": "Calculation mode: geometry optimization ('opt'), single-point ('sp'), input Hessian ('hess'), or optimize+Hessian ('ohess')."
+      },
+      "method": {
+        "type": "string",
+        "enum": ["gfn2", "gfn1", "gfnff"],
+        "default": "gfn2",
+        "description": "Hamiltonian or force field: GFN2-xTB ('gfn2'), GFN1-xTB ('gfn1'), or GFN-FF ('gfnff')."
+      },
+      "charge": {
+        "type": "integer",
+        "minimum": -10,
+        "maximum": 10,
+        "default": 0,
+        "description": "Net molecular charge."
+      },
+      "uhf": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10,
+        "default": 0,
+        "description": "Number of unpaired electrons (N_alpha - N_beta)."
+      },
+      "solvent": {
+        "type": ["string", "null"],
+        "enum": [
+          null, "acetone", "acetonitrile", "aniline", "benzaldehyde", "benzene",
+          "ch2cl2", "chcl3", "cs2", "dioxane", "dmf", "dmso", "ethanol", "ether",
+          "ethylacetate", "furane", "hexadecane", "hexane", "methanol", "nitromethane",
+          "octanol", "woctanol", "phenol", "toluene", "thf", "water"
+        ],
+        "default": null,
+        "description": "Optional ALPB implicit solvent name (e.g. 'water'), or null for gas phase."
+      },
+      "opt_level": {
+        "type": "string",
+        "enum": ["crude", "sloppy", "loose", "normal", "tight", "verytight"],
+        "default": "normal",
+        "description": "ANCopt convergence threshold for 'opt' and 'ohess'."
+      },
+      "threads": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 32,
+        "default": 2,
+        "description": "Number of OpenMP threads passed to xtb (-P)."
+      },
+      "timeout": {
+        "type": "integer",
+        "minimum": 5,
+        "maximum": 600,
+        "default": 120,
+        "description": "Subprocess timeout in seconds."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "operation",
+      "method",
+      "backend",
+      "xtb_version",
+      "atom_count",
+      "charge",
+      "uhf",
+      "solvent",
+      "total_energy_eh",
+      "gradient_norm",
+      "homo_lumo_gap_ev",
+      "dipole_debye",
+      "total_free_energy_eh",
+      "lowest_frequency_cm1",
+      "imaginary_frequencies",
+      "partial_charges",
+      "optimized_xyz"
+    ],
+    "properties": {
+      "operation": {"type": "string", "enum": ["opt", "sp", "hess", "ohess"]},
+      "method": {"type": "string", "enum": ["gfn2", "gfn1", "gfnff"]},
+      "backend": {"type": "string", "const": "xtb"},
+      "xtb_version": {"type": "string"},
+      "atom_count": {"type": "integer", "minimum": 1},
+      "charge": {"type": "integer"},
+      "uhf": {"type": "integer", "minimum": 0},
+      "solvent": {"type": ["string", "null"]},
+      "total_energy_eh": {"type": "number"},
+      "gradient_norm": {"type": ["number", "null"]},
+      "homo_lumo_gap_ev": {"type": ["number", "null"]},
+      "dipole_debye": {"type": ["number", "null"]},
+      "total_free_energy_eh": {"type": ["number", "null"]},
+      "lowest_frequency_cm1": {"type": ["number", "null"]},
+      "imaginary_frequencies": {"type": ["integer", "null"], "minimum": 0},
+      "partial_charges": {
+        "type": ["array", "null"],
+        "items": {"type": "number"}
+      },
+      "optimized_xyz": {"type": ["string", "null"]}
+    }
+  },
+  "assets": [],
+  "binaries": ["xtb"]
+}

@@ -1,0 +1,114 @@
+{
+  "description": "Parameterize small-molecule ligands and cofactors with OpenFF Sage SMIRNOFF force fields, assign AM1-BCC or Gasteiger partial charges, build an OpenFF Interchange and OpenMM System, and optionally export OpenMM XML, AMBER, and GROMACS files.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+      "smiles": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 10000,
+        "default": null,
+        "description": "Inline ligand SMILES string (3D conformer generated via RDKit ETKDGv3)."
+      },
+      "sdf": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 1000000,
+        "default": null,
+        "description": "Inline 3D MDL SDF/MOL structure text."
+      },
+      "input_path": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "default": null,
+        "description": "Path to an input .sdf or .mol ligand file relative to cwd or toolkit directory."
+      },
+      "force_field": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_.-]+\\.offxml$",
+        "default": "openff-2.2.0.offxml",
+        "description": "SMIRNOFF force-field file name from openff-forcefields (e.g. 'openff-2.2.0.offxml', 'openff-2.2.1.offxml')."
+      },
+      "charge_method": {
+        "type": "string",
+        "enum": ["am1bcc", "gasteiger"],
+        "default": "am1bcc",
+        "description": "Partial atomic charge method ('am1bcc' via AmberTools or 'gasteiger' via RDKit)."
+      },
+      "export_openmm_xml": {
+        "type": "boolean",
+        "default": false,
+        "description": "Include serialized OpenMM System XML in the JSON response."
+      },
+      "output_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional directory to write openmm_system.xml, AMBER (prmtop/inpcrd), and GROMACS (gro/top) files."
+      },
+      "timeout": {
+        "type": "integer",
+        "minimum": 5,
+        "maximum": 600,
+        "default": 120,
+        "description": "Execution timeout budget in seconds."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "operation",
+      "backend",
+      "openff_toolkit_version",
+      "openff_interchange_version",
+      "force_field",
+      "charge_method",
+      "smiles",
+      "n_atoms",
+      "n_bonds",
+      "n_angles",
+      "n_torsions",
+      "n_impropers",
+      "total_charge",
+      "min_partial_charge",
+      "max_partial_charge",
+      "partial_charges",
+      "openmm_system_validated",
+      "openmm_num_forces",
+      "openmm_force_names",
+      "openmm_potential_energy_kcal_mol",
+      "openmm_system_xml",
+      "output_dir",
+      "output_files"
+    ],
+    "properties": {
+      "operation": {"type": "string", "const": "parameterize"},
+      "backend": {"type": "string", "const": "openff"},
+      "openff_toolkit_version": {"type": "string"},
+      "openff_interchange_version": {"type": "string"},
+      "force_field": {"type": "string"},
+      "charge_method": {"type": "string", "enum": ["am1bcc", "gasteiger"]},
+      "smiles": {"type": "string"},
+      "n_atoms": {"type": "integer", "minimum": 1},
+      "n_bonds": {"type": "integer", "minimum": 0},
+      "n_angles": {"type": "integer", "minimum": 0},
+      "n_torsions": {"type": "integer", "minimum": 0},
+      "n_impropers": {"type": "integer", "minimum": 0},
+      "total_charge": {"type": "number"},
+      "min_partial_charge": {"type": "number"},
+      "max_partial_charge": {"type": "number"},
+      "partial_charges": {"type": "array", "items": {"type": "number"}},
+      "openmm_system_validated": {"type": "boolean"},
+      "openmm_num_forces": {"type": "integer", "minimum": 1},
+      "openmm_force_names": {"type": "array", "items": {"type": "string"}},
+      "openmm_potential_energy_kcal_mol": {"type": "number"},
+      "openmm_system_xml": {"type": ["string", "null"]},
+      "output_dir": {"type": ["string", "null"]},
+      "output_files": {"type": "object"}
+    }
+  },
+  "assets": []
+}

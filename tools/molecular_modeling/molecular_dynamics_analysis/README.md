@@ -4,4 +4,4 @@ Trajectory parsing, conformational geometry, and MD analysis.
 
 | Tool | Key | Capability | Devices | Description |
 |---|---|---|---|---|
-| [MDAnalysis](mdanalysis/README.md) | `mdanalysis` | Report reader | CPU | MDAnalysis reads and analyzes molecular dynamics trajectories, wrapped here to validate PDB frames and compute sliced coordinate bounds. |
+| [MDAnalysis](mdanalysis/README.md) | `mdanalysis` | Report reader | CPU | Check all models of an existing PDB trajectory with MDAnalysis. Return coordinate bounds for a frame slice. |

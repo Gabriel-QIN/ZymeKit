@@ -1,0 +1,150 @@
+{
+  "description": "Segment 3D protein structures into structural domains using Merizo (Invariant Point Attention) and return domain boundaries, residue ranges, per-domain lengths, and pIoU confidence.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "pdb_path": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "default": null,
+        "description": "Path to a local PDB coordinate file. Supply either pdb_path or pdb_text."
+      },
+      "pdb_text": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 10000000,
+        "default": null,
+        "description": "Inline PDB coordinate text. Supply either pdb_path or pdb_text."
+      },
+      "chain": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4,
+        "default": "A",
+        "description": "Target PDB chain identifier."
+      },
+      "length_cutoff": {
+        "type": "integer",
+        "minimum": 50,
+        "maximum": 2000,
+        "default": 200,
+        "description": "Domain residue-length cutoff used when iterative re-segmentation is enabled."
+      },
+      "iterate": {
+        "type": "boolean",
+        "default": false,
+        "description": "Enable iterative re-segmentation for domains exceeding length_cutoff residues."
+      },
+      "max_iterations": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 3,
+        "description": "Maximum number of iterative re-segmentation passes."
+      },
+      "return_indices": {
+        "type": "boolean",
+        "default": false,
+        "description": "Include per-residue domain assignments and confidence scores."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "cuda", "auto"],
+        "default": "cpu",
+        "description": "Execution device for Merizo inference."
+      }
+    },
+    "oneOf": [
+      {
+        "required": ["pdb_path"],
+        "properties": {
+          "pdb_path": {"type": "string", "minLength": 1},
+          "pdb_text": {"type": "null"}
+        }
+      },
+      {
+        "required": ["pdb_text"],
+        "properties": {
+          "pdb_text": {"type": "string", "minLength": 1},
+          "pdb_path": {"type": "null"}
+        }
+      }
+    ]
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "operation",
+      "model",
+      "inference_executed",
+      "device",
+      "chain",
+      "nres",
+      "nres_domain",
+      "nres_ndr",
+      "ndom",
+      "chopping",
+      "piou",
+      "domain_lengths",
+      "domains",
+      "residue_indices"
+    ],
+    "properties": {
+      "operation": {"type": "string", "const": "segment"},
+      "model": {"type": "string", "const": "Merizo"},
+      "inference_executed": {"type": "boolean", "const": true},
+      "device": {"type": "string", "enum": ["cpu", "cuda"]},
+      "chain": {"type": "string"},
+      "nres": {"type": "integer", "minimum": 1},
+      "nres_domain": {"type": "integer", "minimum": 0},
+      "nres_ndr": {"type": "integer", "minimum": 0},
+      "ndom": {"type": "integer", "minimum": 0},
+      "chopping": {"type": ["string", "null"]},
+      "piou": {"type": "number", "minimum": 0, "maximum": 1},
+      "domain_lengths": {
+        "type": "array",
+        "items": {"type": "integer", "minimum": 1}
+      },
+      "domains": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["domain_id", "range", "segments", "length", "piou"],
+          "properties": {
+            "domain_id": {"type": "integer", "minimum": 1},
+            "range": {"type": "string"},
+            "segments": {
+              "type": "array",
+              "items": {"type": "string"},
+              "minItems": 1
+            },
+            "length": {"type": "integer", "minimum": 1},
+            "piou": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        }
+      },
+      "residue_indices": {
+        "type": ["array", "null"],
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["residue_number", "domain_id", "confidence"],
+          "properties": {
+            "residue_number": {"type": "integer"},
+            "domain_id": {"type": "integer", "minimum": 0},
+            "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        }
+      }
+    }
+  },
+  "assets": [
+    "predict.py",
+    "weights/weights_part_0.pt",
+    "weights/weights_part_1.pt",
+    "weights/weights_part_2.pt"
+  ]
+}

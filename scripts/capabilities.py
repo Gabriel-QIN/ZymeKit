@@ -20,6 +20,7 @@ LICENSE_REQUIRED_IDS = {"foldx"}
 CATALOG_ONLY_IDS = {"rfd4_proteina"}
 DATABASE_LOOKUP_IDS = {
     "pfam",
+    "pazy",
     "merops",
     "esther",
     "cazy",

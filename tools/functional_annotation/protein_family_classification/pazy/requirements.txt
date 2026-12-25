@@ -1,0 +1,4 @@
+# Standard library only for api.py / test_api.py
+# Optional for example.ipynb visualization and schema validation:
+matplotlib>=3.7
+jsonschema>=4.18

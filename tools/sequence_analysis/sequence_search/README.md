@@ -4,6 +4,7 @@ Homology search against protein sequence databases and profile HMMs.
 
 | Tool | Key | Capability | Devices | Description |
 |---|---|---|---|---|
-| [BLASTp](blastp/README.md) | `blastp` | Local inference | CPU | BLASTp performs local pairwise protein sequence alignment to report HSP identity, length, E-value, and bit score. |
-| [MMseqs2](mmseqs/README.md) | `mmseqs` | Local inference | CPU | MMseqs2 searches a query protein against an inline target collection using fast k-mer prefiltering and local alignment. |
-| [HMMER](hmmsearch/README.md) | `hmmsearch` | Local inference | CPU | HMMER builds a temporary profile HMM from an aligned protein set and scores target sequences for remote homology. |
+| [BLASTp](blastp/README.md) | `blastp` | Local inference | CPU | Pairwise BLASTp on two supplied strings, no external database. |
+| [MMseqs2](mmseqs/README.md) | `mmseqs` | Local inference | CPU | Search an inline protein FASTA collection with one supplied protein query. |
+| [HMMER](hmmsearch/README.md) | `hmmsearch` | Local inference | CPU | Score supplied targets against a temporary profile built from an existing alignment. |
+| [DIAMOND](diamond/README.md) | `diamond` | Local inference | CPU | Fast protein homology alignment using DIAMOND (makedb + blastp) on inline sequences or FASTA files. |

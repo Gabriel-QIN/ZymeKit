@@ -1,0 +1,6 @@
+{
+  "pdb_path": "examples/1ubi.pdb",
+  "chain": "A",
+  "mutations": ["L8A", "I44A", "K48R"],
+  "device": "cpu"
+}

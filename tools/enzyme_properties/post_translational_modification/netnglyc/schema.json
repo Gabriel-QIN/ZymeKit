@@ -1,0 +1,94 @@
+{
+  "description": "Scan enzyme sequences and optional 3D PDB/mmCIF structures for N-linked glycosylation sequons (N-X-S/T and optional N-X-C) using Gupta & Brunak consensus propensity scoring, FreeSASA solvent accessibility, and catalytic-pocket proximity risk assessment.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "sequence": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Amino-acid sequence (used in sequence-only mode or validated against structure)."
+      },
+      "pdb_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to input PDB or mmCIF structure file (mutually exclusive with pdb)."
+      },
+      "pdb": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Inline PDB coordinate text."
+      },
+      "chain": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional single-character chain ID to evaluate."
+      },
+      "active_site_residues": {
+        "type": ["array", "null"],
+        "items": {"type": "integer"},
+        "default": null,
+        "description": "Optional 1-based catalytic residue IDs used to evaluate active-site steric occlusion risk."
+      },
+      "active_site_radius": {
+        "type": "number",
+        "minimum": 2.0,
+        "maximum": 50.0,
+        "default": 12.0,
+        "description": "Heavy-atom distance threshold in Angstroms flagging HIGH eukaryotic expression risk."
+      },
+      "score_threshold": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "default": 0.5,
+        "description": "Minimum consensus glycosylation propensity required to predict glycosylation."
+      },
+      "rsa_threshold": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "default": 0.2,
+        "description": "Relative solvent accessibility threshold distinguishing exposed vs buried Asn."
+      },
+      "include_nxc": {
+        "type": "boolean",
+        "default": false,
+        "description": "Include rare non-canonical N-X-C sequons in addition to N-X-S/T."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "operation",
+      "backend",
+      "mode",
+      "sequence_length",
+      "sequence",
+      "score_threshold",
+      "rsa_threshold",
+      "active_site_radius",
+      "total_sequons",
+      "predicted_glycosylated_count",
+      "high_risk_count",
+      "sites"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {"type": "string", "const": "predict"},
+      "backend": {"type": "string"},
+      "mode": {"type": "string", "enum": ["structure", "sequence"]},
+      "sequence_length": {"type": "integer", "minimum": 3},
+      "sequence": {"type": "string"},
+      "score_threshold": {"type": "number"},
+      "rsa_threshold": {"type": ["number", "null"]},
+      "active_site_radius": {"type": ["number", "null"]},
+      "total_sequons": {"type": "integer", "minimum": 0},
+      "predicted_glycosylated_count": {"type": "integer", "minimum": 0},
+      "high_risk_count": {"type": "integer", "minimum": 0},
+      "sites": {"type": "array", "items": {"type": "object"}}
+    }
+  },
+  "assets": []
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Structure-aware zero-shot mutation effect scoring using AI4Protein/ProSST-20 with 3D structure quantization.",
+  "assets": ["config.json", "model.safetensors"],
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "pdb_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to an input PDB structure file (mutually exclusive with 'pdb_text')."
+      },
+      "pdb_text": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Inline PDB coordinate text (mutually exclusive with 'pdb_path')."
+      },
+      "mutations": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 200,
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Za-z][1-9][0-9]*[A-Za-z]$"
+        },
+        "description": "List of single-site amino-acid substitutions in standard 1-indexed format (e.g., ['L8A', 'I44A', 'K48R'])."
+      },
+      "chain": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional chain ID to extract from the PDB structure before structure quantization and mutation indexing."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu",
+        "description": "Compute device for ProSST-20 inference. Explicit 'cuda' fails if unavailable; 'auto' falls back to CPU."
+      },
+      "max_batch_nodes": {
+        "type": "integer",
+        "minimum": 100,
+        "maximum": 20000,
+        "default": 3000,
+        "description": "Maximum residue subgraph nodes batched together during 3D structure quantization."
+      }
+    },
+    "required": ["mutations"],
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "model": {"type": "string", "const": "AI4Protein/ProSST-20"},
+      "inference_executed": {"type": "boolean", "const": true},
+      "device": {"type": "string", "enum": ["cpu", "cuda"]},
+      "chain": {"type": "string"},
+      "sequence_length": {"type": "integer", "minimum": 1},
+      "sequence": {"type": "string"},
+      "structure_vocab_size": {"type": "integer", "const": 20},
+      "predictions": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "mutation": {"type": "string"},
+            "position": {"type": "integer", "minimum": 1},
+            "wild_type": {"type": "string"},
+            "mutant": {"type": "string"},
+            "structure_token": {"type": "integer", "minimum": 0, "maximum": 19},
+            "score": {"type": "number"},
+            "rank": {"type": "integer", "minimum": 1}
+          },
+          "required": [
+            "mutation",
+            "position",
+            "wild_type",
+            "mutant",
+            "structure_token",
+            "score",
+            "rank"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "score_semantics": {"type": "string"}
+    },
+    "required": [
+      "model",
+      "inference_executed",
+      "device",
+      "chain",
+      "sequence_length",
+      "sequence",
+      "structure_vocab_size",
+      "predictions",
+      "score_semantics"
+    ],
+    "additionalProperties": false
+  }
+}

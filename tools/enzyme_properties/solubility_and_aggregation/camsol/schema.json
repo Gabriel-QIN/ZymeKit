@@ -1,0 +1,114 @@
+{
+  "description": "Compute intrinsic and structure-corrected CamSol protein solubility profiles, identify solvent-exposed poorly soluble surface patches via FreeSASA and 10 A spatial neighborhood weighting, and suggest rational solubility-enhancing mutations.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "sequence": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Protein amino-acid sequence (used in sequence-only mode or validated against structure)."
+      },
+      "pdb_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to input PDB or mmCIF structure file (mutually exclusive with pdb)."
+      },
+      "pdb": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Inline PDB structure text (mutually exclusive with pdb_path)."
+      },
+      "chain": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional single-character chain ID to evaluate from the 3D structure."
+      },
+      "ph": {
+        "type": "number",
+        "exclusiveMinimum": 0.0,
+        "maximum": 14.0,
+        "default": 7.0,
+        "description": "Solution pH in (0, 14] for Henderson-Hasselbalch side-chain charge weighting."
+      },
+      "window_size": {
+        "type": "integer",
+        "minimum": 3,
+        "maximum": 15,
+        "default": 7,
+        "description": "Odd smoothing window length for the intrinsic CamSol profile."
+      },
+      "radius": {
+        "type": "number",
+        "minimum": 4.0,
+        "maximum": 20.0,
+        "default": 10.0,
+        "description": "3D spatial patch radius in Angstroms for structure-based surface solubility."
+      },
+      "rsa_threshold": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "default": 0.2,
+        "description": "Relative solvent accessibility (RSA) threshold classifying surface residues."
+      },
+      "suggest_mutations": {
+        "type": "boolean",
+        "default": true,
+        "description": "Suggest single-point surface substitutions improving predicted solubility."
+      },
+      "exclude_positions": {
+        "type": ["array", "null"],
+        "items": {"type": "integer"},
+        "default": null,
+        "description": "Optional 1-based residue positions (e.g., catalytic residues) protected from mutation."
+      },
+      "top_n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50,
+        "default": 10,
+        "description": "Maximum number of hotspots and mutation suggestions returned."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "operation",
+      "backend",
+      "mode",
+      "sequence_length",
+      "sequence",
+      "ph",
+      "window_size",
+      "radius",
+      "rsa_threshold",
+      "intrinsic_solubility_score",
+      "surface_solubility_score",
+      "low_solubility_residue_count",
+      "hotspots",
+      "mutation_suggestions",
+      "residues"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {"type": "string", "const": "predict"},
+      "backend": {"type": "string"},
+      "mode": {"type": "string", "enum": ["structure", "sequence"]},
+      "sequence_length": {"type": "integer", "minimum": 5},
+      "sequence": {"type": "string"},
+      "ph": {"type": "number"},
+      "window_size": {"type": "integer"},
+      "radius": {"type": ["number", "null"]},
+      "rsa_threshold": {"type": ["number", "null"]},
+      "intrinsic_solubility_score": {"type": "number"},
+      "surface_solubility_score": {"type": ["number", "null"]},
+      "low_solubility_residue_count": {"type": "integer", "minimum": 0},
+      "hotspots": {"type": "array", "items": {"type": "object"}},
+      "mutation_suggestions": {"type": "array", "items": {"type": "object"}},
+      "residues": {"type": "array", "items": {"type": "object"}}
+    }
+  },
+  "assets": []
+}

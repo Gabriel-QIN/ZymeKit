@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Predict residue pKa values, 3D microenvironment shifts, burial percentages, and pH-dependent protonation states from a PDB structure using PROPKA3.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "pdb_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to an input PDB structure file (mutually exclusive with 'pdb_text')."
+      },
+      "pdb_text": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Inline PDB coordinate text (mutually exclusive with 'pdb_path')."
+      },
+      "ph": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 14.0,
+        "default": 7.0,
+        "description": "Solution pH used to evaluate residue protonation state and net folded/unfolded protein charge."
+      },
+      "chain": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional chain ID filter applied to reported ionizable residues (full structure is retained during electrostatic calculation)."
+      },
+      "query_residues": {
+        "type": ["array", "null"],
+        "default": null,
+        "items": {"type": "string"},
+        "description": "Optional residue selectors to highlight in 'queried_residues' (e.g., ['A:179', 'A:204', 'ASP179', '291'])."
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "backend_version": {
+        "type": "string",
+        "description": "Installed PROPKA3 library version."
+      },
+      "ph": {
+        "type": "number",
+        "description": "Evaluated pH value."
+      },
+      "num_ionizable_residues": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Total number of titratable residues reported."
+      },
+      "folded_charge": {
+        "type": "number",
+        "description": "Net charge of the folded conformation at the specified pH."
+      },
+      "unfolded_charge": {
+        "type": "number",
+        "description": "Net charge of the unfolded model-pKa reference state at the specified pH."
+      },
+      "protonated_count": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Number of reported residues predominantly protonated at the specified pH (pH < pKa)."
+      },
+      "deprotonated_count": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Number of reported residues predominantly deprotonated at the specified pH (pH >= pKa)."
+      },
+      "residues": {
+        "type": "array",
+        "description": "Per-residue pKa predictions and microenvironment properties.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "resname": {"type": "string"},
+            "residue_type": {"type": "string"},
+            "chain": {"type": "string"},
+            "resseq": {"type": "integer"},
+            "pka": {"type": "number"},
+            "model_pka": {"type": "number"},
+            "pka_shift": {"type": "number"},
+            "buried_pct": {"type": "number", "minimum": 0, "maximum": 100},
+            "charge_at_ph": {"type": "number"},
+            "protonation_state": {"type": "string", "enum": ["protonated", "deprotonated"]}
+          },
+          "required": [
+            "resname",
+            "residue_type",
+            "chain",
+            "resseq",
+            "pka",
+            "model_pka",
+            "pka_shift",
+            "buried_pct",
+            "charge_at_ph",
+            "protonation_state"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "queried_residues": {
+        "type": "array",
+        "description": "Subset of residue entries matching 'query_residues' (empty when none requested).",
+        "items": {
+          "type": "object",
+          "properties": {
+            "resname": {"type": "string"},
+            "residue_type": {"type": "string"},
+            "chain": {"type": "string"},
+            "resseq": {"type": "integer"},
+            "pka": {"type": "number"},
+            "model_pka": {"type": "number"},
+            "pka_shift": {"type": "number"},
+            "buried_pct": {"type": "number", "minimum": 0, "maximum": 100},
+            "charge_at_ph": {"type": "number"},
+            "protonation_state": {"type": "string", "enum": ["protonated", "deprotonated"]}
+          },
+          "required": [
+            "resname",
+            "residue_type",
+            "chain",
+            "resseq",
+            "pka",
+            "model_pka",
+            "pka_shift",
+            "buried_pct",
+            "charge_at_ph",
+            "protonation_state"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "backend_version",
+      "ph",
+      "num_ionizable_residues",
+      "folded_charge",
+      "unfolded_charge",
+      "protonated_count",
+      "deprotonated_count",
+      "residues",
+      "queried_residues"
+    ],
+    "additionalProperties": false
+  },
+  "assets": []
+}

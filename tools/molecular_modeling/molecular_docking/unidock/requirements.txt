@@ -1,0 +1,4 @@
+# Requires unidock (>=1.1) and obabel on PATH.
+rdkit>=2023.9
+meeko>=0.5
+matplotlib>=3.7

@@ -1,0 +1,4 @@
+# antiSMASH 7.1.0 environment (install via conda/bioconda or install.sh)
+# Optional for example.ipynb visualization and schema validation:
+matplotlib>=3.7
+jsonschema>=4.18

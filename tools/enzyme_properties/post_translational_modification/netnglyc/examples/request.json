@@ -1,0 +1,11 @@
+{
+  "sequence": null,
+  "pdb_path": "examples/1AMY.pdb",
+  "pdb": null,
+  "chain": "A",
+  "active_site_residues": [179, 204, 289],
+  "active_site_radius": 12.0,
+  "score_threshold": 0.5,
+  "rsa_threshold": 0.2,
+  "include_nxc": false
+}

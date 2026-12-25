@@ -1,0 +1,2 @@
+# DIAMOND CLI binary is installed via conda/bioconda or system package manager:
+#   conda install -c bioconda diamond

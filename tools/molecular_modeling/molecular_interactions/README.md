@@ -1,8 +1,8 @@
 # Molecular Interactions
 
-Non-covalent protein–ligand interaction profiling and interaction fingerprints.
+Non-covalent protein-ligand interaction profiling and interaction fingerprints.
 
 | Tool | Key | Capability | Devices | Description |
 |---|---|---|---|---|
-| [PLIP](plip/README.md) | `plip` | Report reader | CPU | PLIP detects and classifies non-covalent protein-ligand interactions in 3D PDB complexes and reports binding-site and contact counts. |
-| [ProLIF](prolif/README.md) | `prolif` | Local inference | CPU | ProLIF encodes non-covalent protein-ligand interactions into geometric fingerprints and counts residue-pair contacts across 3D structures. |
+| [PLIP](plip/README.md) | `plip` | Report reader | CPU | Count sites and interactions in a PLIP XML report for one existing PDB model. |
+| [ProLIF](prolif/README.md) | `prolif` | Local inference | CPU | Count ProLIF contacts between two supplied MOL2 or SDF molecules sharing one coordinate frame. |

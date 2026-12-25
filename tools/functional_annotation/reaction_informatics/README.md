@@ -1,15 +1,15 @@
 # Reaction Informatics
 
-Reaction fingerprints, atom mapping, enzyme–reaction retrieval, and cheminformatics.
+Reaction fingerprints, atom mapping, enzyme-reaction retrieval, and cheminformatics.
 
 | Tool | Key | Capability | Devices | Description |
 |---|---|---|---|---|
-| [SelenzymeRF](selenzymerf/README.md) | `selenzymerf` | Local inference | CPU | SelenzymeRF ranks candidate enzymes for a query reaction SMILES using atom-mapped fragment similarity, or looks up MetaNetX reaction cross-references. |
-| [ClipZyme](clipzyme/README.md) | `clipzyme` | Local inference | CPU · GPU | ClipZyme encodes atom-mapped reaction SMILES into 1,280-dimensional contrastive embeddings to rank candidate enzymes from a local screening index. |
-| [Reaction2EC](reaction2ec/README.md) | `reaction2ec` | Database lookup | CPU | Reaction2EC maps reaction SMILES or Rhea identifiers to EC numbers offline using local Rhea reaction tables and component-trigram similarity. |
-| [EnzymeCAGE](enzymecage/README.md) | `enzymecage` | Local inference | CPU · GPU | EnzymeCAGE scores enzyme-reaction compatibility over precomputed GVP pocket, ESM-C, and DRFP feature bundles using a pretrained geometric model. |
-| [Reaction2Enzyme](reaction2enzyme/README.md) | `reaction2enzyme` | Database lookup | CPU | Reaction2Enzyme retrieves UniProt enzyme accessions from reaction SMILES or Rhea IDs offline using local Rhea tables and component-trigram matching. |
-| [RXNMapper](rxnmapper/README.md) | `rxnmapper` | Local inference | CPU · GPU | RXNMapper performs unsupervised atom-to-atom mapping on a reaction SMILES using an ALBERT Transformer and returns the mapped reaction and confidence. |
-| [DRFP](drfp/README.md) | `drfp` | Local inference | CPU | DRFP computes an alignment-free binary differential reaction fingerprint from a single reaction SMILES with configurable width and radius options. |
-| [RXNFP](rxnfp/README.md) | `rxnfp` | Local inference | CPU · GPU | RXNFP encodes a reaction SMILES into a 256-dimensional BERT fingerprint or returns ranked softmax reaction class scores over 50 classes. |
-| [RDKit](rdkit/README.md) | `rdkit` | Local inference | CPU | RDKit parses a single inline SMILES or SDF record to compute its molecular formula, average molecular mass, and optional exact monoisotopic mass. |
+| [SelenzymeRF](selenzymerf/README.md) | `selenzymerf` | Local inference | CPU | Retrieve and rank candidate enzymes for a query reaction SMILES using SelenzymeRF (RXNMapper atom mapping plus Morgan and reacting-fragment similarity), or look up one MetaNetX reaction with operation='lookup_reaction'. |
+| [ClipZyme](clipzyme/README.md) | `clipzyme` | Local inference | CPU · GPU | Encode an atom-mapped biochemical reaction with pretrained CLIPZyme and rank candidate enzymes from the screening index by cosine similarity. |
+| [Reaction2EC](reaction2ec/README.md) | `reaction2ec` | Database lookup | CPU | Search EC numbers by Rhea reaction SMILES (exact and similarity-ranked against rhea-reaction-smiles.tsv) or look up exact EC cross-references by Rhea identifier. |
+| [EnzymeCAGE](enzymecage/README.md) | `enzymecage` | Local inference | CPU · GPU | Score enzyme-reaction compatibility pairs using pretrained EnzymeCAGE (GVP geometric pocket + ESM-C 600M + DRFP features). |
+| [Reaction2Enzyme](reaction2enzyme/README.md) | `reaction2enzyme` | Database lookup | CPU | Search UniProt enzyme accessions by Rhea reaction SMILES (exact and similarity-ranked against rhea-reaction-smiles.tsv) or look up exact accessions by Rhea identifier. |
+| [RXNMapper](rxnmapper/README.md) | `rxnmapper` | Local inference | CPU · GPU | Map atoms in one supplied reaction SMILES with RXNMapper. Report the actual ALBERT device. |
+| [DRFP](drfp/README.md) | `drfp` | Local inference | CPU | Compute a binary DRFP reaction fingerprint with selectable width, radius, ring, rooting and hydrogen options. |
+| [RXNFP](rxnfp/README.md) | `rxnfp` | Local inference | CPU · GPU | Compute a 256-element RXNFP fingerprint by default or classify one reaction SMILES with task=classify. The classifier returns ranked numeric class IDs and softmax scores over 50 outputs. |
+| [RDKit](rdkit/README.md) | `rdkit` | Local inference | CPU | Calculate molecular formula and average mass with RDKit from one inline SMILES or SDF record. Exact mass and isotope-aware formulas are optional. |

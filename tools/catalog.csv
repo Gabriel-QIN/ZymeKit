@@ -124,3 +124,25 @@ order,module,categories,category,web_id,id,title,mode,category_order
 175,Functional Annotation,function_and_ec_prediction,function_and_ec_prediction,,enzgfm,EnzGFM,standalone,99
 185,Enzyme Properties,thermostability_and_optimal_temperature,thermostability_and_optimal_temperature,,seq2tm,Seq2Tm,standalone,99
 190,Structure Analysis,metal_binding_sites,metal_binding_sites,,prime,PRIME,standalone,1
+201,Sequence Analysis,Metagenomic Gene Prediction,metagenomic_gene_prediction,pyrodigal,pyrodigal,Pyrodigal,local,1
+202,Sequence Analysis,Sequence Search,sequence_search,diamond,diamond,DIAMOND,local,1
+203,Sequence Analysis,Protein Representation,protein_representation,prostt5,prostt5,ProstT5,native,4
+204,Evolutionary Analysis,Ancestral Sequence Reconstruction,ancestral_sequence_reconstruction,grasp,grasp,GRASP,native,9
+205,Evolutionary Analysis,Ancestral Sequence Reconstruction,ancestral_sequence_reconstruction,fireprot_asr,fireprot_asr,FireProt-ASR,native,9
+206,Functional Annotation,Protein Family Classification,protein_family_classification,pazy,pazy,PAZy,local,9
+207,Functional Annotation,Protein Family Classification,protein_family_classification,antismash,antismash,antiSMASH,native,9
+208,Structure Analysis,Domain Segmentation,domain_segmentation,merizo,merizo,Merizo,native,21
+209,Structure Analysis,Domain Segmentation,domain_segmentation,chainsaw,chainsaw,Chainsaw,native,21
+210,Enzyme Properties,Electrostatics & Residue pKa,electrostatics_and_pka,propka3,propka3,PROPKA3,local,24
+211,Enzyme Properties,Solubility & Aggregation,solubility_and_aggregation,camsol,camsol,CamSol,local,26
+212,Enzyme Properties,Post-Translational Modification,post_translational_modification,netnglyc,netnglyc,NetNGlyc,local,28
+213,Protein Engineering,Mutation Effects,mutation_effects,prosst,prosst,ProSST,native,30
+214,Protein Engineering,Mutation Effects,mutation_effects,gemme,gemme,GEMME,native,30
+215,Protein Engineering,Disulfide Engineering,disulfide_engineering,disulfide_by_design,disulfide_by_design,Disulfide by Design 2,local,31
+216,Protein Engineering,Protein Design,protein_design,riff_diff,riff_diff,Riff-Diff,native,32
+217,Molecular Modeling,Molecular Docking,molecular_docking,unidock,unidock,Uni-Dock,native,33
+218,Molecular Modeling,Molecular Docking,molecular_docking,dynamicbind,dynamicbind,DynamicBind,native,33
+219,Molecular Modeling,Ligand Parameterization & Electrostatics,ligand_parameterization_and_electrostatics,ambertools,ambertools,AmberTools,local,38
+220,Molecular Modeling,Ligand Parameterization & Electrostatics,ligand_parameterization_and_electrostatics,openff,openff,OpenFF Toolkit,local,38
+221,Molecular Modeling,Ligand Parameterization & Electrostatics,ligand_parameterization_and_electrostatics,pdb2pqr_apbs,pdb2pqr_apbs,PDB2PQR + APBS,local,38
+222,Molecular Modeling,Quantum Chemistry,quantum_chemistry,xtb,xtb,xTB,local,39

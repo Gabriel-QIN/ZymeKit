@@ -1,0 +1,142 @@
+{
+  "description": "Predict protein structural domain boundaries and confidence scores from PDB or mmCIF structures using Chainsaw (fully convolutional neural network over distance and secondary-structure matrices).",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "pdb_path": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "default": null,
+        "description": "Path to a local .pdb or .cif structure file. Supply either pdb_path or pdb_text."
+      },
+      "pdb_text": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 10000000,
+        "default": null,
+        "description": "Inline PDB or mmCIF structure text. Supply either pdb_path or pdb_text."
+      },
+      "structure_format": {
+        "type": "string",
+        "enum": ["auto", "pdb", "cif"],
+        "default": "auto",
+        "description": "Format hint when supplying inline pdb_text."
+      },
+      "chain": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 4,
+        "default": null,
+        "description": "Target chain identifier. When null, selects the first chain in the structure."
+      },
+      "min_domain_length": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000,
+        "default": 30,
+        "description": "Minimum residue length for a predicted domain during post-processing."
+      },
+      "min_ss_components": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 20,
+        "default": 2,
+        "description": "Minimum number of secondary structure elements required per domain."
+      },
+      "remove_disordered_domain_threshold": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.35,
+        "description": "Minimum secondary-structure fraction threshold for retaining a domain."
+      },
+      "post_process_domains": {
+        "type": "boolean",
+        "default": true,
+        "description": "Apply secondary-structure trimming and minimum domain filtering."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "cuda", "auto"],
+        "default": "cpu",
+        "description": "Execution device for Chainsaw inference."
+      }
+    },
+    "oneOf": [
+      {
+        "required": ["pdb_path"],
+        "properties": {
+          "pdb_path": {"type": "string", "minLength": 1},
+          "pdb_text": {"type": "null"}
+        }
+      },
+      {
+        "required": ["pdb_text"],
+        "properties": {
+          "pdb_text": {"type": "string", "minLength": 1},
+          "pdb_path": {"type": "null"}
+        }
+      }
+    ]
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "operation",
+      "model",
+      "inference_executed",
+      "device",
+      "chain",
+      "sequence_md5",
+      "nres",
+      "ndom",
+      "chopping",
+      "confidence",
+      "residue_ranges",
+      "domains"
+    ],
+    "properties": {
+      "operation": {"type": "string", "const": "segment"},
+      "model": {"type": "string", "const": "Chainsaw-v3"},
+      "inference_executed": {"type": "boolean", "const": true},
+      "device": {"type": "string", "enum": ["cpu", "cuda"]},
+      "chain": {"type": "string"},
+      "sequence_md5": {"type": "string"},
+      "nres": {"type": "integer", "minimum": 1},
+      "ndom": {"type": "integer", "minimum": 0},
+      "chopping": {"type": ["string", "null"]},
+      "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+      "residue_ranges": {
+        "type": "array",
+        "items": {"type": "string"}
+      },
+      "domains": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["domain_id", "range", "segments", "length"],
+          "properties": {
+            "domain_id": {"type": "integer", "minimum": 1},
+            "range": {"type": "string"},
+            "segments": {
+              "type": "array",
+              "items": {"type": "string"},
+              "minItems": 1
+            },
+            "length": {"type": "integer", "minimum": 1}
+          }
+        }
+      }
+    }
+  },
+  "assets": [
+    "get_predictions.py",
+    "saved_models/model_v3/weights.pt",
+    "saved_models/model_v3/config.json",
+    "saved_models/model_v3/feature_config.json",
+    "stride/stride"
+  ]
+}

@@ -1,0 +1,5 @@
+openff-toolkit>=0.16
+openff-interchange>=0.4
+openmm>=8.1
+rdkit>=2023.9
+matplotlib>=3.7

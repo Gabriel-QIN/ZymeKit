@@ -1,0 +1,10 @@
+{
+  "smiles": null,
+  "sdf": null,
+  "input_path": "examples/aspirin.sdf",
+  "force_field": "openff-2.2.0.offxml",
+  "charge_method": "am1bcc",
+  "export_openmm_xml": false,
+  "output_dir": null,
+  "timeout": 120
+}

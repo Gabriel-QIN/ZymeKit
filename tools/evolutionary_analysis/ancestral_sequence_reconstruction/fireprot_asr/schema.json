@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Automated FireProt-ASR ancestral sequence reconstruction pipeline orchestrating sequence dereplication, MAFFT alignment, IQ-TREE ML phylogeny with empirical Bayes ASR, clade gap handling, and ancestral candidate ranking.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "query_sequence": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "description": "Target protein sequence (amino acids) to anchor lineage tracking and candidate ranking."
+      },
+      "query_id": {
+        "type": "string",
+        "default": "Query",
+        "pattern": "^[A-Za-z0-9_.-]{1,80}$",
+        "description": "Identifier assigned to query_sequence in the alignment and phylogenetic tree."
+      },
+      "homologs_fasta": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "description": "Unaligned homologous protein sequences in FASTA format."
+      },
+      "aligned_fasta": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "description": "Optional pre-aligned MSA in FASTA format (skips dereplication and MAFFT alignment)."
+      },
+      "outgroup": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "pattern": "^[A-Za-z0-9_.-]{1,80}$",
+        "description": "Optional taxon ID passed to IQ-TREE -o for outgroup rooting."
+      },
+      "identity_threshold": {
+        "type": "number",
+        "default": 0.9,
+        "minimum": 0.5,
+        "maximum": 1.0,
+        "description": "Redundancy dereplication identity threshold for homologs (always preserves query_id and outgroup)."
+      },
+      "min_length_ratio": {
+        "type": "number",
+        "default": 0.5,
+        "minimum": 0.1,
+        "maximum": 1.0,
+        "description": "Minimum homolog length relative to query_sequence."
+      },
+      "max_length_ratio": {
+        "type": "number",
+        "default": 1.5,
+        "minimum": 1.0,
+        "maximum": 3.0,
+        "description": "Maximum homolog length relative to query_sequence."
+      },
+      "model": {
+        "type": "string",
+        "default": "LG",
+        "enum": [
+          "LG",
+          "JTT",
+          "WAG",
+          "Q.pfam",
+          "MFP"
+        ],
+        "description": "IQ-TREE amino-acid substitution model (or 'MFP' for ModelFinder)."
+      },
+      "gamma_categories": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "default": 4,
+        "minimum": 2,
+        "maximum": 16,
+        "description": "Discrete gamma rate categories (+G) appended to fixed substitution models."
+      },
+      "gap_threshold": {
+        "type": "number",
+        "default": 0.5,
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "description": "Minimum fraction of non-gap descendant tips at a site for an ancestor to retain a residue."
+      },
+      "posterior_threshold": {
+        "type": "number",
+        "default": 0.8,
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "description": "Posterior probability cutoff for high-confidence ancestral site counts."
+      },
+      "threads": {
+        "type": "integer",
+        "default": 1,
+        "minimum": 1,
+        "maximum": 32,
+        "description": "Worker threads passed to MAFFT and IQ-TREE."
+      },
+      "seed": {
+        "type": "integer",
+        "default": 1,
+        "minimum": 1,
+        "maximum": 2147483647,
+        "description": "Random seed passed to IQ-TREE."
+      },
+      "timeout": {
+        "type": "integer",
+        "default": 180,
+        "minimum": 5,
+        "maximum": 900,
+        "description": "Subprocess timeout in seconds."
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "assets": [],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "pipeline",
+      "inference_executed",
+      "model_used",
+      "input_sequence_count",
+      "retained_sequence_count",
+      "alignment_length",
+      "aligned_fasta",
+      "tree_newick",
+      "ancestral_fasta",
+      "query_lineage_nodes",
+      "top_candidate",
+      "ancestors"
+    ],
+    "properties": {
+      "pipeline": {
+        "type": "string"
+      },
+      "inference_executed": {
+        "type": "boolean"
+      },
+      "model_used": {
+        "type": "string"
+      },
+      "input_sequence_count": {
+        "type": "integer",
+        "minimum": 4
+      },
+      "retained_sequence_count": {
+        "type": "integer",
+        "minimum": 4
+      },
+      "alignment_length": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "aligned_fasta": {
+        "type": "string"
+      },
+      "tree_newick": {
+        "type": "string"
+      },
+      "ancestral_fasta": {
+        "type": "string"
+      },
+      "query_lineage_nodes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "top_candidate": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "required": [
+          "node_id",
+          "stability_rank_score",
+          "mean_posterior",
+          "high_confidence_fraction",
+          "ungapped_length",
+          "substitutions_vs_query"
+        ],
+        "properties": {
+          "node_id": {
+            "type": "string"
+          },
+          "stability_rank_score": {
+            "type": "number"
+          },
+          "mean_posterior": {
+            "type": "number"
+          },
+          "high_confidence_fraction": {
+            "type": "number"
+          },
+          "ungapped_length": {
+            "type": "integer"
+          },
+          "substitutions_vs_query": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "ancestors": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "node_id",
+            "stability_rank",
+            "on_query_lineage",
+            "clade_size",
+            "ungapped_length",
+            "gap_count",
+            "mean_posterior",
+            "min_posterior",
+            "high_confidence_sites",
+            "high_confidence_fraction",
+            "identity_to_query",
+            "substitutions_vs_query",
+            "stability_rank_score",
+            "sequence",
+            "aligned_sequence",
+            "low_confidence_positions"
+          ],
+          "properties": {
+            "node_id": {
+              "type": "string"
+            },
+            "stability_rank": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "on_query_lineage": {
+              "type": "boolean"
+            },
+            "clade_size": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "ungapped_length": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "gap_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mean_posterior": {
+              "type": "number"
+            },
+            "min_posterior": {
+              "type": "number"
+            },
+            "high_confidence_sites": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "high_confidence_fraction": {
+              "type": "number"
+            },
+            "identity_to_query": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "substitutions_vs_query": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "stability_rank_score": {
+              "type": "number"
+            },
+            "sequence": {
+              "type": "string"
+            },
+            "aligned_sequence": {
+              "type": "string"
+            },
+            "low_confidence_positions": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "binaries": [
+    "mafft",
+    "iqtree"
+  ]
+}

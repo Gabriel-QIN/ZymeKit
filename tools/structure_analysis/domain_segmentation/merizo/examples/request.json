@@ -1,0 +1,7 @@
+{
+  "pdb_path": "examples/1ubi.pdb",
+  "chain": "A",
+  "length_cutoff": 200,
+  "return_indices": false,
+  "device": "cpu"
+}

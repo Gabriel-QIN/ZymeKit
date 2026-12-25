@@ -1,0 +1,138 @@
+{
+  "description": "Parameterize a small-molecule ligand with AmberTools (antechamber AM1-BCC or Gasteiger partial charges, GAFF2/GAFF atom typing, parmchk2 missing force-field parameters, and optional tleap AMBER prmtop/inpcrd topology assembly).",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "input_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to an input ligand file (.mol2, .sdf, .mol, or .pdb) relative to cwd or the toolkit directory."
+      },
+      "smiles": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Inline ligand SMILES string (converted to 3D coordinates with Open Babel or RDKit when available)."
+      },
+      "mol2": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Inline SYBYL MOL2 structure text."
+      },
+      "sdf": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Inline MDL SDF/MOL structure text."
+      },
+      "pdb": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Inline PDB ligand coordinate text."
+      },
+      "charge_method": {
+        "type": "string",
+        "enum": ["bcc", "gas"],
+        "default": "bcc",
+        "description": "Partial-charge method passed to antechamber (-c): 'bcc' (AM1-BCC) or 'gas' (Gasteiger)."
+      },
+      "atom_type": {
+        "type": "string",
+        "enum": ["gaff2", "gaff"],
+        "default": "gaff2",
+        "description": "Atom typing and force-field family passed to antechamber/parmchk2/tleap ('gaff2' or 'gaff')."
+      },
+      "net_charge": {
+        "type": "integer",
+        "minimum": -10,
+        "maximum": 10,
+        "default": 0,
+        "description": "Formal net molecular charge passed to antechamber (-nc)."
+      },
+      "multiplicity": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 1,
+        "description": "Spin multiplicity (2S + 1) passed to antechamber (-m)."
+      },
+      "residue_name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 3,
+        "pattern": "^[A-Za-z0-9]{1,3}$",
+        "default": "LIG",
+        "description": "1-3 character alphanumeric residue name assigned in the output MOL2/topology (-rn)."
+      },
+      "run_tleap": {
+        "type": "boolean",
+        "default": true,
+        "description": "Run tleap to assemble AMBER prmtop and inpcrd topology/coordinate files."
+      },
+      "output_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional directory where generated .mol2, .frcmod, .prmtop, and .inpcrd artifacts are saved."
+      },
+      "timeout": {
+        "type": "integer",
+        "minimum": 10,
+        "maximum": 600,
+        "default": 120,
+        "description": "Timeout in seconds per AmberTools subprocess call."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "operation",
+      "backend",
+      "tool_versions",
+      "charge_method",
+      "atom_type",
+      "residue_name",
+      "net_charge",
+      "multiplicity",
+      "atom_count",
+      "bond_count",
+      "total_partial_charge",
+      "min_partial_charge",
+      "max_partial_charge",
+      "atom_types",
+      "atoms",
+      "mol2_text",
+      "frcmod_text",
+      "tleap_executed",
+      "prmtop_bytes",
+      "inpcrd_bytes",
+      "output_dir",
+      "output_files"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {"type": "string", "const": "parameterize"},
+      "backend": {"type": "string"},
+      "tool_versions": {"type": "object"},
+      "charge_method": {"type": "string", "enum": ["bcc", "gas"]},
+      "atom_type": {"type": "string", "enum": ["gaff2", "gaff"]},
+      "residue_name": {"type": "string"},
+      "net_charge": {"type": "integer"},
+      "multiplicity": {"type": "integer"},
+      "atom_count": {"type": "integer", "minimum": 1},
+      "bond_count": {"type": "integer", "minimum": 0},
+      "total_partial_charge": {"type": "number"},
+      "min_partial_charge": {"type": "number"},
+      "max_partial_charge": {"type": "number"},
+      "atom_types": {"type": "array", "items": {"type": "string"}},
+      "atoms": {"type": "array", "items": {"type": "object"}},
+      "mol2_text": {"type": "string"},
+      "frcmod_text": {"type": "string"},
+      "tleap_executed": {"type": "boolean"},
+      "prmtop_bytes": {"type": ["integer", "null"]},
+      "inpcrd_bytes": {"type": ["integer", "null"]},
+      "output_dir": {"type": ["string", "null"]},
+      "output_files": {"type": "object"}
+    }
+  },
+  "assets": []
+}

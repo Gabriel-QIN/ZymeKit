@@ -1,0 +1,6 @@
+{
+  "pdb_path": "examples/1AMY.pdb",
+  "ph": 5.5,
+  "chain": "A",
+  "query_residues": ["A:179", "A:204", "A:290"]
+}

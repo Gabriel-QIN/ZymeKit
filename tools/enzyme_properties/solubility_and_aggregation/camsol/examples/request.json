@@ -1,0 +1,13 @@
+{
+  "sequence": null,
+  "pdb_path": "examples/1ubi.pdb",
+  "pdb": null,
+  "chain": null,
+  "ph": 7.0,
+  "window_size": 7,
+  "radius": 10.0,
+  "rsa_threshold": 0.2,
+  "suggest_mutations": true,
+  "exclude_positions": null,
+  "top_n": 10
+}

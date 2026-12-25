@@ -1,0 +1,12 @@
+{
+  "pdb_path": "examples/1ubi.pdb",
+  "pdb": null,
+  "chain": "A",
+  "min_seq_sep": 6,
+  "cb_distance_max": 5.5,
+  "chi3_tolerance_deg": 30.0,
+  "max_energy_kcal": 5.0,
+  "allow_interchain": false,
+  "include_gly": false,
+  "max_results": 25
+}

@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Offline PAZy (Plastics-Active Enzymes Database) lookup, metadata filter, and sequence similarity search.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "polymer": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Polymer substrate abbreviation or name filter (e.g., PET, PUR, PA, PE, PBAT, PHA, PBS, PEF, PLA, PCL)."
+      },
+      "accession": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Exact database accession filter (UniProtKB, PDB, RefSeq_Protein, or GenBank/ENA CDS)."
+      },
+      "ec_number": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "pattern": "^[0-9]+(?:\\.[0-9]+){0,3}(?:\\.-)?$",
+        "description": "Optional EC number or class prefix filter (e.g., 3.1.1.101) when present in snapshot metadata."
+      },
+      "organism": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Case-insensitive organism, domain, or phylum substring filter."
+      },
+      "query": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Case-insensitive substring search across enzyme names, accessions, organisms, substrates, and literature."
+      },
+      "sequence": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "default": null,
+        "minLength": 10,
+        "maxLength": 6000,
+        "description": "Optional query protein sequence for offline 4-mer Jaccard and global sequence identity ranking."
+      },
+      "verified_only": {
+        "type": "boolean",
+        "default": false,
+        "description": "Restrict results to experimentally verified PAZy entries."
+      },
+      "exclude_oligomer_only": {
+        "type": "boolean",
+        "default": false,
+        "description": "When filtering by polymer, exclude entries supported only by oligomer activity."
+      },
+      "min_identity": {
+        "type": "number",
+        "default": 0.0,
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "description": "Minimum global sequence identity threshold (0.0 to 1.0) when sequence is provided."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 20,
+        "minimum": 1,
+        "maximum": 200,
+        "description": "Maximum number of matched enzyme records to return."
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "assets": [
+    "proteins.json"
+  ],
+  "optional_assets": [
+    "substrates.json",
+    "filters.json",
+    "organisms.json",
+    "literature.json",
+    "proteins.csv",
+    "proteins.fasta"
+  ],
+  "outputs": {
+    "type": "object",
+    "required": [
+      "database",
+      "inference_executed",
+      "total_records",
+      "matched_count",
+      "returned_count",
+      "available_polymers",
+      "records"
+    ],
+    "properties": {
+      "database": {
+        "type": "string",
+        "const": "PAZy"
+      },
+      "inference_executed": {
+        "type": "boolean"
+      },
+      "total_records": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "matched_count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "returned_count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "available_polymers": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "records": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "uniprot_accession",
+            "ec_number",
+            "verified",
+            "organism",
+            "domain",
+            "phylum",
+            "ncbi_taxonomy_id",
+            "substrates",
+            "pdb_ids",
+            "sequence_length",
+            "amino_acid_sequence",
+            "alphafold_url",
+            "literature_dois",
+            "kmer_similarity",
+            "sequence_identity"
+          ],
+          "properties": {
+            "id": {
+              "type": "integer"
+            },
+            "name": {
+              "type": "string"
+            },
+            "uniprot_accession": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "ec_number": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "verified": {
+              "type": "boolean"
+            },
+            "organism": {
+              "type": "string"
+            },
+            "domain": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "phylum": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "ncbi_taxonomy_id": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "substrates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "abbreviation",
+                  "name",
+                  "base",
+                  "oligomer_only"
+                ],
+                "properties": {
+                  "abbreviation": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "base": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "oligomer_only": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "pdb_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sequence_length": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "amino_acid_sequence": {
+              "type": "string"
+            },
+            "alphafold_url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "literature_dois": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "kmer_similarity": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "sequence_identity": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "additionalProperties": false
+  },
+  "binaries": []
+}

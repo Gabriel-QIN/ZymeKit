@@ -1,0 +1,8 @@
+torch>=2.0.1
+einops>=0.6.0
+biopython>=1.81
+scipy>=1.10.0
+networkx>=3.0
+natsort>=8.0.0
+rotary-embedding-torch>=0.2.0
+matplotlib>=3.7.0

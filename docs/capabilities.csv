@@ -124,3 +124,25 @@ squidly,Squidly,Functional Annotation,catalytic_site_annotation,Report reader,CP
 enzgfm,EnzGFM,Functional Annotation,function_and_ec_prediction,Report reader,CPU,yes,2026-12-25
 seq2tm,Seq2Tm,Enzyme Properties,thermostability_and_optimal_temperature,Local inference,CPU · GPU,yes,2026-12-24
 prime,PRIME,Structure Analysis,metal_binding_sites,Local inference,CPU · GPU,yes,2026-12-25
+pyrodigal,Pyrodigal,Sequence Analysis,metagenomic_gene_prediction,Local inference,CPU,yes,2026-12-25
+diamond,DIAMOND,Sequence Analysis,sequence_search,Local inference,CPU,yes,2026-12-25
+prostt5,ProstT5,Sequence Analysis,protein_representation,Local inference,CPU · GPU,yes,2026-12-25
+grasp,GRASP,Evolutionary Analysis,ancestral_sequence_reconstruction,Local inference,CPU,yes,2026-12-25
+fireprot_asr,FireProt-ASR,Evolutionary Analysis,ancestral_sequence_reconstruction,Local inference,CPU,yes,2026-12-25
+pazy,PAZy,Functional Annotation,protein_family_classification,Database lookup,CPU,yes,2026-12-25
+antismash,antiSMASH,Functional Annotation,protein_family_classification,Local inference,CPU,yes,2026-12-25
+merizo,Merizo,Structure Analysis,domain_segmentation,Local inference,CPU · GPU,yes,2026-12-25
+chainsaw,Chainsaw,Structure Analysis,domain_segmentation,Local inference,CPU · GPU,yes,2026-12-25
+propka3,PROPKA3,Enzyme Properties,electrostatics_and_pka,Local inference,CPU,yes,2026-12-25
+camsol,CamSol,Enzyme Properties,solubility_and_aggregation,Local inference,CPU,yes,2026-12-25
+netnglyc,NetNGlyc,Enzyme Properties,post_translational_modification,Local inference,CPU,yes,2026-12-25
+prosst,ProSST,Protein Engineering,mutation_effects,Local inference,CPU · GPU,yes,2026-12-25
+gemme,GEMME,Protein Engineering,mutation_effects,Local inference,CPU,yes,2026-12-25
+disulfide_by_design,Disulfide by Design 2,Protein Engineering,disulfide_engineering,Local inference,CPU,yes,2026-12-25
+riff_diff,Riff-Diff,Protein Engineering,protein_design,Local inference,CPU,yes,2026-12-25
+unidock,Uni-Dock,Molecular Modeling,molecular_docking,Local inference,CPU · GPU,yes,2026-12-25
+dynamicbind,DynamicBind,Molecular Modeling,molecular_docking,Local inference,CPU · GPU,no,
+ambertools,AmberTools,Molecular Modeling,ligand_parameterization_and_electrostatics,Local inference,CPU,yes,2026-12-25
+openff,OpenFF Toolkit,Molecular Modeling,ligand_parameterization_and_electrostatics,Local inference,CPU,yes,2026-12-25
+pdb2pqr_apbs,PDB2PQR + APBS,Molecular Modeling,ligand_parameterization_and_electrostatics,Local inference,CPU,yes,2026-12-25
+xtb,xTB,Molecular Modeling,quantum_chemistry,Local inference,CPU,yes,2026-12-25

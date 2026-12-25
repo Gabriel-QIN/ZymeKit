@@ -1,0 +1,189 @@
+{
+  "description": "Translate between protein amino acid sequences and Foldseek 3Di structural tokens (aa_to_3di, 3di_to_aa) or compute 1,024-dimensional ProstT5 embeddings and pairwise similarity (embed) offline.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["sequence"],
+    "properties": {
+      "sequence": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 510,
+        "description": "Primary input sequence: uppercase amino acids for aa_to_3di or embed (input_type='aa'), or lowercase Foldseek 3Di tokens for 3di_to_aa or embed (input_type='3di')."
+      },
+      "sequence_b": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 510,
+        "default": null,
+        "description": "Optional second sequence for pairwise cosine similarity and Euclidean distance when operation='embed'."
+      },
+      "operation": {
+        "type": "string",
+        "enum": ["aa_to_3di", "3di_to_aa", "embed"],
+        "default": "aa_to_3di",
+        "description": "Task to execute: AA-to-3Di folding translation, 3Di-to-AA inverse translation, or encoder embedding."
+      },
+      "input_type": {
+        "type": "string",
+        "enum": ["aa", "3di"],
+        "default": "aa",
+        "description": "Input modality when operation='embed'."
+      },
+      "rare_residues": {
+        "type": "string",
+        "enum": ["map_to_x", "reject"],
+        "default": "map_to_x",
+        "description": "How to handle rare or ambiguous amino acids (U, Z, O, B)."
+      },
+      "num_beams": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5,
+        "default": 1,
+        "description": "Beam width for aa_to_3di or 3di_to_aa translation decoding."
+      },
+      "return_per_residue": {
+        "type": "boolean",
+        "default": false,
+        "description": "Include per-residue [L x 1024] hidden states when operation='embed'."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "cuda", "auto"],
+        "default": "cpu",
+        "description": "Execution device for ProstT5 inference."
+      }
+    }
+  },
+  "outputs": {
+    "oneOf": [
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation",
+          "model",
+          "inference_executed",
+          "device",
+          "sequence",
+          "length",
+          "mapped_count",
+          "predicted_3di",
+          "predicted_length",
+          "mean_confidence",
+          "per_residue_confidence"
+        ],
+        "properties": {
+          "operation": {"type": "string", "const": "aa_to_3di"},
+          "model": {"type": "string", "const": "ProstT5"},
+          "inference_executed": {"type": "boolean", "const": true},
+          "device": {"type": "string", "enum": ["cpu", "cuda"]},
+          "sequence": {"type": "string"},
+          "length": {"type": "integer", "minimum": 1, "maximum": 510},
+          "mapped_count": {"type": "integer", "minimum": 0, "maximum": 510},
+          "predicted_3di": {"type": "string"},
+          "predicted_length": {"type": "integer", "minimum": 1},
+          "mean_confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "per_residue_confidence": {
+            "type": "array",
+            "items": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        }
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation",
+          "model",
+          "inference_executed",
+          "device",
+          "input_3di",
+          "length",
+          "predicted_sequence",
+          "predicted_length",
+          "mean_confidence",
+          "per_residue_confidence"
+        ],
+        "properties": {
+          "operation": {"type": "string", "const": "3di_to_aa"},
+          "model": {"type": "string", "const": "ProstT5"},
+          "inference_executed": {"type": "boolean", "const": true},
+          "device": {"type": "string", "enum": ["cpu", "cuda"]},
+          "input_3di": {"type": "string"},
+          "length": {"type": "integer", "minimum": 1, "maximum": 510},
+          "predicted_sequence": {"type": "string"},
+          "predicted_length": {"type": "integer", "minimum": 1},
+          "mean_confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "per_residue_confidence": {
+            "type": "array",
+            "items": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        }
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation",
+          "model",
+          "inference_executed",
+          "device",
+          "input_type",
+          "length",
+          "mapped_count",
+          "embedding_dim",
+          "embedding",
+          "per_residue_embeddings",
+          "sequence_b_length",
+          "embedding_b",
+          "cosine_similarity",
+          "euclidean_distance"
+        ],
+        "properties": {
+          "operation": {"type": "string", "const": "embed"},
+          "model": {"type": "string", "const": "ProstT5"},
+          "inference_executed": {"type": "boolean", "const": true},
+          "device": {"type": "string", "enum": ["cpu", "cuda"]},
+          "input_type": {"type": "string", "enum": ["aa", "3di"]},
+          "length": {"type": "integer", "minimum": 1, "maximum": 510},
+          "mapped_count": {"type": "integer", "minimum": 0, "maximum": 510},
+          "embedding_dim": {"type": "integer", "const": 1024},
+          "embedding": {
+            "type": "array",
+            "items": {"type": "number"},
+            "minItems": 1024,
+            "maxItems": 1024
+          },
+          "per_residue_embeddings": {
+            "type": ["array", "null"],
+            "items": {
+              "type": "array",
+              "items": {"type": "number"},
+              "minItems": 1024,
+              "maxItems": 1024
+            }
+          },
+          "sequence_b_length": {"type": ["integer", "null"], "minimum": 1, "maximum": 510},
+          "embedding_b": {
+            "type": ["array", "null"],
+            "items": {"type": "number"},
+            "minItems": 1024,
+            "maxItems": 1024
+          },
+          "cosine_similarity": {"type": ["number", "null"], "minimum": -1, "maximum": 1},
+          "euclidean_distance": {"type": ["number", "null"], "minimum": 0}
+        }
+      }
+    ]
+  },
+  "assets": [
+    "config.json",
+    "pytorch_model.bin",
+    "spiece.model",
+    "tokenizer_config.json",
+    "special_tokens_map.json",
+    "added_tokens.json"
+  ]
+}

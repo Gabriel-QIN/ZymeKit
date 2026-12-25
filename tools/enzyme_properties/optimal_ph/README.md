@@ -4,7 +4,7 @@ Prediction of enzyme optimum catalytic pH and pH-activity profiles.
 
 | Tool | Key | Capability | Devices | Description |
 |---|---|---|---|---|
-| [EpHod](ephod/README.md) | `ephod` | Local inference | CPU · GPU | EpHod predicts enzyme optimal catalytic pH from a protein sequence using ESM-1v embeddings with a Residual Light Attention and SVR ensemble. |
-| [OpHPred](ophpred/README.md) | `ophpred` | Local inference | CPU · GPU | OpHPred predicts continuous enzyme optimal pH from sequence using ESM-2 650M embeddings scored by XGBoost, KNN, and k-mer regressors. |
-| [OpHReda](ophreda/README.md) | `ophreda` | Local inference | CPU · GPU | OpHReda predicts continuous enzyme optimal pH from sequence by pairing ESM-2 150M embeddings with top-3 cosine neighbor retrieval and Transformer calibration. |
-| [GraphEC-pH](graph_ec_ph/README.md) | `graph_ec_ph` | Local inference | CPU · GPU | GraphEC-pH classifies enzyme optimum pH into acidic, neutral, or alkaline regimes using a five-fold geometric graph ensemble over ESMFold, ProtT5, and DSSP. |
+| [EpHod](ephod/README.md) | `ephod` | Local inference | CPU · GPU | Predict enzyme optimal pH from a single protein sequence using EpHod (ESM-1v + RLATtr and SVR ensemble), or reconcile an exported CSV with operation='inspect_report'. |
+| [OpHPred](ophpred/README.md) | `ophpred` | Local inference | CPU · GPU | Predict enzyme optimal pH from a single protein sequence using OphPred (OptimalPh: ESM-2 650M with XGBoost, KNN, and k-mer regressors), or reconcile an exported JSON report with operation='inspect_report'. |
+| [OpHReda](ophreda/README.md) | `ophreda` | Local inference | CPU · GPU | Predict enzyme optimal pH from a single protein sequence using OpHReda (ESM-2 150M + retrieved embedding augmentation), or inspect an exported retrieval report with operation='inspect_report'. |
+| [GraphEC-pH](graph_ec_ph/README.md) | `graph_ec_ph` | Local inference | CPU · GPU | Classify enzyme optimum pH into acidic (<5), neutral (5-9), or alkaline (>9) using the five-fold GraphEC-pH geometric graph ensemble, or inspect an exported JSON report with operation='inspect_report'. |
