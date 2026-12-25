@@ -26,6 +26,7 @@ import argparse
 import json
 import subprocess
 import sys
+from importlib import metadata as _importlib_metadata
 from pathlib import Path
 from typing import Any
 
@@ -44,7 +45,13 @@ from tools.api import (
     search,
 )
 
+try:
+    __version__ = _importlib_metadata.version("zymekit")
+except _importlib_metadata.PackageNotFoundError:
+    __version__ = "0.1.0"
+
 __all__ = [
+    "__version__",
     "Scheduler",
     "ToolError",
     "call",
@@ -155,6 +162,12 @@ def _cli_main(argv: list[str]) -> tuple[Any, Path | None]:
     parser = argparse.ArgumentParser(
         prog="zymekit",
         description="Unified ZymeKit Python and CLI runner (case-sensitive tool_key).",
+    )
+    parser.add_argument(
+        "-V",
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 

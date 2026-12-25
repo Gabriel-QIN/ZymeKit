@@ -1,0 +1,29 @@
+include LICENSE
+include README.md
+include pyproject.toml
+include environment.yml
+include tools/catalog.csv
+include tools/README.md
+recursive-include tools *api.py *schema.json *README.md *install.sh *requirements.txt
+recursive-include tools/*/examples *
+recursive-include tools/*/*/examples *
+recursive-include tools/*/*/*/examples *
+recursive-include scripts *.py
+recursive-include utils_helpers *.py
+recursive-include data_utils *.py
+recursive-include visualization *.py
+recursive-include tests/public *.py
+
+prune */upstream
+prune */*/upstream
+prune */*/*/upstream
+prune */*/*/*/upstream
+prune outputs
+prune data
+prune banner
+prune legacy
+prune archive
+prune proto-tools
+prune .venv
+
+global-exclude __pycache__ *.py[cod] *.pt *.pth *.ckpt *.bin *.safetensors *.onnx *.hdf5 *.h5 *.pb *.pkl *.joblib *.ipynb *.jpg *.jpeg *.png *.webp *.gif *.mp4 *.tar.gz *.zip *.log

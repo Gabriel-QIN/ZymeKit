@@ -3,6 +3,8 @@
 ![ZymeKit Banner](docs/assets/banner.jpg)
 
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)
+[![PyPI version](https://img.shields.io/pypi/v/zymekit.svg)](https://pypi.org/project/zymekit/)
+[![GitHub release](https://img.shields.io/github/v/release/Gabriel-QIN/ZymeKit.svg)](https://github.com/Gabriel-QIN/ZymeKit/releases)
 ![Tools](https://img.shields.io/badge/Tools-156-046e7a.svg)
 ![MCP Ready](https://img.shields.io/badge/MCP-stdio%20server-046e7a.svg)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
@@ -24,12 +26,19 @@ Use ZymeKit in five ways:
 
 ## Setup
 
-### Step 1: Create the service environment
+### Step 1: Install ZymeKit
 
 ```bash
+# Option A: Install from PyPI (or from the GitHub Release wheel)
+pip install zymekit
+# Optional MCP server dependencies:
+# pip install "zymekit[mcp]"
+zymekit --version
+zymekit list --all
+
+# Option B: Source / Conda environment for local development
 conda env create -f environment.yml
 conda activate zymekit-api
-# Optional editable install (editable mode only — toolkits resolve relative to your checkout)
 pip install -e .
 python zymekit.py list --all
 ```
