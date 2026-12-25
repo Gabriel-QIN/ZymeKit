@@ -138,8 +138,6 @@ order,module,categories,category,web_id,id,title,mode,category_order
 155,Data Analysis,Scientific Visualization,scientific_visualization,logomaker,logomaker,Logomaker,local,40
 156,Data Analysis,MSA Viewer,msa_viewer,dash_bio_alignmentchart,dash_bio_alignmentchart,Dash Bio AlignmentChart,local,41
 157,Data Analysis,MSA Viewer,msa_viewer,pymsaviz,pymsaviz,pyMSAviz,local,41
-158,sequence_analysis,sequence_search,sequence_search,,hmmbuild,hmmbuild,standalone,99
-159,sequence_analysis,sequence_search,sequence_search,,phmmer,pHMMER,standalone,99
 172,functional_annotation,catalytic_site_annotation,catalytic_site_annotation,,easifa,EasIFA,standalone,99
 173,functional_annotation,catalytic_site_annotation,catalytic_site_annotation,,mechfind,MechFind,standalone,99
 174,functional_annotation,catalytic_site_annotation,catalytic_site_annotation,,squidly,Squidly,standalone,99
