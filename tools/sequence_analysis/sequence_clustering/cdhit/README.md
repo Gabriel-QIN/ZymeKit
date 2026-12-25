@@ -2,19 +2,13 @@
 
 ![CD-HIT Banner](assets/banner.jpg)
 
-CD-HIT is a fast greedy clustering tool widely used to reduce sequence redundancy and construct non-redundant protein benchmark sets. By replacing redundant all-by-all alignments with a short-word filter before banded global alignment, it clusters large protein collections rapidly at a chosen sequence-identity cutoff.
+**CD-HIT** is a fast greedy sequence clustering program widely used to reduce sequence redundancy and construct non-redundant protein datasets. It partitions large protein collections at a specified sequence-identity threshold without computing exhaustive all-against-all alignments.
 
-This toolkit clusters supplied protein records locally with CD-HIT and returns groups of zero-based input indices, ensuring every input sequence appears in exactly one cluster.
+CD-HIT sorts input protein sequences by descending length and greedily assigns each sequence to the first existing cluster representative that passes a short-word ($k$-mer) filter and meets the banded global sequence-identity cutoff (`-c`). Sequences that do not match an existing representative seed new clusters.
 
-**Scientific use cases:**
+In enzyme discovery and engineering, CD-HIT is routinely used to deduplicate homologous enzyme hits, create homology-reduced train/test splits for machine learning benchmarks, and select non-redundant representatives for phylogenetic sampling or experimental characterization.
 
-Deduplicate or group protein sequences by identity threshold before dataset splitting, phylogenetic sampling, or machine-learning benchmarking while keeping exact index traceability even for identical strings.
-
-- **Inputs:** `rows`, `timeout`, `threads`, `identity`.
-
-- **Outputs:** `clusters`.
-
-CD-HIT sorts input records by descending length and greedily assigns each sequence to an existing cluster representative if it passes the short-word filter and meets the global identity threshold. Here the native length-difference ratio is fixed at 1.0, so records of differing lengths cannot merge into the same cluster.
+**In ZymeKit:** This wrapper executes local `cd-hit` on 2 to 32 standard protein sequences (11–1,000 residues each) at an `identity` threshold between 0.7 and 1.0 with the length-difference cutoff fixed at `-s 1.0` (so only equal-length records share a cluster), returning `clusters` as groups of zero-based input indices.
 
 ## Installation & Model Weights
 
@@ -35,31 +29,29 @@ The code uses the Python standard library and `cd-hit` on PATH. The local test u
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("cdhit", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run cdhit --input examples/request.json
+python zymekit.py run cdhit --example
+python zymekit.py run cdhit --file tools/sequence_analysis/sequence_clustering/cdhit/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/sequence_analysis/sequence_clustering/cdhit
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -89,7 +81,7 @@ If a record contains fewer than 11 residues, the API raises `ValueError` before 
 - https://github.com/weizhongli/cdhit
 - https://doi.org/10.1093/bioinformatics/btl158
 
-**License**: GPL-2.0-or-later according to the Debian CD-HIT 4.8.1 distribution notice
+**License**: GPL-2.0-or-later
 
 **Citation**:
 ```bibtex

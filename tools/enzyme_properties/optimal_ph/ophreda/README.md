@@ -2,28 +2,17 @@
 
 ![OpHReda Banner](assets/banner.jpg)
 
-**OpHReda** is a retrieval-augmented deep-learning model for predicting continuous enzyme optimal pH directly from a single protein sequence. Its distinguishing strength is pairing a compact protein language model with explicit nearest-neighbor retrieval against a large training embedding database, returning both the predicted optimum pH and the similarity of the closest known neighbors so users can judge out-of-distribution risk during enzyme mining.
+**OpHReda** is a retrieval-augmented deep-learning model for predicting continuous enzyme optimal pH directly from a single protein sequence. By pairing a compact protein language model with explicit nearest-neighbor retrieval against a large training embedding database, it provides both the predicted optimum pH and neighbor similarity metadata for out-of-distribution awareness.
 
-**Supported operations in ZymeKit:**
-- `operation="predict"` (default): runs pretrained OpHReda inference with ESM-2 150M embeddings, top-3 cosine database retrieval, and the Transformer calibrator.
-- `operation="inspect_report"`: audits archived OpHReda JSON retrieval reports.
-
-**Scientific use cases:**
-- Predicting continuous enzyme optimal pH with transparent retrieval neighbor indices.
-- Inspecting similarity to the training embedding database for out-of-distribution awareness.
-- Auditing archived OpHReda JSON exports via `operation="inspect_report"`.
-
-OpHReda encodes each input sequence with `esm2_t30_150M_UR50D` (padded or truncated to 1,000 tokens) and processes the representation through multi-scale convolutional layers to capture local sequence motifs. Simultaneously, it queries a 95,871-row training embedding database to retrieve the top-3 nearest neighbors by cosine similarity. Fusing the retrieved pH class frequencies with the learned sequence logits through a Transformer calibrator anchors predictions in experimentally characterized homologs while remaining responsive to sequence variation.
-
-Given query embedding $\mathbf{q}$ from `esm2_t30_150M_UR50D`, OpHReda retrieves the top-$k$ ($k=3$) database neighbors maximizing cosine similarity:
+OpHReda encodes each sequence with `esm2_t30_150M_UR50D` (padded or truncated to 1,000 tokens) and processes local sequence motifs through multi-scale convolutional layers. Simultaneously, it queries a 95,871-row training embedding database to retrieve the top-$k$ ($k = 3$) neighbors maximizing cosine similarity with query embedding $\mathbf{q}$, then fuses retrieved pH class frequencies with learned logits in a Transformer calibrator to produce $\widehat{\mathrm{pH}}_{\text{opt}}$:
 
 $$
 s(\mathbf{q}, \mathbf{d}_j) = \frac{\mathbf{q}^{\top} \mathbf{d}_j}{\|\mathbf{q}\|_2 \|\mathbf{d}_j\|_2}
 $$
 
-Retrieved class frequencies are fused with learned logits and refined by a Transformer calibrator to produce $\widehat{\mathrm{pH}}_{\text{opt}}$.
+In enzyme discovery and engineering, OpHReda is used to predict continuous optimal pH with transparent retrieval neighbor indices, assess similarity to experimentally characterized training homologs during enzyme mining, and flag out-of-distribution sequences.
 
-![OpHReda architecture overview](assets/architecture.png)
+**In ZymeKit:** This wrapper runs pretrained OpHReda inference (`operation="predict"`) on a single protein sequence using ESM-2 150M embeddings, top-3 cosine database retrieval, and the Transformer calibrator. It also supports offline auditing of archived OpHReda JSON retrieval reports (`operation="inspect_report"`).
 
 ## Installation & Model Weights
 
@@ -45,30 +34,29 @@ The predictor instance is cached in-process keyed by `(root, device)`.
 
 ## Quickstart
 
-Run `ophreda` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run ophreda --example
+python zymekit.py run ophreda --file tools/enzyme_properties/optimal_ph/ophreda/examples/request.json
+```
 
 ```python
-# Unified Python API (from repository root)
-import zymekit
-from pathlib import Path
 import json
+from api import run
 
-request = json.loads(Path("tools/enzyme_properties/optimal_ph/ophreda/examples/request.json").read_text()) if Path("tools/enzyme_properties/optimal_ph/ophreda/examples/request.json").exists() else {}
-result = zymekit.run("ophreda", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
+
+Standalone execution from this toolkit directory:
 
 ```bash
-# Unified CLI (from repository root)
-python3 zymekit.py run ophreda --input tools/enzyme_properties/optimal_ph/ophreda/examples/request.json
+cd tools/enzyme_properties/optimal_ph/ophreda
+python api.py < examples/request.json
 ```
 
-```bash
-# Standalone API (from this tool directory)
-python3 api.py < examples/request.json
-```
-
-Interactive notebook: [example.ipynb](example.ipynb).
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -97,18 +85,13 @@ Runs on CPU (~3.3 GiB peak RSS) or CUDA GPU with PyTorch cosine matrix retrieval
 
 **Source**:
 - https://github.com/RIA-lab/OpHReda
-- https://github.com/RIA-lab/OpHReda/tree/66715f87815e5640217f1d647e3734f181467e32
-- https://github.com/RIA-lab/OpHReda/blob/66715f87815e5640217f1d647e3734f181467e32/README.md
-- https://github.com/RIA-lab/OpHReda/blob/66715f87815e5640217f1d647e3734f181467e32/LICENSE
-- https://github.com/RIA-lab/OpHReda/blob/66715f87815e5640217f1d647e3734f181467e32/architecture.png
 
 **License**: MIT
 
 **Citation**:
 ```bibtex
 @misc{ophreda,
-  title = {{OpHReda}},
-  howpublished = {\url{https://github.com/RIA-lab/OpHReda/tree/66715f87815e5640217f1d647e3734f181467e32}},
-  note = {Software repository RIA-lab/OpHReda, revision 66715f87815e5640217f1d647e3734f181467e32}
+  title = {{OpHReda}: Advancing enzyme optimal pH prediction via retrieved embedding data augmentation},
+  howpublished = {\url{https://github.com/RIA-lab/OpHReda}}
 }
 ```

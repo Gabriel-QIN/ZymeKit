@@ -12,15 +12,11 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 
-DEFAULT_NEXTFLOW_BIN = "/mnt/data2024/zhqin/miniforge3/envs/nfcore/bin/nextflow"
-DEFAULT_WORKFLOW_PATH = (
-    "/data2026/public/ZymeScientist/models/extended/InterProScan6/6.0.3.0/main.nf"
-)
+DEFAULT_NEXTFLOW_BIN = os.environ.get("INTERPROSCAN_NEXTFLOW_BIN") or shutil.which("nextflow") or ""
+DEFAULT_WORKFLOW_PATH = os.environ.get("INTERPROSCAN_WORKFLOW_PATH") or ""
 DEFAULT_SINGULARITY_BIN = "/usr/local/bin/singularity"
-DEFAULT_DATA_DIR = "/data2026/public/ZymeScientist/models/extended/InterProScan6/data"
-DEFAULT_IMAGES_DIR = (
-    "/data2026/public/ZymeScientist/models/extended/InterProScan6/images"
-)
+DEFAULT_DATA_DIR = os.environ.get("INTERPROSCAN_DATA_DIR") or os.environ.get("INTERPROSCAN_DATA") or ""
+DEFAULT_IMAGES_DIR = os.environ.get("INTERPROSCAN_IMAGES_DIR") or ""
 
 
 def inspect_report(
@@ -122,17 +118,29 @@ def scan(
     if not isinstance(timeout, int) or isinstance(timeout, bool) or timeout <= 0:
         raise ValueError("timeout must be a positive integer")
 
-    nf_exe = _resolve_executable(nextflow_bin, "nextflow_bin")
+    resolved_nf = nextflow_bin or os.environ.get("INTERPROSCAN_NEXTFLOW_BIN") or shutil.which("nextflow") or ""
+    if not resolved_nf:
+        raise FileNotFoundError("nextflow_bin is not configured. Set nextflow_bin or INTERPROSCAN_NEXTFLOW_BIN.")
+    nf_exe = _resolve_executable(resolved_nf, "nextflow_bin")
     sg_exe = _resolve_executable(singularity_bin, "singularity_bin")
-    wf_path = Path(workflow_path).expanduser().resolve()
+    resolved_wf = workflow_path or os.environ.get("INTERPROSCAN_WORKFLOW_PATH") or ""
+    if not resolved_wf:
+        raise FileNotFoundError("workflow_path is not configured. Set workflow_path or INTERPROSCAN_WORKFLOW_PATH.")
+    wf_path = Path(resolved_wf).expanduser().resolve()
     if not wf_path.is_file():
-        raise FileNotFoundError(f"workflow_path does not exist: {workflow_path}")
-    d_path = Path(data_dir).expanduser()
+        raise FileNotFoundError(f"workflow_path does not exist: {resolved_wf}")
+    resolved_data = data_dir or os.environ.get("INTERPROSCAN_DATA_DIR") or os.environ.get("INTERPROSCAN_DATA") or ""
+    if not resolved_data:
+        raise FileNotFoundError("data_dir is not configured. Set data_dir, INTERPROSCAN_DATA_DIR, or INTERPROSCAN_DATA.")
+    d_path = Path(resolved_data).expanduser()
     if not d_path.exists():
-        raise FileNotFoundError(f"data_dir does not exist: {data_dir}")
-    img_path = Path(images_dir).expanduser()
+        raise FileNotFoundError(f"data_dir does not exist: {resolved_data}")
+    resolved_img = images_dir or os.environ.get("INTERPROSCAN_IMAGES_DIR") or ""
+    if not resolved_img:
+        raise FileNotFoundError("images_dir is not configured. Set images_dir or INTERPROSCAN_IMAGES_DIR.")
+    img_path = Path(resolved_img).expanduser()
     if not img_path.is_dir():
-        raise FileNotFoundError(f"images_dir does not exist: {images_dir}")
+        raise FileNotFoundError(f"images_dir does not exist: {resolved_img}")
 
     temp_ctx = None
     if output_dir:

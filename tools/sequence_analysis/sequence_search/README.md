@@ -2,8 +2,8 @@
 
 Homology search against protein sequence databases and profile HMMs.
 
-| Tool | Key | Description |
-|---|---|---|
-| [BLASTp](blastp/README.md) | `blastp` | BLASTp (Basic Local Alignment Search Tool for proteins) is the standard heuristic algorithm for detecting local regions of amino acid sequence similarity between... |
-| [MMseqs2](mmseqs/README.md) | `mmseqs` | MMseqs2 (Many-against-Many sequence searching) is an ultra-fast, sensitive sequence search and clustering suite designed to scale homology detection to massive... |
-| [HMMER](hmmsearch/README.md) | `hmmsearch` | HMMER (hmmsearch) builds probabilistic profile hidden Markov models (profile HMMs) from multiple sequence alignments and searches protein target sequences for... |
+| Tool | Key | Capability | Devices | Description |
+|---|---|---|---|---|
+| [BLASTp](blastp/README.md) | `blastp` | Local inference | CPU | BLASTp performs local pairwise protein sequence alignment to report HSP identity, length, E-value, and bit score. |
+| [MMseqs2](mmseqs/README.md) | `mmseqs` | Local inference | CPU | MMseqs2 searches a query protein against an inline target collection using fast k-mer prefiltering and local alignment. |
+| [HMMER](hmmsearch/README.md) | `hmmsearch` | Local inference | CPU | HMMER builds a temporary profile HMM from an aligned protein set and scores target sequences for remote homology. |

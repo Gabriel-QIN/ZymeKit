@@ -2,11 +2,13 @@
 
 ![MechFind Banner](assets/banner.jpg)
 
-**MechFind** is an automated mechanistic reasoning tool for predicting plausible multistep enzymatic reaction mechanisms connecting substrates to products. Built on a curated library of elementary electron-pushing and bond-rearrangement rules derived from the Mechanism and Catalytic Site Atlas (M-CSA), MechFind searches over chemical reaction graphs to enumerate chemically valid catalytic pathways and propose candidate active-site residue roles.
+**MechFind** is an automated mechanistic reasoning framework for de novo prediction of multistep enzymatic reaction mechanisms connecting substrates to products.
 
-By systematically exploring known biochemical transformation templates rather than relying purely on sequence homology, MechFind supports mechanistic hypothesis generation for novel or promiscuous reactions, retrobiosynthetic pathway validation, and active-site design where understanding the underlying catalytic steps and intermediates is essential.
+Built on a curated library of elementary electron-pushing and bond-rearrangement rules derived from the Mechanism and Catalytic Site Atlas (M-CSA), MechFind searches over chemical reaction graphs to enumerate chemically valid catalytic pathways and propose candidate active-site residue roles.
 
-In ZymeKit, `mechfind` provides mechanistic pathway prediction when the MechFind source assets and rule tables are configured, alongside read-only inspection of archived MechFind notebook display outputs.
+In enzyme discovery and engineering, MechFind supports mechanistic hypothesis generation for novel or promiscuous reactions, retrobiosynthetic pathway validation, and active-site design where catalytic steps and intermediates must be inferred beyond sequence homology.
+
+**In ZymeKit:** The registered schema and default interface inspect a saved Jupyter notebook display output (`report`, `cell_index`, `output_index`), counting displayed rows, duplicate rows, entries, and row widths without running the mechanism solver. Standalone Python usage in `api.py` also provides an optional `predict_mechanism` function when MechFind source assets and rule tables are configured.
 
 ## Installation
 
@@ -93,18 +95,18 @@ If the reader requests an execute_result, check the output index. In the example
 
 **Source**:
 - https://github.com/maranasgroup/MechFind
+- https://doi.org/10.1038/s41467-026-71957-0
 
 **Citation**:
 ```bibtex
-},
-  howpublished = {Legacy operation inventory},
-  note = {Registration label fcc089623714dc85f6d1613855c607312b4a9a17. Preflight record dated 2026-12-17.}
-}
-
-@misc{mechfind_display,
-  title = {{MechFind} example notebook},
-  author = {{Maranas Group}},
-  howpublished = {https://github.com/maranasgroup/MechFind},
-  note = {Archived MechFind\_example.ipynb, saved display only. See links.yaml for the file digest.}
+@article{hartley2026mechfind,
+  author = {Hartley, Austin D. and Upadhyay, Vikas and Boorla, Veda Sheersh and Maranas, Costas D.},
+  title = {{MechFind}: a computational framework for de novo prediction of enzyme mechanisms},
+  journal = {Nature Communications},
+  year = {2026},
+  volume = {17},
+  number = {1},
+  pages = {3903},
+  doi = {10.1038/s41467-026-71957-0}
 }
 ```

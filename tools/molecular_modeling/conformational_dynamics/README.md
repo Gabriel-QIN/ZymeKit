@@ -2,8 +2,8 @@
 
 Normal mode analysis and generative equilibrium conformational sampling.
 
-| Tool | Key | Description |
-|---|---|---|
-| [ProDy](prody/README.md) | `prody` | Count atoms, chains and residues from one PDB model using ProDy chain and atom filters. |
-| [BioEmu](bioemu/README.md) | `bioemu` | BioEmu is a generative equilibrium ensemble model that samples thousands of statistically independent protein conformations from a single amino-acid sequence,... |
-| [BioEmu2](bioemu2/README.md) | `bioemu2` | BioEmu2 extends score-based generative equilibrium ensemble modeling with improved sampling efficiency and conditioning, enabling faster exploration of alternative... |
+| Tool | Key | Capability | Devices | Description |
+|---|---|---|---|---|
+| [ProDy](prody/README.md) | `prody` | Report reader | CPU | ProDy analyzes protein structural dynamics via elastic network models and parses PDB models with chain and atom-subset filters. |
+| [BioEmu](bioemu/README.md) | `bioemu` | Report reader | CPU | BioEmu emulates protein equilibrium conformational ensembles from sequence, wrapped here as a plain protein FASTA validator and rewrapper. |
+| [BioEmu2](bioemu2/README.md) | `bioemu2` | Report reader | CPU | BioEmu2 is a biomolecular dynamics foundation model, wrapped here as a CPU reader and validator for paired mmCIF and XTC trajectories. |

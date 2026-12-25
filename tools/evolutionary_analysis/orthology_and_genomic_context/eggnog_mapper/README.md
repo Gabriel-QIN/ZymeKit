@@ -2,9 +2,13 @@
 
 ![eggNOG-mapper Banner](assets/banner.jpg)
 
-**eggNOG-mapper** performs high-speed functional annotation using precomputed orthology assignments. It aligns query sequences against the eggNOG database via DIAMOND, MMseqs2, or HMMER and transfers annotations based on fine-grained orthology relationships rather than raw sequence similarity, avoiding misannotations caused by paralogs.
+**eggNOG-mapper** is a high-throughput functional annotation tool that assigns functions to novel proteins and metagenomic open reading frames using precomputed orthology relationships from the eggNOG database. By restricting annotation transfer to fine-grained orthologs rather than raw top sequence hits, it reduces false functional transfers from diverged paralogs.
 
-In a single pass, eggNOG-mapper outputs rich multi-dimensional annotations including GO terms, KEGG pathways, COG/KOG categories, EC numbers, Pfam domains, and CAZy families — well suited for genome and metagenome batches.
+In the full eggNOG-mapper workflow, query sequences are aligned against the eggNOG database using DIAMOND, MMseqs2, or HMMER to identify seed orthologs and phylogenetic orthologous groups. Curated functional descriptors — including Gene Ontology (GO) terms, KEGG pathways, COG/KOG categories, EC numbers, Pfam domains, and CAZy families — are then propagated to each query in a structured `.emapper.annotations` table.
+
+In enzyme discovery and engineering, eggNOG-mapper rapidly annotates large genome and metagenome batches with EC numbers, domain architectures, and pathway context, accelerating candidate triaging for biosynthetic and biocatalytic screening.
+
+**In ZymeKit:** This wrapper is a report reader only (`operation="inspect_report"`, `inference_executed=False`) that parses an existing tab-separated `.emapper.annotations` file validated against the installed eggNOG-mapper 2.1 header and counts populated versus missing values for `Description`, `GOs`, `EC`, `Preferred_name`, or `PFAMs`. It does not execute sequence searches or functional annotation against `eggnog.db`.
 
 ## Installation & Model Weights
 
@@ -23,40 +27,29 @@ Python 3.10+. The CPU check used Python 3.10 and the Bioconda eggnog-mapper 2.1.
 
 ## Quickstart
 
-Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run eggnog_mapper --example
+python zymekit.py run eggnog_mapper --file tools/evolutionary_analysis/orthology_and_genomic_context/eggnog_mapper/examples/request.json
+```
 
 ```python
 import json
-from pathlib import Path
-import zymekit
+from api import run
 
-req = json.loads(Path("tools/evolutionary_analysis/orthology_and_genomic_context/eggnog_mapper/examples/request.json").read_text(encoding="utf-8"))
-result = zymekit.run("eggnog_mapper", **req)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-```bash
-python zymekit.py run eggnog_mapper --input tools/evolutionary_analysis/orthology_and_genomic_context/eggnog_mapper/examples/request.json
-```
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/evolutionary_analysis/orthology_and_genomic_context/eggnog_mapper
 python api.py < examples/request.json
 ```
 
-For an interactive walkthrough, open [`example.ipynb`](example.ipynb).
-
-Open [annotations.tsv](examples/annotations.tsv). Keep the #query header, tab separators and dash placeholders in the eggNOG-mapper export. The example passes the file contents as `report`.
-
-[View the Python input](example.py) · [View the JSON request](examples/request.json)
-
-```bash
-python example.py
-python api.py < examples/request.json
-python test_api.py
-```
-
-One of two example rows has a description. Both rows lack GO values. The reader accepts an optional UTF-8 BOM, LF or CRLF line endings, blank lines and `##` comments. Use unique query IDs without outer whitespace. A header-only report yields zeros. The optional final md5 field is accepted without verifying the checksum.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -85,11 +78,18 @@ Restore the original 2.1 header if a spreadsheet reordered columns.
 
 **Source**:
 - https://github.com/eggnogdb/eggnog-mapper
+- https://doi.org/10.1093/molbev/msab293
 
 **Citation**:
 ```bibtex
-@misc{eggnog_mapper,
-  title = {eggNOG-mapper 2.1.15},
-  howpublished = {\url{https://github.com/eggnogdb/eggnog-mapper}}
+@article{cantalapiedra2021eggnog,
+  title = {{eggNOG-mapper} v2: Functional Annotation, Orthology Assignments, and Domain Prediction at the Metagenomic Scale},
+  author = {Cantalapiedra, Carlos P. and Hern{\'a}ndez-Plaza, Ana and Letunic, Ivica and Bork, Peer and Huerta-Cepas, Jaime},
+  journal = {Molecular Biology and Evolution},
+  year = {2021},
+  volume = {38},
+  number = {12},
+  pages = {5825--5829},
+  doi = {10.1093/molbev/msab293}
 }
 ```

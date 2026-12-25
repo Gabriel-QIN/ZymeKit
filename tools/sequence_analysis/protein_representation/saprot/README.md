@@ -2,29 +2,17 @@
 
 ![SaProt Banner](assets/banner.jpg)
 
-SaProt is a structure-aware protein language model trained with a joint vocabulary that pairs each amino acid letter with its Foldseek 3Di structural conformation token (441 combined tokens). Incorporating local 3D geometry directly into the token stream enables strong performance on structure-sensitive tasks such as mutation-effect, stability, and enzyme-function prediction.
+**SaProt** is a structure-aware protein language model that jointly encodes amino acid identity and local 3D backbone geometry into a unified representation. By folding structural conformation tokens directly into the token vocabulary, it improves representation accuracy on structure-sensitive protein modeling tasks.
 
-This toolkit compares two residue/3Di token strings locally while reporting how many positions carry a known structural token, and also supports `embedding`, `tokenize`, `differences`, and `alignment_summary`.
-
-**Scientific use cases:**
-
-Audit structural-token coverage across residue/3Di inputs, extract pooled structure-aware embeddings, or compare two structurally encoded protein variants within the same SaProt checkpoint space.
-
-- **Inputs:** `tokens_a`, `tokens_b`, `include_unknown`, `task`, `device`, `checkpoint`.
-
-SaProt encodes paired amino-acid and 3Di tokens using a joint vocabulary, so the tokenizer preserves each residue–structure pair exactly. The encoder attends over the full sequence even when positions with unknown structural letters (`#`) are excluded from pooling.
-
-### Mathematical formulation
-
-SaProt pairs each residue token $r_i \in \mathcal{V}_{\text{AA}}$ with its Foldseek 3Di structural token $s_i \in \mathcal{V}_{\text{3Di}}$ into a joint structure-aware token $t_i = (r_i, s_i) \in \mathcal{V}_{\text{AA}} \times \mathcal{V}_{\text{3Di}}$, trained with masked language modeling:
+SaProt pairs each standard amino acid $r_i \in \mathcal{V}_{\text{AA}}$ with its Foldseek 3Di structural alphabet letter $s_i \in \mathcal{V}_{\text{3Di}}$ (or `#` when local structure is unknown) into a joint token $t_i = (r_i, s_i)$ trained with masked language modeling on AlphaFold2-predicted protein structures:
 
 $$\mathcal{L}_{\text{SaProt}}(\theta) = -\sum_{i \in \mathcal{M}} \log p_\theta\!\left(t_i \mid t_{\setminus \mathcal{M}}\right).$$
 
-Mean-pooled embeddings $\bar{h}(t) = \frac{1}{L}\sum_{i=1}^{L} h_i$ capture both sequence identity and local 3D geometry; similarity between proteins is measured with cosine similarity $\mathrm{sim}(u, v) = \frac{\bar{h}(u)^\top \bar{h}(v)}{\lVert \bar{h}(u) \rVert_2 \,\lVert \bar{h}(v) \rVert_2}$.
+Its rotary-embedding Transformer encoder attends over the full joint sequence and mean-pools final-layer hidden states—optionally excluding positions with unknown `#` structure tokens—to produce fixed-length sequence embeddings.
 
-- **Original repository**: [westlake-repl/SaProt](https://github.com/westlake-repl/SaProt)
+In enzyme discovery and engineering, SaProt representations support mutation-effect scoring, thermostability and catalytic-property modeling, and comparing structurally encoded enzyme variants where subtle active-site geometry changes matter.
 
-SaProt is a structure-aware protein language model operating on a combined residue–3Di structural alphabet (Foldseek tokens). Its encoder embeds both sequence identity and local backbone geometry simultaneously.
+**In ZymeKit:** This wrapper runs local SaProt AF2 checkpoints (35M or 650M) on CPU or CUDA over pre-encoded residue/3Di token strings to compute mean-pooled embeddings (`embedding`) and pairwise cosine similarity and Euclidean distance (`similarity`) with structural-token coverage counts, alongside model-free `tokenize`, `differences`, and `alignment_summary` utilities.
 
 ## Installation & Model Weights
 
@@ -48,31 +36,29 @@ The tested default weight file has SHA-256 `612d676d22c52953e27e923f8d402cd41254
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("saprot", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run saprot --input examples/request.json
+python zymekit.py run saprot --example
+python zymekit.py run saprot --file tools/sequence_analysis/protein_representation/saprot/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/sequence_analysis/protein_representation/saprot
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -104,6 +90,7 @@ A raw amino acid string is invalid. Keep the case and the # symbols as supplied.
 
 **Source**:
 - https://github.com/westlake-repl/SaProt
+- https://doi.org/10.1101/2023.10.01.560349
 - https://huggingface.co/westlake-repl/SaProt_35M_AF2
 - https://huggingface.co/westlake-repl/SaProt_650M_AF2
 
@@ -111,8 +98,11 @@ A raw amino acid string is invalid. Keep the case and the # symbols as supplied.
 
 **Citation**:
 ```bibtex
-@misc{saprot,
-  title = {SaProt},
-  howpublished = {\url{https://github.com/westlake-repl/SaProt}}
+@inproceedings{su2024saprot,
+  author = {Su, Jin and Han, Chenchen and Zhou, Yuyang and Shan, Junjie and Zhou, Xibin and Yuan, Fajie},
+  title = {{SaProt}: Protein Language Modeling with Structure-aware Vocabulary},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2024},
+  doi = {10.1101/2023.10.01.560349}
 }
 ```

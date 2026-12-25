@@ -2,11 +2,13 @@
 
 ![Seq2Tm Banner](assets/banner.jpg)
 
-**Seq2Tm** is a lightweight, sequence-based deep-learning predictor from the Seq2Topt suite that estimates enzyme melting temperature ($T_m$, in °C) directly from a primary amino-acid sequence. It combines compact pretrained protein language model embeddings (ESM-2 8M) with a multi-head attention regression network (`MultiAttModel`), enabling rapid thermostability prediction without requiring 3D protein structures or multiple sequence alignments.
+**Seq2Tm** is a lightweight, sequence-based deep-learning predictor from the Seq2Topt suite that estimates protein melting temperature ($T_m$, in °C) directly from a single amino-acid sequence. Because melting temperature provides a direct quantitative readout of thermal unfolding stability, it enables rapid thermostability screening without 3D structures or multiple sequence alignments.
 
-Because melting temperature is a direct experimental readout of protein thermal unfolding stability, Seq2Tm is well suited for high-throughput pre-screening of enzyme homologs from metagenomic mining, prioritizing thermostable variants in directed evolution libraries, and complementing optimum catalytic temperature ($T_{\mathrm{opt}}$) predictions from Seq2Topt.
+Seq2Tm extracts compact 320-dimensional residue embeddings from the 8M-parameter ESM-2 protein language model (`esm2_t6_8M_UR50D`) and processes them with a multi-head attention and residual dense regression network (`MultiAttModel`). By aggregating local sequence motifs weighted by multi-head attention, the network predicts a continuous $T_m$ value in degrees Celsius on either CPU or CUDA.
 
-In ZymeKit, `seq2tm` supports standalone pretrained $T_m$ prediction (`operation="predict"`) on CPU or CUDA, as well as zero-dependency measurement-quality auditing of archived Celsius benchmark CSV tables (`operation="inspect_report"`).
+In enzyme discovery and engineering, Seq2Tm is used to pre-screen enzyme homologs from metagenomic mining, prioritize thermostable variants in directed-evolution libraries prior to DSF or DSC characterization, and complement catalytic optimum temperature ($T_{\mathrm{opt}}$) predictions from Seq2Topt.
+
+**In ZymeKit:** This wrapper runs standalone pretrained Seq2Tm inference (`operation="predict"`) on a single protein sequence to predict melting temperature ($T_m$, °C) on CPU or CUDA. It also provides zero-dependency measurement-quality auditing of archived Celsius benchmark CSV tables (`operation="inspect_report"`).
 
 ## Installation
 
@@ -99,11 +101,8 @@ If a report only contains `melting_temperature_c`, it lacks the required measure
 ## Sources & Citation
 
 **Source**:
-- https://github.com/SizheQiu/Seq2Topt/blob/47536787aebbe52dc3361612d83cc0bde3aaa9d9/README.md
-- https://github.com/SizheQiu/Seq2Topt/blob/47536787aebbe52dc3361612d83cc0bde3aaa9d9/LICENSE
+- https://github.com/SizheQiu/Seq2Topt
 - https://doi.org/10.1093/bib/bbaf114
-- https://docs.python.org/3/library/statistics.html
-- https://docs.python.org/3/library/csv.html
 
 **Citation**:
 ```bibtex
@@ -114,11 +113,7 @@ If a report only contains `melting_temperature_c`, it lacks the required measure
   volume = {26},
   number = {2},
   year = {2025},
-  doi = {10.1093/bib/bbaf114}
-}
-
-@misc{seq2tm_measurement_quality,
-  title = {{enzyme-tools} measurement quality reader for {Seq2Tm} records},
-  note = {Independent arithmetic on archived Celsius measurements. No prediction model is executed.}
+  doi = {10.1093/bib/bbaf114},
+  url = {https://doi.org/10.1093/bib/bbaf114}
 }
 ```

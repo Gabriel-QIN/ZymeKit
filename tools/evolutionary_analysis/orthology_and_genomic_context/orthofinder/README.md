@@ -2,9 +2,13 @@
 
 ![OrthoFinder Banner](assets/banner.jpg)
 
-**OrthoFinder** is a fast, accurate, and comprehensive platform for comparative genomics and phylogenetic orthology inference. It identifies cross-species orthogroups and pairwise orthologs, infers rooted gene trees for all orthogroups, reconstructs the species tree, and reconciles gene and species trees to pinpoint gene duplication events.
+**OrthoFinder** is a comparative genomics platform for phylogenetic orthology inference across multiple proteomes. It resolves cross-species orthogroups, pairwise orthologs, gene trees, species trees, and gene duplication events while correcting for gene-length bias and paralogy pitfalls that limit reciprocal best-hit methods.
 
-Overcoming length biases and duplication pitfalls of reciprocal best hits (RBH), OrthoFinder is a gold-standard tool for comparative genomics.
+Given protein FASTA files for a set of species, OrthoFinder performs all-versus-all sequence searches (for example with DIAMOND), normalizes similarity scores for sequence length, and clusters genes into orthogroups with MCL. In full phylogenetic runs, it also infers rooted gene trees for each orthogroup, reconstructs the species tree, and reconciles gene and species histories to separate orthologs from paralogs.
+
+In enzyme discovery and engineering, OrthoFinder tracks enzyme family expansions, lineage-specific gene duplications, and conserved single-copy orthologs across organisms, helping distinguish true functional orthologs from neofunctionalized paralogs.
+
+**In ZymeKit:** This wrapper supports two operations: `infer_orthogroups` (default), which runs the local `orthofinder` binary (`-S diamond -og`) on 2 to 20 species protein FASTA proteomes to infer orthogroups and return member lists and gene-count summaries, and `inspect_report`, which validates and summarizes an existing `Orthogroups.GeneCount.tsv` table without executing inference.
 
 ## Installation & Model Weights
 
@@ -23,42 +27,29 @@ Python 3.10+. Tested with python=3.13 and Python standard library only. No model
 
 ## Quickstart
 
-Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run orthofinder --example
+python zymekit.py run orthofinder --file tools/evolutionary_analysis/orthology_and_genomic_context/orthofinder/examples/request.json
+```
 
 ```python
 import json
-from pathlib import Path
-import zymekit
+from api import run
 
-req = json.loads(Path("tools/evolutionary_analysis/orthology_and_genomic_context/orthofinder/examples/request.json").read_text(encoding="utf-8"))
-result = zymekit.run("orthofinder", **req)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-```bash
-python zymekit.py run orthofinder --input tools/evolutionary_analysis/orthology_and_genomic_context/orthofinder/examples/request.json
-```
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/evolutionary_analysis/orthology_and_genomic_context/orthofinder
 python api.py < examples/request.json
 ```
 
-For an interactive walkthrough, open [`example.ipynb`](example.ipynb).
-
-Open [Orthogroups.GeneCount.tsv](examples/Orthogroups.GeneCount.tsv). The TSV includes the orthogroup ID, one count per species and a Total column. The example passes the file contents as `report`.
-
-[View the Python input](example.py) · [View the JSON request](examples/request.json)
-
-```bash
-python example.py
-python api.py < examples/request.json
-python test_api.py
-```
-
-One of the two groups has exactly one gene in each species. The example totals three genes in A and one in B.
-
-The reader accepts UTF-8 text with an optional BOM and LF or CRLF line endings. Use unique, nonblank species and group names with no outer whitespace. Counts must use unsigned ASCII decimal digits. Every row total is checked, including rows outside the requested minimum occupancy. A header-only table produces zero groups and zero counts for each species.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -93,11 +84,17 @@ For a total error, compare the sum of all species columns with the final column.
 
 **Source**:
 - https://github.com/davidemms/OrthoFinder
+- https://doi.org/10.1186/s13059-019-1832-y
 
 **Citation**:
 ```bibtex
-@misc{orthofinder,
-  title = {OrthoFinder 2.5.5},
-  howpublished = {\url{https://github.com/davidemms/OrthoFinder}}
+@article{emms2019orthofinder,
+  title = {{OrthoFinder}: phylogenetic orthology inference for comparative genomics},
+  author = {Emms, David M. and Kelly, Steven},
+  journal = {Genome Biology},
+  year = {2019},
+  volume = {20},
+  pages = {238},
+  doi = {10.1186/s13059-019-1832-y}
 }
 ```

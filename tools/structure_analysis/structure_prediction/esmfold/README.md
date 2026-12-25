@@ -2,25 +2,17 @@
 
 ![ESMFold Banner](assets/banner.jpg)
 
-**ESMFold v1** is an ultra-fast, single-sequence protein structure predictor that generates 3D atomic coordinates directly from a primary amino-acid sequence without constructing multiple sequence alignments (MSAs). By replacing database homology searches with a large pretrained protein language model, it runs orders of magnitude faster than MSA-based pipelines—making it ideal for high-throughput screening of *de novo* designs, metagenomic orphan enzymes, and mutant libraries.
+**ESMFold** is a single-sequence protein structure prediction model that infers atomic-level three-dimensional coordinates directly from a primary amino acid sequence without constructing multiple sequence alignments (MSAs). By replacing external homology database searches with a large pretrained protein language model, it delivers fast structure prediction for orphan sequences and high-throughput screening workflows.
 
-**Supported operations in ZymeKit:**
-- `operation='predict'`: predicts a single-chain PDB structure (`1–400` residues) along with `mean_plddt`, `per_residue_plddt`, and `ptm`.
-- `operation='summarize_confidence'`: parses B-factor pLDDT confidence scores from an existing PDB text with configurable `atom_selection` (`ca` / `all`) and `scale` (`fraction` / `percent`).
-
-**Scientific use cases:**
-1. High-throughput single-sequence enzyme structure prediction with no MSA search bottleneck.
-2. Rapid screening of *de novo* protein designs and point-mutation libraries.
-3. Instant confidence auditing of existing ESMFold or ColabFold PDB files via B-factor parsing.
-
-- **Inputs**: Single-chain amino acid sequence (`1–400` residues) for `operation='predict'`, or ASCII PDB text with `atom_selection` (`ca` / `all`) and `scale` (`fraction` / `percent`) for `operation='summarize_confidence'`.
-- **Outputs**: Predicted PDB string, `mean_plddt`, `per_residue_plddt`, and `ptm` for `predict`; or `residues`, `atoms`, `atom_mean_plddt`, and `residue_mean_plddt` for `summarize_confidence`.
-
-ESMFold v1 uses the 3B-parameter **ESM-2** protein language model to infer evolutionary and structural patterns directly from a single input sequence, eliminating external MSA generation entirely. Those learned residue and attention representations pass straight into a compact AlphaFold-2-style folding trunk and equivariant structure module to produce full-atom 3D coordinates and confidence metrics in a single forward pass. For existing PDB files, `summarize_confidence` aggregates atom- and residue-level B-factor pLDDT scores directly:
+ESMFold pairs the 3B-parameter ESM-2 protein language model with a compact folding trunk and equivariant structure module to generate full-atom 3D coordinates, per-residue pLDDT scores, and pTM in a single forward pass with optional trunk recycling. For saved PDB files storing pLDDT values in the B-factor column, confidence is summarized across $\mathrm{C}\alpha$ or all atoms on either a fraction or percentage scale:
 
 $$
 \overline{\mathrm{pLDDT}}_{\mathrm{CA}} = \frac{1}{N_{\mathrm{res}}} \sum_{r=1}^{N_{\mathrm{res}}} s \cdot B_{r,\mathrm{CA}}, \quad s \in \{100, 1\}
 $$
+
+In enzyme discovery and engineering, ESMFold enables high-throughput structural modeling of metagenomic enzyme candidates without MSA search bottlenecks, rapid screening of *de novo* designs and point-mutation libraries, and quick B-factor confidence auditing of predicted PDB models.
+
+**In ZymeKit:** This wrapper runs local ESMFold v1 (`facebook/esmfold_v1`) with `operation="predict"` on a single-chain amino acid sequence (1–400 standard residues, optional `num_recycles` 0–4) on CPU or CUDA to return a PDB string, `mean_plddt`, `per_residue_plddt`, and `ptm`, or parses B-factor pLDDT statistics (`atom_selection` `ca` or `all`, `scale` `fraction` or `percent`) from inline PDB text with `operation="summarize_confidence"`.
 
 ## Installation & Model Weights
 
@@ -30,32 +22,29 @@ $$
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-from zymekit import run_tool
-
-result = run_tool("esmfold", {"operation": "summarize_confidence", "atom_selection": "ca", "scale": "fraction", "device": "cpu"})
-print(result)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run esmfold --args '{"operation": "summarize_confidence", "atom_selection": "ca", "scale": "fraction", "device": "cpu"}'
+python zymekit.py run esmfold --example
+python zymekit.py run esmfold --file tools/structure_analysis/structure_prediction/esmfold/examples/request.json
 ```
 
-### Standalone `api.py`
-
 ```python
+import json
 from api import run
 
-result = run(**{"operation": "summarize_confidence", "atom_selection": "ca", "scale": "fraction", "device": "cpu"})
+result = run(**json.load(open("examples/request.json")))
 print(result)
 ```
 
-See [`example.ipynb`](example.ipynb) for an executable walkthrough including PyMOL structure visualization.
+Standalone execution from this toolkit directory:
 
+```bash
+cd tools/structure_analysis/structure_prediction/esmfold
+python api.py < examples/request.json
+```
+
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 ### Inputs
@@ -99,28 +88,21 @@ See [`example.ipynb`](example.ipynb) for an executable walkthrough including PyM
 
 **Source**:
 - https://github.com/Biohub/esm-archive
-- https://github.com/Biohub/esm-archive/tree/2b369911bb5b4b0dda914521b9475cad1656b2ac/esm/esmfold
-- https://github.com/Biohub/esm-archive/blob/2b369911bb5b4b0dda914521b9475cad1656b2ac/LICENSE
 - https://huggingface.co/facebook/esmfold_v1
-- https://huggingface.co/facebook/esmfold_v1/blob/75a3841ee059df2bf4d56688166c8fb459ddd97a/README.md
-- https://github.com/facebookresearch/esm
+- https://doi.org/10.1126/science.ade2574
 
 **License**: MIT
 
 **Citation**:
 ```bibtex
-@misc{esmfold,
-  title = {{ESMFold v1}},
-  howpublished = {\url{https://github.com/Biohub/esm-archive/tree/2b369911bb5b4b0dda914521b9475cad1656b2ac/esm/esmfold}},
-  note = {Source revision 2b369911bb5b4b0dda914521b9475cad1656b2ac}
-}
-
-@article{esmfold_paper,
-  author = {Lin, Zeming and others},
-  title = {{Evolutionary-scale prediction of atomic-level protein structure with a language model}},
+@article{lin2023evolutionary,
+  author = {Lin, Zeming and Akin, Halil and Rao, Roshan and Hie, Brian and Zhu, Zhongkai and Lu, Wenting and Smetanin, Nikita and Verkuil, Robert and Kabeli, Ori and Shmueli, Yaniv and dos Santos Costa, Allan and Fazel-Zarandi, Maryam and Sercu, Tom and Candido, Salvatore and Rives, Alexander},
+  title = {Evolutionary-scale prediction of atomic-level protein structure with a language model},
   journal = {Science},
   year = {2023},
-  doi = {10.1126/science.ade2574},
-  url = {https://doi.org/10.1126/science.ade2574}
+  volume = {379},
+  number = {6637},
+  pages = {1123--1130},
+  doi = {10.1126/science.ade2574}
 }
 ```

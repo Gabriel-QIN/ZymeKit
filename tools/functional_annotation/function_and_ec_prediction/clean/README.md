@@ -2,23 +2,17 @@
 
 ![CLEAN Banner](assets/banner.jpg)
 
-Predict Enzyme Commission (EC) numbers from a single protein sequence using the official CLEAN `split100` contrastive learning model (ESM-1b + LayerNormNet), or inspect an exported CLEAN distance CSV with `operation="inspect_report"`.
+**CLEAN** (Contrastive Learning-enabled Enzyme ANnotation) is a deep-learning framework for predicting Enzyme Commission (EC) numbers directly from protein amino acid sequences, including under-studied and promiscuous enzymes.
 
-**Scientific use cases:**
-
-Assign candidate EC numbers to enzyme sequences up to 1,022 residues, inspect top-k nearest EC clusters, or audit exported headerless CLEAN distance CSV files.
-
-- **Inputs:** `operation`, `sequence`, `top_k`, `device`, `report`, `allow_empty`.
-
-CLEAN embeds enzyme sequences with ESM-1b (`esm1b_t33_650M_UR50S`), projects them into a 128-dimensional contrastive space with `LayerNormNet`, computes Euclidean distances to precomputed EC cluster centers (`split100`), and calls one or more EC labels using the official maximum-separation rule. For a query embedding $\mathbf{z} = f_\theta(\mathbf{x}) \in \mathbb{R}^{128}$ and EC cluster centroid $\boldsymbol{\mu}_c$, the distance is:
+CLEAN embeds each query sequence with ESM-1b (`esm1b_t33_650M_UR50S`), projects the representation into a 128-dimensional contrastive metric space via a supervised-contrastive `LayerNormNet`, and computes Euclidean distances to precomputed EC cluster centroids $\boldsymbol{\mu}_c$:
 
 $$d(\mathbf{z}, c) = \lVert \mathbf{z} - \boldsymbol{\mu}_c \rVert_2$$
 
-Sorting distances in ascending order $d_{(1)} \le d_{(2)} \le \dots \le d_{(K)}$, the maximum-separation rule selects the prefix $1, \dots, k^*$ that maximizes the gap between consecutive distances relative to the running mean separation.
+Candidate EC labels are selected from the sorted nearest clusters using the maximum-separation rule, which chooses the prefix maximizing the gap between consecutive distances relative to the running mean separation.
 
-CLEAN (Contrastive Learning-enabled Enzyme ANnotation) learns a metric space for EC numbers using a triplet/supervised-contrastive loss over ESM-1b representations, ranking candidate EC clusters by Euclidean distance:
+In enzyme discovery and engineering, CLEAN assigns four-digit EC classifications to uncharacterized sequences, identifies promiscuous multi-functional catalysts, and helps prioritize candidate enzymes discovered in metagenomic datasets.
 
-$$d(\mathbf{z}, \boldsymbol{\mu}_c) = \|\mathbf{z} - \boldsymbol{\mu}_c\|_2$$
+**In ZymeKit:** This wrapper runs local CLEAN `split100` inference on a single amino acid sequence up to 1,022 residues (`operation="predict"`, default) on CPU or CUDA to return maximum-separation EC calls and top-k nearest EC cluster distances, and also supports `operation="inspect_report"` to validate exported headerless CLEAN distance CSV files.
 
 ## Installation & Model Weights
 
@@ -46,31 +40,29 @@ The three core `split100` files are SHA-256 verified before loading.
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("clean", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run clean --input examples/request.json
+python zymekit.py run clean --example
+python zymekit.py run clean --file tools/functional_annotation/function_and_ec_prediction/clean/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/function_and_ec_prediction/clean
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -108,8 +100,14 @@ Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single 
 
 **Citation**:
 ```bibtex
-@misc{clean,
-  title = {CLEAN},
-  howpublished = {\url{https://github.com/tttianhao/CLEAN}}
+@article{yu2023clean,
+  author = {Yu, Tianhao and Cui, Haiyang and Li, Jianan Canal and Luo, Yunan and Jiang, Guangde and Zhao, Huimin},
+  title = {Enzyme function prediction using contrastive learning},
+  journal = {Science},
+  year = {2023},
+  volume = {379},
+  number = {6639},
+  pages = {1358--1363},
+  doi = {10.1126/science.adf2465}
 }
 ```

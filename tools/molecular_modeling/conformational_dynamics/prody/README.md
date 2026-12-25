@@ -2,22 +2,15 @@
 
 ![ProDy Banner](assets/banner.jpg)
 
-Count atoms, chains and residues from one PDB model using ProDy chain and atom filters.
+**ProDy** is an open-source Python package for protein structural dynamics analysis, normal mode modeling, and ensemble comparison. It addresses the challenge of inferring collective conformational motions, residue fluctuations, and evolutionary dynamics directly from 3D protein structures and sequence alignments.
 
-ProDy is a widely used Python toolkit for protein structural dynamics analysis, featuring Gaussian and Anisotropic Network Models (GNM/ANM), normal mode analysis, and flexible atom-selection algebra over PDB structures. It is commonly used to characterize collective hinge motions, domain flexibility, and structural ensembles across homologous enzymes.
-
-In ZymeKit, the standalone API currently exposes a lightweight PDB selection inspection operation: it parses a single PDB model with ProDy chain and atom filters and reports the resulting atom, chain, and residue counts.
-
-**Scientific use cases:**
-- Checking the exact size of a chain, backbone, or atom-filtered selection against a reference PDB structure prior to dynamics or normal-mode analysis.
-
-The local adapter streams the supplied PDB file into ProDy while applying the requested model, chain, and atom-selection filters, then aggregates atom, chain, and residue counts strictly over the retained atoms.
-
-### Elastic network normal mode analysis
-
-For reference, ProDy's Gaussian and Anisotropic Network Models (GNM/ANM) represent the protein as a harmonic network of $C_\alpha$ atoms with Hessian $H$. Eigen-decomposition $H = \sum_k \lambda_k \mathbf{u}_k \mathbf{u}_k^\top$ yields the covariance matrix and mean-square fluctuations:
+ProDy provides a fast PDB parser and atom-selection algebra alongside elastic network models—including the Gaussian Network Model (GNM) and Anisotropic Network Model (ANM)—that represent a protein as a harmonic network of $C_\alpha$ atoms with Hessian $H$. Eigen-decomposition $H = \sum_k \lambda_k \mathbf{u}_k \mathbf{u}_k^\top$ yields the residue covariance matrix and mean-square fluctuations:
 
 $$C = k_B T \sum_{k=7}^{3N} \frac{1}{\lambda_k}\,\mathbf{u}_k \mathbf{u}_k^\top, \qquad \langle \Delta \mathbf{r}_i^2 \rangle = \mathrm{tr}(C_{ii})$$
+
+In enzyme discovery and engineering, ProDy is used to identify hinge regions, flexible active-site loops, and allosteric communication pathways, as well as to align and compare structural ensembles across homologous enzyme families.
+
+**In ZymeKit:** This wrapper performs lightweight PDB parsing and selection inspection only: it parses one model from inline PDB text with `prody.parsePDBStream` using optional chain and atom-subset (`ca`, `bb`) filters and returns the resulting atom, chain, and residue counts without running elastic network or normal mode calculations.
 
 ## Installation & Model Weights
 
@@ -48,44 +41,29 @@ prody==2.6.1. No separate data directory is required.
 
 ## Quickstart
 
-Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run prody --example
+python zymekit.py run prody --file tools/molecular_modeling/conformational_dynamics/prody/examples/request.json
+```
 
 ```python
 import json
-from pathlib import Path
-import zymekit
+from api import run
 
-req = json.loads(Path("tools/molecular_modeling/conformational_dynamics/prody/examples/request.json").read_text(encoding="utf-8"))
-result = zymekit.run("prody", **req)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-```bash
-python zymekit.py run prody --input tools/molecular_modeling/conformational_dynamics/prody/examples/request.json
-```
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/molecular_modeling/conformational_dynamics/prody
 python api.py < examples/request.json
 ```
 
-For an interactive walkthrough, open [`example.ipynb`](example.ipynb).
-
-[View the Python input](example.py) · [View the JSON request](examples/request.json)
-
-The bundled [1UBI PDB file](examples/1ubi.pdb) contains ubiquitin from [RCSB PDB](https://www.rcsb.org/structure/1UBI), with Cartesian coordinates in ångströms.
-
-Chain A contains 76 alpha carbons and 304 backbone atoms. The complete structure includes solvent.
-
-```python
-from api import run
-from example import request
-
-result = run(**request)
-assert result == {"atoms": 683, "chains": 1, "residues": 157}
-```
-
-Run `python example.py` to print the result or `python api.py < examples/request.json` to see the full response.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -111,13 +89,21 @@ If a selection is empty, omit `chain` and `subset` and verify the chain IDs in c
 
 **Source**:
 - https://prody.csb.pitt.edu/
+- https://github.com/prody/ProDy
+- https://doi.org/10.1093/bioinformatics/btab187
 
 **License**: MIT
 
 **Citation**:
 ```bibtex
-@misc{prody,
-  title = {ProDy},
-  howpublished = {\url{https://prody.csb.pitt.edu/}}
+@article{zhang2021prody,
+  author = {Zhang, She and Krieger, James M. and Zhang, Yan and Kaya, Cihan and Kaynak, Burak and Mikulska-Ruminska, Karolina and Doruker, Pemra and Li, Hongchun and Bahar, Ivet},
+  title = {{ProDy} 2.0: increased scale and scope after 10 years of protein dynamics modelling with {Python}},
+  journal = {Bioinformatics},
+  year = {2021},
+  volume = {37},
+  number = {20},
+  pages = {3657--3659},
+  doi = {10.1093/bioinformatics/btab187}
 }
 ```

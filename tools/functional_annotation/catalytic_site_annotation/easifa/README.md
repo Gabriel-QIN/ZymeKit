@@ -2,11 +2,13 @@
 
 ![EasIFA Banner](assets/banner.jpg)
 
-**EasIFA** (Enzyme active site Identification and Functional Annotation) is a deep-learning framework for predicting residue-level catalytic active sites, binding residues, and functional sites in enzymes directly from enzyme representations and biochemical reaction context. By integrating protein embeddings with reaction-center graph representations through cross-attention, EasIFA distinguishes catalytic residues from surrounding substrate-binding and structural residues across diverse enzyme families.
+**EasIFA** (Enzyme active site Identification and Functional Annotation) is a multimodal deep-learning framework for predicting residue-level catalytic active sites, binding residues, and functional sites in enzymes.
 
-Because experimental annotation of active sites covers only a small fraction of known enzymes, EasIFA enables rapid, proteome-scale annotation of catalytic machinery for newly discovered sequences and uncharacterized metagenomic hits. Its residue-level probability profiles help prioritize mutation sites in rational protein engineering, validate functional assignments alongside EC prediction, and guide active-site-constrained enzyme design.
+EasIFA integrates protein sequence and structure representations with biochemical reaction-center graph encodings through cross-attention layers, producing per-residue classifications that distinguish catalytic active-site residues from surrounding substrate-binding and structural residues.
 
-In ZymeKit, `easifa` supports active-site inference when the EasIFA 2.0 backend environment and checkpoints are installed, as well as zero-dependency auditing of archived `batch_results.json` exports (`operation="inspect_report"`).
+In enzyme discovery and engineering, EasIFA enables proteome-scale annotation of catalytic machinery in uncharacterized sequences, helps prioritize mutation positions in rational protein engineering, and complements EC classification with residue-level mechanistic context.
+
+**In ZymeKit:** The registered schema and default interface reconcile record counts, identifiers, and optional label/probability array lengths in an archived `batch_results.json` export (`report`, `require_arrays`), returning aggregate counts only with no model execution. Standalone Python usage in `api.py` also includes an optional `predict` function when the EasIFA 2.0 backend environment and checkpoints are installed.
 
 ## Installation
 
@@ -87,18 +89,19 @@ If a count disagrees, compare the two lists to the original export. If array che
 **Source**:
 - https://github.com/wangxr0526/EasIFA2.0_Core
 - https://huggingface.co/xiaoruiwang/EasIFA2.0_Metadata
+- https://doi.org/10.1038/s41467-024-51511-6
+
+**License**: MIT
 
 **Citation**:
 ```bibtex
-},
-  howpublished = {Legacy operation inventory},
-  note = {Registration label 2.0-sequence-only-cpu-cuda-2. Preflight record dated 2026-12-17.}
-}
-
-@misc{easifa2_batch,
-  author = {{EasIFA Team}},
-  title = {{EasIFA 2.0 Core} batch report},
-  url = {https://github.com/wangxr0526/EasIFA2.0_Core},
-  note = {Format and sample from easifa\_predict.py and test/batch\_results.json}
+@article{wang2024easifa,
+  author = {Wang, Xiaorui and Yin, Xiaodan and Jiang, Dejun and Zhao, Huifeng and Wu, Zhenxing and Zhang, Odin and Wang, Jike and Li, Yuquan and Deng, Yafeng and Liu, Huanxiang and Luo, Pei and Han, Yuqiang and Hou, Tingjun and Yao, Xiaojun and Hsieh, Chang-Yu},
+  title = {Multi-modal deep learning enables efficient and accurate annotation of enzymatic active sites},
+  journal = {Nature Communications},
+  year = {2024},
+  volume = {15},
+  pages = {7348},
+  doi = {10.1038/s41467-024-51511-6}
 }
 ```

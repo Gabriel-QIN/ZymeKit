@@ -2,23 +2,17 @@
 
 ![LigandMPNN Banner](assets/banner.jpg)
 
-LigandMPNN is an atomic-context-aware inverse-folding neural network that designs protein sequences explicitly around bound small-molecule ligands, cofactors, nucleotides, and metal ions. By modeling full non-protein atomic environments rather than backbone coordinates alone, it outperforms backbone-only designers in recovering native active-site chemistry and stabilizing functional pockets.
+**LigandMPNN** is an atomic-context-aware inverse-folding neural network that designs protein sequences explicitly conditioned on bound small-molecule ligands, cofactors, nucleotides, and metal ions.
 
-In ZymeKit, the standalone API accepts a protein–ligand or cofactor PDB (`pdb_path`), `chains` to design, optional `fixed_residues`, `num_sequences`, `temperature`, and `seed`. It returns designed amino-acid sequences together with overall confidence scores and sequence recovery relative to the native input sequence.
-
-**Scientific use cases:**
-- Active-site redesign around bound substrates, inhibitors, or cofactors.
-- Metal-binding site engineering and coordination-shell tuning.
-- Optimizing protein–ligand interface packing and selectivity.
-- Generating diverse enzyme libraries while holding catalytic residues fixed.
-
-LigandMPNN extends ProteinMPNN with an additional atomic context graph that encodes nearby non-protein atoms (ligands, metals, DNA/RNA) in each residue's local backbone coordinate frame. This allows message passing to couple side-chain identity choices directly with steric, electrostatic, and polar contacts from the ligand environment.
-
-Sequences are decoded autoregressively over a random permutation $\pi$:
+LigandMPNN extends the ProteinMPNN backbone graph with an atomic context graph encoding nearby non-protein atoms in each residue's local backbone coordinate frame, trained on protein–ligand, nucleic-acid, and metal-bound PDB complexes. Message passing couples side-chain identity choices directly with steric, electrostatic, and polar contacts from the ligand environment, decoding sequences autoregressively over a random permutation $\pi$:
 
 $$\log p_\theta(x \mid X, A) = \sum_{t=1}^{L} \log p_\theta\!\left(x_{\pi(t)} \mid x_{\pi(<t)}, X, A\right),$$
 
-where $X$ denotes backbone coordinates and $A$ denotes the surrounding atomic context features.
+where $X$ denotes backbone coordinates and $A$ denotes the surrounding non-protein atomic context features.
+
+In enzyme discovery and engineering, LigandMPNN enables active-site redesign around bound substrates, inhibitors, or cofactors, metal-binding site and coordination-shell tuning, optimization of ligand-pocket packing and selectivity, and library generation while holding catalytic residues fixed.
+
+**In ZymeKit:** The standalone wrapper runs local inference with the `LigandMPNN v_32_010_25` checkpoint given a protein–ligand or cofactor `pdb_path`, optional `chains`, `fixed_residues`, `num_sequences`, `temperature`, `seed`, and `device`. It returns designed amino-acid sequences together with `overall_confidence` scores and native `seq_recovery`.
 
 ## Installation & Model Weights
 - **Check environment & assets**: `bash install.sh --check`
@@ -26,26 +20,30 @@ where $X$ denotes backbone coordinates and $A$ denotes the surrounding atomic co
 - **Environment variable**: Set `LIGANDMPNN_DATA` to the LigandMPNN directory containing `source/` and `model_params/`.
 
 ## Quickstart
-### Python (`zymekit`)
+
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run ligandmpnn --example
+python zymekit.py run ligandmpnn --file tools/protein_engineering/inverse_folding/ligandmpnn/examples/request.json
+```
+
 ```python
-import zymekit
+import json
+from api import run
 
-result = zymekit.run("ligandmpnn", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-### CLI (`zymekit.py`)
+Standalone execution from this toolkit directory:
+
 ```bash
-python3 zymekit.py run ligandmpnn @examples/request.json
+cd tools/protein_engineering/inverse_folding/ligandmpnn
+python api.py < examples/request.json
 ```
 
-### Standalone `api.py`
-```bash
-python3 tools/protein_engineering/inverse_folding/ligandmpnn/test_api.py
-```
-
-### Interactive Notebook
-See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -78,16 +76,12 @@ See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
 
 **Source**:
 - https://github.com/dauparas/LigandMPNN
+- https://doi.org/10.1038/s41592-025-02626-1
 
 **License**: MIT
 
 **Citation**:
 ```bibtex
-@misc{ligandmpnn,
-  title = {LigandMPNN},
-  howpublished = {\url{https://github.com/dauparas/LigandMPNN}}
-}
-
 @article{dauparas2025atomic,
   title = {Atomic context-conditioned protein sequence design using {LigandMPNN}},
   author = {Dauparas, Justas and Lee, Gyu Rie and Pecoraro, Robert and An, Linna and Anishchenko, Ivan and Glasscock, Cameron and Baker, David},
@@ -95,6 +89,7 @@ See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
   volume = {22},
   number = {4},
   pages = {717--723},
-  year = {2025}
+  year = {2025},
+  doi = {10.1038/s41592-025-02626-1}
 }
 ```

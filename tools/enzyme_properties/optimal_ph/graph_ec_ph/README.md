@@ -2,26 +2,17 @@
 
 ![GraphEC-pH Banner](assets/banner.jpg)
 
-**GraphEC-pH** is a structure-aware geometric graph neural network that classifies enzymes into **acidic** (`pH < 5`), **neutral** (`5 <= pH <= 9`), or **alkaline** (`pH > 9`) optimum-pH regimes. By modeling the 3D spatial neighborhood around residues alongside evolutionary embeddings and secondary structure, it complements purely sequence-based pH regressors and provides calibrated five-fold ensemble probabilities for identifying extremophilic enzyme candidates.
+**GraphEC-pH** is a structure-aware geometric graph neural network from the GraphEC framework that classifies enzymes into acidic (`pH < 5`), neutral (`5 <= pH <= 9`), or alkaline (`pH > 9`) optimum-pH regimes. By modeling 3D spatial residue neighborhoods alongside evolutionary embeddings and secondary structure, it complements sequence-only pH regressors with calibrated five-fold ensemble probabilities.
 
-**Supported operations in ZymeKit:**
-- `operation="predict"` (default): runs five-fold ensemble inference using backbone coordinates, ProtT5-XL-UniRef50 embeddings, and DSSP features.
-- `operation="inspect_report"`: validates archived GraphEC-pH JSON exports for ensemble consistency.
-
-**Scientific use cases:**
-- Classifying enzymes into acidic, neutral, or alkaline optimum-pH regimes.
-- Inspecting fold-level ensemble agreement and class probabilities before wet-lab assays.
-- Validating archived GraphEC-pH exports via `operation="inspect_report"`.
-
-GraphEC-pH represents each enzyme as a 3D residue contact graph in which edges connect residues whose backbone atoms lie within 15 Å, encoding spatial interactions that strongly influence active-site $\mathrm{p}K_a$ shifts and surface charge distribution. Node features combine ProtT5-XL-UniRef50 evolutionary embeddings with 9-dimensional DSSP secondary-structure descriptors, while message passing propagates local structural context across the fold. Softmax class probabilities from five trained fold checkpoints are averaged to produce robust three-class optimum-pH predictions rather than a single continuous pH estimate.
-
-Edges connect residues whose backbone distance satisfies $d_{ij} \le 15\,\text{\AA}$. Five fold checkpoints produce class logits $\mathbf{z}^{(m)} \in \mathbb{R}^{3}$, which are converted via softmax and averaged:
+GraphEC-pH constructs a 3D residue contact graph from ESMFold-predicted backbone structures with edges connecting residues within $d_{ij} \le 15\,\text{\AA}$, capturing spatial interactions linked to active-site $\mathrm{p}K_a$ shifts and surface charge distribution. Node features combine ProtT5-XL-UniRef50 evolutionary embeddings with 9-dimensional DSSP secondary-structure descriptors, and five trained fold checkpoints output class logits $\mathbf{z}^{(m)} \in \mathbb{R}^{3}$ whose softmax probabilities are averaged across the ensemble:
 
 $$
 p_c = \frac{1}{5} \sum_{m=1}^{5} \frac{\exp(z_c^{(m)})}{\sum_{j=1}^{3} \exp(z_j^{(m)})}, \qquad c \in \{\text{acidic},\, \text{neutral},\, \text{alkaline}\}
 $$
 
-![GraphEC architecture overview](https://github.com/YidongSong/GraphEC/assets/42714970/a4bbacbe-72d3-4884-9d94-7924f63a8aea)
+In enzyme discovery and engineering, GraphEC-pH is used to classify candidate enzymes into acidic, neutral, or alkaline operating regimes, inspect fold-level ensemble agreement before wet-lab screening, and identify extremophilic biocatalysts.
+
+**In ZymeKit:** This wrapper runs five-fold GraphEC-pH ensemble inference (`operation="predict"`) from a canonical amino-acid sequence using ESMFold backbone coordinates, ProtT5-XL-UniRef50 embeddings, and DSSP features. It also validates archived GraphEC-pH JSON exports for ensemble probability consistency (`operation="inspect_report"`).
 
 ## Installation & Model Weights
 
@@ -42,30 +33,29 @@ Set `GRAPH_EC_PH_DATA` to a directory containing:
 
 ## Quickstart
 
-Run `graph_ec_ph` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run graph_ec_ph --example
+python zymekit.py run graph_ec_ph --file tools/enzyme_properties/optimal_ph/graph_ec_ph/examples/request.json
+```
 
 ```python
-# Unified Python API (from repository root)
-import zymekit
-from pathlib import Path
 import json
+from api import run
 
-request = json.loads(Path("tools/enzyme_properties/optimal_ph/graph_ec_ph/examples/request.json").read_text()) if Path("tools/enzyme_properties/optimal_ph/graph_ec_ph/examples/request.json").exists() else {}
-result = zymekit.run("graph_ec_ph", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
+
+Standalone execution from this toolkit directory:
 
 ```bash
-# Unified CLI (from repository root)
-python3 zymekit.py run graph_ec_ph --input tools/enzyme_properties/optimal_ph/graph_ec_ph/examples/request.json
+cd tools/enzyme_properties/optimal_ph/graph_ec_ph
+python api.py < examples/request.json
 ```
 
-```bash
-# Standalone API (from this tool directory)
-python3 api.py < examples/request.json
-```
-
-Interactive notebook: [example.ipynb](example.ipynb).
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -95,18 +85,13 @@ Five-fold graph inference runs quickly on CPU or CUDA. Fresh feature generation 
 
 **Source**:
 - https://github.com/biomed-AI/GraphEC
-- https://github.com/biomed-AI/GraphEC/tree/1413229f8f5b9ad1e3ef7c66c3c23154ba954aa3
-- https://github.com/biomed-AI/GraphEC/blob/1413229f8f5b9ad1e3ef7c66c3c23154ba954aa3/README.md
-- https://github.com/biomed-AI/GraphEC/blob/1413229f8f5b9ad1e3ef7c66c3c23154ba954aa3/LICENSE
-- https://github.com/YidongSong/GraphEC/assets/42714970/a4bbacbe-72d3-4884-9d94-7924f63a8aea
 
 **License**: Apache-2.0
 
 **Citation**:
 ```bibtex
 @misc{graph_ec_ph,
-  title = {{GraphEC_pH}},
-  howpublished = {\url{https://github.com/biomed-AI/GraphEC/tree/1413229f8f5b9ad1e3ef7c66c3c23154ba954aa3}},
-  note = {Software repository biomed-AI/GraphEC, revision 1413229f8f5b9ad1e3ef7c66c3c23154ba954aa3}
+  title = {{GraphEC}: geometric graph learning for enzyme function and optimum {pH} prediction},
+  howpublished = {\url{https://github.com/biomed-AI/GraphEC}}
 }
 ```

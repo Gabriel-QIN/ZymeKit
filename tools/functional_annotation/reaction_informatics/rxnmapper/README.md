@@ -2,7 +2,13 @@
 
 ![RXNMapper Banner](assets/banner.jpg)
 
-**RXNMapper** is an unsupervised deep learning tool for automated atom-to-atom mapping of chemical reactions from reaction SMILES strings. Built on a Transformer language model, it extracts chemical grammar directly from self-attention weights without requiring manually labeled atom-mapping training data, delivering fast, accurate atom correspondence for reaction analysis and template extraction.
+**RXNMapper** is an unsupervised deep-learning tool for automated atom-to-atom mapping of chemical reactions directly from unmapped reaction SMILES strings.
+
+Built on an ALBERT Transformer language model trained on reaction SMILES without manually labeled atom-mapping data, RXNMapper extracts atom correspondences directly from learned self-attention weights and computes a mapping confidence score for each reaction.
+
+In enzyme discovery and engineering, RXNMapper prepares atom-mapped reaction inputs required by mechanistic and enzyme-retrieval models (such as ClipZyme and SelenzymeRF) and helps pinpoint reactive bond-forming and bond-breaking centers.
+
+**In ZymeKit:** This wrapper runs the local RXNMapper ALBERT model on CPU or CUDA for one supplied reaction SMILES (`A>>B`) and returns `mapped_rxn`, `confidence`, and the resolved execution `device`.
 
 ## Installation & Model Weights
 
@@ -30,31 +36,29 @@ RXNMapper 0.4.3 supplies the `albert_heads_8_uspto_all_1310k` checkpoint and voc
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("rxnmapper", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run rxnmapper --input examples/request.json
+python zymekit.py run rxnmapper --example
+python zymekit.py run rxnmapper --file tools/functional_annotation/reaction_informatics/rxnmapper/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/reaction_informatics/rxnmapper
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -82,11 +86,18 @@ An explicit CUDA request fails if PyTorch cannot access a GPU. Check the selecte
 
 **Source**:
 - https://github.com/rxn4chemistry/rxnmapper
+- https://doi.org/10.1126/sciadv.abe4166
 
 **Citation**:
 ```bibtex
-@misc{rxnmapper,
-  title = {RXNMapper},
-  howpublished = {\url{https://github.com/rxn4chemistry/rxnmapper}}
+@article{schwaller2021extraction,
+  author = {Schwaller, Philippe and Hoover, Benjamin and Reymond, Jean-Louis and Strobelt, Hendrik and Laino, Teodoro},
+  title = {Extraction of organic chemistry grammar from unsupervised learning of chemical reactions},
+  journal = {Science Advances},
+  year = {2021},
+  volume = {7},
+  number = {15},
+  pages = {eabe4166},
+  doi = {10.1126/sciadv.abe4166}
 }
 ```

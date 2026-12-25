@@ -2,22 +2,17 @@
 
 ![PiFold Banner](assets/banner.jpg)
 
-Fast one-shot graph neural network for backbone-conditioned protein inverse folding ([A4Bio/PiFold](https://github.com/A4Bio/PiFold)).
+**PiFold** is a fast, one-shot graph neural network for backbone-conditioned protein inverse folding that predicts entire amino-acid sequences in parallel.
 
-PiFold is a high-speed, one-shot graph neural network for backbone-conditioned protein inverse folding. Instead of generating residues sequentially, it predicts the entire amino-acid sequence in parallel, achieving competitive sequence recovery on standard benchmarks with orders-of-magnitude faster inference than autoregressive models.
-
-In ZymeKit, the standalone API accepts a protein backbone PDB (`pdb_path`), target `chain`, and compute `device`. It returns the predicted one-shot amino-acid sequence, the native reference sequence, overall sequence recovery, and per-residue probability scores.
-
-**Scientific use cases:**
-- Rapid baseline sequence recovery benchmarking across structural test sets.
-- High-throughput inverse folding on large de novo or homologous backbone libraries.
-- Generating fast initial sequence seeds prior to autoregressive redesign or energy refinement.
-
-PiFold replaces autoregressive decoding with a parallel **one-shot PiGNN** encoder augmented with learnable virtual atoms and node, edge, and global attention layers. Because each residue embedding integrates multi-scale geometric context simultaneously, all residue identities are predicted independently in a single forward pass:
+PiFold replaces sequential autoregressive decoding with a parallel PiGNN encoder combining learnable virtual atoms with node, edge, and global attention layers trained on CATH 4.2 protein structures. Because each residue embedding integrates multi-scale backbone geometry simultaneously, all residue identities are predicted independently in a single forward pass:
 
 $$p_\theta(x \mid X) = \prod_{i=1}^{L} p_\theta(x_i \mid X).$$
 
-Eliminating sequential token generation dramatically reduces wall-clock latency while maintaining strong backbone-to-sequence recovery.
+Eliminating sequential token generation dramatically reduces inference latency while maintaining competitive backbone-to-sequence recovery.
+
+In enzyme discovery and engineering, PiFold supports high-throughput inverse folding across large de novo or homologous enzyme backbone libraries, rapid sequence-recovery benchmarking on structural test sets, and generating fast initial sequence seeds prior to autoregressive redesign or energy refinement.
+
+**In ZymeKit:** The standalone wrapper runs one-shot inference with the CATH 4.2 PiFold checkpoint given an input `pdb_path`, an optional target `chain` (defaulting to the first ATOM chain), and a compute `device`. It returns `designed_sequence`, `native_sequence`, `seq_recovery`, and `mean_confidence`.
 
 ## Installation & Model Weights
 - **Check environment & assets**: `bash install.sh --check`
@@ -25,26 +20,30 @@ Eliminating sequential token generation dramatically reduces wall-clock latency 
 - **Environment variable**: Set `PIFOLD_DATA` to the PiFold directory containing source code and checkpoints.
 
 ## Quickstart
-### Python (`zymekit`)
+
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run pifold --example
+python zymekit.py run pifold --file tools/protein_engineering/inverse_folding/pifold/examples/request.json
+```
+
 ```python
-import zymekit
+import json
+from api import run
 
-result = zymekit.run("pifold", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-### CLI (`zymekit.py`)
+Standalone execution from this toolkit directory:
+
 ```bash
-python3 zymekit.py run pifold @examples/request.json
+cd tools/protein_engineering/inverse_folding/pifold
+python api.py < examples/request.json
 ```
 
-### Standalone `api.py`
-```bash
-python3 tools/protein_engineering/inverse_folding/pifold/test_api.py
-```
-
-### Interactive Notebook
-See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -71,10 +70,15 @@ See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
 
 ## Sources & Citation
 
+**Source**:
+- https://github.com/A4Bio/PiFold
+
 **Citation**:
 ```bibtex
-@misc{pifold,
-  title = {PiFold},
-  note = {Catalog entry only. Original citation pending verification.}
+@inproceedings{gao2023pifold,
+  title = {{PiFold}: Toward effective and efficient protein inverse folding},
+  author = {Gao, Zhangyang and Tan, Cheng and Chac{\'o}n, Pablo and Li, Stan Z.},
+  booktitle = {International Conference on Learning Representations},
+  year = {2023}
 }
 ```

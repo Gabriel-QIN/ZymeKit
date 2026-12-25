@@ -2,19 +2,13 @@
 
 ![Pfam Banner](assets/banner.jpg)
 
-Pfam-A is the primary manually curated collection of protein domain families built from profile hidden Markov models (HMMs), widely used to delineate domain architectures and annotate uncharacterized sequences. Pfam metadata provides canonical family identifiers, descriptions, and clan relationships used throughout protein bioinformatics.
+**Pfam** is a curated database of protein domain families represented by multiple sequence alignments and profile hidden Markov models (HMMs), hosted as a core member resource within InterPro.
 
-This toolkit retrieves Pfam-A 39.0 family metadata by accession from the local `pfam_a.dat` snapshot without executing HMM searches or making network requests.
+Each manually curated Pfam-A family is defined by a seed alignment and profile HMM paired with canonical accession identifiers (such as `PF00001`), family descriptions, entry types, and higher-level clan groupings that capture distant evolutionary relationships.
 
-**Scientific use cases:**
+In enzyme discovery and engineering, Pfam metadata is used to resolve domain accessions to canonical family names, normalize domain-architecture tables across enzyme families, and validate clan-level relationships among catalytic and auxiliary modules.
 
-Resolve Pfam accession numbers (such as `PF00001`) to their canonical names and descriptive metadata when labeling domain hits, normalizing annotation tables, or validating family cross-references.
-
-- **Inputs:** `accession`.
-
-- **Outputs:** `release`, `record`.
-
-The adapter searches the local Pfam-A 39.0 `pfam_a.dat` file for the requested accession and returns the corresponding metadata record alongside the release version. Availability and descriptive fields reflect the pinned Pfam-A 39.0 release.
+**In ZymeKit:** This wrapper performs an offline lookup of Pfam-A 39.0 family metadata by `accession` from a local `pfam_a.dat` snapshot, returning the release version and matching metadata record without running HMM searches or making network requests.
 
 ## Installation & Model Weights
 
@@ -32,31 +26,29 @@ Python standard library. Set `PFAM_DATA` to the directory containing `pfam_a.dat
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("pfam", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run pfam --input examples/request.json
+python zymekit.py run pfam --example
+python zymekit.py run pfam --file tools/functional_annotation/protein_family_classification/pfam/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/protein_family_classification/pfam
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -82,11 +74,18 @@ Run `./install.sh --check` from the intended environment. Compare fields to [sch
 
 **Source**:
 - https://www.ebi.ac.uk/interpro/entry/pfam/
+- https://doi.org/10.1093/nar/gkaa913
 
 **Citation**:
 ```bibtex
-@misc{pfam,
-  title = {Pfam},
-  howpublished = {\url{https://www.ebi.ac.uk/interpro/entry/pfam/}}
+@article{mistry2021pfam,
+  author = {Mistry, Jaina and Chuguransky, Sara and Williams, Lowri and Qureshi, Matloob and Salazar, Gustavo A. and Sonnhammer, Erik L. L. and Tosatto, Silvio C. E. and Paladin, Lisanna and Raj, Shriya and Richardson, Lorna J. and Finn, Robert D. and Bateman, Alex},
+  title = {{Pfam}: The protein families database in 2021},
+  journal = {Nucleic Acids Research},
+  year = {2021},
+  volume = {49},
+  number = {D1},
+  pages = {D412--D419},
+  doi = {10.1093/nar/gkaa913}
 }
 ```

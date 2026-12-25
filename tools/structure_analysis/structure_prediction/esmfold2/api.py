@@ -6,12 +6,8 @@ import os
 import sys
 from pathlib import Path
 
-DEFAULT_WEIGHTS_DIR = os.environ.get(
-    "ESMFOLD2_WEIGHTS_DIR", "/data2026/public/esm/ESMFold2"
-)
-DEFAULT_ESMC_DIR = os.environ.get(
-    "ESMFOLD2_ESMC_DIR", "/data2026/public/esm/esmc-6b"
-)
+DEFAULT_WEIGHTS_DIR = os.environ.get("ESMFOLD2_WEIGHTS_DIR") or os.environ.get("ESMFOLD2_DATA")
+DEFAULT_ESMC_DIR = os.environ.get("ESMFOLD2_ESMC_DIR")
 
 _MODEL_CACHE: dict[tuple[str, str, str, str], object] = {}
 
@@ -30,19 +26,25 @@ def _resolve_device(device: str) -> str:
 
 
 def _load_model(
-    weights_dir: str,
-    esmc_dir: str,
+    weights_dir: str | None,
+    esmc_dir: str | None,
     esmc_precision: str,
     device: str,
 ):
     if esmc_precision not in ("bf16", "fp8", "fp32"):
         raise ValueError("esmc_precision must be bf16, fp8 or fp32.")
-    weights_path = Path(weights_dir)
+    resolved_weights = weights_dir or os.environ.get("ESMFOLD2_WEIGHTS_DIR") or os.environ.get("ESMFOLD2_DATA")
+    if not resolved_weights:
+        raise ValueError("ESMFold2 weights directory is not configured. Set weights_dir, ESMFOLD2_WEIGHTS_DIR, or ESMFOLD2_DATA.")
+    weights_path = Path(resolved_weights)
     if not weights_path.is_dir():
-        raise ValueError(f"ESMFold2 weights directory not found: {weights_dir}")
-    esmc_path = Path(esmc_dir)
+        raise ValueError(f"ESMFold2 weights directory not found: {resolved_weights}")
+    resolved_esmc = esmc_dir or os.environ.get("ESMFOLD2_ESMC_DIR")
+    if not resolved_esmc:
+        raise ValueError("ESMC weights directory is not configured. Set esmc_dir or ESMFOLD2_ESMC_DIR.")
+    esmc_path = Path(resolved_esmc)
     if not esmc_path.is_dir():
-        raise ValueError(f"ESMC weights directory not found: {esmc_dir}")
+        raise ValueError(f"ESMC weights directory not found: {resolved_esmc}")
 
     key = (str(weights_path), str(esmc_path), esmc_precision, device)
     model = _MODEL_CACHE.get(key)

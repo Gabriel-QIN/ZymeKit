@@ -2,9 +2,9 @@
 
 Prediction of recombinant protein solubility and 3D aggregation propensity.
 
-| Tool | Key | Description |
-|---|---|---|
-| [NetSolP](netsolp/README.md) | `netsolp` | NetSolP (NetSolP-D) is a fast, sequence-based deep-learning predictor of Escherichia coli protein solubility and structural usability (likelihood of being both... |
-| [PLM_Sol](plm_sol/README.md) | `plm_sol` | PLM-Sol is a sequence-based deep-learning classifier that predicts binary E. |
-| [ProtSolM](protsolm/README.md) | `protsolm` | ProtSolM is a multimodal, structure-aware deep-learning predictor for binary protein solubility (soluble vs insoluble). |
-| [Aggrescan3D](aggrescan3d/README.md) | `aggrescan3d` | Aggrescan3D (A3D) is a structure-based method for predicting protein aggregation propensity from 3D coordinates, wrapped here in static mode using the Python 3 port... |
+| Tool | Key | Capability | Devices | Description |
+|---|---|---|---|---|
+| [NetSolP](netsolp/README.md) | `netsolp` | Local inference | CPU · GPU | NetSolP predicts E. coli protein solubility and structural usability probabilities from sequence using quantized distilled ESM-1b ONNX models. |
+| [PLM_Sol](plm_sol/README.md) | `plm_sol` | Local inference | CPU · GPU | PLM_Sol predicts binary E. coli protein solubility from a protein sequence using frozen ProtT5-XL-UniRef50 embeddings and a BiLSTM-TextCNN classifier. |
+| [ProtSolM](protsolm/README.md) | `protsolm` | Local inference | CPU · GPU | ProtSolM predicts binary protein solubility from sequence and 3D structure by fusing ESM-2 650M, ProtSSN EGNN features, and 42 biophysical descriptors. |
+| [Aggrescan3D](aggrescan3d/README.md) | `aggrescan3d` | Local inference | CPU | Aggrescan3D computes structure-based residue aggregation propensity scores (A3D) from 3D PDB coordinates using FreeSASA solvent exposure and spatial smoothing. |

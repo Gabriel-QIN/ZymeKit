@@ -2,9 +2,9 @@
 
 Machine-learning prediction of kcat, Km, Ki, and catalytic efficiency.
 
-| Tool | Key | Description |
-|---|---|---|
-| [CatPred](catpred/README.md) | `catpred` | CatPred is a probabilistic deep-learning framework for predicting in vitro enzyme kinetic parameters—turnover number (kcat, s⁻¹), Michaelis constant (km, mM), and... |
-| [UniKP](unikp/README.md) | `unikp` | UniKP is a unified machine-learning framework for predicting all three core enzyme kinetic constants—turnover number (kcat, s⁻¹), Michaelis constant (Km, mM), and... |
-| [CataPro](catapro/README.md) | `catapro` | CataPro is a deep-learning framework for predicting enzyme kinetic parameters directly from amino-acid sequences and substrate structures without requiring 3D crystal structures. |
-| [TurNuP](turnup/README.md) | `turnup` | TurNuP is a machine-learning predictor for enzyme turnover numbers (kcat, s⁻¹) that accounts for the entire enzymatic reaction—both substrates and products—rather... |
+| Tool | Key | Capability | Devices | Description |
+|---|---|---|---|---|
+| [CatPred](catpred/README.md) | `catpred` | Local inference | CPU · GPU | CatPred predicts enzyme kcat, Km, and Ki kinetic parameters with calibrated ten-member ensemble uncertainty from protein sequence and substrate SMILES. |
+| [UniKP](unikp/README.md) | `unikp` | Local inference | CPU · GPU | UniKP predicts enzyme kcat, Km, and kcat/Km kinetic constants from protein sequence and substrate SMILES using ProtT5, SMILES Transformer, and ExtraTrees. |
+| [CataPro](catapro/README.md) | `catapro` | Local inference | CPU · GPU | CataPro predicts enzyme kcat, Km, and kcat/Km using a 10-fold ensemble over ProtT5-XL, MolT5-base, and RDKit MACCS fingerprints from sequence and SMILES. |
+| [TurNuP](turnup/README.md) | `turnup` | Local inference | CPU · GPU | TurNuP predicts enzyme turnover numbers (kcat) from sequence and full substrate-to-product reaction SMILES using ESM-1b, reaction fingerprints, and XGBoost. |

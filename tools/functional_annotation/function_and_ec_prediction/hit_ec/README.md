@@ -2,21 +2,17 @@
 
 ![HitEC Banner](assets/banner.jpg)
 
-Predict level-4 Enzyme Commission (EC) numbers from a single protein sequence using the official HIT-EC v2.0.0 hierarchical Transformer checkpoint, or validate an exported trace with `operation="inspect_report"`.
+**HitEC** (Hierarchical Interpretable Transformer for EC prediction) is a sequence-based deep-learning model that predicts Enzyme Commission (EC) numbers while explicitly respecting the four-level hierarchical structure of the EC taxonomy.
 
-**Scientific use cases:**
-
-Assign ranked candidate level-4 EC numbers to enzyme sequences up to 1,023 residues, filter predictions by a raw sigmoid score threshold, or audit legacy four-level HIT-EC trace exports.
-
-- **Inputs:** `operation`, `sequence`, `top_k`, `threshold`, `device`, `report`, `require_complete`.
-
-HIT-EC (Hierarchical Interpretable Transformer for EC prediction) fuses four hierarchical linear heads (dimensions `[7, 72, 268, 4255]`) with a global head (`beta=0.59`) over a 1024-dimensional, 4-block Transformer encoder trained on enzyme sequences. Given the sequence representation $\mathbf{h} \in \mathbb{R}^{1024}$, the global logits $\mathbf{g} = W_g \mathbf{h} + \mathbf{b}_g$ and the concatenated hierarchical level logits $\mathbf{l} = [\mathbf{l}_1, \mathbf{l}_2, \mathbf{l}_3, \mathbf{l}_4]$ are fused via:
+HitEC encodes an amino acid sequence with a 4-block, 1,024-dimensional Transformer encoder and fuses four hierarchical level-specific linear heads (dimensions `[7, 72, 268, 4255]`) with a global prediction head via weighted logit fusion ($\beta = 0.59$):
 
 $$\mathbf{p} = \sigma\!\left(\beta\,\mathbf{g} + (1 - \beta)\,\mathbf{l}\right), \quad \beta = 0.59$$
 
-where $\sigma(\cdot)$ is the element-wise sigmoid. This package reimplements the inference-only forward pass directly in PyTorch without requiring `pytorch_lightning`, `sklearn`, or `keras_preprocessing`.
+where $\mathbf{g}$ denotes the global logits, $\mathbf{l} = [\mathbf{l}_1, \mathbf{l}_2, \mathbf{l}_3, \mathbf{l}_4]$ denotes the concatenated hierarchical logits, and $\sigma(\cdot)$ is the element-wise sigmoid.
 
-HIT-EC performs hierarchical EC number prediction by combining contrastive sequence representations across the four levels of the EC taxonomy.
+In enzyme discovery and engineering, HitEC provides ranked four-digit EC predictions directly from sequence, supporting high-throughput enzyme annotation, thresholded score filtering, and cross-checking against contrastive or structure-based EC predictors.
+
+**In ZymeKit:** This wrapper runs a standalone PyTorch forward pass of the HIT-EC v2.0.0 checkpoint on a single amino acid sequence up to 1,023 residues (`operation="predict"`, default) on CPU or CUDA to return ranked level-4 EC predictions, and also supports `operation="inspect_report"` to validate exported four-level trace reports.
 
 ## Installation & Model Weights
 
@@ -43,31 +39,29 @@ All four files are SHA-256 verified before loading.
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("hit_ec", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run hit_ec --input examples/request.json
+python zymekit.py run hit_ec --example
+python zymekit.py run hit_ec --file tools/functional_annotation/function_and_ec_prediction/hit_ec/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/function_and_ec_prediction/hit_ec
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -103,11 +97,18 @@ Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single 
 
 **Source**:
 - https://github.com/datax-lab/HIT-EC
+- https://doi.org/10.1038/s41467-026-68727-3
 
 **Citation**:
 ```bibtex
-@misc{hit_ec,
-  title = {HIT-EC},
-  howpublished = {\url{https://github.com/datax-lab/HIT-EC}}
+@article{dumontet2026hitec,
+  author = {Dumontet, Louis and Han, So-Ra and Lee, Jun Hyuck and Oh, Tae-Jin and Kang, Mingon},
+  title = {Trustworthy prediction of enzyme commission numbers using a hierarchical interpretable transformer},
+  journal = {Nature Communications},
+  year = {2026},
+  volume = {17},
+  number = {1},
+  pages = {1146},
+  doi = {10.1038/s41467-026-68727-3}
 }
 ```

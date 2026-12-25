@@ -2,20 +2,9 @@
 
 ![CatPred Banner](assets/banner.jpg)
 
-**CatPred** is a probabilistic deep-learning framework for predicting *in vitro* enzyme kinetic parameters—turnover number (`kcat`, s⁻¹), Michaelis constant (`km`, mM), and inhibition constant (`ki`, mM)—from protein sequence and substrate SMILES. Its core strength is calibrated uncertainty quantification via a ten-member mean-variance-estimation (MVE) ensemble, which distinguishes intrinsic experimental noise (aleatoric uncertainty) from lack of similarity to the training set (epistemic uncertainty) so researchers can prioritize high-confidence candidates before wet-lab assays.
+**CatPred** is a probabilistic deep-learning framework for predicting *in vitro* enzyme kinetic parameters—turnover number (`kcat`, s⁻¹), Michaelis constant (`km`, mM), and inhibition constant (`ki`, mM)—directly from protein sequence and substrate SMILES. Its distinguishing capability is calibrated uncertainty quantification via a ten-member ensemble, which separates experimental noise (aleatoric uncertainty) from out-of-distribution epistemic uncertainty.
 
-**Supported operations in ZymeKit:**
-- `operation="predict"` (default): runs pretrained CatPred 1.0.1 ten-member MVE ensemble inference for `kcat`, `km`, or `ki`.
-- `operation="inspect_report"`: performs a zero-dependency consistency audit of an exported CatPred `kcat` CSV.
-
-**Scientific use cases:**
-- Screening enzyme variants for predicted turnover number (`kcat`), substrate affinity (`km`), or inhibition (`ki`).
-- Quantifying predictive uncertainty (epistemic vs. aleatoric) prior to experimental testing.
-- Auditing exported CatPred CSV tables for numerical consistency between linear, log10, and uncertainty columns.
-
-CatPred couples layer-33 ESM-2 (650M) protein language model representations with directed message-passing neural network (Chemprop) molecular graphs to capture both evolutionary sequence context and substrate chemical topology. Rather than outputting a single scalar, each of the ten ensemble members is trained with a mean-variance estimation (MVE) objective to emit both a mean and a variance in $\log_{10}$ kinetic units. Combining predictions across the ensemble separates data-driven aleatoric variance from model-disagreement epistemic variance, returning `prediction`, `prediction_log10`, and decomposed uncertainty estimates.
-
-Each member $m \in \{1, \dots, M\}$ ($M = 10$) of the MVE ensemble predicts a mean $\mu_m$ and variance $\sigma_m^2$ in $\log_{10}$ kinetic units. The ensemble point estimate, aleatoric variance, epistemic variance, total variance, and back-transformed kinetic constant are:
+CatPred couples layer-33 ESM-2 (650M) protein language model representations with directed message-passing neural network (Chemprop) molecular graphs to capture both evolutionary sequence context and substrate chemical topology. Each of the $M = 10$ ensemble members is trained with a mean-variance estimation (MVE) objective to predict a mean $\mu_m$ and variance $\sigma_m^2$ in $\log_{10}$ kinetic units, which are combined into a point estimate $\hat{k} = 10^{\hat{y}}$ and decomposed total variance $\sigma_{\text{total}}^{2} = \sigma_{\text{aleatoric}}^{2} + \sigma_{\text{epistemic}}^{2}$:
 
 $$
 \hat{y} = \frac{1}{M} \sum_{m=1}^{M} \mu_m, \qquad
@@ -23,10 +12,9 @@ $$
 \sigma_{\text{epistemic}}^{2} = \frac{1}{M} \sum_{m=1}^{M} (\mu_m - \hat{y})^2
 $$
 
-$$
-\sigma_{\text{total}}^{2} = \sigma_{\text{aleatoric}}^{2} + \sigma_{\text{epistemic}}^{2}, \qquad
-\hat{k} = 10^{\hat{y}}
-$$
+In enzyme discovery and engineering, CatPred is used to screen enzyme variants for turnover number, substrate affinity, or inhibition, and to prioritize high-confidence candidates before experimental kinetics assays using its decomposed uncertainty estimates.
+
+**In ZymeKit:** This wrapper runs pretrained CatPred 1.0.1 ten-member MVE ensemble inference for `kcat`, `km`, or `ki` from a protein sequence and substrate SMILES (`operation="predict"`), returning linear and $\log_{10}$ predictions with uncertainty estimates. It also supports zero-dependency numerical consistency auditing of exported CatPred `kcat` CSV reports (`operation="inspect_report"`).
 
 ## Installation & Model Weights
 
@@ -48,30 +36,29 @@ No weights are stored inside this toolkit directory, and `schema.json` keeps `"a
 
 ## Quickstart
 
-Run `catpred` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run catpred --example
+python zymekit.py run catpred --file tools/enzyme_properties/enzyme_kinetics/catpred/examples/request.json
+```
 
 ```python
-# Unified Python API (from repository root)
-import zymekit
-from pathlib import Path
 import json
+from api import run
 
-request = json.loads(Path("tools/enzyme_properties/enzyme_kinetics/catpred/examples/request.json").read_text()) if Path("tools/enzyme_properties/enzyme_kinetics/catpred/examples/request.json").exists() else {}
-result = zymekit.run("catpred", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
+
+Standalone execution from this toolkit directory:
 
 ```bash
-# Unified CLI (from repository root)
-python3 zymekit.py run catpred --input tools/enzyme_properties/enzyme_kinetics/catpred/examples/request.json
+cd tools/enzyme_properties/enzyme_kinetics/catpred
+python api.py < examples/request.json
 ```
 
-```bash
-# Standalone API (from this tool directory)
-python3 api.py < examples/request.json
-```
-
-Interactive notebook: [example.ipynb](example.ipynb).
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -106,27 +93,19 @@ Interactive notebook: [example.ipynb](example.ipynb).
 
 **Source**:
 - https://github.com/maranasgroup/CatPred
-- https://github.com/maranasgroup/CatPred/tree/b314a28a84d388755237de90d9f336f951b291b3
-- https://github.com/maranasgroup/CatPred/blob/b314a28a84d388755237de90d9f336f951b291b3/LICENSE
-- https://github.com/maranasgroup/CatPred/blob/b314a28a84d388755237de90d9f336f951b291b3/LICENSE.txt
 - https://doi.org/10.1038/s41467-025-57215-9
 
 **License**: MIT
 
 **Citation**:
 ```bibtex
-@misc{catpred,
-  title = {{CatPred}},
+@article{boorla2025catpred,
   author = {Boorla, Veda Sheersh and Maranas, Costas D.},
-  howpublished = {\url{https://github.com/maranasgroup/CatPred/tree/b314a28a84d388755237de90d9f336f951b291b3}},
-  note = {Source revision b314a28a84d388755237de90d9f336f951b291b3}
-}
-
-@article{catpred_paper,
-  title = {{CatPred: a comprehensive framework for deep learning in vitro enzyme kinetic parameters}},
-  author = {Boorla, Veda Sheersh and Maranas, Costas D.},
+  title = {{CatPred}: a comprehensive framework for deep learning in vitro enzyme kinetic parameters},
   journal = {Nature Communications},
   year = {2025},
+  volume = {16},
+  number = {2072},
   doi = {10.1038/s41467-025-57215-9},
   url = {https://doi.org/10.1038/s41467-025-57215-9}
 }

@@ -1,5 +1,6 @@
 {
   "description": "Predict protein metal-binding sites for 14 metal ions using PRIME (probe-based deep learning representations).",
+  "binaries": ["prime"],
   "inputs": {
     "type": "object",
     "properties": {
@@ -47,8 +48,8 @@
       },
       "device": {
         "type": "string",
-        "enum": ["cpu", "cuda", "auto"],
-        "default": "auto"
+        "enum": ["cuda", "auto"],
+        "default": "cuda"
       }
     },
     "required": ["pdb_path"],
@@ -62,8 +63,9 @@
       "input": {"type": "string"},
       "out_dir": {"type": "string"},
       "predicted_pdbs": {"type": "array", "items": {"type": "string"}},
+      "device": {"type": "string"},
       "inference_executed": {"type": "boolean"}
     },
-    "required": ["operation", "metal", "predicted_pdbs", "inference_executed"]
+    "required": ["operation", "metal", "predicted_pdbs", "device", "inference_executed"]
   }
 }

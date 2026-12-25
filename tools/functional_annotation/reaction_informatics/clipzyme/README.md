@@ -2,19 +2,15 @@
 
 ![ClipZyme Banner](assets/banner.jpg)
 
-**Scientific use cases:**
+**ClipZyme** is a contrastive deep-learning model for reaction-conditioned virtual screening of enzymes, matching target biochemical transformations against candidate enzyme sequences.
 
-Screen enzyme libraries for candidate catalysts of a target atom-mapped reaction, retrieve ranked UniProt accessions, or extract reaction embeddings for downstream modeling.
-
-- **Inputs:** `reaction`, `operation`, `top_k`, `device`, `include_embedding`.
-
-- **Outputs:** `operation`, `model`, `inference_executed`, `device`, `score_type`, `embedding_dim`, `embedding_norm`, `screening_size` (see table below).
-
-CLIPZyme learns a joint embedding space connecting reaction graphs (reactants and products with atom mappings) and enzyme protein representations via contrastive learning. At inference time, a query reaction $r$ and candidate enzyme $e$ are encoded into 1280-dimensional L2-normalized vectors $\mathbf{u}_r, \mathbf{v}_e \in \mathbb{R}^{1280}$ and scored via cosine similarity:
+ClipZyme aligns protein structure-aware representations and atom-mapped chemical reaction graphs (reactants and products) in a shared 1,280-dimensional L2-normalized embedding space, scoring a query reaction $r$ against each candidate enzyme $e$ by cosine similarity:
 
 $$s(r, e) = \frac{\mathbf{u}_r^\top \mathbf{v}_e}{\lVert \mathbf{u}_r \rVert_2 \lVert \mathbf{v}_e \rVert_2} = \hat{\mathbf{u}}_r^\top \hat{\mathbf{v}}_e$$
 
-CLIPZyme aligns protein structure embeddings and chemical reaction transition-state embeddings in a shared contrastive space, scoring enzyme–reaction compatibility by cosine similarity.
+In enzyme discovery and engineering, ClipZyme accelerates virtual screening of enzyme libraries to retrieve candidate UniProt catalysts for target reactions and provides dense reaction embeddings for downstream predictive modeling.
+
+**In ZymeKit:** This wrapper encodes a single atom-mapped reaction SMILES (`reactants>>products`) with the pretrained CLIPZyme checkpoint on CPU or CUDA to rank candidate enzymes from the local screening index (`operation="predict"`, default) or return only the 1,280-dimensional reaction embedding (`operation="encode_reaction"`).
 
 ## Installation & Model Weights
 
@@ -31,31 +27,29 @@ Minimal CLIPZyme inference modules are bundled in `clipzyme_runtime/`. Requires 
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("clipzyme", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run clipzyme --input examples/request.json
+python zymekit.py run clipzyme --example
+python zymekit.py run clipzyme --file tools/functional_annotation/reaction_informatics/clipzyme/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/reaction_informatics/clipzyme
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -93,22 +87,14 @@ Ensure `CLIPZYME_DATA` contains `clipzyme_model.ckpt` and `clipzyme_screening_se
 
 **Source**:
 - https://github.com/pgmikhael/CLIPZyme
-- https://github.com/pgmikhael/CLIPZyme/tree/6e48ae05e2cf705af16368afc579246d80767326
-- https://github.com/pgmikhael/CLIPZyme/blob/6e48ae05e2cf705af16368afc579246d80767326/LICENSE.txt
 - https://arxiv.org/abs/2402.06748
 
-**License**: Apache-2.0 (CLIPZyme source)
+**License**: Apache-2.0
 
 **Citation**:
 ```bibtex
-@misc{clipzyme,
-  title = {{CLIPZyme}},
-  howpublished = {\url{https://github.com/pgmikhael/CLIPZyme/tree/6e48ae05e2cf705af16368afc579246d80767326}},
-  note = {Source revision 6e48ae05e2cf705af16368afc579246d80767326}
-}
-
 @article{clipzyme_paper,
-  title = {{CLIPZyme: Reaction-Conditioned Virtual Screening of Enzymes}},
+  title = {{CLIPZyme}: Reaction-Conditioned Virtual Screening of Enzymes},
   author = {Mikhael, Peter G. and Chinn, Itamar and Barzilay, Regina},
   journal = {arXiv preprint arXiv:2402.06748},
   year = {2024},

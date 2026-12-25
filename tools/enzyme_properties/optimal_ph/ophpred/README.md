@@ -2,26 +2,17 @@
 
 ![OpHPred Banner](assets/banner.jpg)
 
-**OphPred** (**OptimalPh**) is a sequence-based predictor of continuous enzyme optimal pH that combines pretrained ESM-2 protein language model embeddings with classical gradient-boosted, nearest-neighbor, and k-mer regressors. Reporting predictions from three distinct model families side by side makes it easy to spot consensus versus model disagreement when prioritizing candidate enzymes or variants for acidic, neutral, or alkaline reaction conditions.
+**OpHPred** (OptimalPh) is a sequence-based predictor of continuous enzyme optimal pH that combines pretrained ESM-2 protein language model embeddings with classical gradient-boosted, nearest-neighbor, and k-mer regressors. Reporting outputs from three distinct model families side by side helps distinguish consensus predictions from model disagreement across acidic, neutral, and alkaline regimes.
 
-**Supported operations in ZymeKit:**
-- `operation="predict"` (default): runs pretrained ESM-2 650M feature extraction and scores the sequence with the XGBoost, KNN, and k-mer regressors.
-- `operation="inspect_report"`: reconciles archived OptimalPh JSON exports.
-
-**Scientific use cases:**
-- Predicting continuous enzyme optimal pH estimates from sequence.
-- Comparing XGBoost, KNN, and k-mer estimates across candidate variants.
-- Reconciling archived OptimalPh JSON exports with `operation="inspect_report"`.
-
-OphPred computes mean-pooled layer-33 representations from `esm2_t33_650M_UR50D` (excluding BOS and EOS tokens) to obtain a fixed 1,280-dimensional sequence embedding. This embedding feeds both an XGBoost regressor and a KNN regressor trained on curated optimum-pH data, while an independent k-mer frequency baseline scores the raw sequence directly. Following the published convention, `optimal_ph` reports the XGBoost regression estimate alongside all three individual model outputs for transparency.
-
-Mean-pooled ESM-2 layer-33 residue embeddings $\bar{\mathbf{e}} = \frac{1}{L}\sum_{i=1}^{L} \mathbf{e}_i \in \mathbb{R}^{1280}$ (excluding BOS/EOS tokens) feed the XGBoost and KNN regressors, with the XGBoost estimate reported as the primary optimum:
+OpHPred computes mean-pooled layer-33 residue embeddings $\bar{\mathbf{e}} = \frac{1}{L}\sum_{i=1}^{L} \mathbf{e}_i \in \mathbb{R}^{1280}$ from `esm2_t33_650M_UR50D` (excluding BOS and EOS tokens) and feeds this vector into pretrained XGBoost and KNN regressors trained on curated optimum-pH data, while an independent k-mer frequency baseline scores the sequence directly. Following the published convention, the XGBoost regressor provides the primary continuous optimum pH estimate alongside all three model outputs:
 
 $$
 \widehat{\mathrm{pH}}_{\text{opt}} = f_{\text{XGB}}(\bar{\mathbf{e}})
 $$
 
-![OphPred pipeline overview](https://github.com/i-Molecule/optimalPh/blob/e838ee46589996240ecad2e3ebee11ab9bdd0b1e/pictures/img_pipeline.jpeg?raw=true)
+In enzyme discovery and engineering, OpHPred is used to predict continuous pH optima directly from sequence, compare XGBoost, KNN, and k-mer agreement across candidate variants, and triage enzymes suited to target acidic or alkaline reaction conditions.
+
+**In ZymeKit:** This wrapper runs pretrained OpHPred inference (`operation="predict"`) on a single protein sequence using ESM-2 650M embeddings with the XGBoost, KNN, and k-mer regressors. It also reconciles archived OptimalPh JSON exports (`operation="inspect_report"`).
 
 ## Installation & Model Weights
 
@@ -42,30 +33,29 @@ The predictor is cached in-process keyed by `(root, device)`.
 
 ## Quickstart
 
-Run `ophpred` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run ophpred --example
+python zymekit.py run ophpred --file tools/enzyme_properties/optimal_ph/ophpred/examples/request.json
+```
 
 ```python
-# Unified Python API (from repository root)
-import zymekit
-from pathlib import Path
 import json
+from api import run
 
-request = json.loads(Path("tools/enzyme_properties/optimal_ph/ophpred/examples/request.json").read_text()) if Path("tools/enzyme_properties/optimal_ph/ophpred/examples/request.json").exists() else {}
-result = zymekit.run("ophpred", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
+
+Standalone execution from this toolkit directory:
 
 ```bash
-# Unified CLI (from repository root)
-python3 zymekit.py run ophpred --input tools/enzyme_properties/optimal_ph/ophpred/examples/request.json
+cd tools/enzyme_properties/optimal_ph/ophpred
+python api.py < examples/request.json
 ```
 
-```bash
-# Standalone API (from this tool directory)
-python3 api.py < examples/request.json
-```
-
-Interactive notebook: [example.ipynb](example.ipynb).
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -96,22 +86,12 @@ ESM-2 650M runs on CPU or CUDA; CPU loading uses approximately 5.4 GiB RSS. Regr
 
 **Source**:
 - https://github.com/i-Molecule/optimalPh
-- https://github.com/i-Molecule/optimalPh/tree/e838ee46589996240ecad2e3ebee11ab9bdd0b1e
-- https://github.com/i-Molecule/optimalPh/blob/e838ee46589996240ecad2e3ebee11ab9bdd0b1e/README.md
-- https://polyformproject.org/licenses/noncommercial/1.0.0
 - https://doi.org/10.1021/acssynbio.4c00465
-- https://github.com/i-Molecule/optimalPh/blob/e838ee46589996240ecad2e3ebee11ab9bdd0b1e/pictures/img_pipeline.jpeg
 
 **License**: PolyForm-Noncommercial-1.0.0
 
 **Citation**:
 ```bibtex
-@misc{ophpred,
-  title = {{OptimalPh (OphPred)}},
-  howpublished = {\url{https://github.com/i-Molecule/optimalPh/tree/e838ee46589996240ecad2e3ebee11ab9bdd0b1e}},
-  note = {Software repository i-Molecule/optimalPh, revision e838ee46589996240ecad2e3ebee11ab9bdd0b1e}
-}
-
 @article{zaretckii2024approaching,
   author = {Zaretckii, Mark and Buslaev, Pavel and Kozlovskii, Igor and Morozov, Alexander and Popov, Petr},
   title = {Approaching optimal {pH} enzyme prediction with large language models},
@@ -120,6 +100,7 @@ ESM-2 650M runs on CPU or CUDA; CPU loading uses approximately 5.4 GiB RSS. Regr
   number = {9},
   pages = {3013--3021},
   year = {2024},
-  doi = {10.1021/acssynbio.4c00465}
+  doi = {10.1021/acssynbio.4c00465},
+  url = {https://doi.org/10.1021/acssynbio.4c00465}
 }
 ```

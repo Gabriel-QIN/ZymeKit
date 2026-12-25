@@ -2,9 +2,13 @@
 
 ![FastTree Banner](assets/banner.jpg)
 
-**FastTree** infers approximately-maximum-likelihood phylogenetic trees from large multiple sequence alignments (MSAs). It combines heuristic neighbor-joining, minimum-evolution topology optimization (NNI/SPR), and a CAT-like rate heterogeneity approximation, evaluating branch reliability with SH-like local support values.
+**FastTree** is an approximately-maximum-likelihood phylogenetic inference tool built to reconstruct trees from large protein and nucleotide multiple sequence alignments. It overcomes the computational bottleneck of classical maximum-likelihood methods when analyzing thousands to hundreds of thousands of homologous sequences.
 
-Compared with traditional maximum-likelihood tools, FastTree offers exceptional efficiency (scaling roughly as $O(N^{1.5})$), enabling phylogenetic analysis of tens to hundreds of thousands of nucleotide or protein sequences — ideal for metagenomics, pan-genomics, and massive enzyme families.
+FastTree initializes a topology with heuristic neighbor-joining over sequence profiles, refines it via minimum-evolution nearest-neighbor interchanges (NNI) and subtree-prune-regraft (SPR) moves, and optimizes branch lengths and topology under a CAT-like rate heterogeneity approximation with optional gamma rescaling. Internal split reliability is evaluated with Shimodaira-Hasegawa-like (SH-like) local support values, achieving roughly $O(N^{1.5})$ scaling with sequence count.
+
+In enzyme discovery and engineering, FastTree enables rapid phylogenetic organization of massive metagenomic enzyme families, pan-genomic homolog collections, and sequence clusters to resolve subfamilies and select diverse candidates for screening.
+
+**In ZymeKit:** This wrapper executes the local `FastTree` binary on 4 to 40 equal-width aligned protein sequences using `JTT`, `WAG`, or `LG` substitution models, configurable CAT rate categories (or `-nocat`), optional `-gamma` branch-length rescaling, and SH-like local support resampling. It returns the inferred Newick tree, terminal leaf lengths, and internal branches with local support values.
 
 ## Installation & Model Weights
 
@@ -23,49 +27,29 @@ The Python adapter uses only the standard library. The installer requests FastTr
 
 ## Quickstart
 
-Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run fasttree --example
+python zymekit.py run fasttree --file tools/evolutionary_analysis/phylogenetic_inference/fasttree/examples/request.json
+```
 
 ```python
 import json
-from pathlib import Path
-import zymekit
+from api import run
 
-req = json.loads(Path("tools/evolutionary_analysis/phylogenetic_inference/fasttree/examples/request.json").read_text(encoding="utf-8"))
-result = zymekit.run("fasttree", **req)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-```bash
-python zymekit.py run fasttree --input tools/evolutionary_analysis/phylogenetic_inference/fasttree/examples/request.json
-```
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/evolutionary_analysis/phylogenetic_inference/fasttree
 python api.py < examples/request.json
 ```
 
-For an interactive walkthrough, open [`example.ipynb`](example.ipynb).
-
-The default command `python example.py` reads Stockholm input.
-
-[Stockholm](examples/alignment.sto), [A3M](examples/alignment.a3m) and [aligned FASTA](examples/alignment.afa) encode four rows and 20 match columns. The [Python example](example.py) maps the IDs to labels, removes lowercase A3M insertions and dot padding, and translates Stockholm dot gaps to hyphens. The [JSON request](examples/request.json) contains normalized rows.
-
-```bash
-python example.py --format stockholm
-python example.py --format a3m
-python example.py --format fasta
-python api.py < examples/request.json
-```
-
-```python
-from api import run
-from example import request
-
-tree = run(**request, model="LG", resamples=0)
-assert len(tree["leaf_lengths"]) == 4
-assert all(edge["support"] is None for edge in tree["internal_branches"])
-print(tree["newick"])
-```
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |

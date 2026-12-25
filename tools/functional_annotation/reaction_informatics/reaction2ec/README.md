@@ -2,13 +2,13 @@
 
 ![Reaction2EC Banner](assets/banner.jpg)
 
-**Scientific use cases:**
+**Reaction2EC** is an offline reaction-to-EC mapping utility that links biochemical reaction equations and Rhea reaction identifiers to Enzyme Commission (EC) classifications.
 
-Map candidate biochemical reactions to EC classifications, retrieve exact Rhea-to-EC links, or screen reaction equations locally without network requests.
+Using directional reaction SMILES tables and EC cross-references from the Rhea knowledgebase, Reaction2EC matches query reactions (`reactants>>products`) in forward, reverse, or both directions by combining exact matching with component-set and character-trigram similarity, and also supports direct lookup by numeric Rhea identifier.
 
-- **Inputs:** `rhea_id`, `reaction_smiles`, `include_directions`, `direction`, `top_k`, `min_similarity`, `limit`.
+In enzyme discovery and engineering, Reaction2EC translates target metabolic reactions into candidate EC classes, bridging retrobiosynthetic route planning with sequence- and structure-based enzyme mining.
 
-Rhea provides balanced directional biochemical reactions paired with EC cross-references. When given a reaction SMILES (`reactants>>products`), this standalone toolkit compares component sets and character trigrams across all directional Rhea reactions (checking forward, reverse, or both directions) and maps matching entries to their EC numbers. Exact `rhea_id` lookup is also preserved.
+**In ZymeKit:** This wrapper queries local Rhea TSV snapshots (`rhea-reaction-smiles.tsv` and `rhea2ec.tsv`) offline by either `reaction_smiles` (with configurable `direction`, `top_k`, `min_similarity`, and `limit`) or exact numeric `rhea_id` without network requests or model inference.
 
 ## Installation & Model Weights
 
@@ -25,31 +25,29 @@ Standard library Python only. Local Rhea TSV tables (`rhea2ec.tsv`, `rhea-reacti
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("reaction2ec", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run reaction2ec --input examples/request.json
+python zymekit.py run reaction2ec --example
+python zymekit.py run reaction2ec --file tools/functional_annotation/reaction_informatics/reaction2ec/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/reaction_informatics/reaction2ec
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -81,11 +79,3 @@ Ensure `REACTION2EC_DATA` points to a readable directory containing both `rhea2e
 **Source**:
 - https://www.rhea-db.org/
 - https://ftp.expasy.org/databases/rhea/tsv/rhea2ec.tsv
-
-**Citation**:
-```bibtex
-@misc{reaction2ec,
-  title = {Reaction2EC},
-  howpublished = {\url{https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/EC/reaction2ec}}
-}
-```

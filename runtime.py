@@ -34,7 +34,7 @@ def read_profiles() -> dict:
     return data
 
 
-def valid_profile(profile: object) -> bool:
+def valid_profile(profile: object, key: str | None = None) -> bool:
     """Validate one worker at a time so a damaged entry cannot disable its peers."""
     if not isinstance(profile, dict):
         return False
@@ -44,10 +44,28 @@ def valid_profile(profile: object) -> bool:
         ):
             return False
     variants = profile.get("asset_variants", {})
-    return isinstance(variants, dict) and all(
-        re.fullmatch(r"[A-Z0-9_]+", name)
-        and isinstance(path, str) and "\0" not in path and Path(path).is_absolute()
-        for name, path in variants.items()
+    if not (
+        isinstance(variants, dict)
+        and all(
+            re.fullmatch(r"[A-Z0-9_]+", name)
+            and isinstance(path, str) and "\0" not in path and Path(path).is_absolute()
+            for name, path in variants.items()
+        )
+    ):
+        return False
+    env_map = profile.get("env", {})
+    if not isinstance(env_map, dict):
+        return False
+    prefix = f"{key.upper()}_" if key else ""
+    return all(
+        isinstance(name, str)
+        and bool(re.fullmatch(r"[A-Z][A-Z0-9_]*", name))
+        and (not prefix or name.startswith(prefix))
+        and isinstance(val, str)
+        and bool(val)
+        and "\0" not in val
+        and Path(val).is_absolute()
+        for name, val in env_map.items()
     )
 
 
@@ -155,7 +173,7 @@ def worker(
 ) -> tuple[str, dict[str, str]]:
     folder = paths[key] if folder is None else folder
     profile = read_profiles().get(key, {}) if profile is None else profile
-    if not valid_profile(profile):
+    if not valid_profile(profile, key):
         raise ValueError("Invalid worker profile.")
     if profile and (folder / "schema.json").is_file():
         profile = data_profile(
@@ -214,6 +232,8 @@ def worker(
         if not re.fullmatch(r"[A-Z0-9_]+", variant) or not Path(folder).is_absolute():
             raise ValueError("Invalid local model variant profile.")
         env[f"{key.upper()}_{variant}_DATA"] = folder
+    for env_name, env_val in profile.get("env", {}).items():
+        env[env_name] = env_val
     return python, env
 
 
@@ -228,7 +248,7 @@ def unavailable_reason(
     profile = read_profiles().get(key) if profile is None else profile
     if not profile:
         return "No local worker profile"
-    if not valid_profile(profile):
+    if not valid_profile(profile, key):
         return "Invalid worker profile"
     python = Path(profile.get("python", ""))
     if (
@@ -242,6 +262,9 @@ def unavailable_reason(
             base = Path(profile[name])
             if not base.is_absolute() or not base.is_dir():
                 return f"Configured {name} directory is unavailable"
+    for env_val in profile.get("env", {}).values():
+        if not Path(env_val).exists():
+            return "Configured env path is unavailable"
     spec = json.loads((folder / "schema.json").read_text())
     try:
         profile = data_profile(folder, profile, spec)

@@ -2,9 +2,13 @@
 
 ![EnzGFM Banner](assets/banner.jpg)
 
-**EnzGFM** (Enzyme Generative Foundation Model) is a 650M-parameter generative protein language model specifically pretrained on large-scale curated enzyme sequence corpora. Unlike general-purpose protein language models trained across all protein classes, EnzGFM specializes its representation space on catalytic proteins to capture enzyme-specific sequence motifs, active-site constraints, and functional family structure.
+**EnzGFM** (Enzyme Generative Foundation Model) is a 650M-parameter enzyme-specific protein language model pretrained on large-scale curated enzyme sequence corpora to capture catalytic sequence motifs and family structure.
 
-EnzGFM supports both enzyme sequence embedding extraction for downstream functional modeling (such as EC classification, kinetic profiling, and variant scoring) and conditional sequence generation for enzyme design and library diversification. In ZymeKit, `enzgfm` provides backbone embedding inference when the EnzGFM 650M weights are configured, as well as chronological auditing of archived `trainer_state.json` training logs.
+Specializing its representation space on catalytic proteins rather than general protein collections, EnzGFM learns contextual residue representations tailored to enzyme functional families, active-site sequence constraints, and catalytic property modeling.
+
+In enzyme discovery and engineering, EnzGFM representations support downstream functional classification, catalytic property prediction, and sequence-level analysis across diverse enzyme families.
+
+**In ZymeKit:** The registered schema and default interface perform read-only chronological auditing of an archived `trainer_state.json` log (`report`, `require_final_event`), returning event counts and step bounds without executing model training or inference. Standalone Python usage in `api.py` also includes an optional `embed_sequence` (`operation="embed"`) function when local EnzGFM 650M weights and source files are configured.
 
 ## Installation
 
@@ -87,18 +91,16 @@ A decreasing step can indicate logs concatenated in the wrong order. Preserve th
 
 **Source**:
 - https://github.com/DeepBxM/EnzGFM
+- https://doi.org/10.1038/s41467-026-75283-3
 - https://zenodo.org/records/22042585
 
 **Citation**:
 ```bibtex
-},
-  howpublished = {Legacy operation inventory},
-  note = {Registration label 650M. Preflight record dated 2026-12-17.}
-}
-
-@misc{enzgfm_software,
-  title = {{EnzGFM} software},
-  url = {https://github.com/DeepBxM/EnzGFM},
-  note = {Related deposit at https://zenodo.org/records/22042585}
+@article{wang2026enzgfm,
+  author = {Wang, Chong and Li, Mengyao and Geng, Shaolei and Li, Weidong and Zhou, Xuezhi and Wang, Yu Guang and Yu, Yi and Wang, Tianyun and Shen, Yiqing},
+  title = {An enzyme-specific protein language model for catalytic property prediction},
+  journal = {Nature Communications},
+  year = {2026},
+  doi = {10.1038/s41467-026-75283-3}
 }
 ```

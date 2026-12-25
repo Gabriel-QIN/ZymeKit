@@ -2,21 +2,15 @@
 
 ![TM-align Banner](assets/banner.jpg)
 
-Align two protein structures and compute the length-independent TM-score and RMSD.
+**TM-align** is a sequence-independent pairwise protein structure alignment algorithm for comparing two protein folds and quantifying global structural similarity with the length-normalized TM-score (0 to 1). Unlike RMSD, which scales with protein size and is easily skewed by flexible loops, the TM-score directly indicates whether two proteins share the same fold (typically $\ge 0.5$).
 
-**TM-align** is the standard sequence-independent pairwise structure alignment tool for comparing two protein folds and quantifying global similarity with the length-normalized **TM-score** (0 to 1). Unlike RMSD, which grows with protein size and is easily skewed by a single flexible loop, the TM-score directly indicates whether two proteins share the same fold (typically ≥ 0.5), making it essential for model evaluation, fold classification, and benchmarking predicted enzyme structures against crystal references.
-
-**Supported operations in ZymeKit:**
-- Accepts two protein structures (PDB or mmCIF) and returns TM-scores normalized to both chains, RMSD, aligned residue length, and sequence identity.
-
-**Scientific use cases:**
-- Evaluating predicted protein models (e.g., AlphaFold, Boltz, ESMFold) against experimental crystal structures.
-- Assessing global fold similarity and domain conservation between enzyme homologs.
-- Reporting length-independent structural benchmarks alongside aligned RMSD and coverage.
-
-TM-align initializes candidate alignments from secondary-structure matching and gapless fragment threading, then alternates between Kabsch rigid-body superposition and dynamic programming to iteratively maximize the TM-score. Because the distance-scaling factor $d_0(L) = 1.24\sqrt[3]{L - 15} - 1.8$ accounts for protein chain length and down-weights distant outliers, the resulting score remains sensitive to the conserved structural core even when flexible termini or loops diverge. It reports TM-scores normalized to both the query and target chain lengths for unambiguous comparison.
+TM-align initializes candidate alignments from secondary-structure matching and gapless fragment threading, then alternates Kabsch rigid-body superposition with dynamic programming to maximize the TM-score. Its length-dependent distance scale $d_0(L) = 1.24\sqrt[3]{L - 15} - 1.8$ down-weights divergent termini and loops, keeping the score sensitive to the conserved structural core while normalizing to each chain length:
 
 $$\text{TM-score} = \max \left[ \frac{1}{L_{\text{target}}} \sum_{i=1}^{L_{\text{ali}}} \frac{1}{1 + (d_i / d_0(L_{\text{target}}))^2} \right]$$
+
+In enzyme discovery and engineering, TM-align is routinely used to evaluate predicted enzyme models against experimental crystal references, quantify global fold conservation between distant homologs, and report length-independent structural benchmarks alongside aligned RMSD and coverage.
+
+**In ZymeKit:** This wrapper runs the local `TMalign` executable on the first protein segment of two inline PDB or mmCIF structures (`first` and `second`, with optional `-fast` mode and mean-length `-a T` normalization via `average_length`) and returns the native `report`, ordered `tm_scores`, `average_length_score`, `chain_lengths`, `aligned_length`, `rmsd_angstrom`, and `warnings`.
 
 ## Installation & Model Weights
 On Linux x86-64 with `TMalign` on `PATH`, run `./install.sh --check` to print the version and test the actual binary. For a dedicated Conda environment, configure `HTTPS_PROXY` or use `CONDA_OFFLINE=true` with cached packages. Run from this directory.
@@ -32,23 +26,30 @@ Set `TOOL_PREFIX` to use a specific environment for both installation and `--che
 The installer pins the Bioconda package `tmalign=20240303` and Python 3.13. The parser recognizes both the `Chain` labels of the 20220412 build and the `Structure` labels of the 20240303 build. Python requires only the standard library. No model files or search database are needed.
 
 ## Quickstart
-```python
-# 1. Unified Python API (from repo root)
-from zymekit import call
-result = call("tm_align", **request)
-```
+
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-# 2. Unified CLI (from repo root)
-python zymekit.py call tm_align --input tools/structure_analysis/structure_search_and_alignment/tm_align/examples/request.json
-
-# 3. Standalone api.py (from this tool directory)
-python api.py < examples/request.json
-
-# 4. Interactive notebook
-jupyter notebook example.ipynb
+python zymekit.py run tm_align --example
+python zymekit.py run tm_align --file tools/structure_analysis/structure_search_and_alignment/tm_align/examples/request.json
 ```
 
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
+
+```bash
+cd tools/structure_analysis/structure_search_and_alignment/tm_align
+python api.py < examples/request.json
+```
+
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -71,9 +72,8 @@ Use alpha-carbon records in fixed-width PDB or an mmCIF `_atom_site` table. If a
 - https://zhanggroup.org/TM-align/
 - https://github.com/pylelab/USalign
 - https://doi.org/10.1093/nar/gki524
-- https://www.rcsb.org/structure/1UBI
 
-**License**: Bioconda tmalign 20240303 declares a BSD-like license. Check the notices for each standalone executable.
+**License**: BSD-like (Bioconda tmalign 20240303)
 
 **Citation**:
 ```bibtex

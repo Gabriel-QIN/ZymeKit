@@ -2,6 +2,6 @@
 
 Prediction and annotation of enzyme cofactor-binding domains.
 
-| Tool | Key | Description |
-|---|---|---|
-| [DISCODE](discode/README.md) | `discode` | DISCODE is a deep-learning classifier that predicts NAD and NADP cofactor binding directly from protein amino acid sequences using a fine-tuned pretrained protein language model backbone. |
+| Tool | Key | Capability | Devices | Description |
+|---|---|---|---|---|
+| [DISCODE](discode/README.md) | `discode` | Local inference | CPU · GPU | DISCODE predicts independent binary NAD and NADP cofactor binding calls from a single protein sequence using ESM-2 35M and a Transformer head. |

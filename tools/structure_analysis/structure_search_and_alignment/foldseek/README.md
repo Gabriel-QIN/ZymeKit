@@ -2,18 +2,15 @@
 
 ![Foldseek Banner](assets/banner.jpg)
 
-Perform ultra-fast protein structure search and pairwise alignment using the 3Di structural alphabet. and [Foldseek Web Server](https://search.foldseek.com).
+**Foldseek** is an ultra-fast protein structure search and alignment engine that searches massive structure databases such as the PDB and AlphaFold DB orders of magnitude faster than traditional geometric aligners while maintaining high fold-retrieval sensitivity. By discretizing local 3D tertiary geometry into a compact structural alphabet, it makes large-scale remote-homology discovery practical within seconds.
 
-**Foldseek** is an ultra-fast protein structure search and alignment engine that searches massive structure databases (such as PDB and AlphaFold DB) orders of magnitude faster than traditional aligners like Dali or TM-align while maintaining high fold-retrieval sensitivity. By discretizing local 3D geometry into the compact 3Di alphabet, it makes large-scale remote-homology discovery, structural annotation of uncharacterized enzymes, and hit retrieval practical within seconds.
-
-**Supported operations in ZymeKit:**
-- **`operation="web_search"`** (default when no local pair is supplied): submits a query PDB to `https://search.foldseek.com/api/ticket`, polls ticket status until `COMPLETE`, and returns ranked structural hits with E-values, scores, sequence identity, alignment coordinates, and extracted `target_id` values.
-- **`operation="fetch_pdbs"`**: downloads hit PDB/mmCIF files in parallel via `ThreadPoolExecutor` from RCSB PDB (`files.rcsb.org`) and AlphaFold DB (`alphafold.ebi.ac.uk`), with retries, atomic writes, and optional Biotite chain extraction.
-- **`operation="local_search"`**: compares two inline PDB structures using a locally installed `foldseek` binary (`easy-search --exhaustive-search 1 --alignment-type 2`).
-
-Foldseek encodes each residue's 3D tertiary interaction environment into a discrete 20-state 3Di structural sequence, turning complex geometric search into high-speed sequence search. It applies MMseqs2-style k-mer prefiltering to rapidly narrow millions of candidate structures down to plausible matches, followed by local Smith–Waterman alignment scored with a weighted combination of 3Di structural substitution scores ($S_{\text{3Di}}$) and amino-acid substitution scores ($S_{\text{AA}}$). This hybrid scoring preserves high sensitivity across low-sequence-identity folds at near-sequence-search speed.
+Foldseek encodes each residue's 3D tertiary interaction environment into a discrete 20-state 3Di structural sequence, turning geometric database search into high-speed sequence search. It applies MMseqs2-style k-mer prefiltering to narrow millions of candidate structures down to plausible matches, followed by local Smith–Waterman alignment scored with a weighted combination of 3Di structural substitution scores ($S_{\text{3Di}}$) and amino acid substitution scores ($S_{\text{AA}}$), or optional TM-align scoring:
 
 $$S_{\text{total}} = w_{\text{3Di}} S_{3\text{Di}} + w_{\text{AA}} S_{\text{AA}}$$
+
+In enzyme discovery and engineering, Foldseek is used to discover remote structural homologs of uncharacterized or orphan enzymes across AlphaFold DB and RCSB PDB, transfer fold-level functional annotations across low sequence identity, and retrieve structural templates for active-site comparison and redesign.
+
+**In ZymeKit:** This wrapper supports Foldseek Web API searches (`operation="web_search"`, default) against databases such as `afdb50` and `pdb100` in `3diaa` or `tmalign` mode, parallel structure downloads from RCSB PDB and AlphaFold DB (`operation="fetch_pdbs"`, with optional Biotite chain extraction), and local pairwise `foldseek easy-search` comparisons on two inline PDB structures (`operation="local_search"`).
 
 ## Installation & Model Weights
 - **`web_search` and `fetch_pdbs`**: Python 3.10+ with `requests` (already installed in standard conda environments). No local binary or model weights required. Optional `biotite` enables single-chain extraction when `extract_chain=true`.
@@ -24,37 +21,30 @@ Set `TOOL_PREFIX` to use a specific environment for both installation and `--che
 Run `./install.sh` in this directory to install `foldseek` from Bioconda into `$HOME/.conda/envs/enzyme-foldseek` if you need `local_search`.
 
 ## Quickstart
-```python
-# 1. Web API structure search (default)
-from api import run
-result = run(
-    operation="web_search",
-    query_path="examples/1ubi.pdb",
-    databases=["pdb100"],
-    max_hits=10,
-)
 
-# 2. Parallel PDB/mmCIF download
-fetched = run(
-    operation="fetch_pdbs",
-    identifiers=["1ubi", "P0CG48"],
-    output_dir="./fetched_structures",
-    max_workers=4,
-)
-
-# 3. Local pairwise search (requires foldseek binary on PATH)
-from example import request
-pairwise = run(operation="local_search", **request)
-```
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-# Standalone CLI via stdin JSON
-python api.py < examples/request.json
-
-# Interactive notebook
-jupyter notebook example.ipynb
+python zymekit.py run foldseek --example
+python zymekit.py run foldseek --file tools/structure_analysis/structure_search_and_alignment/foldseek/examples/request.json
 ```
 
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
+
+```bash
+cd tools/structure_analysis/structure_search_and_alignment/foldseek
+python api.py < examples/request.json
+```
+
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 See `schema.json` for full parameter definitions and defaults.
 
@@ -74,17 +64,19 @@ When `operation` is omitted, `identifiers` dispatches to `fetch_pdbs`, `first` +
 ## Sources & Citation
 
 **Source**:
-- https://doi.org/10.1038/s41587-023-01773-0
+- https://github.com/steineggerlab/foldseek
 - https://search.foldseek.com
-- https://github.com/Gabriel-QIN/unZipro/blob/master/script/foldseek_api.py
-- https://github.com/Gabriel-QIN/unZipro/blob/master/script/fetch_PDB_parallel.py
+- https://doi.org/10.1038/s41587-023-01773-0
 
-**License**: GPL-3.0 for the tested distribution
+**License**: GPL-3.0
 
 **Citation**:
 ```bibtex
-@article{foldseek,
-  title={Fast and accurate protein structure search with Foldseek},
-  doi={10.1038/s41587-023-01773-0}
+@article{vankempen2024foldseek,
+  author = {van Kempen, Michel and Kim, Stephanie S. and Tumescheit, Charlotte and Mirdita, Milot and Lee, Jeongjae and Gilchrist, Cameron L. M. and S{\"o}ding, Johannes and Steinegger, Martin},
+  title = {Fast and accurate protein structure search with {Foldseek}},
+  journal = {Nature Biotechnology},
+  year = {2024},
+  doi = {10.1038/s41587-023-01773-0}
 }
 ```

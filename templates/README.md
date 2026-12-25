@@ -1,20 +1,49 @@
-# <Official name>
+# <Official Title>
 
-<One-sentence summary of what the tool does and its upstream repository link.>
+![<Official Title> Banner](assets/banner.jpg)
 
-## What It Does
-- Explain the inputs, outputs, and 2–4 concrete scientific use cases in plain language.
+**<Official Title>** is <concise opening describing what scientific problem the method solves>.
 
-## How It Works
-- Summarize the model architecture or algorithm workflow. Include LaTeX equations where helpful.
+<Second paragraph explaining how the model or algorithm works, its inputs, and its training data or mathematical basis. Include at most one `$$` display equation if helpful.>
+
+<Third paragraph describing concrete applications in enzyme discovery, functional annotation, or protein engineering.>
+
+**In ZymeKit:** <1–2 sentences stating accurately what this toolkit executes under `schema.json` and `api.py` (e.g., local inference, offline database lookup, or archived report inspection).>
 
 ## Installation & Model Weights
-- List reuse checks, Conda/pip installation (`./install.sh`), environment variables, and model weight sources/paths.
+
+- Provide `./install.sh` and `./install.sh --check` commands, environment variables (`<KEY>_DATA` or tool-prefixed variables), and model weight download instructions.
+- Never hardcode machine-specific paths.
 
 ## Quickstart
-- Provide copy-pasteable Python (`zymekit`), CLI (`zymekit.py`), standalone `api.py`, and `example.ipynb` usage examples.
+
+Run via the unified CLI (`--example` or `--file`):
+
+```bash
+python zymekit.py verify <tool_key>
+python zymekit.py run <tool_key> --example
+python zymekit.py run <tool_key> --file tools/<module>/<category>/<tool_key>/examples/request.json
+```
+
+Standalone execution from this toolkit directory:
+
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+```bash
+cd tools/<module>/<category>/<tool_key>
+python api.py < examples/request.json
+```
+
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 
 ## Parameters & Outputs
+
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|
 
@@ -22,7 +51,24 @@
 |---|---|---|
 
 ## Limitations & Troubleshooting
-- Note hardware requirements, known scope limits, and common errors with fixes.
 
-## Sources, License, and Citation
-- Record upstream repository URLs, code/weight licenses, and BibTeX citation.
+- Note hardware requirements (CPU / GPU), known scope limits, license requirements, and common errors with fixes.
+
+## Sources & Citation
+
+**Source**:
+- https://github.com/<org>/<repo>
+- https://doi.org/<doi>
+
+**License**: <SPDX or stated license; omit this line if unverified>
+
+**Citation**:
+```bibtex
+@article{key,
+  title = {...},
+  author = {...},
+  journal = {...},
+  year = {...},
+  doi = {...}
+}
+```

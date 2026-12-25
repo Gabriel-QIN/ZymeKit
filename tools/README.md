@@ -1,6 +1,10 @@
 # Tool Catalog
 
-The [catalog](catalog.csv) organizes **126 enzyme discovery and engineering tools** into **7 scientific modules**. Shared file/sequence I/O helpers live in [`utils.py`](../utils.py) (`utils_helpers/`), tabular analytics live in [`data_utils/`](../data_utils/), and plotting/structure viewers live in [`visualization/`](../visualization/).
+The [catalog](catalog.csv) organizes **126 enzyme discovery and engineering tools** into **7 scientific modules** (113/126 verified on the reference deployment; see [`docs/capabilities.csv`](../docs/capabilities.csv) and [`docs/PRODUCT.md`](../docs/PRODUCT.md)).
+
+Capabilities: **Local inference**: 90 · **Report reader**: 17 · **Database lookup**: 14 · **License required**: 2 · **Standalone only**: 2 · **Catalog entry**: 1.
+
+Shared file/sequence I/O helpers live in [`utils.py`](../utils.py) (`utils_helpers/`), tabular analytics live in [`data_utils/`](../data_utils/), and plotting/structure viewers live in [`visualization/`](../visualization/).
 
 | Module | Tools | Focus |
 |---|---:|---|
@@ -14,10 +18,9 @@ The [catalog](catalog.csv) organizes **126 enzyme discovery and engineering tool
 
 ## Using a Tool
 
-Open any module and subcategory below to compare methods and inspect each tool's standalone `README.md`, `install.sh`, `api.py`, `schema.json`, and `example.ipynb`.
-
 ```bash
 python zymekit.py list --all
+python zymekit.py verify <tool_key>
 python zymekit.py info <tool_key>
 python zymekit.py run <tool_key> --example --device auto --batch-size auto
 ```

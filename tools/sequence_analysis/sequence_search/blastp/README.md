@@ -2,19 +2,13 @@
 
 ![BLASTp Banner](assets/banner.jpg)
 
-BLASTp (Basic Local Alignment Search Tool for proteins) is the standard heuristic algorithm for detecting local regions of amino acid sequence similarity between proteins, balancing high sensitivity with rapid execution. By reporting expect values (E-values), bit scores, and percent identity over aligned segments, it underpins homology detection and functional transfer across bioinformatics.
+**BLASTp** is the standard heuristic sequence search algorithm for detecting local regions of amino acid similarity between protein sequences, balancing search sensitivity with rapid execution. By scoring aligned segments with expect values (E-values), bit scores, and percent identity, it provides a statistical foundation for homology detection and functional annotation across bioinformatics.
 
-This toolkit compares a single query protein sequence against a single subject protein sequence using BLASTp locally and returns the tabular alignment statistics for each reported high-scoring segment pair (HSP). No external sequence database is queried.
+BLASTp seeds local ungapped alignments from short high-scoring word hits and extends them using a substitution matrix and affine gap penalties into gapped high-scoring segment pairs (HSPs). Because alignments are strictly local, a single query–subject comparison can yield zero, one, or multiple HSPs, and reported percent identity reflects only each aligned segment rather than whole-sequence coverage.
 
-**Scientific use cases:**
+In enzyme discovery and engineering, BLASTp is routinely used to identify putative homologs, verify conserved catalytic domains across divergent sequences, and quantify local sequence identity when curating enzyme families or benchmarking designed variants.
 
-Inspect pairwise local similarity between two supplied protein records, check domain-level conservation, or verify parsed fields against a saved BLAST+ tabular report.
-
-- **Inputs:** `first`, `second`, `timeout`, `evalue`.
-
-- **Outputs:** `hits`.
-
-BLASTp seeds local ungapped alignments from high-scoring word hits and extends them into gapped high-scoring segment pairs (HSPs). A single subject may produce zero, one, or multiple HSP rows, and percent identity reflects only the aligned segment rather than the full sequence length.
+**In ZymeKit:** This wrapper executes local pairwise `blastp` (`-query` against `-subject`, with no external database) on two supplied standard amino acid sequences (1–1,000 residues each) and returns tabular HSP statistics (`identity_percent`, `length`, `evalue`, and `bit_score`) filtered by `-evalue`.
 
 ## Installation & Model Weights
 
@@ -35,31 +29,29 @@ The Python code uses the standard library. It requires the `blastp` executable f
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("blastp", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run blastp --input examples/request.json
+python zymekit.py run blastp --example
+python zymekit.py run blastp --file tools/sequence_analysis/sequence_search/blastp/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/sequence_analysis/sequence_search/blastp
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -89,7 +81,7 @@ A FASTA title, whitespace or a gap in a direct string argument raises `ValueErro
 - https://blast.ncbi.nlm.nih.gov/
 - https://doi.org/10.1186/1471-2105-10-421
 
-**License**: NCBI-PD according to the Bioconda blast 2.16.0 package metadata
+**License**: NCBI-PD
 
 **Citation**:
 ```bibtex

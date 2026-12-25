@@ -2,24 +2,17 @@
 
 ![EZSpecificity Banner](assets/banner.jpg)
 
-**EZSpecificity** is a structure-and-sequence deep-learning model for predicting pairwise enzyme–substrate specificity by explicitly modeling the 3D active-site pocket around a docked substrate. By combining equivariant geometric reasoning with pretrained protein and molecular representations, it excels at fine-grained discrimination between closely related enzyme variants or regioisomeric substrates when precomputed docking and feature stores are available.
+**EZSpecificity** is a structure-and-sequence deep-learning model for predicting pairwise enzyme–substrate specificity by explicitly reasoning over the 3D active-site pocket around a docked substrate. By integrating equivariant geometric learning with pretrained protein and molecular representations, it addresses fine-grained specificity discrimination where sequence-only models lose active-site context.
 
-**Supported operations in ZymeKit:**
-- `operation="predict"` (default): runs pretrained EZSpecificity `structure_sequence` inference (3-layer EGNN + cross-attention) on author-prepared docked structure, ESM, and GROVER LMDB feature stores referenced by `prepared_config` (or `"bundled"` for the bundled example).
-- `operation="inspect_report"`: audits exported EZSpecificity logit reports for repeated indices.
-
-**Scientific use cases:**
-- Scoring enzyme–substrate pairs from prepared docked complex feature sets.
-- Comparing alternative docking poses for the same enzyme–substrate pair.
-- Auditing archived EZSpecificity logit exports for repeated indices.
-
-EZSpecificity encodes each docked enzyme–substrate pocket as a 3D geometric graph processed by a 3-layer equivariant graph neural network (`egnn`, hidden dimension 128), ensuring predictions remain invariant to global rotation and translation of the complex. In parallel, it ingests pretrained ESM residue embeddings and GROVER atom/fingerprint molecular representations, aligning pocket geometry with evolutionary and chemical context through multi-head cross-attention. Because inference requires precomputed pocket, ESM, and GROVER LMDB stores, requests supply a `prepared_config` YAML (or `"bundled"` to run the verification fixture).
-
-The 3-layer equivariant GNN (`egnn`) updates node features $\mathbf{h}_i^{(l)}$ and 3D coordinates $\mathbf{x}_i^{(l)}$ using relative squared distances $d_{ij}^2 = \|\mathbf{x}_i^{(l)} - \mathbf{x}_j^{(l)}\|_2^2$, followed by cross-attention pooling and a sigmoid probability head:
+EZSpecificity models each docked enzyme–substrate pocket as a 3D geometric graph processed by a 3-layer equivariant graph neural network (`egnn`, hidden dimension 128) that updates node features $\mathbf{h}_i^{(l)}$ and coordinates $\mathbf{x}_i^{(l)}$ using relative squared distances $d_{ij}^2 = \|\mathbf{x}_i^{(l)} - \mathbf{x}_j^{(l)}\|_2^2$, preserving rotational and translational invariance. Precomputed ESM residue embeddings and GROVER atom/fingerprint molecular representations are aligned with pocket geometry through multi-head cross-attention before producing a specificity logit $z$ and activity probability:
 
 $$
 P(\text{active}) = \sigma(z) = \frac{1}{1 + e^{-z}}
 $$
+
+In enzyme discovery and engineering, EZSpecificity is used to distinguish closely related enzyme variants or regioisomeric substrates using prepared docked complex features and to compare alternative substrate binding poses within an active site.
+
+**In ZymeKit:** This wrapper runs pretrained EZSpecificity `structure_sequence` inference (`operation="predict"`) over author-prepared docked structure, ESM, and GROVER LMDB feature stores specified by `prepared_config` (or `"bundled"` for the bundled fixture). It also supports offline auditing of exported EZSpecificity logit reports for repeated indices (`operation="inspect_report"`).
 
 ## Installation & Model Weights
 
@@ -41,30 +34,29 @@ Required Python packages are listed in [requirements.txt](requirements.txt).
 
 ## Quickstart
 
-Run `ezspecificity` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run ezspecificity --example
+python zymekit.py run ezspecificity --file tools/enzyme_properties/substrate_specificity/ezspecificity/examples/request.json
+```
 
 ```python
-# Unified Python API (from repository root)
-import zymekit
-from pathlib import Path
 import json
+from api import run
 
-request = json.loads(Path("tools/enzyme_properties/substrate_specificity/ezspecificity/examples/request.json").read_text()) if Path("tools/enzyme_properties/substrate_specificity/ezspecificity/examples/request.json").exists() else {}
-result = zymekit.run("ezspecificity", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
+
+Standalone execution from this toolkit directory:
 
 ```bash
-# Unified CLI (from repository root)
-python3 zymekit.py run ezspecificity --input tools/enzyme_properties/substrate_specificity/ezspecificity/examples/request.json
+cd tools/enzyme_properties/substrate_specificity/ezspecificity
+python api.py < examples/request.json
 ```
 
-```bash
-# Standalone API (from this tool directory)
-python3 api.py < examples/request.json
-```
-
-Interactive notebook: [example.ipynb](example.ipynb).
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -93,15 +85,11 @@ Ensure `EZSPECIFICITY_DATA` points to the directory containing `saved_model/mode
 
 **Source**:
 - https://github.com/antecede/EZSpecificity
-- https://github.com/antecede/EZSpecificity/tree/88279eac84ac39e478b31b7b01e1f99f6d0f41bf
-- https://github.com/antecede/EZSpecificity/blob/88279eac84ac39e478b31b7b01e1f99f6d0f41bf/readme.md
-- https://github.com/antecede/EZSpecificity/blob/88279eac84ac39e478b31b7b01e1f99f6d0f41bf/other_softwares/grover_software/LICENSE
 
 **Citation**:
 ```bibtex
 @misc{ezspecificity,
   title = {{EZSpecificity}},
-  howpublished = {\url{https://github.com/antecede/EZSpecificity/tree/88279eac84ac39e478b31b7b01e1f99f6d0f41bf}},
-  note = {Software repository antecede/EZSpecificity, revision 88279eac84ac39e478b31b7b01e1f99f6d0f41bf}
+  howpublished = {\url{https://github.com/antecede/EZSpecificity}}
 }
 ```

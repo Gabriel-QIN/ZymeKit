@@ -2,21 +2,15 @@
 
 ![US-align Banner](assets/banner.jpg)
 
-Perform universal structure alignment of proteins, complexes, and nucleic acids with TM-score scoring.
+**US-align** is a unified universal structure alignment tool that extends the TM-align framework to compare protein monomers, multimeric complexes, RNA and DNA structures, and heterogeneous protein–nucleic acid assemblies. By evaluating both individual subunit folds and quaternary geometry under a consistent TM-score metric, it provides standardized benchmarks across diverse macromolecular classes.
 
-**US-align** (Universal Structure Alignment) extends the TM-align framework into a single unified tool capable of comparing protein monomers, multimeric complexes, RNA/DNA structures, and heterogeneous protein–nucleic acid assemblies. Its key strength is assessing both individual subunit folds and overall quaternary-structure geometry using consistent TM-score scoring, making it ideal for benchmarking oligomer predictions and complex interfaces alongside single-chain alignments.
-
-**Supported operations in ZymeKit:**
-- Accepts two PDB or mmCIF structures (monomers or complexes) and returns TM-scores, RMSD, aligned length, sequence identity, and optional superposition metadata.
-
-**Scientific use cases:**
-- Comparing multimeric enzyme assemblies and homo-/hetero-oligomer predictions against reference complexes.
-- Aligning RNA/DNA structures or heterogeneous protein–nucleic acid complexes with one unified tool.
-- Reporting standardized TM-score and RMSD benchmarks across mixed structural classes.
-
-US-align generalizes TM-align's secondary-structure/fragment initialization and heuristic iterative superposition to operate seamlessly across single chains, multi-chain protein complexes, and nucleic acids. For multimeric targets, it optimizes chain-pairing assignments alongside residue-level superposition to maximize a single unified TM-score objective, ensuring that both subunit fold similarity and quaternary arrangement are captured accurately.
+US-align generalizes TM-align's secondary-structure and fragment initialization and heuristic iterative superposition to operate across single chains, multi-chain complexes, and nucleic acids. For multimeric targets, it jointly optimizes chain-pairing assignments and residue-level superposition to maximize a single unified TM-score objective:
 
 $$\text{TM-score} = \max \left[ \frac{1}{L_{\text{target}}} \sum_{i=1}^{L_{\text{ali}}} \frac{1}{1 + (d_i / d_0(L_{\text{target}}))^2} \right]$$
+
+In enzyme discovery and engineering, US-align is used to benchmark predicted homo- and hetero-oligomeric enzyme assemblies against reference crystal complexes, align nucleic-acid-binding enzymes and ribonucleoprotein complexes, and report consistent TM-score, RMSD, and identity metrics across structural classes.
+
+**In ZymeKit:** This wrapper runs local `USalign` to compare one selected chain from each of two inline PDB or mmCIF records (`first` and `second`, with optional `chain1`, `chain2`, `model1`, `model2`, `molecule` mode `auto`/`prot`/`RNA`, and `fast`) and returns `report`, `tm_scores`, `chain_lengths`, `aligned_length`, `rmsd_angstrom`, `identity_fraction`, and `warnings`.
 
 ## Installation & Model Weights
 For an existing Linux x86-64 installation, set `PATH` so that `USalign` resolves to the desired executable. Run `./install.sh --check` to display its version and verify model and chain selection. For a dedicated environment, set `HTTPS_PROXY` or use `CONDA_OFFLINE=true` for a cached installation.
@@ -32,23 +26,30 @@ Set `TOOL_PREFIX` to use a specific environment for both installation and `--che
 The Conda recipe requests `usalign=20241201` and Python 3.13. The 20241201 package reports executable version 20241108. The local comparison also used the 20260328 build. The API requires the Python standard library and the native executable with support for `-chain1`, `-chain2`, `-model1` and `-model2`. No weights or index are required.
 
 ## Quickstart
-```python
-# 1. Unified Python API (from repo root)
-from zymekit import call
-result = call("usalign", **request)
-```
+
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-# 2. Unified CLI (from repo root)
-python zymekit.py call usalign --input tools/structure_analysis/structure_search_and_alignment/usalign/examples/request.json
-
-# 3. Standalone api.py (from this tool directory)
-python api.py < examples/request.json
-
-# 4. Interactive notebook
-jupyter notebook example.ipynb
+python zymekit.py run usalign --example
+python zymekit.py run usalign --file tools/structure_analysis/structure_search_and_alignment/usalign/examples/request.json
 ```
 
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
+
+```bash
+cd tools/structure_analysis/structure_search_and_alignment/usalign
+python api.py < examples/request.json
+```
+
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -71,9 +72,8 @@ A nonexistent chain or model can produce an empty native result even with exit c
 - https://zhanggroup.org/US-align/
 - https://github.com/pylelab/USalign
 - https://doi.org/10.1038/s41592-022-01585-1
-- https://www.rcsb.org/structure/1UBI
 
-**License**: US-align license in the Bioconda 20241201 archive
+**License**: US-align license (Bioconda 20241201)
 
 **Citation**:
 ```bibtex

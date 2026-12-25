@@ -2,21 +2,15 @@
 
 ![STRIDE Banner](assets/banner.jpg)
 
-Assign secondary structure to protein coordinates using hydrogen-bond energy and backbone torsion-angle propensities.
+**STRIDE** is a protein secondary-structure assignment tool (Structural Identification) that combines backbone hydrogen-bond energetics with backbone $(\phi, \psi)$ torsion-angle propensities. While broadly concordant with DSSP, its explicit inclusion of dihedral-angle preferences often provides cleaner helix and strand boundary assignments in lower-resolution crystal structures or slightly distorted predicted models.
 
-**STRIDE** (Structural Identification) is an established secondary-structure assignment tool that combines hydrogen-bond energetics with backbone $(\phi, \psi)$ torsion-angle propensities. While broadly concordant with DSSP, its explicit inclusion of dihedral-angle preferences often gives cleaner boundary assignments in low-resolution crystal structures or slightly distorted predicted models, making it a valuable cross-check for secondary-structure annotation.
-
-**Supported operations in ZymeKit:**
-- Accepts a PDB coordinate string and returns the native STRIDE assignment report together with residue-level secondary-structure counts.
-
-**Scientific use cases:**
-- Cross-checking DSSP secondary-structure assignments on experimental or predicted enzyme models.
-- Annotating torsion-aware helix and $\beta$-strand boundaries in lower-resolution structures.
-- Summarizing secondary-structure content for structural quality control or comparative profiling.
-
-STRIDE calculates backbone hydrogen-bond energies $E_{\text{HB}}$ using an empirically parameterized function of donor–acceptor distance and bond angles ($E_r, E_\theta, E_\phi$), calibrated against known protein structures. Rather than relying on hydrogen bonds alone, it combines these energies with statistically derived $(\phi, \psi)$ Ramachandran torsion-angle probabilities to resolve helix and strand ends consistently across varying coordinate quality.
+STRIDE calculates backbone hydrogen-bond energy $E_{\text{HB}}$ from an empirically parameterized product of donor–acceptor distance and angular terms ($E_r, E_\theta, E_\phi$) calibrated against known protein structures. Combining these hydrogen-bond energies with statistically derived Ramachandran torsion-angle probabilities resolves secondary-structure boundaries consistently across varying coordinate quality:
 
 $$E_{\text{HB}} = E_r \cdot E_\theta \cdot E_\phi$$
+
+In enzyme discovery and engineering, STRIDE is used to cross-check DSSP secondary-structure assignments on experimental or predicted enzyme models, annotate torsion-aware helix and $\beta$-strand boundaries in lower-resolution structures, and profile secondary-structure composition across homologous enzymes.
+
+**In ZymeKit:** This wrapper runs the local `stride` executable on an inline PDB coordinate string (`pdb`, with configurable `timeout`) and returns the native STRIDE text `report` alongside the parsed residue-level `assignments` (`ASG` records).
 
 ## Installation & Model Weights
 Set `TOOL_PREFIX` to use a specific environment for both installation and `--check`. Relative prefixes resolve from the calling directory. The prefix must contain Python and `stride`. Existing prefixes are tested offline and left unchanged.
@@ -34,23 +28,30 @@ python test_api.py
 Python standard library and stride on PATH. No separate data directory is required.
 
 ## Quickstart
-```python
-# 1. Unified Python API (from repo root)
-from zymekit import call
-result = call("stride", **request)
-```
+
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-# 2. Unified CLI (from repo root)
-python zymekit.py call stride --input tools/structure_analysis/protein_structure_analysis/stride/examples/request.json
-
-# 3. Standalone api.py (from this tool directory)
-python api.py < examples/request.json
-
-# 4. Interactive notebook
-jupyter notebook example.ipynb
+python zymekit.py run stride --example
+python zymekit.py run stride --file tools/structure_analysis/protein_structure_analysis/stride/examples/request.json
 ```
 
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
+
+```bash
+cd tools/structure_analysis/protein_structure_analysis/stride
+python api.py < examples/request.json
+```
+
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|

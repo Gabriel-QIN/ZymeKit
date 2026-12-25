@@ -12,7 +12,7 @@ import tempfile
 from io import StringIO
 from pathlib import Path
 
-DEFAULT_ASSET_DIR = Path("/data2026/public/ZymeScientist/models/extended/Squidly")
+DEFAULT_ASSET_DIR = os.environ.get("SQUIDLY_ASSET_DIR") or os.environ.get("SQUIDLY_DATA")
 LOCAL_SITE_PACKAGES = Path(__file__).resolve().parents[2] / "data" / "legacy" / "squidly" / "site-packages"
 if LOCAL_SITE_PACKAGES.is_dir() and str(LOCAL_SITE_PACKAGES) not in sys.path:
     sys.path.insert(0, str(LOCAL_SITE_PACKAGES))
@@ -90,7 +90,12 @@ def inspect_report(report: str, atol: float = 1e-9) -> dict:
 
 
 def _resolve_asset_dir(asset_dir: str | None) -> Path:
-    path = Path(asset_dir) if asset_dir else Path(os.environ.get("SQUIDLY_ASSET_DIR", DEFAULT_ASSET_DIR))
+    raw = asset_dir or os.environ.get("SQUIDLY_ASSET_DIR") or os.environ.get("SQUIDLY_DATA") or DEFAULT_ASSET_DIR
+    if not raw:
+        raise FileNotFoundError(
+            "Squidly asset directory is not configured. Set asset_dir, SQUIDLY_ASSET_DIR, or SQUIDLY_DATA."
+        )
+    path = Path(raw)
     if not path.is_dir():
         raise FileNotFoundError(f"Squidly asset directory not found: {path}")
     missing = [rel for rel in REQUIRED_FILES if not (path / rel).is_file()]

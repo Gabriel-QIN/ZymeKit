@@ -2,7 +2,13 @@
 
 ![Rhea Banner](assets/banner.jpg)
 
-**Rhea** is an expert-curated knowledgebase of biochemical and transport reactions that uses the ChEBI (Chemical Entities of Biological Interest) ontology to describe reaction participants. Every reaction in Rhea is stoichiometrically and charge-balanced, providing standardized, machine-readable reaction annotations that link directly to UniProtKB enzyme entries and genome-scale metabolic models.
+**Rhea** is an expert-curated knowledgebase of stoichiometrically and charge-balanced biochemical and transport reactions maintained by the Swiss Institute of Bioinformatics.
+
+Rhea describes every reaction participant using the ChEBI (Chemical Entities of Biological Interest) chemical ontology and provides standardized master and directional reaction identifiers linked to UniProtKB enzyme entries and metabolic pathway reconstructions.
+
+In enzyme discovery and engineering, Rhea offers unambiguous, balanced reaction definitions for grounding functional annotation, enzyme–reaction mapping, and genome-scale metabolic modeling.
+
+**In ZymeKit:** This wrapper performs an offline exact-ID lookup of one numeric `rhea_id` (without the `RHEA:` prefix) in a local Rhea TSV export, returning the stored row as text while preserving blank EC fields without inferring or populating missing EC entries.
 
 ## Installation & Model Weights
 
@@ -22,31 +28,29 @@ Python standard library. Set `RHEA_DATA` to the directory containing `rhea.tsv`,
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("rhea", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run rhea --input examples/request.json
+python zymekit.py run rhea --example
+python zymekit.py run rhea --file tools/functional_annotation/catalytic_mechanism/rhea/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/catalytic_mechanism/rhea
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -75,7 +79,7 @@ Use `10001` as a string. Remove the `RHEA:` prefix before calling. Run `./instal
 **Citation**:
 ```bibtex
 @misc{rhea,
-  title = {Rhea},
+  title = {{Rhea}},
   howpublished = {\url{https://www.rhea-db.org/}}
 }
 ```

@@ -2,7 +2,13 @@
 
 ![PANTHER Banner](assets/banner.jpg)
 
-**PANTHER** (Protein ANalysis THrough Evolutionary Relationships) is a comprehensive classification system designed for high-throughput functional annotation of proteins and genomes. By combining phylogenetic gene trees with curated Gene Ontology (GO) annotations and biological pathways, PANTHER classifies proteins into families and subfamilies and enables statistical overrepresentation and enrichment analyses.
+**PANTHER** (Protein ANalysis THrough Evolutionary Relationships) is a protein classification system that combines phylogenetic gene trees with curated functional annotations for high-throughput genome and protein analysis.
+
+PANTHER organizes homologous proteins into evolutionary families and subfamilies and propagates Gene Ontology (GO) terms across phylogenetic tree nodes through the Phylogenetic Annotation and INference Tool (PAINT) curation framework.
+
+In enzyme discovery and engineering, PANTHER family trees and PAINT ancestral annotations help trace functional divergence across paralogs and transfer curated GO annotations to uncharacterized homologs.
+
+**In ZymeKit:** This wrapper performs an offline lookup of PANTHER 17.0 PAINT tree-node annotations restricted to three bundled local families (`PTHR11589`, `PTHR11707`, and `PTHR23076`), returning the release version, root node, and node records.
 
 ## Installation & Model Weights
 
@@ -20,31 +26,29 @@ Python standard library. Set `PANTHER_DATA` to the directory containing `PTHR115
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("panther", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run panther --input examples/request.json
+python zymekit.py run panther --example
+python zymekit.py run panther --file tools/functional_annotation/protein_family_classification/panther/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/protein_family_classification/panther
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -76,7 +80,7 @@ Run `./install.sh --check` from the intended environment. Compare fields to [sch
 **Citation**:
 ```bibtex
 @misc{panther,
-  title = {PANTHER},
+  title = {{PANTHER}},
   howpublished = {\url{https://www.pantherdb.org/}}
 }
 ```

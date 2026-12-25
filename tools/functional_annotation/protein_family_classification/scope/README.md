@@ -2,7 +2,13 @@
 
 ![SCOPe Banner](assets/banner.jpg)
 
-**SCOPe** (Structural Classification of Proteins — extended) is a curated and semi-automated database that provides a detailed description of the structural and evolutionary relationships among known protein domains. Extending the classic SCOP hierarchy—Class, Fold, Superfamily, and Family—SCOPe combines rigorous automated classification algorithms with manual curation to maintain high accuracy as structural databases expand.
+**SCOPe** (Structural Classification of Proteins—extended) is a curated and semi-automated database describing the structural and evolutionary relationships among experimentally determined protein domains.
+
+Extending the classic SCOP hierarchy—Class, Fold, Superfamily, and Family—SCOPe combines automated structural classification methods with manual curation to maintain consistent domain assignments across expanding Protein Data Bank releases.
+
+In enzyme discovery and engineering, SCOPe domain assignments support fold-level comparison of catalytic cores, superfamily grouping of structurally related enzymes, and benchmarking of structure-based annotation pipelines.
+
+**In ZymeKit:** This wrapper performs an offline lookup of local SCOPe 2.08 domain assignments by `pdb_id`, returning the release version and matching domain records without network requests.
 
 ## Installation & Model Weights
 
@@ -20,31 +26,29 @@ Python standard library. Set `SCOPE_DATA` to the directory containing `dir.cla.s
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("scope", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run scope --input examples/request.json
+python zymekit.py run scope --example
+python zymekit.py run scope --file tools/functional_annotation/protein_family_classification/scope/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/protein_family_classification/scope
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -74,7 +78,7 @@ Run `./install.sh --check` from the intended environment. Compare fields to [sch
 **Citation**:
 ```bibtex
 @misc{scope,
-  title = {SCOPe},
+  title = {{SCOPe}},
   howpublished = {\url{https://scop.berkeley.edu/}}
 }
 ```

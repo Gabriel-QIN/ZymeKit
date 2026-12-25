@@ -2,9 +2,13 @@
 
 ![EFI-GNT Banner](assets/banner.jpg)
 
-**EFI-GNT** (Enzyme Function Initiative – Genome Neighborhood Tool) pairs directly with EFI-EST to leverage the frequent co-localization of functionally related genes in prokaryotic operons and fungal gene clusters. Given an EFI-EST Sequence Similarity Network (SSN), it extracts upstream and downstream genomic context to build Genome Neighborhood Diagrams (GNDs) and Genome Neighborhood Networks (GNNs).
+**EFI-GNT** is the Enzyme Function Initiative Genome Neighborhood Tool, a genomic-context analysis companion to EFI-EST that leverages the co-localization of functionally linked genes in prokaryotic operons and fungal gene clusters. It helps infer biochemical pathways and substrate specificity for uncharacterized enzymes by examining their conserved chromosomal neighbors.
 
-By revealing neighboring Pfam families that frequently co-occur with a target enzyme, EFI-GNT accelerates the discovery of novel metabolic pathways and collaborating enzyme systems.
+In the full EFI-GNT workflow, sequence clusters from an EFI-EST sequence similarity network are mapped onto bacterial, archaeal, and fungal genomes to collect 5'- and 3'-flanking genes within a defined genomic window. These flanking genomic contexts are aggregated into Genome Neighborhood Diagrams (GNDs) and Genome Neighborhood Networks (GNNs) summarizing co-occurring Pfam families.
+
+In enzyme discovery and engineering, EFI-GNT reveals partner enzymes, transporters, and transcriptional regulators that repeatedly co-occur with a target family, accelerating pathway elucidation and hypothesis generation for unknown enzyme reactions.
+
+**In ZymeKit:** This wrapper is a GND report reader only that loads 1 to 100 supplied neighborhood records into a temporary SQLite database and runs the official Perl EFI-GNT GND reader (`reader.pl`) to return per-record neighbor observation counts in input order. It does not query genome databases or infer new gene neighborhoods.
 
 ## Installation & Model Weights
 
@@ -23,52 +27,29 @@ The [Conda package list](requirements.txt) specifies Python 3.10, Perl, DBI, the
 
 ## Quickstart
 
-Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run efi_gnt --example
+python zymekit.py run efi_gnt --file tools/evolutionary_analysis/orthology_and_genomic_context/efi_gnt/examples/request.json
+```
 
 ```python
 import json
-from pathlib import Path
-import zymekit
+from api import run
 
-req = json.loads(Path("tools/evolutionary_analysis/orthology_and_genomic_context/efi_gnt/examples/request.json").read_text(encoding="utf-8"))
-result = zymekit.run("efi_gnt", **req)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-```bash
-python zymekit.py run efi_gnt --input tools/evolutionary_analysis/orthology_and_genomic_context/efi_gnt/examples/request.json
-```
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/evolutionary_analysis/orthology_and_genomic_context/efi_gnt
 python api.py < examples/request.json
 ```
 
-For an interactive walkthrough, open [`example.ipynb`](example.ipynb).
-
-[neighborhoods.json](examples/neighborhoods.json) contains a UTF-8 JSON array
-of records. Each `item_id` has its own `neighbors` array. Preserve repeated
-observations and use `[]` for an empty neighborhood. In these illustrative
-records A has two neighbors and D has none. The example passes the entire
-array as `records`.
-
-[View the Python input](example.py) · [View the JSON request](examples/request.json)
-
-```bash
-"$PYTHON_BIN" example.py
-"$PYTHON_BIN" api.py < examples/request.json
-```
-
-```python
-from api import run
-from example import request
-
-result = run(**request, timeout=10)
-assert result["records"] == [
-    {"item_id": "A", "neighbor_count": 2},
-    {"item_id": "D", "neighbor_count": 0},
-]
-```
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -90,16 +71,21 @@ For Perl module errors, verify that the prefix contains DBI and DBD::SQLite. If 
 
 **Source**:
 - https://efi.igb.illinois.edu/efi-gnt/
-- https://github.com/EnzymeFunctionInitiative/EST/tree/8d14bd156d53137e0ea8ca8a39a8f98791caefcf
+- https://github.com/EnzymeFunctionInitiative/EST
+- https://doi.org/10.1021/acs.biochem.9b00735
 
-**License**: spdx: GPL-3.0-only
+**License**: GPL-3.0-only
 
 **Citation**:
 ```bibtex
-@misc{efi_gnt,
-  author = {{Enzyme Function Initiative, University of Illinois}},
-  title = {{EFI-GNT software}},
-  howpublished = {\url{https://efi.igb.illinois.edu/efi-gnt/}},
-  note = {Software snapshot 8d14bd156d53137e0ea8ca8a39a8f98791caefcf}
+@article{zallot2019efi,
+  title = {The {EFI} Web Resource for Genomic Enzymology Tools: Leveraging Protein, Genome, and Metagenome Databases to Discover Novel Enzymes and Metabolic Pathways},
+  author = {Zallot, R{\'e}mi and Oberg, Nils and Gerlt, John A.},
+  journal = {Biochemistry},
+  year = {2019},
+  volume = {58},
+  number = {41},
+  pages = {4169--4182},
+  doi = {10.1021/acs.biochem.9b00735}
 }
 ```

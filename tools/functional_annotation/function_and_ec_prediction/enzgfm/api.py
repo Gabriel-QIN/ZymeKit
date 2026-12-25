@@ -6,14 +6,8 @@ import os
 import sys
 from pathlib import Path
 
-DEFAULT_WEIGHTS_DIR = os.environ.get(
-    "ENZGFM_WEIGHTS_DIR",
-    "/data2026/public/ZymeScientist/models/extended/EnzGFM/weights",
-)
-DEFAULT_SOURCE_DIR = os.environ.get(
-    "ENZGFM_SOURCE_DIR",
-    "/data2026/public/ZymeScientist/models/extended/sources/DeepBxM--EnzGFM",
-)
+DEFAULT_WEIGHTS_DIR = os.environ.get("ENZGFM_WEIGHTS_DIR")
+DEFAULT_SOURCE_DIR = os.environ.get("ENZGFM_SOURCE_DIR")
 
 _MODEL_CACHE: dict[tuple[str, str, str], tuple[object, object]] = {}
 
@@ -147,8 +141,12 @@ def embed_sequence(
     if type(return_embedding) is not bool:
         raise ValueError("return_embedding must be a boolean.")
 
-    w_dir = weights_dir or DEFAULT_WEIGHTS_DIR
-    s_dir = source_dir or DEFAULT_SOURCE_DIR
+    w_dir = weights_dir or os.environ.get("ENZGFM_WEIGHTS_DIR") or DEFAULT_WEIGHTS_DIR
+    s_dir = source_dir or os.environ.get("ENZGFM_SOURCE_DIR") or DEFAULT_SOURCE_DIR
+    if not w_dir:
+        raise RuntimeError("EnzGFM weights directory is not configured. Set weights_dir or ENZGFM_WEIGHTS_DIR.")
+    if not s_dir:
+        raise RuntimeError("EnzGFM source directory is not configured. Set source_dir or ENZGFM_SOURCE_DIR.")
     tokenizer, model = _load_model(w_dir, s_dir, device)
 
     import torch

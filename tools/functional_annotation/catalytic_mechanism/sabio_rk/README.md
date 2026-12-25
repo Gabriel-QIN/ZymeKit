@@ -2,7 +2,13 @@
 
 ![SABIO-RK Banner](assets/banner.jpg)
 
-**SABIO-RK** (System for the Analysis of Biochemical Pathways - Reaction Kinetics) is a curated database focused on biochemical reactions and their quantitative enzyme kinetics. It links reaction equations, kinetic rate laws, and experimentally measured parameters ($K_m$, $V_{max}$, $k_{cat}$, $K_i$) with detailed experimental conditions such as pH, temperature, and buffer composition to support systems biology and kinetic modeling.
+**SABIO-RK** (System for the Analysis of Biochemical Pathways—Reaction Kinetics) is a curated database focused on biochemical reactions and quantitative enzyme kinetics.
+
+SABIO-RK links standardized reaction equations and Enzyme Commission (EC) classifications—including provisional EC codes—with kinetic rate laws, measured parameters ($K_m$, $V_{\max}$, $k_{\mathrm{cat}}$, $K_i$), and experimental assay conditions such as pH, temperature, and buffer composition.
+
+In enzyme discovery and engineering, SABIO-RK supports standardized EC nomenclature checks and provides structured biochemical context for kinetic modeling and pathway analysis.
+
+**In ZymeKit:** This wrapper performs an offline lookup of one EC key (`ec`, one to four levels, accepting a provisional `n` prefix at level four) in a local SABIO-RK JSON directory snapshot and returns only the EC name and classification metadata; no kinetic measurements are returned.
 
 ## Installation & Model Weights
 
@@ -22,31 +28,29 @@ Python standard library. Set `SABIO_RK_DATA` to the directory containing `sabio_
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("sabio_rk", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run sabio_rk --input examples/request.json
+python zymekit.py run sabio_rk --example
+python zymekit.py run sabio_rk --file tools/functional_annotation/catalytic_mechanism/sabio_rk/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/catalytic_mechanism/sabio_rk
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -77,7 +81,7 @@ The provisional prefix `n` belongs only at the fourth level. For example, `1.1.1
 **Citation**:
 ```bibtex
 @misc{sabio_rk,
-  title = {SABIO-RK},
+  title = {{SABIO-RK}},
   howpublished = {\url{https://sabiork.h-its.org/}}
 }
 ```

@@ -2,7 +2,13 @@
 
 ![BRENDA Banner](assets/banner.jpg)
 
-**BRENDA** (BRaunschweig ENzyme DAtabase) is one of the most comprehensive enzyme information systems, compiling manually extracted and text-mined biochemical, kinetic, and molecular data from primary literature. Organized by Enzyme Commission (EC) numbers, it covers substrate specificity, kinetic parameters ($K_m$, $k_{cat}$), inhibitors, cofactors, optimal pH/temperature, and organismal distribution.
+**BRENDA** (BRaunschweig ENzyme DAtabase) is a comprehensive enzyme information system compiling manually extracted and text-mined biochemical, kinetic, and molecular data from primary literature.
+
+Organized by Enzyme Commission (EC) number, BRENDA aggregates substrate specificity, kinetic parameters ($K_m$, $k_{\mathrm{cat}}$), inhibitors, cofactors, optimal pH and temperature profiles, and organismal distributions, and underpins curated atom-mapped reaction datasets such as EnzymeMap.
+
+In enzyme discovery and engineering, BRENDA data anchor reaction-breadth assessment, kinetic benchmarking, and substrate or cofactor profiling across EC families.
+
+**In ZymeKit:** This wrapper queries a local EnzymeMap v2 archive derived from BRENDA 2023 for one four-level numeric `ec` number (such as `1.1.1.1`) and returns the source label and deduplicated `reaction_count` of distinct stored reaction IDs.
 
 ## Installation & Model Weights
 
@@ -22,31 +28,29 @@ Python standard library. Set `BRENDA_DATA` to the directory containing `enzymema
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("brenda", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run brenda --input examples/request.json
+python zymekit.py run brenda --example
+python zymekit.py run brenda --file tools/functional_annotation/catalytic_mechanism/brenda/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/catalytic_mechanism/brenda
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -71,12 +75,13 @@ Use four numeric EC levels. For example, `1.1.1` lacks the fourth level. Run `./
 ## Sources & Citation
 
 **Source**:
+- https://www.brenda-enzymes.org/
 - https://github.com/hesther/enzymemap
 
 **Citation**:
 ```bibtex
 @misc{brenda,
-  title = {BRENDA},
+  title = {{BRENDA} / {EnzymeMap}},
   howpublished = {\url{https://github.com/hesther/enzymemap}}
 }
 ```

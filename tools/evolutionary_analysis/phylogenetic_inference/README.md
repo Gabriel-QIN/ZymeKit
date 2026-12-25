@@ -2,7 +2,7 @@
 
 Maximum-likelihood and approximate-maximum-likelihood phylogenetic tree reconstruction.
 
-| Tool | Key | Description |
-|---|---|---|
-| [IQ-TREE](iqtree/README.md) | `iqtree` | IQ-TREE is a fast, accurate, stochastic maximum-likelihood (ML) software package for inferring phylogenetic trees from multiple sequence alignments. |
-| [FastTree](fasttree/README.md) | `fasttree` | FastTree infers approximately-maximum-likelihood phylogenetic trees from large multiple sequence alignments (MSAs). |
+| Tool | Key | Capability | Devices | Description |
+|---|---|---|---|---|
+| [IQ-TREE](iqtree/README.md) | `iqtree` | Local inference | CPU | Infers maximum-likelihood protein phylogenetic trees with IQ-TREE using fixed LG, JTT, or WAG models with optional empirical frequencies and gamma rates. |
+| [FastTree](fasttree/README.md) | `fasttree` | Local inference | CPU | Infers approximately-maximum-likelihood protein phylogenetic trees with FastTree using JTT, WAG, or LG models, CAT rates, and SH-like local support. |

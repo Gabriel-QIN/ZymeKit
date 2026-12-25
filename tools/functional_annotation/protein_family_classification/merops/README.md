@@ -2,13 +2,13 @@
 
 ![MEROPS Banner](assets/banner.jpg)
 
-**MEROPS** is an integrated, manually curated information resource for peptidases (also termed proteases, proteinases, and proteolytic enzymes), their substrates, and the proteins that inhibit them, hosted by EMBL-EBI.
+**MEROPS** is an integrated, manually curated information resource for peptidases (proteases, proteinases, and proteolytic enzymes), their substrates, and their protein inhibitors, hosted by EMBL-EBI.
 
-MEROPS organizes proteolytic enzymes using a hierarchical, structure-based classification across three main levels: **protein-species** (orthologous sequences centered on a biochemically characterized holotype), **families** (statistically significant sequence similarity within the catalytic peptidase unit), and **clans** (evolutionarily related families sharing a common tertiary fold).
+MEROPS organizes proteolytic enzymes into a structure- and homology-based hierarchy spanning protein-species (orthologous sequences centered on a biochemically characterized holotype), families (defined by sequence similarity within the catalytic peptidase unit), and clans (evolutionarily related families sharing a common tertiary fold), alongside catalytic types and active-site metadata.
 
-Spanning animals, plants, fungi, bacteria, archaea, and viruses, MEROPS catalogs catalytic types, active-site residues, substrates, cleavage sites, and inhibitors, with cross-references to major resources such as PANTHER.
+In enzyme discovery and engineering, MEROPS provides standardized peptidase family nomenclature for classifying proteolytic candidates, comparing catalytic mechanisms across protease classes, and cross-referencing protease families with sequence and structural databases.
 
-MEROPS family and subfamily examples.
+**In ZymeKit:** This wrapper performs an offline lookup of MEROPS family and subfamily reference examples by `family` code against a local snapshot, returning the source label and matching record without network requests.
 
 ## Installation & Model Weights
 
@@ -26,31 +26,29 @@ Python standard library. Set `MEROPS_DATA` to the directory containing `merops.j
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("merops", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run merops --input examples/request.json
+python zymekit.py run merops --example
+python zymekit.py run merops --file tools/functional_annotation/protein_family_classification/merops/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/protein_family_classification/merops
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -80,7 +78,7 @@ Run `./install.sh --check` from the intended environment. Compare fields to [sch
 **Citation**:
 ```bibtex
 @misc{merops,
-  title = {MEROPS},
+  title = {{MEROPS}},
   howpublished = {\url{https://www.ebi.ac.uk/merops/}}
 }
 ```

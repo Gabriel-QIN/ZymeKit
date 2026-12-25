@@ -2,22 +2,17 @@
 
 ![GROMACS Banner](assets/banner.jpg)
 
-Read GROMACS frame counts for an existing PDB or GRO file with gmx check.
+**GROMACS** is a high-performance, open-source molecular dynamics simulation suite for modeling proteins, enzymes, lipids, nucleic acids, and ligand complexes across nanosecond-to-microsecond timescales. It addresses the computational challenge of running large-scale atomistic simulations efficiently on CPUs and GPUs while providing comprehensive trajectory preprocessing and validation utilities.
 
-GROMACS is a high-performance, open-source molecular dynamics (MD) package widely used to simulate proteins, enzymes, membranes, and ligand complexes across nanosecond-to-microsecond timescales. Its optimized force-field kernels and rich command-line toolkit support both production simulation and systematic trajectory quality control.
-
-In ZymeKit, this standalone API wraps `gmx check` to read and summarize frame counts for an existing PDB or GRO coordinate file. It checks coordinate and box record integrity without launching an MD simulation.
-
-**Scientific use cases:**
-- Confirming that a transferred or converted PDB/GRO file still contains the expected number of frames, coordinates, and periodic box records before further analysis.
-
-The adapter validates the presence of frame records in the supplied file before invoking `gmx check -f`, then parses the output table while stripping temporary filesystem paths and startup banners.
-
-### Classical MD integration
-
-For reference, GROMACS propagates atomic coordinates $\mathbf{r}$ using the leap-frog integrator derived from the force field gradient $\mathbf{F}_i(t) = -\nabla_{\mathbf{r}_i} U(\mathbf{r}(t))$:
+GROMACS computes interatomic forces $\mathbf{F}_i(t) = -\nabla_{\mathbf{r}_i} U(\mathbf{r}(t))$ from parameterized molecular mechanics force fields and propagates atomic positions and velocities using time-stepping schemes such as the leap-frog integrator:
 
 $$\mathbf{v}_i\!\left(t + \tfrac{\Delta t}{2}\right) = \mathbf{v}_i\!\left(t - \tfrac{\Delta t}{2}\right) + \frac{\mathbf{F}_i(t)}{m_i}\,\Delta t, \qquad \mathbf{r}_i(t + \Delta t) = \mathbf{r}_i(t) + \mathbf{v}_i\!\left(t + \tfrac{\Delta t}{2}\right)\Delta t$$
+
+Alongside its simulation engine, the `gmx` command-line suite provides diagnostic tools such as `gmx check` to audit coordinate, velocity, force, and periodic box records in structure and trajectory files.
+
+In enzyme discovery and engineering, GROMACS is widely used to assess mutation stability, monitor catalytic-site geometry and water networks over time, evaluate substrate binding dynamics, and verify trajectory integrity before post-processing.
+
+**In ZymeKit:** This wrapper performs coordinate-file validation only: it invokes `gmx check` on inline PDB or standard-width GRO text and returns the sanitized item table alongside atom, coordinate-frame, velocity-frame, force-frame, and periodic box-frame counts without running a molecular dynamics simulation.
 
 ## Installation & Model Weights
 
@@ -38,49 +33,29 @@ Python standard library and gmx on PATH. No separate data directory is required.
 
 ## Quickstart
 
-Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run gromacs --example
+python zymekit.py run gromacs --file tools/molecular_modeling/molecular_dynamics/gromacs/examples/request.json
+```
 
 ```python
 import json
-from pathlib import Path
-import zymekit
+from api import run
 
-req = json.loads(Path("tools/molecular_modeling/molecular_dynamics/gromacs/examples/request.json").read_text(encoding="utf-8"))
-result = zymekit.run("gromacs", **req)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-```bash
-python zymekit.py run gromacs --input tools/molecular_modeling/molecular_dynamics/gromacs/examples/request.json
-```
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/molecular_modeling/molecular_dynamics/gromacs
 python api.py < examples/request.json
 ```
 
-For an interactive walkthrough, open [`example.ipynb`](example.ipynb).
-
-[View the Python input](example.py) · [View the JSON request](examples/request.json)
-
-The bundled [1UBI PDB file](examples/1ubi.pdb) contains ubiquitin from [RCSB PDB](https://www.rcsb.org/structure/1UBI), with Cartesian coordinates in ångströms.
-
-The [GRO copy](examples/1ubi.gro) was converted locally with `gmx editconf`. GRO stores coordinates in nanometers with lower precision. Both files contain one coordinate frame and one box frame. The default format is `pdb`.
-
-```bash
-python example.py --format pdb
-python example.py --format gro
-```
-
-```python
-from api import run
-from example import request
-
-result = run(**request)
-assert result["coordinate_frames"] == [1] and result["atoms"] == 683
-```
-
-Run `python example.py` to print the result or `python api.py < examples/request.json` to see the full response.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -108,13 +83,19 @@ If the selected prefix has no gmx executable, choose a prefix containing both Py
 
 **Source**:
 - https://www.gromacs.org/
+- https://doi.org/10.1016/j.softx.2015.06.001
 
 **License**: LGPL-2.1-or-later
 
 **Citation**:
 ```bibtex
-@misc{gromacs,
-  title = {GROMACS},
-  howpublished = {\url{https://www.gromacs.org/}}
+@article{abraham2015gromacs,
+  author = {Abraham, Mark James and Murtola, Teemu and Schulz, Roland and P{\'a}ll, Szil{\'a}rd and Smith, Jeremy C. and Hess, Berk and Lindahl, Erik},
+  title = {{GROMACS}: High performance molecular simulations through multi-level parallelism from laptops to supercomputers},
+  journal = {SoftwareX},
+  year = {2015},
+  volume = {1--2},
+  pages = {19--25},
+  doi = {10.1016/j.softx.2015.06.001}
 }
 ```

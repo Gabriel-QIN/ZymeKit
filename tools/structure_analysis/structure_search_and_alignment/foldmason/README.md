@@ -2,21 +2,15 @@
 
 ![FoldMason Banner](assets/banner.jpg)
 
-Compute multiple protein structure alignments (MSTA) using 3Di structural alphabets and progressive alignment.
+**FoldMason** is a scalable multiple protein structure alignment (MSTA) method built on the 3Di structural alphabet, enabling accurate alignment of dozens to thousands of protein structures at speeds far beyond traditional geometric aligners. By aligning conserved 3D structural states rather than primary amino acid letters alone, it reveals subtle active-site motifs, structural insertions, and evolutionary relationships across highly divergent protein families.
 
-**FoldMason** is a scalable multiple protein structure alignment (MSTA) method built on the 3Di structural alphabet, enabling accurate alignment of dozens to thousands of protein structures at speeds far beyond traditional geometric aligners. By aligning conserved 3D structural states rather than primary amino-acid letters alone, it reveals subtle active-site motifs, structural insertions, and evolutionary relationships across highly divergent enzyme superfamilies.
-
-**Supported operations in ZymeKit:**
-- Accepts multiple PDB or mmCIF structures and returns a multiple structure alignment together with summary alignment statistics.
-
-**Scientific use cases:**
-- Aligning diverse enzyme superfamilies where sequence-based multiple alignment fails.
-- Discovering structurally conserved catalytic triads, active-site motifs, and binding-pocket loops.
-- Generating structure-guided alignments for downstream phylogenetic tree reconstruction.
-
-FoldMason converts each residue's local tertiary interaction geometry (its spatial neighbor configuration relative to backbone coordinates) into a discrete 20-state 3Di structural alphabet. Transforming 3D folds into linear 3Di strings allows it to run fast progressive multiple alignment using log-odds 3Di substitution scores $S_{\text{3Di}}$ combined with amino-acid information. The resulting alignment captures structural equivalence across divergent folds without expensive all-against-all rigid-body superposition at every step.
+FoldMason converts each residue's local tertiary interaction geometry into a discrete 20-state 3Di structural alphabet, transforming 3D folds into linear 3Di strings suitable for fast progressive multiple alignment. Alignments are scored using log-odds 3Di substitution scores $S_{3\text{Di}}$ combined with amino acid substitution information, capturing structural equivalence across divergent folds without expensive all-against-all rigid-body superposition at every step:
 
 $$S_{3\text{Di}}(a_i, b_j) = \log \frac{p(a_i, b_j)}{p(a_i) p(b_j)}$$
+
+In enzyme discovery and engineering, FoldMason is used to align diverse enzyme superfamilies where sequence-based multiple alignment fails, locate structurally conserved catalytic triads and binding-pocket loops, and generate structure-guided alignments for downstream phylogenetic tree reconstruction.
+
+**In ZymeKit:** This wrapper executes local `foldmason easy-msa` on two inline PDB or mmCIF structures (`first` and `second`, with configurable `threads` and `timeout`) and returns the aligned amino acid FASTA string (`alignment_fasta`).
 
 ## Installation & Model Weights
 Set `TOOL_PREFIX` to use a specific environment for both installation and `--check`. Relative prefixes resolve from the calling directory. The prefix must contain Python and `foldmason`. Existing prefixes are tested offline and left unchanged.
@@ -32,23 +26,30 @@ python test_api.py
 Python standard library and foldmason on PATH. No separate data directory is required.
 
 ## Quickstart
-```python
-# 1. Unified Python API (from repo root)
-from zymekit import call
-result = call("foldmason", **request)
-```
+
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-# 2. Unified CLI (from repo root)
-python zymekit.py call foldmason --input tools/structure_analysis/structure_search_and_alignment/foldmason/examples/request.json
-
-# 3. Standalone api.py (from this tool directory)
-python api.py < examples/request.json
-
-# 4. Interactive notebook
-jupyter notebook example.ipynb
+python zymekit.py run foldmason --example
+python zymekit.py run foldmason --file tools/structure_analysis/structure_search_and_alignment/foldmason/examples/request.json
 ```
 
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
+
+```bash
+cd tools/structure_analysis/structure_search_and_alignment/foldmason
+python api.py < examples/request.json
+```
+
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|

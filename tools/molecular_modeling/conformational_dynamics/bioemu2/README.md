@@ -2,21 +2,17 @@
 
 ![BioEmu2 Banner](assets/banner.jpg)
 
-![overview asset](assets/emu.png)
+**BioEmu2** is a biomolecular foundation model from Microsoft Research that predicts folded structures, samples equilibrium ensembles, and propagates biomolecular systems forward in time. It extends equilibrium emulation beyond single protein monomers to multi-component complexes containing proteins, nucleic acids, and small-molecule ligands.
 
-BioEmu2 extends score-based generative equilibrium ensemble modeling with improved sampling efficiency and conditioning, enabling faster exploration of alternative protein conformational states. When working with generated ensembles, reliable validation of paired topology and binary trajectory files is essential before running downstream structural or free-energy analyses.
-
-In ZymeKit, this standalone API provides the BioEmu2 trajectory file reader: it inspects an existing [PDBx/mmCIF topology](examples/topology.cif) and [binary XTC trajectory](examples/samples.xtc), counts atoms and complete frames, verifies finite coordinates, and summarizes Cartesian bounds in ångströms or nanometers. It runs independently of BioEmu2 model inference, MCP, and the surrounding repository.
-
-**Scientific use cases:**
-- Verifying trajectory file integrity after transfers and counting complete recorded frames.
-- Comparing the first trajectory frame's coordinates against the paired mmCIF topology to spot mismatched files, altered atom ordering, or shifted coordinate origins.
-
-The BioEmu2 [trajectory writer](https://github.com/microsoft/bioemu2/blob/c87387a640c2a63d4a187f24c55e93552429903e/src/bioemu2/trajectory_io.py) stores the first frame in `topology.cif` (in ångströms) and the coordinate series in `samples.xtc` (in nanometers, with no atom names). The local reader converts between the two unit systems (1 nm = 10 Å) when checking consistency and computing bounds.
-
-For context, BioEmu2's generative model targets equilibrium conformational distributions with improved sampling efficiency and conditioning:
+BioEmu2 uses an all-atom diffusion-based score model with optional MSA, contact, and property steering to generate conformations from an approximate equilibrium distribution:
 
 $$p_\theta(\mathbf{x}_0 \mid \text{seq}) \propto \exp\bigl(-\beta E_{\text{eff}}(\mathbf{x}_0, \text{seq})\bigr)$$
+
+Its native trajectory export pairs a single-model PDBx/mmCIF topology file (coordinates in ångströms) with a compressed binary XTC coordinate series (stored in nanometers) for downstream structural analysis.
+
+In enzyme discovery and engineering, BioEmu2 ensembles support exploring ligand-bound and multi-chain conformational states, inspecting active-site dynamics, and validating generated trajectory exports before free-energy or interaction profiling.
+
+**In ZymeKit:** This wrapper is a trajectory reader and validator only: it inspects an existing inline PDBx/mmCIF topology and Base64-encoded binary XTC trajectory on CPU using Biotite and MDTraj, verifies every frame's completeness and finite coordinates, and reports atom and frame counts, strided Cartesian bounds, and the maximum first-frame difference against the topology. It performs no BioEmu2 model inference or conformational sampling.
 
 ## Installation & Model Weights
 
@@ -43,40 +39,29 @@ The optional [source inventory](source.py) is independent of the reader. Run `py
 
 ## Quickstart
 
-Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run bioemu2 --example
+python zymekit.py run bioemu2 --file tools/molecular_modeling/conformational_dynamics/bioemu2/examples/request.json
+```
 
 ```python
 import json
-from pathlib import Path
-import zymekit
+from api import run
 
-req = json.loads(Path("tools/molecular_modeling/conformational_dynamics/bioemu2/examples/request.json").read_text(encoding="utf-8"))
-result = zymekit.run("bioemu2", **req)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-```bash
-python zymekit.py run bioemu2 --input tools/molecular_modeling/conformational_dynamics/bioemu2/examples/request.json
-```
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/molecular_modeling/conformational_dynamics/bioemu2
 python api.py < examples/request.json
 ```
 
-For an interactive walkthrough, open [`example.ipynb`](example.ipynb).
-
-Run [example.py](example.py) with `python example.py` or pass the [equivalent JSON request](examples/request.json) to `python api.py < examples/request.json`. The example selects frames 0 and 2.
-
-```python
-from api import read_files
-
-result = read_files("examples/topology.cif", "examples/samples.xtc", stride=2)
-assert (result["frames"], result["atoms"], result["selected_frames"]) == (4, 76, 2)
-assert abs(result["max_xyz"][2] - 31.67) < 0.00001
-```
-
-The input contains the first four models from the [2K39 NMR ensemble](https://www.rcsb.org/structure/2K39) as distributed in ProDy 2.6.1's `pdb2k39_ca.pdb`. Each model retains the 76 Cα atoms in file order. Biotite wrote model 1 to mmCIF. MDTraj wrote models 1–4 to XTC with 0.001 nm precision. The XTC frames represent deposited conformers. Their order carries no elapsed-time interpretation. The example tests format conversion using deposited coordinates.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -111,44 +96,17 @@ The full BioEmu2 runtime is not installed by default. Its original package manif
 ## Sources & Citation
 
 **Source**:
-- https://github.com/microsoft/bioemu2/blob/c87387a640c2a63d4a187f24c55e93552429903e/src/bioemu2/trajectory_io.py
-- https://www.rcsb.org/structure/2K39
-- https://github.com/microsoft/bioemu2/blob/c87387a640c2a63d4a187f24c55e93552429903e/NOTICES.md
-- https://www.wwpdb.org/about/usage-policies
-- https://github.com/microsoft/bioemu2/tree/c87387a640c2a63d4a187f24c55e93552429903e
-- https://mdtraj.org/1.10.3/api/generated/mdtraj.formats.XTCTrajectoryFile.html
+- https://github.com/microsoft/bioemu2
+- https://huggingface.co/microsoft/bioemu2
 
-**License**: MIT for Microsoft-authored BioEmu2 source
+**License**: MIT
 
 **Citation**:
 ```bibtex
 @misc{bioemu2,
   author = {{Microsoft Research}},
-  title = {{BioEmu2}: trajectory file format and source},
-  howpublished = {\url{https://github.com/microsoft/bioemu2/tree/c87387a640c2a63d4a187f24c55e93552429903e}},
-  note = {Original package version 0.1.0rc0}
-}
-
-@misc{pdb2k39,
-  title = {{PDB} entry {2K39}, ubiquitin ensemble},
-  publisher = {Worldwide Protein Data Bank},
-  doi = {10.2210/pdb2K39/pdb},
-  note = {First four models, alpha carbon coordinates from the ProDy 2.6.1 test data}
-}
-
-@article{mcgibbon2015mdtraj,
-  author = {McGibbon, Robert T. and others},
-  title = {{MDTraj}: A Modern Open Library for the Analysis of Molecular Dynamics Trajectories},
-  year = {2015},
-  journal = {Biophysical Journal},
-  doi = {10.1016/j.bpj.2015.08.015}
-}
-
-@article{kunzmann2018biotite,
-  author = {Kunzmann, Patrick and Hamacher, Kay},
-  title = {{Biotite}: a unifying open source computational biology framework in {Python}},
-  year = {2018},
-  journal = {BMC Bioinformatics},
-  doi = {10.1186/s12859-018-2367-z}
+  title = {{BioEmu2}: A foundation model for biomolecular structure and dynamics},
+  howpublished = {\url{https://github.com/microsoft/bioemu2}},
+  year = {2026}
 }
 ```

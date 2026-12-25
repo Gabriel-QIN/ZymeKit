@@ -28,16 +28,16 @@ $$
 ### Python (`zymekit`)
 
 ```python
-from zymekit import run_tool
+from zymekit import run
 
-result = run_tool("idpfold2", {"sequence": "MASDGGQGPQGG", "name": "idp_demo", "nsamples": 2, "device": "cpu", "seed": 42})
+result = run("idpfold2", **{"sequence": "MASDGGQGPQGG", "name": "idp_demo", "nsamples": 2, "device": "cpu", "seed": 42})
 print(result)
 ```
 
 ### CLI (`zymekit.py`)
 
 ```bash
-python zymekit.py run idpfold2 --args '{"sequence": "MASDGGQGPQGG", "name": "idp_demo", "nsamples": 2, "device": "cpu", "seed": 42}'
+python zymekit.py run idpfold2 --json '{"sequence": "MASDGGQGPQGG", "name": "idp_demo", "nsamples": 2, "device": "cpu", "seed": 42}'
 ```
 
 ### Standalone `api.py`

@@ -2,16 +2,7 @@
 
 ![RFdiffusion Banner](assets/banner.jpg)
 
-Denoising diffusion probabilistic model on $SE(3)$ for de novo protein backbone design ([RosettaCommons/RFdiffusion](https://github.com/RosettaCommons/RFdiffusion)).
-
-RFdiffusion is a denoising diffusion probabilistic model on $SE(3)$ that generates de novo protein backbones with high experimental designability, ranging from unconditional folds to symmetric assemblies and motif-scaffolded binders. It is a foundational backbone generator in modern protein engineering pipelines, typically paired with inverse-folding tools such as ProteinMPNN for sequence design.
-
-In ZymeKit, the standalone API accepts a backbone `contigs` specification (for example, `"20-20"`), `num_designs` (1–10), reverse diffusion `timesteps` (15–200), `device`, and `seed`. It returns the full PDB text of each generated backbone together with `residue_count` and per-design metadata in `designs`.
-
-**Scientific use cases:**
-- Unconditional de novo protein backbone generation across specified chain lengths.
-- Generating diverse structural folds for subsequent ProteinMPNN sequence design.
-- Rapid smoke-testing of end-to-end design pipelines using short contig specifications.
+**RFdiffusion** is a denoising diffusion probabilistic model on $SE(3)$ that generates de novo protein backbones ranging from unconditional folds to symmetric assemblies and motif-scaffolded binders.
 
 RFdiffusion fine-tunes RoseTTAFold structure-prediction weights into a generative reverse diffusion process over rigid-body residue frames $T_i = (R_i, \mathbf{t}_i) \in SE(3)$. Starting from noisy coordinates and orientations, each denoising step updates translations under a Euclidean Gaussian kernel and rotations on $SO(3)$ under an $\mathrm{IGSO(3)}$ kernel:
 
@@ -19,32 +10,40 @@ $$p_\theta\!\left(T^{(t-1)} \mid T^{(t)}\right) = \mathcal{N}\!\left(\mathbf{t}^
 
 Iterating this reverse process yields physically coherent protein backbones ready for sequence assignment and refolding validation.
 
+In enzyme discovery and engineering, RFdiffusion generates novel protein scaffolds across target chain lengths, provides diverse de novo backbones for downstream sequence design with inverse-folding tools such as ProteinMPNN and LigandMPNN, and supports rapid prototyping of end-to-end generative design pipelines.
+
+**In ZymeKit:** The standalone wrapper runs `scripts/run_inference.py` with `Base_ckpt.pt` for unconditional backbone generation given a `contigs` specification (default `"20-20"`), `num_designs` (1–10), reverse diffusion `timesteps` (15–200), `device`, and `seed`. It returns the generated PDB coordinates and `residue_count` for each backbone in `designs`.
+
 ## Installation & Model Weights
 - **Environment**: Dedicated Conda environment (commonly `SE3nv`) with PyTorch, SE3-Transformer, DGL, Hydra, and `rfdiffusion` installed in editable mode.
 - **Check environment & assets**: `PYTHON_BIN=/path/to/SE3nv/bin/python RFDIFFUSION_DATA=/path/to/RFdiffusion bash install.sh --check`
 - **Model weights**: `Base_ckpt.pt` inside `$RFDIFFUSION_DATA/models/` (download from the Rosetta Commons archive).
 
 ## Quickstart
-### Python (`zymekit`)
+
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run rfdiffusion --example
+python zymekit.py run rfdiffusion --file tools/protein_engineering/protein_design/rfdiffusion/examples/request.json
+```
+
 ```python
-import zymekit
+import json
+from api import run
 
-result = zymekit.run("rfdiffusion", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-### CLI (`zymekit.py`)
+Standalone execution from this toolkit directory:
+
 ```bash
-python3 zymekit.py run rfdiffusion @examples/request.json
+cd tools/protein_engineering/protein_design/rfdiffusion
+python api.py < examples/request.json
 ```
 
-### Standalone `api.py`
-```bash
-python3 tools/protein_engineering/protein_design/rfdiffusion/test_api.py
-```
-
-### Interactive Notebook
-See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -75,15 +74,19 @@ See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
 
 ## Sources & Citation
 
+**Source**:
+- https://github.com/RosettaCommons/RFdiffusion
+- https://doi.org/10.1038/s41586-023-06415-8
+
 **Citation**:
 ```bibtex
-@article{rfdiffusion,
+@article{watson2023denovo,
   title = {De novo design of protein structure and function with {RFdiffusion}},
-  author = {Watson, Joseph L. and others},
+  author = {Watson, Joseph L. and Juergens, David and Bennett, Nathaniel R. and Trippe, Brian L. and Yim, Jason and Eisenach, Helen E. and Ahern, Woody and Borst, Andrew J. and Ragotte, Robert J. and Milles, Lukas F. and others},
   journal = {Nature},
   volume = {620},
   pages = {1089--1100},
   year = {2023},
-  note = {Method citation only. The catalog does not identify the source revision.}
+  doi = {10.1038/s41586-023-06415-8}
 }
 ```

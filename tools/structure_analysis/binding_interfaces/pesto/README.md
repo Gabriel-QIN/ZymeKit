@@ -2,20 +2,15 @@
 
 ![PeSTo Banner](assets/banner.png)
 
-**PeSTo** (Protein Structure Transformer) is a parameter-free, geometry-first deep-learning method for predicting protein binding interfaces directly from 3D atomic coordinates—covering protein–protein, protein–nucleic acid, protein–lipid, protein–ion, and protein–ligand interactions. Because it operates directly on raw atom positions without hand-crafted surface meshes, voxel grids, or chemical descriptors, it runs rapidly and generalizes well across diverse folds and oligomeric states, making it useful for hotspot discovery and interface annotation on experimental or predicted enzyme structures.
+**PeSTo** is a parameter-free geometric deep-learning method (Protein Structure Transformer) for predicting protein binding interfaces directly from 3D atomic coordinates across five interaction classes: proteins, DNA/RNA, ions, small-molecule ligands, and lipids. Because it operates directly on raw atom positions without hand-crafted surface meshes, voxel grids, or chemical descriptors, it runs rapidly across diverse folds and oligomeric states.
 
-**Supported operations in ZymeKit:**
-- `operation="predict"`: takes a protein structure and returns residue-level binding-interface probabilities.
-- `operation="evaluate_report"`: computes binary classification metrics (accuracy, MCC, and ROC AUC) on archived label/probability reports.
-
-**Scientific use cases:**
-- Mapping protein–protein and oligomerization interfaces on experimental or predicted structures.
-- Screening surface patches for potential ligand, ion, nucleic-acid, or lipid binding sites.
-- Auditing archived binary interface prediction exports with reproducible classification metrics.
-
-PeSTo applies an $SE(3)$-equivariant geometric Transformer directly to atomic point clouds, updating each atom's scalar features $s_i$ and directional vector features $\mathbf{v}_i \in \mathbb{R}^{3 \times c}$ from relative displacement vectors $\mathbf{r}_{ij} = \mathbf{r}_j - \mathbf{r}_i$ between spatial neighbors. Equivariance ensures that predicted interface probabilities remain strictly invariant to arbitrary 3D rotations and translations of the input structure. Atomic representations are pooled to the residue level and mapped through a sigmoid head to yield per-residue interface probabilities $p_{r,k}$; separately, `evaluate_report` computes accuracy, MCC, and ROC AUC from archived binary labels and scores.
+PeSTo applies an $SE(3)$-equivariant geometric Transformer directly to atomic point clouds, updating each atom's scalar features $s_i$ and directional vector features $\mathbf{v}_i \in \mathbb{R}^{3 \times c}$ from relative displacement vectors $\mathbf{r}_{ij} = \mathbf{r}_j - \mathbf{r}_i$ between spatial neighbors so predictions remain invariant to 3D rotations and translations. Atomic representations are pooled to the residue level and mapped through a sigmoid head to yield per-residue interface probabilities $p_{r,k}$:
 
 $$p_{r,k} = \sigma\!\left(z_{r,k}\right) = \frac{1}{1 + \exp(-z_{r,k})}$$
+
+In enzyme discovery and engineering, PeSTo is used to map protein–protein and oligomerization interfaces on experimental or predicted enzyme structures, screen surface patches for putative ligand, cofactor, ion, nucleic-acid, or lipid binding sites, and prioritize interface hotspots for mutagenesis.
+
+**In ZymeKit:** This wrapper runs the local `PeSTo-i_v4_1` model with `operation="predict"` on an inline PDB structure (`pdb`, `top_k`, and `device` `cpu`/`cuda`/`auto`) to return `residue_count`, class summaries, and top-ranked binding sites (`top_sites`) across all five partner classes, or computes accuracy, MCC, and optional ROC AUC from `observed` labels and `probabilities` with `operation="evaluate_report"`.
 
 ## Installation & Model Weights
 With `TOOL_PREFIX` set, both `bash install.sh` and `bash install.sh --check` use Python from that prefix. Relative prefixes resolve from the calling directory. Existing prefixes are checked without package downloads. Use a new prefix for installation if dependencies are missing. Without a prefix, `--check` uses `PYTHON_BIN`.
@@ -36,23 +31,30 @@ The [report dependencies](requirements.txt) are separate from the prediction run
 The old manifest lists one `model_ckpt.pt` and no database snapshot. The file name does not establish the checkpoint version, integrity or rights for redistribution.
 
 ## Quickstart
-```python
-# 1. Unified Python API (from repo root)
-from zymekit import call
-result = call("pesto", **request)
-```
+
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-# 2. Unified CLI (from repo root)
-python zymekit.py call pesto --input tools/structure_analysis/binding_interfaces/pesto/examples/request.json
-
-# 3. Standalone api.py (from this tool directory)
-python api.py < examples/request.json
-
-# 4. Interactive notebook
-jupyter notebook example.ipynb
+python zymekit.py run pesto --example
+python zymekit.py run pesto --file tools/structure_analysis/binding_interfaces/pesto/examples/request.json
 ```
 
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
+
+```bash
+cd tools/structure_analysis/binding_interfaces/pesto
+python api.py < examples/request.json
+```
+
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -77,24 +79,15 @@ If the historical catalog points to a cofactor operation, check the original ada
 
 **Source**:
 - https://github.com/LBM-EPFL/PeSTo
-- https://github.com/LBM-EPFL/PeSTo/tree/ba651aa29aaa839d0ee2c458dee90ca1f934d90a
-- https://github.com/LBM-EPFL/PeSTo/blob/ba651aa29aaa839d0ee2c458dee90ca1f934d90a/LICENSE
 - https://doi.org/10.1038/s41467-023-37701-8
-- https://github.com/LBM-EPFL/PeSTo/blob/ba651aa29aaa839d0ee2c458dee90ca1f934d90a/img/pesto_summary.png
 
 **License**: CC-BY-NC-SA-4.0
 
 **Citation**:
 ```bibtex
-@misc{pesto,
-  title = {{PeSTo}},
-  howpublished = {\url{https://github.com/LBM-EPFL/PeSTo/tree/ba651aa29aaa839d0ee2c458dee90ca1f934d90a}},
-  note = {Source revision ba651aa29aaa839d0ee2c458dee90ca1f934d90a}
-}
-
 @article{pesto_paper,
   author = {Krapp, Lucien F. and others},
-  title = {{PeSTo: parameter-free geometric deep learning for accurate prediction of protein binding interfaces}},
+  title = {{PeSTo}: parameter-free geometric deep learning for accurate prediction of protein binding interfaces},
   journal = {Nature Communications},
   year = {2023},
   doi = {10.1038/s41467-023-37701-8},

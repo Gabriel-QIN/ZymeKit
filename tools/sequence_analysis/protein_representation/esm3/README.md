@@ -2,17 +2,13 @@
 
 ![ESM3 Banner](assets/banner.jpg)
 
-ESM3 is a frontier multimodal generative protein language model jointly trained across sequence, 3D structure, and functional annotation tracks. Its sequence-track hidden representations map amino acid strings into a shared latent space that complements purely sequence-trained language models.
+**ESM3** is a multimodal generative protein language model trained jointly across amino acid sequence, 3D atomic structure, and functional annotation tracks. By modeling all three modalities within a shared latent space, its sequence-track representations capture evolutionary and structural signals that complement purely sequence-trained language models.
 
-This toolkit targets a local ESM3 Open Small snapshot for sequence-track tokenization, literal comparison, and alignment summaries, as well as pooled embedding and similarity tasks when the checkpoint is installed. In the local MCP release, `tokenize`, `differences`, and `alignment_summary` are verified; `embedding` and `similarity` depend on having the Open Small checkpoint available locally.
+ESM3 encodes discrete sequence, structure, and function tokens through a deep Transformer architecture trained with masked generative modeling over natural and predicted protein datasets. For sequence-only analysis with the 48-layer ESM3 Open Small model, amino acid sequences are tokenized on the sequence track without structural or functional prompts, and final-layer per-residue hidden states (1,536 dimensions, excluding start and end tokens) can be pooled into fixed-length sequence vectors.
 
-**Scientific use cases:**
+In enzyme discovery and engineering, ESM3 sequence-track representations provide a multimodal latent space for comparing enzyme variants, auditing tokenization and sequence differences, and analyzing catalytic families alongside sequence-only encoders.
 
-Inspect ESM3 tokenization, audit literal sequence or alignment differences, or compare two protein sequences in the ESM3 Open Small sequence-track embedding space when the checkpoint is present.
-
-- **Inputs:** `sequence_a`, `sequence_b`, `pooling`, `task`, `device`.
-
-The adapter reads only the sequence track (no structural or functional prompts are supplied), strips start and end tokens, and pools the final hidden states into a fixed-length vector for pairwise cosine and Euclidean distance calculations.
+**In ZymeKit:** The published MCP interface executes model-free sequence-track `tokenize`, `differences`, and `alignment_summary` operations on CPU using the local ESM3 SDK (`inference_executed: false`). Direct Python calls to `api.py` additionally support mean- or max-pooled 1,536-dimensional `embedding` and pairwise `similarity` when a local ESM3 Open Small snapshot (`esm3_sm_open_v1.pth`) is supplied.
 
 ## Installation & Model Weights
 
@@ -41,31 +37,29 @@ Point `ESM3_DATA` at a snapshot containing `data/weights/esm3_sm_open_v1.pth`. T
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("esm3", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run esm3 --input examples/request.json
+python zymekit.py run esm3 --example
+python zymekit.py run esm3 --file tools/sequence_analysis/protein_representation/esm3/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/sequence_analysis/protein_representation/esm3
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -94,12 +88,19 @@ No variant generation, variant effects, structure prediction or search. Other ES
 
 **Source**:
 - https://github.com/evolutionaryscale/esm
+- https://doi.org/10.1126/science.ads0018
 - https://huggingface.co/biohub/esm3-sm-open-v1
 
 **Citation**:
 ```bibtex
-@misc{esm3,
-  title = {ESM-3},
-  howpublished = {\url{https://github.com/evolutionaryscale/esm}}
+@article{hayes2025esm3,
+  author = {Hayes, Thomas and Rao, Roshan and Akin, Halil and Sofroniew, Nicholas J. and Oktay, Deniz and Lin, Zeming and Verkuil, Robert and Tran, Vincent Q. and Deaton, Jonathan and Wiggert, Marius and Badkundri, Rohil and Shafkat, Irhum and Gong, Jun and Derry, Alexander and Molina, Raul S. and Thomas, Neil and Khan, Yousuf A. and Mishra, Chetan and Kim, Carolyn and Bartie, Liam J. and Nemeth, Matthew and Hsu, Patrick D. and Sercu, Tom and Candido, Salvatore and Rives, Alexander},
+  title = {Simulating 500 million years of evolution with a language model},
+  journal = {Science},
+  year = {2025},
+  volume = {387},
+  number = {6736},
+  pages = {850--858},
+  doi = {10.1126/science.ads0018}
 }
 ```

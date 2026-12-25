@@ -2,24 +2,17 @@
 
 ![DeepFRI Banner](assets/banner.jpg)
 
-DeepFRI predicts Gene Ontology (GO) terms (Cellular Component, Biological Process, Molecular Function) and Enzyme Commission (EC) numbers using pretrained DeepCNN sequence models and GraphConv structure models converted from the official Keras checkpoints to PyTorch. It also preserves `operation="predict_reference"` for fixed public benchmarks (`1S3P-A`, `1UBI-A`) and `operation="inspect_report"` for validating four-column DeepFRI CSV exports.
+**DeepFRI** (Deep Functional Residue Identification) is a deep-learning framework for predicting Gene Ontology (GO) terms and Enzyme Commission (EC) numbers from protein sequences or 3D structures.
 
-**Scientific use cases:**
-
-- Functional annotation of uncharacterized enzymes from sequence or C-alpha structure.
-- Comparison of sequence-only CNN predictions against structure-aware GraphConv predictions.
-- Reproducible regression testing on the bundled `1S3P-A` and `1UBI-A` fixtures.
-- Format validation of exported DeepFRI CSV annotation tables.
-
-- **Inputs:** `operation`, `sequence`, `pdb`, `chain_id`, `variant`, `ontology`, `min_score`, `top_k` (see table below).
-
-DeepFRI (Gligorijevic et al., *Nature Communications* 2021) combines sequence and protein contact-graph deep learning architectures to assign functional annotations across four label sets: CC (555 terms), BP (3,442 terms), MF (942 terms), and EC (1,376 classes). For a residue contact graph with adjacency matrix $A$ and node features $H^{(0)}$, each graph convolution layer updates residue representations as:
+DeepFRI pairs pretrained protein language model sequence representations with either a sequence-only convolutional network (DeepCNN) or a Graph Convolutional Network (GraphConv) over the C-alpha residue contact graph across four label sets—CC (555 terms), BP (3,442 terms), MF (942 terms), and EC (1,376 classes). Each graph convolution layer updates residue features over the normalized adjacency matrix $\tilde{A} = A + I$:
 
 $$H^{(\ell+1)} = \sigma\!\left(\tilde{D}^{-1/2} \tilde{A} \tilde{D}^{-1/2} H^{(\ell)} W^{(\ell)}\right)$$
 
-where $\tilde{A} = A + I$ and $\tilde{D}_{ii} = \sum_j \tilde{A}_{ij}$. Pooled representations are mapped to per-term probabilities via element-wise sigmoid $\hat{y}_k = \sigma(z_k)$.
+before global pooling and sigmoid scoring for each functional term.
 
-DeepFRI combines a pretrained LSTM language model with a Graph Convolutional Network (GCN) over the protein residue contact map to predict GO terms and EC numbers.
+In enzyme discovery and engineering, DeepFRI enables joint GO and EC annotation from either amino acid sequences or structural models, allowing comparison between sequence-only and structure-aware predictions for uncharacterized enzymes.
+
+**In ZymeKit:** This wrapper runs PyTorch-converted DeepFRI DeepCNN (`variant="sequence"`) and GraphConv (`variant="structure"`) models on user-supplied sequences or PDB chains (`operation="predict"`, default) for `cc`, `bp`, `mf`, or `ec` label sets on CPU or CUDA, and also supports `operation="predict_reference"` on bundled `1S3P-A`/`1UBI-A` fixtures and `operation="inspect_report"` for validating exported CSV reports.
 
 ## Installation & Model Weights
 
@@ -35,31 +28,29 @@ Set `DEEPFRI_DATA` to the directory containing the official DeepFRI trained mode
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("deepfri", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run deepfri --input examples/request.json
+python zymekit.py run deepfri --example
+python zymekit.py run deepfri --file tools/functional_annotation/function_and_ec_prediction/deepfri/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/function_and_ec_prediction/deepfri
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -97,13 +88,20 @@ Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single 
 
 **Source**:
 - https://github.com/flatironinstitute/DeepFRI
-- https://www.rcsb.org/structure/1S3P
-- https://www.rcsb.org/structure/1UBI
+- https://doi.org/10.1038/s41467-021-23303-9
+
+**License**: BSD-3-Clause
 
 **Citation**:
 ```bibtex
-@misc{deepfri,
-  title = {DeepFRI},
-  howpublished = {\url{https://github.com/flatironinstitute/DeepFRI}}
+@article{gligorijevic2021deepfri,
+  author = {Gligorijevi{\'c}, Vladimir and Renfrew, P. Douglas and Ko{\'s}cio{\l}ek, Tomasz and Leman, Julia Koehler and Berenberg, Daniel and Vatanen, Tommi and Chandler, Chris and Taylor, Bryn C. and Fisk, Ian M. and Vlamakis, Hera and Xavier, Ramnik J. and Knight, Rob and Cho, Kyunghyun and Bonneau, Richard},
+  title = {Structure-based protein function prediction using graph convolutional networks},
+  journal = {Nature Communications},
+  year = {2021},
+  volume = {12},
+  number = {1},
+  pages = {3168},
+  doi = {10.1038/s41467-021-23303-9}
 }
 ```

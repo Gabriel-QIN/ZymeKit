@@ -2,26 +2,17 @@
 
 ![UniKP Banner](assets/banner.jpg)
 
-**UniKP** is a unified machine-learning framework for predicting all three core enzyme kinetic constants—turnover number (`kcat`, s⁻¹), Michaelis constant (`Km`, mM), and catalytic efficiency (`kcat_Km`, s⁻¹ mM⁻¹)—from enzyme sequences and substrate SMILES strings. By pairing pretrained protein and chemical language models with tree-based regression, it offers fast, structure-free kinetic screening across diverse enzyme–substrate pairs to guide rational engineering and metabolic modeling.
+**UniKP** is a unified machine-learning framework for predicting three core enzyme kinetic constants—turnover number (`kcat`, s⁻¹), Michaelis constant (`Km`, mM), and catalytic efficiency (`kcat_Km`, s⁻¹ mM⁻¹)—from enzyme amino-acid sequences and substrate SMILES strings. By pairing pretrained protein and chemical language models with tree-based regression, it enables rapid, structure-free kinetic screening across diverse enzyme–substrate pairs.
 
-**Supported operations in ZymeKit:**
-- `operation="predict"` (default): runs pretrained inference concatenating ProtT5-XL-UniRef50 protein embeddings and SMILES Transformer embeddings into the `ExtraTreesRegressor` checkpoints.
-- `operation="inspect_report"`: performs a zero-dependency check of archived UniKP JSON exports for unit and log10/linear consistency.
-
-**Scientific use cases:**
-- Predicting turnover number (`kcat`, s⁻¹), Michaelis constant (`Km`, mM), and catalytic efficiency (`kcat_Km`, s⁻¹ mM⁻¹).
-- Screening enzyme–substrate pairs prior to wet-lab kinetics assays.
-- Auditing exported UniKP JSON reports for unit and scale mismatches.
-
-UniKP encodes each enzyme sequence into a 1,024-dimensional mean-pooled ProtT5-XL-UniRef50 representation and each substrate into a 1,024-dimensional SMILES Transformer representation, avoiding manual descriptor engineering or 3D docking. The concatenated 2,048-dimensional vector is passed to pretrained `ExtraTreesRegressor` ensembles that average predictions across randomized decision trees in $\log_{10}$ space before back-transforming to linear kinetic units. Legacy scikit-learn 0.24.2 tree pickles are reconstructed safely in memory by the deployment wrapper.
-
-The concatenated enzyme-substrate vector is $\mathbf{x} = [\mathbf{e}_{\text{ProtT5}};\, \mathbf{s}_{\text{SMILES}}] \in \mathbb{R}^{2048}$. An `ExtraTreesRegressor` ensemble of $T$ randomized trees predicts the $\log_{10}$ kinetic constant and maps it back to linear units:
+UniKP encodes each enzyme sequence into a 1,024-dimensional mean-pooled ProtT5-XL-UniRef50 representation $\mathbf{e}_{\text{ProtT5}}$ and each substrate into a 1,024-dimensional SMILES Transformer representation $\mathbf{s}_{\text{SMILES}}$, avoiding manual descriptor engineering or 3D docking. The concatenated vector $\mathbf{x} = [\mathbf{e}_{\text{ProtT5}};\, \mathbf{s}_{\text{SMILES}}] \in \mathbb{R}^{2048}$ is scored by pretrained `ExtraTreesRegressor` ensembles of $T$ randomized decision trees in $\log_{10}$ space before back-transforming to linear kinetic units:
 
 $$
 \hat{y} = \frac{1}{T} \sum_{t=1}^{T} f_t(\mathbf{x}), \qquad \hat{k} = 10^{\hat{y}}
 $$
 
-![UniKP architecture overview](https://github.com/Luo-SynBioLab/UniKP/blob/3ad5576aaa2c8c0dd0e0b6c283c1d365ab23c6ea/Figures/UniKP.png?raw=true)
+In enzyme discovery and engineering, UniKP supports high-throughput screening of enzyme–substrate pairs prior to wet-lab kinetics assays, ranking candidate variants by predicted catalytic efficiency, and parameterizing genome-scale metabolic models.
+
+**In ZymeKit:** This wrapper runs pretrained UniKP inference (`operation="predict"`) combining ProtT5-XL-UniRef50 protein embeddings, SMILES Transformer substrate embeddings, and `ExtraTreesRegressor` checkpoints for `kcat`, `Km`, or `kcat_Km`. It also supports zero-dependency auditing of archived UniKP JSON exports for unit and $\log_{10}$/linear consistency (`operation="inspect_report"`).
 
 ## Installation & Model Weights
 
@@ -44,30 +35,29 @@ No weights are stored inside this toolkit directory, and `schema.json` keeps `"a
 
 ## Quickstart
 
-Run `unikp` through the unified `zymekit` Python API, the unified CLI, or the standalone `api.py`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run unikp --example
+python zymekit.py run unikp --file tools/enzyme_properties/enzyme_kinetics/unikp/examples/request.json
+```
 
 ```python
-# Unified Python API (from repository root)
-import zymekit
-from pathlib import Path
 import json
+from api import run
 
-request = json.loads(Path("tools/enzyme_properties/enzyme_kinetics/unikp/examples/request.json").read_text()) if Path("tools/enzyme_properties/enzyme_kinetics/unikp/examples/request.json").exists() else {}
-result = zymekit.run("unikp", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
+
+Standalone execution from this toolkit directory:
 
 ```bash
-# Unified CLI (from repository root)
-python3 zymekit.py run unikp --input tools/enzyme_properties/enzyme_kinetics/unikp/examples/request.json
+cd tools/enzyme_properties/enzyme_kinetics/unikp
+python api.py < examples/request.json
 ```
 
-```bash
-# Standalone API (from this tool directory)
-python3 api.py < examples/request.json
-```
-
-Interactive notebook: [example.ipynb](example.ipynb).
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -101,23 +91,13 @@ Interactive notebook: [example.ipynb](example.ipynb).
 
 **Source**:
 - https://github.com/Luo-SynBioLab/UniKP
-- https://github.com/Luo-SynBioLab/UniKP/tree/3ad5576aaa2c8c0dd0e0b6c283c1d365ab23c6ea
-- https://github.com/Luo-SynBioLab/UniKP/blob/3ad5576aaa2c8c0dd0e0b6c283c1d365ab23c6ea/README.md#license
 - https://doi.org/10.1038/s41467-023-44113-1
-- https://github.com/Luo-SynBioLab/UniKP/blob/3ad5576aaa2c8c0dd0e0b6c283c1d365ab23c6ea/Figures/UniKP.png
 
 **Citation**:
 ```bibtex
-@misc{unikp,
-  title = {{UniKP}},
+@article{yu2023unikp,
   author = {Yu, Han and Deng, Huaxiang and He, Jiahui and others},
-  howpublished = {\url{https://github.com/Luo-SynBioLab/UniKP/tree/3ad5576aaa2c8c0dd0e0b6c283c1d365ab23c6ea}},
-  note = {Source revision 3ad5576aaa2c8c0dd0e0b6c283c1d365ab23c6ea}
-}
-
-@article{unikp_paper,
-  title = {{UniKP: a unified framework for the prediction of enzyme kinetic parameters}},
-  author = {Yu, Han and Deng, Huaxiang and He, Jiahui and others},
+  title = {{UniKP}: a unified framework for the prediction of enzyme kinetic parameters},
   journal = {Nature Communications},
   year = {2023},
   doi = {10.1038/s41467-023-44113-1},

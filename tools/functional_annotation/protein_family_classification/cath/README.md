@@ -2,7 +2,13 @@
 
 ![CATH Banner](assets/banner.jpg)
 
-**CATH** is a hierarchical protein domain structure classification database that organizes experimentally determined and predicted 3D protein structures across four primary levels: Class (C), Architecture (A), Topology (T), and Homologous Superfamily (H). It further subdivides homologous superfamilies into Functional Families (FunFams) to support structure-based functional annotation and evolutionary studies.
+**CATH** is a hierarchical protein domain structure classification database that organizes experimentally determined and predicted 3D protein domains by fold architecture and evolutionary relationships.
+
+CATH classifies structural domains across four primary levels—Class (C), Architecture (A), Topology (T), and Homologous Superfamily (H)—and further subdivides homologous superfamilies into Functional Families (FunFams) to capture shared functional specificity.
+
+In enzyme discovery and engineering, CATH domain classifications help map catalytic folds across PDB structures, identify distant structural homologs with low sequence identity, and organize enzyme scaffolds by superfamily.
+
+**In ZymeKit:** This wrapper performs an offline lookup of local CATH 4.3.0 domain class assignments by `pdb_id`, returning the release version and matching domain records without network requests.
 
 ## Installation & Model Weights
 
@@ -20,31 +26,29 @@ Python standard library. Set `CATH_DATA` to the directory containing `cath-domai
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("cath", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run cath --input examples/request.json
+python zymekit.py run cath --example
+python zymekit.py run cath --file tools/functional_annotation/protein_family_classification/cath/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/protein_family_classification/cath
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -74,7 +78,7 @@ Run `./install.sh --check` from the intended environment. Compare fields to [sch
 **Citation**:
 ```bibtex
 @misc{cath,
-  title = {CATH},
+  title = {{CATH}},
   howpublished = {\url{https://www.cathdb.info/}}
 }
 ```

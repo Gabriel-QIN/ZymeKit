@@ -2,9 +2,13 @@
 
 ![ConSurf Banner](assets/banner.jpg)
 
-**ConSurf** estimates evolutionary conservation at individual amino-acid or nucleotide positions across homologous sequences. It searches homologs, builds a multiple sequence alignment and phylogenetic tree, computes site-specific evolutionary rates using Empirical Bayesian or maximum-likelihood inference, and maps normalized conservation grades from **1** (highly variable) to **9** (highly conserved) directly onto 3D protein structures.
+**ConSurf** is an evolutionary conservation analysis framework that identifies functionally and structurally important positions in proteins and nucleic acids from homologous sequence data. It distinguishes conserved sites under strong purifying selection from variable surface positions across a protein family.
 
-ConSurf accurately highlights functionally critical regions including catalytic active sites, ligand-binding pockets, and protein–protein interaction interfaces.
+In the full ConSurf workflow, homologs are gathered and aligned into a multiple sequence alignment, a phylogenetic tree is reconstructed, and site-specific evolutionary rates are estimated via Empirical Bayesian or maximum-likelihood inference (using Rate4Site). The resulting rates are normalized onto a 1-to-9 conservation color scale and projected onto 3D protein structures.
+
+In enzyme discovery and engineering, ConSurf guides the identification of catalytic active sites, cofactor- and substrate-binding pockets, and protein-protein interfaces, helping engineers preserve essential residues while targeting variable positions for mutagenesis.
+
+**In ZymeKit:** This wrapper acts as an alignment parser using ConSurf's `MSA_parser.py` module on 2 to 64 equal-width aligned protein sequences with an ungapped reference first row, returning row count, column count, invariant columns, and gapped columns. It does not perform homolog search, tree building, evolutionary rate estimation, conservation grading, or 3D structure mapping.
 
 ## Installation & Model Weights
 
@@ -24,54 +28,29 @@ The [Conda package list](requirements.txt) specifies Python 3.10 and Biopython. 
 
 ## Quickstart
 
-Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run consurf --example
+python zymekit.py run consurf --file tools/evolutionary_analysis/evolutionary_conservation/consurf/examples/request.json
+```
 
 ```python
 import json
-from pathlib import Path
-import zymekit
+from api import run
 
-req = json.loads(Path("tools/evolutionary_analysis/evolutionary_conservation/consurf/examples/request.json").read_text(encoding="utf-8"))
-result = zymekit.run("consurf", **req)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-```bash
-python zymekit.py run consurf --input tools/evolutionary_analysis/evolutionary_conservation/consurf/examples/request.json
-```
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/evolutionary_analysis/evolutionary_conservation/consurf
 python api.py < examples/request.json
 ```
 
-For an interactive walkthrough, open [`example.ipynb`](example.ipynb).
-
-The default command `python example.py` reads Stockholm input.
-
-The [Stockholm 1.0](examples/alignment.sto), [A3M](examples/alignment.a3m) and [aligned FASTA](examples/alignment.afa) examples describe the same 3 rows and 4 match columns. File order is preserved. The first row is the ungapped reference.
-
-```bash
-python example.py --format stockholm
-python example.py --format a3m
-python example.py --format fasta
-```
-
-The example reads one Stockholm block, skips annotations and converts dot gaps to hyphens. For A3M it drops lowercase insertions (the `gt` in row two) and dot padding, keeping match states and deletion gaps. The aligned FASTA file uses hyphen gaps. The API receives the resulting rows. Use the original file if you need insertion residues or Stockholm annotations.
-
-[View the Python input](example.py) · [View the JSON request](examples/request.json)
-
-```bash
-"$PYTHON_BIN" example.py
-"$PYTHON_BIN" api.py < examples/request.json
-```
-
-```python
-from api import run
-
-result = run(rows=["ACDE", "ACDF", "AC-E"])
-assert result == {"rows": 3, "columns": 4, "invariant_columns": 2, "gapped_columns": 1}
-```
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -95,16 +74,19 @@ Remove FASTA headers and whitespace from the input strings. Confirm that the fir
 
 **Source**:
 - https://consurf.tau.ac.il/
-- https://github.com/leezx/ConSurf-StandAlone/tree/56d5fb4bdb7fcee979dc75d08e74216bafc1e670
-
-**License**: spdx: NOASSERTION
+- https://github.com/leezx/ConSurf-StandAlone
+- https://doi.org/10.1093/nar/gkw408
 
 **Citation**:
 ```bibtex
-@misc{consurf,
-  author = {{ConSurf team, Tel Aviv University}},
-  title = {{ConSurf software}},
-  howpublished = {\url{https://consurf.tau.ac.il/}},
-  note = {Software snapshot 56d5fb4bdb7fcee979dc75d08e74216bafc1e670}
+@article{ashkenazy2016consurf,
+  title = {{ConSurf} 2016: an improved methodology to estimate and visualize evolutionary conservation in macromolecules},
+  author = {Ashkenazy, Haim and Abadi, Shiran and Martz, Eric and Chay, Ofer and Mayrose, Itay and Pupko, Tal and Ben-Tal, Nir},
+  journal = {Nucleic Acids Research},
+  year = {2016},
+  volume = {44},
+  number = {W1},
+  pages = {W344--W350},
+  doi = {10.1093/nar/gkw408}
 }
 ```

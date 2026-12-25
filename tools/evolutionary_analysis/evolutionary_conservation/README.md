@@ -2,7 +2,7 @@
 
 Site-specific evolutionary rate estimation and structural conservation mapping.
 
-| Tool | Key | Description |
-|---|---|---|
-| [ConSurf](consurf/README.md) | `consurf` | ConSurf estimates evolutionary conservation at individual amino-acid or nucleotide positions across homologous sequences. |
-| [Rate4Site](rate4site/README.md) | `rate4site` | Rate4Site quantitatively computes site-specific evolutionary rates across a protein family (serving as the core computational engine behind ConSurf). |
+| Tool | Key | Capability | Devices | Description |
+|---|---|---|---|---|
+| [ConSurf](consurf/README.md) | `consurf` | Report reader | CPU | Parses aligned protein sequences with ConSurf's MSA parser to count rows, columns, invariant columns, and gapped columns without rate estimation. |
+| [Rate4Site](rate4site/README.md) | `rate4site` | Local inference | CPU | Estimates site-specific evolutionary rates and credibility intervals across aligned proteins using Rate4Site in Empirical Bayesian mode. |

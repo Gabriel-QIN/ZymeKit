@@ -2,23 +2,17 @@
 
 ![DPFunc Banner](assets/banner.jpg)
 
-DPFunc predicts Gene Ontology (GO) terms across Cellular Component (`cc`, 2,492 terms), Biological Process (`bp`, 19,674 terms), and Molecular Function (`mf`, 6,086 terms) by combining ESM-2 (`esm2_t33_650M_UR50D`, layer 31) residue embeddings, a 12 A C-alpha residue graph, and InterPro domain-guided attention across a 3-fold PyTorch ensemble. It also preserves `operation="predict_reference"` (bundled `1UBI-A` regression check) and `operation="inspect_manifest"` (manifest validator).
+**DPFunc** is a structure- and domain-guided deep-learning framework for predicting Gene Ontology (GO) terms across Cellular Component (CC), Biological Process (BP), and Molecular Function (MF).
 
-**Scientific use cases:**
-
-- GO term annotation from single-chain PDB structures with optional InterPro domain accessions.
-- Benchmarking CC/BP/MF 3-fold ensembles on the pinned `1UBI-A` structure.
-- Validating DPFunc manifest TSV/CSV files before batch workflows.
-
-- **Inputs:** `operation`, `pdb`, `chain_id`, `interpro_terms`, `ontology`, `min_score`, `top_k`, `device` (see table below).
-
-DPFunc (Wang et al., *Nature Communications* 2025) integrates structural contact graphs with protein language model representations and functional domain annotations using a domain-guided attention mechanism in pure PyTorch (matching the official DGL reference within `~6e-8`). Given residue embeddings $H = [\mathbf{h}_1, \dots, \mathbf{h}_L]$ and an InterPro domain query vector $\mathbf{q}$, domain-guided attention weights each residue as:
+DPFunc combines ESM-2 (`esm2_t33_650M_UR50D`, layer 31) residue embeddings with a 12 Å C-alpha residue contact graph processed by graph convolution layers and integrates optional InterPro domain features through domain-guided attention over residue representations $H = [\mathbf{h}_1, \dots, \mathbf{h}_L]$:
 
 $$\alpha_i = \frac{\exp\!\left(\mathbf{q}^\top W_k \mathbf{h}_i / \sqrt{d}\right)}{\sum_{j=1}^L \exp\!\left(\mathbf{q}^\top W_k \mathbf{h}_j / \sqrt{d}\right)}, \quad \mathbf{c} = \sum_{i=1}^L \alpha_i \mathbf{h}_i$$
 
-The resulting context vector $\mathbf{c}$ is fused across the 3-fold ensemble to produce calibrated GO term probabilities.
+A 3-fold PyTorch ensemble scores 2,492 CC, 19,674 BP, and 6,086 MF terms.
 
-DPFunc fuses residue-level graph representations from protein 3D structure with InterPro domain features via attention pooling to score Gene Ontology terms.
+In enzyme discovery and engineering, DPFunc provides comprehensive structure-aware GO annotation, fusing structural contact context with InterPro domain cues to infer molecular functions and biological processes for uncharacterized proteins.
+
+**In ZymeKit:** This wrapper runs the pretrained 3-fold DPFunc ensemble in pure PyTorch on a single-chain PDB structure (up to 1,022 residues) with optional InterPro domain accessions (`operation="predict"`, default) on CPU or CUDA, and also supports `operation="predict_reference"` on `1UBI-A` and `operation="inspect_manifest"` for validating TSV/CSV manifests.
 
 ## Installation & Model Weights
 
@@ -40,31 +34,29 @@ All files are verified by SHA-256 checksum before loading.
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("dpfunc", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run dpfunc --input examples/request.json
+python zymekit.py run dpfunc --example
+python zymekit.py run dpfunc --file tools/functional_annotation/function_and_ec_prediction/dpfunc/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/function_and_ec_prediction/dpfunc
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -102,12 +94,19 @@ Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single 
 **Source**:
 - https://github.com/CSUBioGroup/DPFunc
 - https://doi.org/10.1038/s41467-024-54816-8
-- https://www.rcsb.org/structure/1UBI
+
+**License**: MIT
 
 **Citation**:
 ```bibtex
-@misc{dpfunc,
-  title = {DPFunc},
-  howpublished = {\url{https://github.com/CSUBioGroup/DPFunc}}
+@article{wang2025dpfunc,
+  author = {Wang, Wenkang and Shuai, Yunyan and Zeng, Min and Fan, Wei and Li, Min},
+  title = {{DPFunc}: accurately predicting protein function via deep learning with domain-guided structure information},
+  journal = {Nature Communications},
+  year = {2025},
+  volume = {16},
+  number = {1},
+  pages = {70},
+  doi = {10.1038/s41467-024-54816-8}
 }
 ```

@@ -2,13 +2,13 @@
 
 ![Reaction2Enzyme Banner](assets/banner.jpg)
 
-**Scientific use cases:**
+**Reaction2Enzyme** is an offline reaction-to-enzyme retrieval utility that maps biochemical reaction equations and Rhea identifiers to curated UniProt enzyme accessions.
 
-Retrieve candidate enzyme UniProt accessions for a target biochemical reaction, or resolve exact Rhea-to-UniProt links locally without network requests.
+Drawing on Rhea directional reaction SMILES and Rhea-to-UniProt cross-reference tables, Reaction2Enzyme matches query reaction SMILES (`reactants>>products`) across forward, reverse, or both directions via exact matching and component-set/character-trigram similarity, then aggregates unique UniProt accessions from top-ranked matches.
 
-- **Inputs:** `rhea_id`, `reaction_smiles`, `include_directions`, `direction`, `top_k`, `min_similarity`, `limit`.
+In enzyme discovery and engineering, Reaction2Enzyme retrieves characterized reference enzyme accessions associated with a target reaction to seed homolog searches, multiple sequence alignments, or biocatalyst library design.
 
-Rhea links balanced directional biochemical reactions to curated UniProt enzyme entries. When given a reaction SMILES (`reactants>>products`), this standalone toolkit compares component sets and character trigrams across all directional Rhea reactions and aggregates UniProt accessions from top-ranked matches. Exact `rhea_id` lookup is also preserved.
+**In ZymeKit:** This wrapper queries local Rhea TSV snapshots (`rhea-reaction-smiles.tsv` and `rhea2uniprot.tsv`) offline by either `reaction_smiles` (with configurable `direction`, `top_k`, `min_similarity`, and `limit`) or exact numeric `rhea_id` without network requests or model inference.
 
 ## Installation & Model Weights
 
@@ -25,31 +25,29 @@ Standard library Python only. Local Rhea TSV tables (`rhea2uniprot.tsv`, `rhea-r
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("reaction2enzyme", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run reaction2enzyme --input examples/request.json
+python zymekit.py run reaction2enzyme --example
+python zymekit.py run reaction2enzyme --file tools/functional_annotation/reaction_informatics/reaction2enzyme/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/reaction_informatics/reaction2enzyme
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -81,11 +79,3 @@ Ensure `REACTION2ENZYME_DATA` points to a readable directory containing both `rh
 **Source**:
 - https://www.rhea-db.org/
 - https://ftp.expasy.org/databases/rhea/tsv/rhea2uniprot.tsv
-
-**Citation**:
-```bibtex
-@misc{reaction2enzyme,
-  title = {Reaction2Enzyme},
-  howpublished = {\url{https://github.com/Gabriel-QIN/ZymeForge/tree/dev/src/zymeforge/tools/function_search/reaction2enzyme}}
-}
-```

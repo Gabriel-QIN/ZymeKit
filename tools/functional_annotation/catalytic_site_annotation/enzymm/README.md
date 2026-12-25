@@ -2,23 +2,13 @@
 
 ![EnzyMM Banner](assets/banner.jpg)
 
-![EnzyMM overview](assets/enzymm-abstract.png)
+**EnzyMM** (Enzyme Motif Matcher) is a structure-based annotation tool that identifies conserved 3D catalytic site geometries by scanning protein structures against curated active-site templates from the Mechanism and Catalytic Site Atlas (M-CSA).
 
-EnzyMM (Enzyme Motif Matcher) identifies conserved 3D catalytic site geometries by scanning protein structures against curated templates from the Mechanism and Catalytic Site Atlas (M-CSA). It builds on geometric subgraph matching (PyJess) paired with structural and functional scoring to pinpoint putative active-site residues even when overall sequence identity is low.
+Built on PyJess geometric subgraph matching, EnzyMM searches query 3D coordinates against M-CSA residue templates and evaluates candidate superpositions by RMSD, template completeness, log E-value, and a predicted-correctness classifier, reporting template PDB IDs, M-CSA entries, EC numbers, CATH annotations, and exact matched query residues.
 
-This toolkit searches a single protein PDB structure against M-CSA catalytic site templates using EnzyMM 0.5.0 (PyJess 0.10.1) inside a pinned Singularity container, returning ranked catalytic motif residue assignments alongside aggregate report counts.
+In enzyme discovery and engineering, EnzyMM pinpoints putative catalytic residues in experimental or predicted structures even when overall sequence identity is low, verifying whether engineered or de novo folds preserve conserved active-site geometry.
 
-**Scientific use cases:**
-
-Annotate putative catalytic residues in solved or predicted enzyme structures, check whether structural models preserve conserved active-site geometry, or screen candidate folds for known M-CSA catalytic motifs.
-
-- **Inputs:** `pdb`, `jobs`, `timeout`, `max_matches`, `only_predicted_correct`.
-
-- **Outputs:** `model`, `atom_records`, `report_rows`, `distinct_templates`, `jobs`, `truncated`, `matches`.
-
-EnzyMM matches 3D geometric templates derived from M-CSA against the query PDB structure using PyJess subgraph matching, evaluating candidate superpositions by RMSD, template completeness, and log E-value. Each reported hit records the template PDB ID, M-CSA entry, EC numbers, CATH annotations, predicted correctness score, and the exact matched query residues.
-
-The adapter runs the pinned container image on the supplied structure file, parses the resulting match table, and summarizes both aggregate hit counts and the top ranked catalytic motif assignments.
+**In ZymeKit:** This wrapper runs EnzyMM 0.5.0 (PyJess 0.10.1) inside a local Singularity container on a single ASCII PDB structure (submitting `ATOM` records only), returning aggregate hit counts and top-ranked catalytic motif residue assignments with optional `only_predicted_correct` and `max_matches` filtering.
 
 ## Installation & Model Weights
 
@@ -43,31 +33,29 @@ The tested image digest is `31c0d25abbee2a37666f8d908a1d67d2605439691751be5b5f43
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("enzymm", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run enzymm --input examples/request.json
+python zymekit.py run enzymm --example
+python zymekit.py run enzymm --file tools/functional_annotation/catalytic_site_annotation/enzymm/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/catalytic_site_annotation/enzymm
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -102,25 +90,16 @@ A missing image, digest mismatch, nonzero exit or incomplete TSV header produces
 
 **Source**:
 - https://github.com/RayHackett/enzymm
-- https://github.com/RayHackett/enzymm/tree/9d1e44251f9ef2b385b7ce7ccbaeedc4d0c3192a
-- https://github.com/RayHackett/enzymm/blob/9d1e44251f9ef2b385b7ce7ccbaeedc4d0c3192a/LICENSE
 - https://doi.org/10.1002/pro.70744
 - https://doi.org/10.1093/nar/gkx1012
-- https://github.com/RayHackett/enzymm/blob/9d1e44251f9ef2b385b7ce7ccbaeedc4d0c3192a/CITATION.cff
 
-**License**: MIT (original source and EnzyMM 0.5.0 CLI notice)
+**License**: MIT
 
 **Citation**:
 ```bibtex
-@misc{enzymm,
-  title = {{EnzyMM}},
-  howpublished = {\url{https://github.com/RayHackett/enzymm/tree/9d1e44251f9ef2b385b7ce7ccbaeedc4d0c3192a}},
-  note = {Source revision 9d1e44251f9ef2b385b7ce7ccbaeedc4d0c3192a}
-}
-
 @article{enzymm_paper,
-  title = {{Investigating enzyme function by geometric matching of catalytic motifs}},
-  author = {Hackett, Raymund E. and Riziotis, Ioannis G. and Larralde, Martin and Ribeiro, António J. M. and Zeller, Georg and Thornton, Janet M.},
+  title = {Investigating enzyme function by geometric matching of catalytic motifs},
+  author = {Hackett, Raymund E. and Riziotis, Ioannis G. and Larralde, Martin and Ribeiro, Ant{\'o}nio J. M. and Zeller, Georg and Thornton, Janet M.},
   journal = {Protein Science},
   year = {2026},
   doi = {10.1002/pro.70744},
@@ -128,8 +107,8 @@ A missing image, digest mismatch, nonzero exit or incomplete TSV header produces
 }
 
 @article{enzymm_mcsa,
-  title = {{Mechanism and Catalytic Site Atlas (M-CSA): a database of enzyme reaction mechanisms and active sites}},
-  author = {Ribeiro, António J. M. and others},
+  title = {Mechanism and Catalytic Site Atlas ({M-CSA}): a database of enzyme reaction mechanisms and active sites},
+  author = {Ribeiro, Ant{\'o}nio J. M. and others},
   journal = {Nucleic Acids Research},
   volume = {46},
   pages = {D618--D623},

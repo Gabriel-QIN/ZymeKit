@@ -16,7 +16,7 @@ _LOCK = RLock()
 _CKPT_REL = "saved_model/model/run_0/models/best-checkpoint.ckpt"
 _SRC_REL = "verification/compat-src"
 _BUNDLED_CFG_REL = "verification/prepared.yml"
-_LEGACY_PREFIX = "/data2026/zhqin/ZymeForge/model_hub/ESP/"
+_LEGACY_MARKER = "/model_hub/ESP/"
 
 
 def bundle() -> Path:
@@ -49,8 +49,8 @@ def _select_device(device: str) -> str:
 
 
 def _rewrite_legacy_paths(obj, root: Path):
-    if isinstance(obj, str) and obj.startswith(_LEGACY_PREFIX):
-        return str(root / obj.removeprefix(_LEGACY_PREFIX))
+    if isinstance(obj, str) and _LEGACY_MARKER in obj:
+        return str(root / obj.split(_LEGACY_MARKER, 1)[1])
     if isinstance(obj, dict):
         return {k: _rewrite_legacy_paths(v, root) for k, v in obj.items()}
     if isinstance(obj, list):

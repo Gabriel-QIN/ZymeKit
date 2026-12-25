@@ -12,9 +12,9 @@ import tempfile
 from importlib.metadata import version
 from pathlib import Path
 
-DEFAULT_RUNNER = Path("/data2026/public/ZymeScientist/external/AlphaFold3/run_alphafold.py")
-DEFAULT_MODEL_DIR = Path("/data2026/public/ZymeScientist/models/AlphaFold3")
-DEFAULT_DB_DIR = Path("/data2026/public/ZymeScientist/databases/alphafold3")
+DEFAULT_RUNNER = os.environ.get("ALPHAFOLD3_RUNNER")
+DEFAULT_MODEL_DIR = os.environ.get("ALPHAFOLD3_WEIGHTS_DIR") or os.environ.get("ALPHAFOLD3_DATA")
+DEFAULT_DB_DIR = os.environ.get("ALPHAFOLD3_DATABASE_DIR")
 
 
 def read_confidences(path: str | Path) -> dict:
@@ -227,25 +227,38 @@ def predict(
     if device not in ("cpu", "cuda", "auto"):
         raise ValueError("device must be cpu, cuda or auto.")
 
-    runner = Path(runner_path or os.environ.get("ALPHAFOLD3_RUNNER") or DEFAULT_RUNNER)
+    runner_val = runner_path or os.environ.get("ALPHAFOLD3_RUNNER") or DEFAULT_RUNNER
+    if not runner_val:
+        raise RuntimeError("AlphaFold 3 runner script is not configured. Set runner_path or ALPHAFOLD3_RUNNER.")
+    runner = Path(runner_val)
     if not runner.is_file():
         raise RuntimeError(f"AlphaFold 3 runner script not found: {runner}")
 
-    resolved_model_dir = Path(
-        model_dir or os.environ.get("ALPHAFOLD3_WEIGHTS_DIR") or DEFAULT_MODEL_DIR
+    model_val = (
+        model_dir
+        or os.environ.get("ALPHAFOLD3_WEIGHTS_DIR")
+        or os.environ.get("ALPHAFOLD3_DATA")
+        or DEFAULT_MODEL_DIR
     )
+    if not model_val:
+        raise RuntimeError("AlphaFold 3 model directory is not configured. Set model_dir, ALPHAFOLD3_WEIGHTS_DIR, or ALPHAFOLD3_DATA.")
+    resolved_model_dir = Path(model_val)
     if not (resolved_model_dir / "af3.bin").is_file():
         raise RuntimeError(
             f"AlphaFold 3 model weights (af3.bin) not found in {resolved_model_dir}"
         )
 
-    resolved_db_dir = Path(
-        db_dir or os.environ.get("ALPHAFOLD3_DATABASE_DIR") or DEFAULT_DB_DIR
-    )
-    if run_data_pipeline and not resolved_db_dir.is_dir():
-        raise RuntimeError(
-            f"AlphaFold 3 database directory not found: {resolved_db_dir}"
-        )
+    db_val = db_dir or os.environ.get("ALPHAFOLD3_DATABASE_DIR") or DEFAULT_DB_DIR
+    if run_data_pipeline:
+        if not db_val:
+            raise RuntimeError("AlphaFold 3 database directory is not configured. Set db_dir or ALPHAFOLD3_DATABASE_DIR.")
+        resolved_db_dir = Path(db_val)
+        if not resolved_db_dir.is_dir():
+            raise RuntimeError(
+                f"AlphaFold 3 database directory not found: {resolved_db_dir}"
+            )
+    else:
+        resolved_db_dir = Path(db_val) if db_val else resolved_model_dir
 
     python_bin = os.environ.get("ALPHAFOLD3_PYTHON") or sys.executable
 

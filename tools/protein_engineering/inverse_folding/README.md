@@ -2,12 +2,12 @@
 
 3D backbone- and ligand-conditioned amino-acid sequence design.
 
-| Tool | Key | Description |
-|---|---|---|
-| [ProteinMPNN](proteinmpnn/README.md) | `proteinmpnn` | ProteinMPNN is a widely adopted deep-learning inverse-folding method that designs robust, foldable amino-acid sequences for arbitrary 3D protein backbones,... |
-| [LigandMPNN](ligandmpnn/README.md) | `ligandmpnn` | LigandMPNN is an atomic-context-aware inverse-folding neural network that designs protein sequences explicitly around bound small-molecule ligands, cofactors, nucleotides, and metal ions. |
-| [SolubleMPNN](solublempnn/README.md) | `solublempnn` | Solubility-biased ProteinMPNN variant trained on soluble PDB structures to improve recombinant expression and solubility (dauparas/ProteinMPNN). |
-| [Proton-PottsMPNN](proton_pottsmpnn/README.md) | `proton_pottsmpnn` | Proton-PottsMPNN extends energy-based PottsMPNN inverse folding with explicit protonation-state modeling to design pH-switchable protein binders and annotate... |
-| [ESM-IF1](esm_if1/README.md) | `esm_if1` | ESM-IF1 is a structure-conditioned inverse-folding model trained on millions of AlphaFold2-predicted protein structures from UniRef50, designed to score and... |
-| [PiFold](pifold/README.md) | `pifold` | Fast one-shot graph neural network for backbone-conditioned protein inverse folding (A4Bio/PiFold). |
-| [unZipro](unzipro/README.md) | `unzipro` | Structure-conditioned inverse-folding model predicting amino-acid sequence probabilities and recovery from a protein PDB structure. |
+| Tool | Key | Capability | Devices | Description |
+|---|---|---|---|---|
+| [ProteinMPNN](proteinmpnn/README.md) | `proteinmpnn` | Local inference | CPU · GPU | ProteinMPNN is an autoregressive graph neural network that designs foldable amino-acid sequences for monomeric and multi-chain protein backbones. |
+| [LigandMPNN](ligandmpnn/README.md) | `ligandmpnn` | Local inference | CPU · GPU | LigandMPNN is an atomic-context-aware inverse-folding network that designs protein sequences conditioned on bound ligands, cofactors, and metal ions. |
+| [SolubleMPNN](solublempnn/README.md) | `solublempnn` | Local inference | CPU · GPU | SolubleMPNN is a solubility-biased inverse-folding model trained on soluble PDB structures to design sequences with higher aqueous expression. |
+| [Proton-PottsMPNN](proton_pottsmpnn/README.md) | `proton_pottsmpnn` | Standalone only | CPU | Proton-PottsMPNN is a protonation-aware PottsMPNN model that designs pH-switchable protein binders and labels titratable residue microstates. |
+| [ESM-IF1](esm_if1/README.md) | `esm_if1` | Local inference | CPU · GPU | ESM-IF1 is a structure-conditioned inverse-folding model that scores and samples amino-acid sequences compatible with a target 3D protein backbone. |
+| [PiFold](pifold/README.md) | `pifold` | Local inference | CPU · GPU | PiFold is a one-shot graph neural network that predicts backbone-conditioned amino-acid sequences in parallel in a single forward pass. |
+| [unZipro](unzipro/README.md) | `unzipro` | Local inference | CPU · GPU | unZipro is a structure-conditioned inverse-folding model that predicts residue amino-acid probabilities and recovery to guide protein evolution. |

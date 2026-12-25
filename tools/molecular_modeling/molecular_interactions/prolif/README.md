@@ -2,22 +2,15 @@
 
 ![ProLIF Banner](assets/banner.jpg)
 
-Count ProLIF contacts between two supplied MOL2 or SDF molecules sharing one coordinate frame.
+**ProLIF** is a Python library for generating Protein–Ligand Interaction Fingerprints that encode non-covalent molecular contacts into structured, machine-readable representations. It addresses the need for reproducible, quantitative comparison of binding interactions across docked poses, experimental complexes, and molecular dynamics trajectories.
 
-ProLIF (Protein–Ligand Interaction Fingerprints) encodes non-covalent contacts between molecules into structured residue-pair interaction fingerprints suitable for comparing docked poses, crystal complexes, and molecular dynamics frames. Built on RDKit and MDAnalysis, it supports reproducible geometric detection of hydrogen bonds, hydrophobic contacts, and electrostatic interactions across chemical formats.
-
-In ZymeKit, this standalone API reads two supplied MOL2 or SDF molecules sharing a single coordinate frame and returns ProLIF contact counts grouped by residue pair and interaction type.
-
-**Scientific use cases:**
-- Quantifying and comparing non-covalent contact totals across different molecular encodings (such as MOL2 versus SDF) of the same coordinate pair.
-
-RDKit parses the two supplied molecular records with explicit hydrogens preserved in their shared coordinate frame. ProLIF evaluates its geometric interaction rules across the pair and groups detected contact events by residue pair and interaction type.
-
-### Interaction fingerprint similarity
-
-For reference, ProLIF encodes detected protein-ligand interactions across residues as a binary fingerprint vector $\mathbf{b} \in \{0, 1\}^M$. Similarity between two poses or frames $\mathbf{a}, \mathbf{b}$ is quantified by the Tanimoto coefficient:
+Built on RDKit and MDAnalysis, ProLIF perceives atom types and chemical patterns from 3D structures with explicit hydrogens and applies geometric distance and angular rules to detect hydrogen bonds, hydrophobic contacts, ionic interactions, and aromatic stacking. Encoded as binary fingerprint vectors $\mathbf{a}, \mathbf{b} \in \{0, 1\}^M$ across residues and interaction types, pose or frame similarity can be quantified via the Tanimoto coefficient:
 
 $$T(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a}\cdot\mathbf{b}}{\|\mathbf{a}\|_2^2 + \|\mathbf{b}\|_2^2 - \mathbf{a}\cdot\mathbf{b}}$$
+
+In enzyme discovery and engineering, ProLIF enables interaction-fingerprint clustering of docked substrate poses, tracking of catalytic-residue contact persistence along molecular dynamics trajectories, and feature generation for quantitative structure–activity and mutant-ranking models.
+
+**In ZymeKit:** This wrapper parses two inline MOL2 or SDF molecular records sharing a single 3D coordinate frame via RDKit and runs `prolif.Fingerprint`, returning contact totals grouped by ProLIF interaction type (`counts`) and the number of interacting residue pairs (`pairs`).
 
 ## Installation & Model Weights
 
@@ -42,49 +35,29 @@ prolif==2.2.1, rdkit==2022.09.1. No separate data directory is required.
 
 ## Quickstart
 
-Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run prolif --example
+python zymekit.py run prolif --file tools/molecular_modeling/molecular_interactions/prolif/examples/request.json
+```
 
 ```python
 import json
-from pathlib import Path
-import zymekit
+from api import run
 
-req = json.loads(Path("tools/molecular_modeling/molecular_interactions/prolif/examples/request.json").read_text(encoding="utf-8"))
-result = zymekit.run("prolif", **req)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-```bash
-python zymekit.py run prolif --input tools/molecular_modeling/molecular_interactions/prolif/examples/request.json
-```
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/molecular_modeling/molecular_interactions/prolif
 python api.py < examples/request.json
 ```
 
-For an interactive walkthrough, open [`example.ipynb`](example.ipynb).
-
-[Python example](example.py) · [Donor MOL2](examples/donor.mol2) · [Acceptor MOL2](examples/acceptor.mol2) · [JSON request](examples/request.json)
-
-The [ProLIF 2.2.1](https://github.com/chemosim-lab/ProLIF) sample files `prolif/data/donor.mol2` and `prolif/data/acceptor.mol2` describe two water molecules with explicit hydrogens. We removed trailing whitespace and added a change notice to each record. The JSON request embeds these modified records. Each file contains one molecule with coordinates in ångströms in the same reference frame. Preserve the TRIPOS headers, atom types, bond records and coordinates. SMILES alone cannot specify the relative positions required for this calculation.
-
-The [donor SDF](examples/donor.sdf) and [acceptor SDF](examples/acceptor.sdf) were written with RDKit from the two MOL2 files, preserving explicit hydrogens and coordinates. Both formats yield one pair. The default format is `mol2`.
-
-```bash
-python example.py --format mol2
-python example.py --format sdf
-```
-
-```python
-from api import run
-from example import request
-
-result = run(**request)
-assert result["pairs"] == 1 and result["counts"] == {"VdWContact": 5, "HBDonor": 1}
-```
-
-Run `python example.py` to print the result or `python api.py < examples/request.json` to see the full response.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -108,14 +81,22 @@ If an SDF record is incomplete, check for exactly one final `$$$$` line and sele
 ## Sources & Citation
 
 **Source**:
+- https://github.com/chemosim-lab/ProLIF
 - https://prolif.readthedocs.io/
+- https://doi.org/10.1186/s13321-021-00548-6
 
 **License**: Apache-2.0
 
 **Citation**:
 ```bibtex
-@misc{prolif,
-  title = {ProLIF},
-  howpublished = {\url{https://prolif.readthedocs.io/}}
+@article{bouysset2021prolif,
+  author = {Bouysset, C{\'e}dric and Fiorucci, S{\'e}bastien},
+  title = {{ProLIF}: a library to encode molecular interactions as fingerprints},
+  journal = {Journal of Cheminformatics},
+  year = {2021},
+  volume = {13},
+  number = {1},
+  pages = {72},
+  doi = {10.1186/s13321-021-00548-6}
 }
 ```

@@ -5,16 +5,18 @@ import json
 import os
 import sys
 
-DEFAULT_ASSETS_DIR = os.environ.get(
-    "EASIFA_ASSETS_DIR",
-    "/data2026/public/ZymeScientist/models/extended/EasIFA2",
+DEFAULT_ASSETS_DIR = os.environ.get("EASIFA_ASSETS_DIR") or os.environ.get("EASIFA_DATA")
+DEFAULT_ENV_ARCHIVE = (
+    os.path.join(DEFAULT_ASSETS_DIR, "easifa2_core_env.tar.gz")
+    if DEFAULT_ASSETS_DIR
+    else None
 )
-DEFAULT_ENV_ARCHIVE = os.path.join(DEFAULT_ASSETS_DIR, "easifa2_core_env.tar.gz")
-EASIFA_CORE_PARENT = os.environ.get(
-    "EASIFA_CORE_PATH",
-    "/data2026/public/ZymeScientist/models/extended/sources/wangxr0526--EasIFA2.0_Core",
-)
-if os.path.isdir(os.path.join(EASIFA_CORE_PARENT, "easifa_core")) and EASIFA_CORE_PARENT not in sys.path:
+EASIFA_CORE_PARENT = os.environ.get("EASIFA_CORE_PATH")
+if (
+    EASIFA_CORE_PARENT
+    and os.path.isdir(os.path.join(EASIFA_CORE_PARENT, "easifa_core"))
+    and EASIFA_CORE_PARENT not in sys.path
+):
     sys.path.insert(0, EASIFA_CORE_PARENT)
 REQUIRED_MODULES = ("torch", "rdkit", "Bio", "dgl", "dgllife", "esm", "torchdrug", "easifa_core")
 
@@ -146,12 +148,18 @@ def predict(
     assets_dir: str | None = None,
 ) -> dict:
     """Run EasIFA 2.0 active-site prediction if runtime dependencies are installed."""
+    resolved_assets = (
+        assets_dir
+        or os.environ.get("EASIFA_ASSETS_DIR")
+        or os.environ.get("EASIFA_DATA")
+        or DEFAULT_ASSETS_DIR
+    )
     missing = _check_inference_deps()
     if missing:
-        archive = os.path.join(assets_dir or DEFAULT_ASSETS_DIR, "easifa2_core_env.tar.gz")
+        archive = os.path.join(resolved_assets, "easifa2_core_env.tar.gz") if resolved_assets else ""
         hint = (
             f" Bundled environment archive exists at {archive} and has not been unpacked."
-            if os.path.isfile(archive)
+            if archive and os.path.isfile(archive)
             else ""
         )
         raise RuntimeError(
@@ -160,11 +168,14 @@ def predict(
         )
     if not isinstance(sequence, str) or not sequence.strip():
         raise ValueError("sequence is required for operation='predict'.")
+    if not resolved_assets:
+        raise RuntimeError(
+            "EasIFA2 assets directory is not configured. Set assets_dir, EASIFA_ASSETS_DIR, or EASIFA_DATA."
+        )
 
     import contextlib
     from pathlib import Path
 
-    resolved_assets = assets_dir or DEFAULT_ASSETS_DIR
     model_paths = _build_model_paths(resolved_assets)
 
     has_structure = bool(structure_path and str(structure_path).strip())

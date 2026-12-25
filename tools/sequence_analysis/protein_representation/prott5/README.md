@@ -2,33 +2,15 @@
 
 ![ProtT5 Banner](assets/banner.jpg)
 
-Compute a whole-record ProtT5-XL-UniRef50 embedding or pair similarity. The differences task compares existing equal-length records without a model. Inspect local vocabulary IDs with tokenize without running the model. Use alignment_summary on two aligned rows with - marking one gap.
+**ProtT5** is an encoder–decoder Transformer protein language model from the ProtTrans project that produces contextualized per-residue and whole-sequence embeddings from single amino acid sequences. Its alignment-free representations perform strongly on secondary-structure, subcellular-localization, and protein-function prediction benchmarks.
 
-ProtT5-XL is a T5 encoder-decoder protein language model from the ProtTrans project pretrained on BFD and UniRef50, known for producing strong per-residue and global sequence embeddings for secondary-structure, localization, and enzyme-function prediction. Unlike BERT-style models, its tokenizer operates on space-separated uppercase amino acids and maps rare residues (`U`, `Z`, `O`, `B`) to `X`.
-
-This toolkit extracts pooled ProtT5 encoder embeddings (`task="embedding"`), compares two sequences (`task="similarity"`) while counting rare-residue normalizations, and provides lightweight `tokenize`, `differences`, and `alignment_summary` utilities.
-
-**Scientific use cases:**
-
-Generate global protein representations using a T5 encoder backbone, measure pairwise embedding similarity between enzyme variants, or verify how rare amino acid symbols are normalized prior to inference.
-
-- **Inputs:** `sequence_a`, `sequence_b`, `rare_residues`, `task`, `device`.
-
-The ProtT5 encoder processes space-separated amino acid tokens without invoking the decoder. After excluding padding and the end-of-sequence token, per-residue hidden states from the final encoder layer are mean-pooled into a single fixed-length vector.
-
-### Mathematical formulation
-
-ProtT5-XL uses a T5 encoder trained with span-corruption / masked token denoising on UniRef50 sequences $x = (x_1, \dots, x_L)$:
-
-$$\mathcal{L}_{\text{T5}}(\theta) = -\sum_{t \in \mathcal{M}} \log p_\theta\!\left(x_t \mid x_{\setminus \mathcal{M}}\right).$$
-
-Mean-pooling the encoder token representations $h_i \in \mathbb{R}^{1024}$ produces a global protein vector suitable for cosine-similarity retrieval and downstream prediction:
+ProtT5-XL-UniRef50 is pretrained with a T5 masked denoising objective on BFD and UniRef50 using a SentencePiece tokenizer over space-separated uppercase amino acids, mapping rare or ambiguous symbols (`U`, `Z`, `O`, `B`) to `X`. During inference, only the 24-layer T5 encoder is evaluated, and final-layer residue hidden states $h_i \in \mathbb{R}^{1024}$ (excluding padding and the end-of-sequence token) are mean-pooled into a 1,024-dimensional sequence vector for retrieval and pairwise comparison:
 
 $$\bar{h}(x) = \frac{1}{L}\sum_{i=1}^{L} h_i, \qquad \mathrm{sim}(u, v) = \frac{\bar{h}(u)^\top \bar{h}(v)}{\lVert \bar{h}(u) \rVert_2 \,\lVert \bar{h}(v) \rVert_2}.$$
 
-- **Original repository**: [agemagician/ProtTrans](https://github.com/agemagician/ProtTrans)
+In enzyme discovery and engineering, ProtT5 embeddings serve as compact sequence representations for predicting enzyme kinetics, optimal pH and temperature, solubility, localization, and functional similarity across enzyme variants.
 
-ProtT5-XL-UniRef50 is an encoder-decoder T5 Transformer pretrained on protein sequences. Per-residue encoder representations are mean-pooled to yield fixed-width 1024-dimensional protein embeddings.
+**In ZymeKit:** This wrapper runs a local ProtT5-XL-UniRef50 encoder on CPU or CUDA to compute 1,024-dimensional mean-pooled embeddings (`embedding`) and pairwise cosine similarity and Euclidean distance (`similarity`) with configurable rare-residue handling (`map_to_x` or `reject`), alongside model-free `tokenize`, `differences`, and `alignment_summary` utilities.
 
 ## Installation & Model Weights
 
@@ -52,31 +34,29 @@ The tested default weight file has SHA-256 `c06141d42e93c12b5f6d95c701952156bd40
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("prott5", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run prott5 --input examples/request.json
+python zymekit.py run prott5 --example
+python zymekit.py run prott5 --file tools/sequence_analysis/protein_representation/prott5/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/sequence_analysis/protein_representation/prott5
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -108,13 +88,20 @@ Keep the supplied sequence unspaced. A mismatched SentencePiece file can change 
 **Source**:
 - https://github.com/agemagician/ProtTrans
 - https://huggingface.co/Rostlab/prot_t5_xl_uniref50
+- https://doi.org/10.1109/TPAMI.2021.3095381
 
 **License**: Apache-2.0 (Transformers)
 
 **Citation**:
 ```bibtex
-@misc{prott5,
-  title = {ProtT5},
-  howpublished = {\url{https://huggingface.co/Rostlab/prot_t5_xl_uniref50}}
+@article{elnaggar2022prottrans,
+  author = {Elnaggar, Ahmed and Heinzinger, Michael and Dallago, Christian and Rehawi, Ghalia and Wang, Yu and Jones, Llion and Gibbs, Tom and Feher, Tamas and Angerer, Christoph and Steinegger, Martin and Bhowmik, Debsindhu and Rost, Burkhard},
+  title = {{ProtTrans}: Toward Understanding the Language of Life Through Self-Supervised Learning},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year = {2022},
+  volume = {44},
+  number = {10},
+  pages = {7112--7127},
+  doi = {10.1109/TPAMI.2021.3095381}
 }
 ```

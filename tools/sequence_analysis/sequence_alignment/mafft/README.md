@@ -2,19 +2,13 @@
 
 ![MAFFT Banner](assets/banner.jpg)
 
-MAFFT (Multiple Alignment using Fast Fourier Transform) is a fast, high-accuracy multiple sequence alignment tool that excels across both closely related families and divergent multi-domain proteins. By combining FFT-based homologous segment detection with progressive alignment and iterative refinement (`L-INS-i`, `G-INS-i`, `E-INS-i`), it consistently ranks near the top of protein alignment benchmarks.
+**MAFFT** is a fast, high-accuracy multiple sequence alignment program built to align both closely related protein families and divergent multi-domain sequences. By pairing rapid homologous segment detection with flexible progressive and iterative strategies, it delivers benchmark-leading alignment accuracy across diverse sequence sets.
 
-This toolkit aligns 2–32 short protein sequences on CPU, exposing `run` for ordered row arrays and `align` to preserve identifiers from a FASTA file.
+MAFFT detects homologous segments via the Fast Fourier Transform of amino acid physicochemical properties, constructs a guide tree, and computes a progressive protein alignment. Explicit pairwise strategies (`localpair`, `globalpair`, and `genafpair`) can be combined with iterative refinement (`--maxiterate`), selectable BLOSUM matrices, and gap penalties to optimize alignment quality.
 
-**Scientific use cases:**
+In enzyme discovery and engineering, MAFFT is used to align homologous enzyme families for catalytic-site conservation mapping, prepare clean alignments for profile HMM construction and phylogenetic inference, and inspect mutational patterns across engineered variants.
 
-Generate a quick automatic alignment for homologous enzyme sequences, or select an explicit pairwise strategy, gap penalty, and iteration count to reproduce an existing alignment protocol.
-
-- **Inputs:** `rows`, `timeout`, `mode`, `threads`, `gap_open`, `maxiterate`, `gap_offset`, `blosum`.
-
-- **Outputs:** `rows`.
-
-MAFFT identifies homologous segments via Fast Fourier Transform of residue physicochemical properties, builds a guide tree, and optionally applies iterative refinement (`maxiterate`) to improve the sum-of-pairs objective. The adapter forces protein scoring (`--amino`) and uses temporary FASTA identifiers so user labels never affect command parsing.
+**In ZymeKit:** This wrapper runs local MAFFT 7 (`--amino --inputorder`) on 2 to 32 ungapped standard protein sequences (1–1,000 residues each) with configurable strategy, BLOSUM matrix, gap penalties, and iterative refinement, returning equal-width aligned `rows` in input order (plus an `align` helper for named sequence dictionaries in Python).
 
 ## Installation & Model Weights
 
@@ -41,31 +35,29 @@ The Python adapter uses the standard library. The MAFFT distribution provides th
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("mafft", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run mafft --input examples/request.json
+python zymekit.py run mafft --example
+python zymekit.py run mafft --file tools/sequence_analysis/sequence_alignment/mafft/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/sequence_analysis/sequence_alignment/mafft
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -100,7 +92,7 @@ Use `./install.sh --check` to confirm the right executable. The [regression test
 - https://mafft.cbrc.jp/alignment/software/manual/manual.html
 - https://doi.org/10.1093/molbev/mst010
 
-**License**: MAFFT 7 core uses BSD-style three-clause terms.
+**License**: BSD-3-Clause
 
 **Citation**:
 ```bibtex

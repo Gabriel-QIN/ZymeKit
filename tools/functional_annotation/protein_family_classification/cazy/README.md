@@ -2,7 +2,13 @@
 
 ![CAZy Banner](assets/banner.jpg)
 
-**CAZy** (Carbohydrate-Active enZYmes Database) is an expert-curated resource that classifies enzymes involved in the synthesis, modification, and breakdown of complex carbohydrates and glycoconjugates. Based on amino acid sequence similarity and structural folds, it groups catalytic modules into Glycoside Hydrolases (GH), GlycosylTransferases (GT), Polysaccharide Lyases (PL), Carbohydrate Esterases (CE), Auxiliary Activities (AA), and associated Carbohydrate-Binding Modules (CBMs).
+**CAZy** (Carbohydrate-Active enZYmes Database) is an expert-curated resource that classifies enzymes involved in the assembly, modification, and breakdown of complex carbohydrates and glycoconjugates.
+
+Based on amino acid sequence similarity and structural folds, CAZy groups catalytic modules into Glycoside Hydrolases (GH), GlycosylTransferases (GT), Polysaccharide Lyases (PL), Carbohydrate Esterases (CE), and Auxiliary Activities (AA), together with associated Carbohydrate-Binding Modules (CBMs).
+
+In enzyme discovery and engineering, CAZy family assignments and substrate mappings guide the annotation of biomass-degrading and glycosylation enzymes and help prioritize candidate families for targeted carbohydrate transformations.
+
+**In ZymeKit:** This wrapper performs an offline lookup of CAZy family cross-references and substrate-mapping records by `family` identifier from a local dbCAN `fam-substrate-mapping.tsv` subset without making network requests.
 
 ## Installation & Model Weights
 
@@ -20,31 +26,29 @@ Python standard library. Set `CAZY_DATA` to the directory containing `fam-substr
 
 ## Quickstart
 
-### Python (`zymekit`)
-
-```python
-import zymekit
-
-result = zymekit.run("cazy", **request)
-```
-
-### CLI (`zymekit.py`)
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
 
 ```bash
-python zymekit.py run cazy --input examples/request.json
+python zymekit.py run cazy --example
+python zymekit.py run cazy --file tools/functional_annotation/protein_family_classification/cazy/examples/request.json
 ```
 
-### Standalone `api.py`
+```python
+import json
+from api import run
+
+result = run(**json.load(open("examples/request.json")))
+print(result)
+```
+
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/functional_annotation/protein_family_classification/cazy
 python api.py < examples/request.json
 ```
 
-### Interactive Notebook
-
-Open [`example.ipynb`](example.ipynb) for an executable walkthrough with single and batch examples.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -75,7 +79,7 @@ Run `./install.sh --check` from the intended environment. Compare fields to [sch
 **Citation**:
 ```bibtex
 @misc{cazy,
-  title = {CAZy},
+  title = {{CAZy}},
   howpublished = {\url{https://www.cazy.org/}}
 }
 ```

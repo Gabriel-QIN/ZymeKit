@@ -2,17 +2,13 @@
 
 ![unZipro Banner](assets/banner.jpg)
 
-Structure-conditioned inverse-folding model predicting amino-acid sequence probabilities and recovery from a protein PDB structure.
+**unZipro** is a structure-conditioned inverse-folding model that predicts per-residue amino-acid probabilities and sequence recovery from a 3D protein structure to guide low-screening-burden protein evolution.
 
-unZipro is a structure-conditioned inverse-folding model that predicts amino-acid probability distributions and sequence recovery directly from a protein 3D backbone structure. It provides an independent, lightweight sequence–structure compatibility evaluator that complements graph- and Transformer-based inverse folders such as ProteinMPNN and ESM-IF1.
+unZipro encodes protein backbone geometry into learned residue-level structural representations conditioned on local coordinates and neighboring context. From those representations, it outputs temperature-scaled amino-acid probability distributions $p_\theta(x_i \mid X)$ over the 20 standard residues, enabling rapid estimation of structure-compatible sequences, cross-entropy loss, and sequence recovery metrics.
 
-In ZymeKit, the standalone API accepts a protein backbone PDB (`pdb_path`), optional target `chain`, and compute `device`. It returns the predicted sequence, per-residue probability and confidence metrics, and native sequence recovery.
+In enzyme discovery and engineering, unZipro serves as a lightweight, independent inverse-folding consensus evaluator alongside models such as ProteinMPNN and ESM-IF1, helping assess sequence–structure compatibility on designed enzyme backbones and focus mutational libraries for minimal experimental screening.
 
-**Scientific use cases:**
-- Running an independent inverse-folding consensus check alongside ProteinMPNN or ESM-IF1.
-- Rapidly evaluating sequence recovery and residue confidence on designed protein backbones.
-
-unZipro encodes protein backbone geometry into learned residue-level structural representations conditioned on local coordinates and neighboring context. From those representations, it predicts per-position amino-acid probability distributions $p_\theta(x_i \mid X)$ over the 20 standard residues, enabling fast estimation of structure-compatible sequences and recovery metrics.
+**In ZymeKit:** The standalone wrapper runs local inference with the pretrained unZipro model given an input `pdb_path`, softmax `temperature` (default `1.0`), and compute `device`. It returns `designed_sequence`, `native_sequence`, `loss`, `seq_recovery`, and `mean_confidence`.
 
 ## Installation & Model Weights
 - **Check environment & assets**: `bash install.sh --check`
@@ -20,26 +16,30 @@ unZipro encodes protein backbone geometry into learned residue-level structural 
 - **Environment variable**: Set `UNZIPRO_DATA` to the directory containing original source and weights.
 
 ## Quickstart
-### Python (`zymekit`)
+
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run unzipro --example
+python zymekit.py run unzipro --file tools/protein_engineering/inverse_folding/unzipro/examples/request.json
+```
+
 ```python
-import zymekit
+import json
+from api import run
 
-result = zymekit.run("unzipro", **request)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-### CLI (`zymekit.py`)
+Standalone execution from this toolkit directory:
+
 ```bash
-python3 zymekit.py run unzipro @examples/request.json
+cd tools/protein_engineering/inverse_folding/unzipro
+python api.py < examples/request.json
 ```
 
-### Standalone `api.py`
-```bash
-/path/to/local_env tools/protein_engineering/inverse_folding/unzipro/test_api.py
-```
-
-### Interactive Notebook
-See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -73,16 +73,10 @@ See [example.ipynb](example.ipynb) for a step-by-step walkthrough.
 
 **Citation**:
 ```bibtex
-@misc{unzipro,
-  title = {unZipro},
-  howpublished = {\url{https://github.com/Gabriel-QIN/unZipro}}
-}
-
 @article{qin2026simplifying,
   title = {Simplifying in silico protein evolution with minimal screening by {unZipro}},
   author = {Qin, Z. and Zhao, S. and Deng, Z. and Si, X. and Cheng, X. and Zhang, Z. and Zhang, Y. and Han, X. and Zhang, J. and Chen, Y. and Liu, X. and Li, J. and Fu, L. and You, L. and Murray, J. W. and Liu, H. and Li, H. and Li, C. and Wu, S. and Li, J. and Chen, Z. and Song, J. and Wang, D. and Ji, X.},
   journal = {Molecular Cell},
-  year = {2026},
-  note = {Bibliographic details follow the project README.}
+  year = {2026}
 }
 ```

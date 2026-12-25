@@ -109,7 +109,9 @@ extra_ledger = ROOT / "legacy/verification.json"
 
 
 def load():
-    records = json.loads(ledger.read_text()) | json.loads(extra_ledger.read_text())
+    raw = json.loads(ledger.read_text()) if ledger.is_file() else {}
+    extra = json.loads(extra_ledger.read_text()) if extra_ledger.is_file() else {}
+    records = raw | extra
     return {key: value for key, value in records.items() if key not in REMOVED_LEGACY}
 
 
@@ -127,15 +129,22 @@ def operation_digest(folder: Path) -> str:
     return digest.hexdigest()
 
 
+_PREVIEW_IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".svg", ".gif", ".webp"}
+
+
 def package_digest(folder: Path) -> str:
-    """Track the files used by the standalone installation and example checks."""
+    """Track executable installation and example-input files; documentation and preview images do not gate execution."""
     digest = hashlib.sha256()
+    example_files = [
+        path
+        for path in sorted((folder / "examples").glob("*"))
+        if path.suffix.lower() not in _PREVIEW_IMAGE_SUFFIXES
+    ]
     files = [
-        folder / "README.md",
         folder / "install.sh",
         folder / "example.py",
         folder / "requirements.txt",
-        *sorted((folder / "examples").glob("*")),
+        *example_files,
     ]
     for path in files:
         digest.update(path.relative_to(folder).as_posix().encode())
@@ -184,12 +193,9 @@ def service_digest() -> str:
 
 
 def review_digest(folder: Path) -> str:
-    """Include the public metadata and record missing files for catalog-only keys."""
+    """Track operation files and record missing files for catalog-only keys; documentation edits do not stale MCP evidence."""
     digest = hashlib.sha256()
-    for name in (
-        "README.md",
-        *operation_files(folder),
-    ):
+    for name in operation_files(folder):
         path = folder / name
         digest.update(name.encode())
         digest.update(
@@ -242,7 +248,7 @@ def interface_result(folder, row, channel, service, review, package):
 
 def default_uses_cuda(schema):
     """Reference predictions have a separate test from their default file readers."""
-    properties = schema["inputs"]["properties"]
+    properties = schema.get("inputs", {}).get("properties", {})
     operation = properties.get("operation", {}).get("default")
     return operation not in {"inspect_report", "inspect_manifest"} and (
         "cuda" in properties.get("device", {}).get("enum", ())
@@ -283,7 +289,7 @@ def acceptance_complete(row: dict) -> bool:
 
 def update_status(record: dict, row: dict) -> None:
     """Apply a finished check to one key without changing unrelated pending reviews."""
-    if record["status"] not in ("COMPLETED", "IMPLEMENTED_UNTESTED"):
+    if record.get("status") not in ("COMPLETED", "IMPLEMENTED_UNTESTED"):
         return
     if acceptance_complete(row):
         record["status"] = row["status"] = "COMPLETED"
@@ -323,7 +329,7 @@ def current_evidence(folder: Path, record: dict, service: str) -> dict:
         row["status"] = "IMPLEMENTED_UNTESTED"
     if incomplete or "STALE" in checks:
         row["reason"] = (
-            "Retest required for incomplete or changed evidence. " + row["reason"]
+            "Retest required for incomplete or changed evidence. " + row.get("reason", "")
         )
     elif row.get("real") == "PASS" and row.get("install_note") == row.get("reason"):
         if row.get("verified_scope"):
@@ -349,7 +355,7 @@ def device_checks(records):
             rec.get("device_scope")
             or rec.get("partial")
             or rec.get("verified_scope")
-            or rec["reason"],
+            or rec.get("reason", ""),
             *(
                 evidence.get(key, "—")
                 for key in (
@@ -429,9 +435,9 @@ def save(all_records=None, *, updated=None, check=False):
 
 
 def _render(all_records, *, updated=None, check=False):
-    raw = {r["id"]: all_records[r["id"]] for r in catalog}
+    raw = {r["id"]: all_records.get(r["id"], {}) for r in catalog}
     extras = {k: v for k, v in all_records.items() if k not in raw}
-    if not extras:
+    if not extras and extra_ledger.is_file():
         extras = json.loads(extra_ledger.read_text())
     service = service_digest()
     if updated is not None:
@@ -484,10 +490,10 @@ def _render(all_records, *, updated=None, check=False):
             item.get("api", "—"),
             item.get("real", "—"),
             item.get("mcp", "—"),
-            item["status"] + " " + item["reason"],
+            item.get("status", "PENDING") + " " + item.get("reason", ""),
         ]
         lines_legacy.append("| " + " | ".join(fields) + " |")
-    counts = Counter(rec["status"] for rec in records.values())
+    counts = Counter(rec.get("status", "PENDING") for rec in records.values())
     tested = sum(
         rec.get("mcp") == "PASS" and rec.get("real") == "PASS"
         for rec in records.values()
@@ -537,12 +543,17 @@ def _render(all_records, *, updated=None, check=False):
             rec.get("status", "PENDING") + " " + rec.get("reason", ""),
         ]
         lines.append("| " + " | ".join(x.replace("|", "&#124;") for x in fields) + " |")
-    for dest, data in [
-        (extra_ledger, json.dumps(extras, indent=2) + "\n"),
-        (ROOT / "legacy/README.md", "\n".join(lines_legacy) + "\n"),
+    targets = [
         (ledger, json.dumps(raw, indent=2) + "\n"),
         (report, "\n".join(lines) + "\n"),
-    ]:
+    ]
+    if (ROOT / "legacy").is_dir():
+        targets = [
+            (extra_ledger, json.dumps(extras, indent=2) + "\n"),
+            (ROOT / "legacy/README.md", "\n".join(lines_legacy) + "\n"),
+            *targets,
+        ]
+    for dest, data in targets:
         if check:
             if not dest.is_file() or dest.read_text() != data:
                 raise SystemExit(f"Regenerate {dest.relative_to(ROOT)}.")

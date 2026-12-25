@@ -2,21 +2,17 @@
 
 ![GNINA Banner](assets/banner.jpg)
 
-GNINA is a deep-learning molecular docking framework that extends AutoDock Vina with 3D convolutional neural network (CNN) scoring functions to improve pose selection and virtual screening enrichment. By evaluating spatial grids of receptor and ligand atoms, it captures non-linear binding-pocket complementarity beyond classical empirical terms.
+**GNINA** is a deep-learning molecular docking framework that extends AutoDock Vina with 3D convolutional neural network (CNN) scoring functions to improve pose selection and binding-affinity estimation. It addresses the limitations of purely empirical docking potentials when ranking ligand conformations in complex protein pockets.
 
-In ZymeKit, this standalone API provides a read-only inspection utility for a local GNINA build: it returns the built-in atom-type table or empirical term-name table, optionally filtered by a name prefix, without requiring a receptor, ligand, or GPU.
-
-**Scientific use cases:**
-- Auditing available atom types and scoring-term names compiled into a local GNINA binary.
-- Verifying build metadata and term definitions offline prior to configuring docking workflows.
-
-The adapter invokes GNINA's two read-only definition flags to retrieve its built-in atom-type definitions and scoring-term names, parsing each table's native text layout and applying any requested prefix filter.
-
-### Empirical and CNN docking scoring
-
-For reference, GNINA combines a physics-inspired empirical docking energy (AutoDock Vina term) with a 3D convolutional neural network (CNN) pose score. For a pose $\mathbf{x}$ with predicted binding probability $p_{\mathrm{CNN}}(\mathbf{x})$, the CNN affinity score is reported alongside the empirical binding score:
+GNINA combines physics-inspired empirical docking energy terms with 3D CNN models trained on voxelized grids of receptor and ligand atom densities. For a candidate pose $\mathbf{x}$, the empirical Vina score is evaluated alongside the CNN pose probability $p_{\mathrm{CNN}}(\mathbf{x})$ and CNN-predicted affinity:
 
 $$\Delta G_{\mathrm{Vina}}(\mathbf{x}) = \sum_{k} w_k\, f_k(\mathbf{x}), \qquad \mathrm{CNNscore}(\mathbf{x}) = p_{\mathrm{CNN}}(\mathbf{x}) \in [0, 1]$$
+
+The framework accepts receptor and ligand structures and supports single-pose scoring, local gradient-based minimization, and full search-box docking on CPU or GPU.
+
+In enzyme discovery and engineering, GNINA is used to rescore and refine substrate or inhibitor poses in catalytic pockets, filter out physically implausible docked conformations, and prioritize active-site mutations or virtual screening hits using combined empirical and deep-learning scores.
+
+**In ZymeKit:** This wrapper executes the local GNINA binary (`gnina`) on inline receptor and ligand PDBQT inputs for CNN pose scoring (`score_only`), local minimization (`minimize`), or search-box docking (`dock`) on CPU or GPU, returning empirical affinity, CNN score, and CNN affinity. It also supports offline inspection of GNINA's built-in `atom_types` and scoring `terms` tables (`query_table`).
 
 ## Installation & Model Weights
 
@@ -35,39 +31,29 @@ Tested build v1.3.3, revision 6fe1ce2. The tested executable SHA-256 is `3340c1f
 
 ## Quickstart
 
-Run via the unified `zymekit` Python API, the `zymekit.py` CLI, the standalone `api.py`, or the interactive `example.ipynb`:
+Run via the unified CLI (`--example` or `--file`) or standalone `api.py`:
+
+```bash
+python zymekit.py run gnina --example
+python zymekit.py run gnina --file tools/molecular_modeling/molecular_docking/gnina/examples/request.json
+```
 
 ```python
 import json
-from pathlib import Path
-import zymekit
+from api import run
 
-req = json.loads(Path("tools/molecular_modeling/molecular_docking/gnina/examples/request.json").read_text(encoding="utf-8"))
-result = zymekit.run("gnina", **req)
+result = run(**json.load(open("examples/request.json")))
+print(result)
 ```
 
-```bash
-python zymekit.py run gnina --input tools/molecular_modeling/molecular_docking/gnina/examples/request.json
-```
+Standalone execution from this toolkit directory:
 
 ```bash
 cd tools/molecular_modeling/molecular_docking/gnina
 python api.py < examples/request.json
 ```
 
-For an interactive walkthrough, open [`example.ipynb`](example.ipynb).
-
-The example queries the Oxygen prefix in the installed program. The [Python example](example.py) and [MCP request](examples/request.json) use the same inputs.
-
-```python
-from api import run
-from example import request
-
-result = run(**request)
-assert result["operation"] == "score_only"
-assert "cnn_score" in result
-```
-
+Interactive walkthrough: [`example.ipynb`](example.ipynb).
 ## Parameters & Outputs
 
 | Argument | Type | Required | Default | Description |
@@ -99,12 +85,18 @@ If table parsing fails, verify the native version. Older builds may not expose t
 
 **Source**:
 - https://github.com/gnina/gnina
-- https://github.com/gnina/gnina/releases
+- https://doi.org/10.1186/s13321-021-00522-2
 
 **Citation**:
 ```bibtex
-@misc{gnina,
-  title = {GNINA},
-  howpublished = {\url{https://github.com/gnina/gnina}}
+@article{mcnutt2021gnina,
+  author = {McNutt, Andrew T. and Francoeur, Paul and Aggarwal, Rishal and Masuda, Tomohide and Meli, Rocco and Ragoza, Matthew and Sunseri, Jocelyn and Koes, David Ryan},
+  title = {{GNINA} 1.0: molecular docking with deep learning},
+  journal = {Journal of Cheminformatics},
+  year = {2021},
+  volume = {13},
+  number = {1},
+  pages = {43},
+  doi = {10.1186/s13321-021-00522-2}
 }
 ```
