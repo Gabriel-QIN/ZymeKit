@@ -1,0 +1,8 @@
+{
+  "annotation_path": "examples/smoke_pul.gff",
+  "candidate_ids": [
+    "cand_xyl_004",
+    "cand_pet_01"
+  ],
+  "window_orfs": 5
+}

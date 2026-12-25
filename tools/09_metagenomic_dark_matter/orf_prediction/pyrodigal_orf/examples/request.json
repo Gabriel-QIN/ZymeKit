@@ -1,0 +1,8 @@
+{
+  "fasta_path": "examples/smoke_contig.fna",
+  "input_type": "nucleotide",
+  "require_complete": true,
+  "min_length_aa": 80,
+  "max_length_aa": 2000,
+  "translation_table": 11
+}

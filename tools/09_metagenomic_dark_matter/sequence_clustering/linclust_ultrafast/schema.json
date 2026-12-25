@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Execute O(N) linear-time protein clustering with MMseqs2 easy-linclust across single or sharded FASTAs to produce non-redundant representatives and cluster compression statistics.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "fasta_path": {"type": ["string", "null"], "default": null, "description": "Input FASTA file path."},
+      "fasta_paths": {"type": ["array", "null"], "default": null, "items": {"type": "string"}, "description": "Sharded multi-FASTA file paths."},
+      "sequences": {"type": ["string", "null"], "default": null, "description": "Inline multi-FASTA text."},
+      "min_seq_id": {"type": "number", "minimum": 0.1, "maximum": 1.0, "default": 0.5},
+      "cov_mode": {"type": "integer", "enum": [0, 1, 2, 3, 4, 5], "default": 0},
+      "coverage": {"type": "number", "minimum": 0.0, "maximum": 1.0, "default": 0.8},
+      "kmer_per_seq": {"type": "integer", "minimum": 5, "maximum": 1000, "default": 21},
+      "min_cluster_size": {"type": "integer", "minimum": 1, "default": 1},
+      "threads": {"type": "integer", "minimum": 1, "maximum": 128, "default": 4},
+      "output_dir": {"type": ["string", "null"], "default": null}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "tool", "backend", "total_sequences", "raw_clusters", "representative_clusters",
+      "compression_ratio", "dark_singleton_clusters", "dark_cluster_fraction",
+      "representatives", "representatives_fasta", "clusters_tsv", "lifecycle_events"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "tool": {"type": "string", "const": "linclust_ultrafast"},
+      "backend": {"type": "string"},
+      "min_seq_id": {"type": "number"},
+      "cov_mode": {"type": "integer"},
+      "coverage": {"type": "number"},
+      "kmer_per_seq": {"type": "integer"},
+      "min_cluster_size": {"type": "integer"},
+      "total_sequences": {"type": "integer"},
+      "raw_clusters": {"type": "integer"},
+      "representative_clusters": {"type": "integer"},
+      "compression_ratio": {"type": "number"},
+      "dark_singleton_clusters": {"type": "integer"},
+      "dark_cluster_fraction": {"type": "number"},
+      "representatives": {"type": "array"},
+      "representatives_fasta": {"type": "string"},
+      "clusters_tsv": {"type": "string"},
+      "lifecycle_events": {"type": "array"}
+    }
+  }
+}

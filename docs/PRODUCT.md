@@ -2,7 +2,7 @@
 
 ## 1. Positioning
 
-**ZymeKit** is a universal computational infrastructure for enzyme discovery and engineering. It unifies **147 specialized computational biology, cheminformatics, quantum chemistry, and deep-learning tools** across **7 scientific modules** behind one typed Python API, one CLI, runnable Jupyter notebooks, and a local Model Context Protocol (MCP) server—while keeping every tool isolated in its own runtime environment.
+**ZymeKit** is a universal computational infrastructure for enzyme discovery and engineering. It unifies **156 specialized computational biology, cheminformatics, quantum chemistry, and deep-learning tools** across **9 scientific modules** behind one typed Python API, one CLI, runnable Jupyter notebooks, and a local Model Context Protocol (MCP) server—while keeping every tool isolated in its own runtime environment.
 
 ## 2. Target Users & Core Use Cases
 
@@ -10,7 +10,7 @@
 - **Protein & metabolic engineers** segmenting multi-domain enzymes (`Merizo`, `Chainsaw`), reconstructing thermostable ancestors (`GRASP`, `FireProt-ASR`), calculating catalytic residue $pK_a$ shifts (`PROPKA3`), scanning surface solubility and N-glycosylation risks (`CamSol`, `NetNGlyc`), engineering disulfide bonds (`Disulfide by Design 2`), scoring mutations (`ProSST`, `GEMME`, `ThermoMPNN`), scaffolding theozymes (`Riff-Diff`), and designing wet-lab mutagenesis/cloning/degenerate primers (`utils_helpers/`).
 - **AI scientific agents & workflow developers** needing deterministic JSON schemas, honest structured failure codes (`BACKEND_UNAVAILABLE`), GPU-0 concurrency isolation, and zero-import-overhead tool discovery over MCP stdio.
 
-## 3. Core Capabilities (7 Modules / 147 Tools)
+## 3. Core Capabilities (9 Modules / 156 Tools)
 
 | Module | Tools | Verified (Reference) | Scientific Coverage |
 | --- | ---: | ---: | --- |
@@ -52,14 +52,14 @@ Every tool in ZymeKit is explicitly categorized by what the wrapper executes loc
 
 | Capability | Tools | Execution Scope |
 | --- | ---: | --- |
-| **Local inference** | 113 | Executes local ML models, bioinformatics binaries, or computational physics/cheminformatics/QM engines. |
+| **Local inference** | 122 | Executes local ML models, bioinformatics binaries, or computational physics/cheminformatics/QM engines. |
 | **Report reader** | 17 | Parses, validates, or summarizes archived outputs, logs, trajectories, or alignment/structure files without running model inference. |
 | **Database lookup** | 15 | Queries curated offline enzyme, family, domain, or biochemical reaction snapshots. |
 | **License required** | 1 | Requires a separate academic or commercial license (`FoldX`) installed locally by the user. |
 | **Catalog entry** | 1 | Tracks catalog metadata and local environment readiness (`RFD4-Proteina`); no executable inference API yet. |
 
-**Reference deployment verification (145 / 147 tools verified on 2026-12-25):**
-- **145 tools** pass local `zymekit verify` on the reference deployment, including all 15 Sequence Analysis tools, all 11 Evolutionary Analysis tools, all 37 Functional Annotation tools, all 24 Structure Analysis tools, all 25 Enzyme Properties tools, 18/19 Protein Engineering tools, and 15/16 Molecular Modeling tools.
+**Reference deployment verification (154 / 156 tools verified on 2026-12-25):**
+- **154 tools** pass local `zymekit verify` on the reference deployment, including all 15 Sequence Analysis tools, all 11 Evolutionary Analysis tools, all 37 Functional Annotation tools, all 24 Structure Analysis tools, all 25 Enzyme Properties tools, 18/19 Protein Engineering tools, 15/16 Molecular Modeling tools, all 3 Wet-Lab DBTL tools, and all 6 Metagenomic Dark Matter tools.
 - **2 tools** remain unverified locally pending external weights/runtime installation:
   - `boltzgen`: external BoltzGen runtime and weights not configured on the reference host (standalone schema and `dry_run` unit tests pass in copy-out verification).
   - `dynamicbind`: `luwei0917/DynamicBind` code, GPU PyTorch/PyG/e3nn environment, and local ESM-2 650M embedding pipeline pass copy-out tests; official `workdir.zip` weights on Zenodo returned an `HTTP 403 /unblock` anti-bot gate, so full diffusion checkpoint verification awaits manual download into `DYNAMICBIND_DATA/workdir/`.
@@ -83,7 +83,7 @@ A typical end-to-end enzyme engineering session follows **Discover -> Choose -> 
 5. **Dock, parameterize, and refine reaction pathways** with **Uni-Dock**, **AmberTools** / **OpenFF Toolkit**, and **xTB**.
 6. **Generate wet-lab constructs** directly with `utils.primer3_mutagenesis`, `utils.cloning_assembly_check`, and `utils.swiftlib_library_design`.
 
-## 9. Complete Method Catalog (147 Tools)
+## 9. Complete Method Catalog (156 Tools)
 
 ### Sequence Analysis (15 tools)
 

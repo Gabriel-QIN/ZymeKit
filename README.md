@@ -3,7 +3,7 @@
 ![ZymeKit Banner](docs/assets/banner.jpg)
 
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)
-![Tools](https://img.shields.io/badge/Tools-147-046e7a.svg)
+![Tools](https://img.shields.io/badge/Tools-156-046e7a.svg)
 ![MCP Ready](https://img.shields.io/badge/MCP-stdio%20server-046e7a.svg)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![GitHub](https://img.shields.io/badge/GitHub-ZymeKit-181717.svg?logo=github)](https://github.com/Gabriel-QIN/ZymeKit)
@@ -11,9 +11,9 @@
 > [!NOTE]
 > **To add a tool, please fork [ZymeKit](https://github.com/Gabriel-QIN/ZymeKit) and open a pull request!** See [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) for layout, testing, and PR conventions, and [`docs/PRODUCT.md`](docs/PRODUCT.md) for the full product overview and capability breakdown.
 
-**ZymeKit** is a universal computational infrastructure for enzyme discovery and engineering. It gives 147 tools across 7 scientific modules a single typed interface while running every tool in its own isolated environment so conflicting dependencies coexist cleanly.
+**ZymeKit** is a universal computational infrastructure for enzyme discovery and engineering. It gives 156 tools across 9 scientific modules a single typed interface while running every tool in its own isolated environment so conflicting dependencies coexist cleanly.
 
-**Capabilities (147 tools, 145 verified on reference):** **Local inference**: 113 · **Report reader**: 17 · **Database lookup**: 15 · **License required**: 1 · **Catalog entry**: 1. Full per-tool matrix: [`docs/capabilities.csv`](docs/capabilities.csv).
+**Capabilities (156 tools, 154 verified on reference):** **Local inference**: 122 · **Report reader**: 17 · **Database lookup**: 15 · **License required**: 1 · **Catalog entry**: 1. Full per-tool matrix: [`docs/capabilities.csv`](docs/capabilities.csv).
 
 Use ZymeKit in five ways:
 - **Python API** (`zymekit`) — call verified tools directly from scripts and pipelines.
@@ -299,11 +299,33 @@ Add the following entry to your MCP client configuration:
 │   └── <a href="tools/molecular_modeling/molecular_interactions/prolif/">prolif/</a>                           # ProLIF — Count ProLIF contacts between two supplied MOL2 or SDF molecules shari...
 └── <a href="tools/molecular_modeling/quantum_chemistry/">quantum_chemistry/</a>
     └── <a href="tools/molecular_modeling/quantum_chemistry/xtb/">xtb/</a>                              # xTB — Run semi-empirical GFN2-xTB, GFN1-xTB, or GFN-FF geometry optimization, s...
+
+<a href="tools/08_wetlab_dbtl/">08_wetlab_dbtl/</a>                            # Wet-lab DBTL assay ingestion, zero-shot calibration, and Bayesian active learning
+├── <a href="tools/08_wetlab_dbtl/assay_standardization/">assay_standardization/</a>
+│   └── <a href="tools/08_wetlab_dbtl/assay_standardization/assay_ingestor/">assay_ingestor/</a>                   # Assay Ingestor — Standardize microplate wet-lab assays against WT and blank controls
+├── <a href="tools/08_wetlab_dbtl/model_calibration/">model_calibration/</a>
+│   └── <a href="tools/08_wetlab_dbtl/model_calibration/zero_shot_calibrator/">zero_shot_calibrator/</a>             # Zero-Shot Calibrator — Benchmark and blend zero-shot predictors with epistasis audit
+└── <a href="tools/08_wetlab_dbtl/active_learning/">active_learning/</a>
+    └── <a href="tools/08_wetlab_dbtl/active_learning/active_learning_bo/">active_learning_bo/</a>               # Active Learning BO — Propose diverse Round-2 plate variants via GP acquisition
+
+<a href="tools/09_metagenomic_dark_matter/">09_metagenomic_dark_matter/</a>                # Metagenomic dark-matter mining from ORF completeness to catalytic novelty auditing
+├── <a href="tools/09_metagenomic_dark_matter/orf_prediction/">orf_prediction/</a>
+│   └── <a href="tools/09_metagenomic_dark_matter/orf_prediction/pyrodigal_orf/">pyrodigal_orf/</a>                    # Pyrodigal ORF Predictor — Metagenomic ORF calling with completeness filtering
+├── <a href="tools/09_metagenomic_dark_matter/sequence_clustering/">sequence_clustering/</a>
+│   └── <a href="tools/09_metagenomic_dark_matter/sequence_clustering/linclust_ultrafast/">linclust_ultrafast/</a>               # Linclust Ultrafast Clustering — Linear-time O(N) sequence redundancy reduction
+├── <a href="tools/09_metagenomic_dark_matter/remote_homology/">remote_homology/</a>
+│   └── <a href="tools/09_metagenomic_dark_matter/remote_homology/prostt5_3di_search/">prostt5_3di_search/</a>               # ProstT5 3Di Remote Search — Direct sequence-to-3Di structural homology screening
+├── <a href="tools/09_metagenomic_dark_matter/domain_segmentation/">domain_segmentation/</a>
+│   └── <a href="tools/09_metagenomic_dark_matter/domain_segmentation/merizo_domain_split/">merizo_domain_split/</a>              # Merizo Domain Splitter — Modular catalytic core isolation from multidomain folds
+├── <a href="tools/09_metagenomic_dark_matter/genomic_context/">genomic_context/</a>
+│   └── <a href="tools/09_metagenomic_dark_matter/genomic_context/operon_pul_context/">operon_pul_context/</a>               # Operon & PUL Context Scanner — Flanking +/-5 ORF operon and PUL synergy scoring
+└── <a href="tools/09_metagenomic_dark_matter/novelty_auditing/">novelty_auditing/</a>
+    └── <a href="tools/09_metagenomic_dark_matter/novelty_auditing/dark_matter_novelty_auditor/">dark_matter_novelty_auditor/</a>      # Dark Matter Novelty Auditor — Four-quadrant novelty, pLDDT, and active-site audit
 </pre>
 
 ### Shared Utilities, Data Analysis & Visualization
 
-Supporting non-tool helpers are organized separately from the 147 scientific toolkits:
+Supporting non-tool helpers are organized separately from the 156 scientific toolkits:
 
 - **[`utils.py`](utils.py) & [`utils_helpers/`](utils_helpers/)** — FASTA/structure I/O (`Bio.PDB`, `biotite`, `gemmi`, `fetch_pdb`, `fetch_cif`, `cif_to_pdb`), sequence filtering/deduplication, codon optimization, reaction lookup, UniProt functional search, and wet-lab mutagenesis/cloning/degenerate-library helpers (`primer3_mutagenesis`, `cloning_assembly_check`, `swiftlib_library_design`).
 - **[`data_utils/`](data_utils/)** — dimensionality reduction (`pca`, `umap`, `tsne`), clustering (`hdbscan`, `kmeans`, `hierarchical_clustering`), vector indexing (`faiss`), and multi-objective ranking (`pareto_ranking`, `topsis`, `weighted_sum`, `reciprocal_rank_fusion`, `maximal_marginal_relevance`, `nsga_ii`, `candidate_subset`).

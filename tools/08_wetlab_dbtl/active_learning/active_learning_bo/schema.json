@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Combine protein embeddings and calibrated zero-shot priors with Gaussian Process or Random Forest Bayesian optimization, catalytic site locks, and MMR diversity constraints to recommend next-round enzyme variants.",
+  "inputs": {
+    "type": "object",
+    "required": ["observed_variants", "candidate_pool"],
+    "additionalProperties": false,
+    "properties": {
+      "observed_variants": {
+        "type": "array",
+        "minItems": 4,
+        "items": {"type": "object"},
+        "description": "Assayed training variants with observed target_metric and optional zero_shot_scores/embeddings."
+      },
+      "candidate_pool": {
+        "type": "array",
+        "minItems": 1,
+        "items": {"type": "object"},
+        "description": "Untested candidate pool with variant_id, mutations, optional sequence/embedding/zero_shot_scores."
+      },
+      "target_metric": {
+        "type": "string",
+        "enum": ["delta_tm_celsius", "tm_celsius", "activity_fold_change", "soluble_fold_change", "soluble_expression"],
+        "default": "delta_tm_celsius",
+        "description": "Target measured property to optimize."
+      },
+      "surrogate_model": {
+        "type": "string",
+        "enum": ["gp", "rf"],
+        "default": "gp",
+        "description": "Surrogate regressor ('gp' Gaussian Process or 'rf' Ensemble Random Forest)."
+      },
+      "acquisition": {
+        "type": "string",
+        "enum": ["ucb", "ei", "pure_exploitation", "multi_objective_pareto"],
+        "default": "ucb",
+        "description": "Bayesian acquisition strategy."
+      },
+      "beta": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0,
+        "default": 1.5,
+        "description": "Exploration weight beta for UCB acquisition."
+      },
+      "n_recommendations": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 96,
+        "default": 8,
+        "description": "Number of next-round plate recommendations to select."
+      },
+      "locked_positions": {
+        "type": ["array", "null"],
+        "default": null,
+        "items": {"type": "integer", "minimum": 1},
+        "description": "1-based catalytic residue positions protected from mutation (e.g., [78, 172] for GH xylanase or [160, 206, 237] for PETase)."
+      },
+      "mmr_lambda": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "default": 0.7,
+        "description": "Trade-off between acquisition score (1.0) and MMR diversity penalty (0.0)."
+      },
+      "embedding_backend": {
+        "type": "string",
+        "enum": ["auto", "physicochemical", "esm2"],
+        "default": "auto",
+        "description": "Sequence embedding strategy ('auto', 'physicochemical', or local 'esm2')."
+      },
+      "consensus_weights": {
+        "type": ["object", "null"],
+        "default": null,
+        "description": "Optional consensus_weights mapping from zero_shot_calibrator."
+      },
+      "output_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional directory to write round_next_plate_recommendations.csv, results.json, and events.ndjson."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "tool",
+      "target_metric",
+      "surrogate_model",
+      "acquisition",
+      "embedding_backend_used",
+      "observed_count",
+      "candidate_pool_count",
+      "excluded_catalytic_count",
+      "recommended_count",
+      "recommendations",
+      "all_candidates_scored",
+      "lifecycle_events"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "tool": {"type": "string", "const": "active_learning_bo"},
+      "target_metric": {"type": "string"},
+      "surrogate_model": {"type": "string"},
+      "acquisition": {"type": "string"},
+      "embedding_backend_used": {"type": "string"},
+      "observed_count": {"type": "integer"},
+      "candidate_pool_count": {"type": "integer"},
+      "catalytic_locked_positions": {"type": "array", "items": {"type": "integer"}},
+      "excluded_catalytic_count": {"type": "integer"},
+      "excluded_catalytic_candidates": {"type": "array"},
+      "recommended_count": {"type": "integer"},
+      "recommendations": {"type": "array", "minItems": 1},
+      "all_candidates_scored": {"type": "array"},
+      "lifecycle_events": {"type": "array"}
+    }
+  }
+}

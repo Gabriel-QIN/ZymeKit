@@ -1,6 +1,6 @@
 # PeSTo
 
-![PeSTo Banner](assets/banner.png)
+![PeSTo Banner](assets/banner.jpg)
 
 **PeSTo** is a parameter-free geometric deep-learning method (Protein Structure Transformer) for predicting protein binding interfaces directly from 3D atomic coordinates across five interaction classes: proteins, DNA/RNA, ions, small-molecule ligands, and lipids. Because it operates directly on raw atom positions without hand-crafted surface meshes, voxel grids, or chemical descriptors, it runs rapidly across diverse folds and oligomeric states.
 
