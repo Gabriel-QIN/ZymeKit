@@ -19,7 +19,7 @@
 | **Functional Annotation** | 37 | 37 | Protein and plastic-degrading families, biosynthetic gene clusters, EC/GO, reaction informatics, sites, mechanisms, and cofactors |
 | **Structure Analysis** | 24 | 24 | 3D structure prediction, structural search and alignment, domain segmentation, geometry quality, pockets/tunnels, interfaces, and metal sites |
 | **Enzyme Properties** | 25 | 25 | Enzyme kinetics (kcat/Km/Ki), specificity, optimal pH and residue pKa, thermostability, solubility, N-glycosylation risk, and localization |
-| **Protein Engineering** | 19 | 18 | Mutation fitness, epistasis and ddG, engineered disulfides, 3D inverse folding, and de novo catalytic-motif/binder design |
+| **Protein Engineering** | 19 | 19 | Mutation fitness, epistasis and ddG, engineered disulfides, 3D inverse folding, and de novo catalytic-motif/binder design |
 | **Molecular Modeling** | 16 | 15 | Rigid and induced-fit docking, ligand force-field parameterization, Poisson-Boltzmann electrostatics, xTB quantum chemistry, dynamics, and MD analysis |
 
 ## 4. Access Modes
@@ -58,10 +58,9 @@ Every tool in ZymeKit is explicitly categorized by what the wrapper executes loc
 | **License required** | 1 | Requires a separate academic or commercial license (`FoldX`) installed locally by the user. |
 | **Catalog entry** | 1 | Tracks catalog metadata and local environment readiness (`RFD4-Proteina`); no executable inference API yet. |
 
-**Reference deployment verification (154 / 156 tools verified on 2026-12-25):**
-- **154 tools** pass local `zymekit verify` on the reference deployment, including all 15 Sequence Analysis tools, all 11 Evolutionary Analysis tools, all 37 Functional Annotation tools, all 24 Structure Analysis tools, all 25 Enzyme Properties tools, 18/19 Protein Engineering tools, 15/16 Molecular Modeling tools, all 3 Wet-Lab DBTL tools, and all 6 Metagenomic Dark Matter tools.
-- **2 tools** remain unverified locally pending external weights/runtime installation:
-  - `boltzgen`: external BoltzGen runtime and weights not configured on the reference host (standalone schema and `dry_run` unit tests pass in copy-out verification).
+**Reference deployment verification (155 / 156 tools verified on 2026-12-26):**
+- **155 tools** pass local `zymekit verify` on the reference deployment, including all 15 Sequence Analysis tools, all 11 Evolutionary Analysis tools, all 37 Functional Annotation tools, all 24 Structure Analysis tools, all 25 Enzyme Properties tools, all 19 Protein Engineering tools, 15/16 Molecular Modeling tools, all 3 Wet-Lab DBTL tools, and all 6 Metagenomic Dark Matter tools.
+- **1 tool** remains unverified locally pending manual weight download:
   - `dynamicbind`: `luwei0917/DynamicBind` code, GPU PyTorch/PyG/e3nn environment, and local ESM-2 650M embedding pipeline pass copy-out tests; official `workdir.zip` weights on Zenodo returned an `HTTP 403 /unblock` anti-bot gate, so full diffusion checkpoint verification awaits manual download into `DYNAMICBIND_DATA/workdir/`.
 
 ## 7. Installation & Onboarding (5 Steps)
@@ -262,7 +261,7 @@ A typical end-to-end enzyme engineering session follows **Discover -> Choose -> 
 
 ## 11. Roadmap
 
-- Activate `boltzgen` (once external runtime/weights are installed) and complete `dynamicbind` checkpoint verification once Zenodo `workdir.zip` is downloaded manually.
+- Complete `dynamicbind` checkpoint verification once Zenodo `workdir.zip` is downloaded manually.
 - Publish tagged GitHub Releases with pinned schema manifests and optional PyPI packaging for the core CLI/client layer.
 
 ## 12. Licensing & Citation
