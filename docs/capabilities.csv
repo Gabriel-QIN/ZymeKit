@@ -107,7 +107,7 @@ unzipro,unZipro,Protein Engineering,inverse_folding,Local inference,CPU · GPU,y
 rfdiffusion,RFdiffusion,Protein Engineering,protein_design,Local inference,CPU · GPU,yes,2026-12-24
 rfd4_proteina,RFD4-Proteina,Protein Engineering,protein_design,Catalog entry,CPU · GPU,yes,2026-12-25
 bindcraft2,BindCraft2,Protein Engineering,protein_design,Local inference,CPU · GPU,yes,2026-12-25
-boltzgen,BoltzGen,Protein Engineering,protein_design,Local inference,CPU,no,
+boltzgen,BoltzGen,Protein Engineering,protein_design,Local inference,CPU · GPU,yes,2026-12-26
 autodock_vina,AutoDock Vina,Molecular Modeling,molecular_docking,Local inference,CPU,yes,2026-12-23
 gnina,GNINA,Molecular Modeling,molecular_docking,Local inference,CPU · GPU,yes,2026-12-24
 plip,PLIP,Molecular Modeling,molecular_interactions,Report reader,CPU,yes,2026-12-18

@@ -15,7 +15,7 @@
 
 **ZymeKit** is a universal computational infrastructure for enzyme discovery and engineering. It gives 156 tools across 9 scientific modules a single typed interface while running every tool in its own isolated environment so conflicting dependencies coexist cleanly.
 
-**Capabilities (156 tools, 154 verified on reference):** **Local inference**: 122 · **Report reader**: 17 · **Database lookup**: 15 · **License required**: 1 · **Catalog entry**: 1. Full per-tool matrix: [`docs/capabilities.csv`](docs/capabilities.csv).
+**Capabilities (156 tools, 155 verified on reference):** **Local inference**: 122 · **Report reader**: 17 · **Database lookup**: 15 · **License required**: 1 · **Catalog entry**: 1. Full per-tool matrix: [`docs/capabilities.csv`](docs/capabilities.csv).
 
 Use ZymeKit in five ways:
 - **Python API** (`zymekit`) — call verified tools directly from scripts and pipelines.
