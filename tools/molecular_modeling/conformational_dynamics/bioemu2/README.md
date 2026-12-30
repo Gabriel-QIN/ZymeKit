@@ -12,7 +12,7 @@ Its native trajectory export pairs a single-model PDBx/mmCIF topology file (coor
 
 In enzyme discovery and engineering, BioEmu2 ensembles support exploring ligand-bound and multi-chain conformational states, inspecting active-site dynamics, and validating generated trajectory exports before free-energy or interaction profiling.
 
-**In ZymeKit:** This wrapper is a trajectory reader and validator only: it inspects an existing inline PDBx/mmCIF topology and Base64-encoded binary XTC trajectory on CPU using Biotite and MDTraj, verifies every frame's completeness and finite coordinates, and reports atom and frame counts, strided Cartesian bounds, and the maximum first-frame difference against the topology. It performs no BioEmu2 model inference or conformational sampling.
+**In ZymeKit:** Runs local **BioEmu2** (`bioemu2-preview`) GPU inference for equilibrium conformational ensemble sampling (`operation="sample_equilibrium"`) and single-structure prediction (`operation="predict_structure"`) with offline single-sequence or local A3M MSAs, plus asset verification (`operation="check_assets"`) and backward-compatible mmCIF/XTC trajectory validation (`operation="inspect_trajectory"`).
 
 ## Installation & Model Weights
 

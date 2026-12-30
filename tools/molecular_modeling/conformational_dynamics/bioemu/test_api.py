@@ -57,5 +57,16 @@ def test_upstream_parity():
         ]
 
 
+def test_check_assets():
+    res = run(operation="check_assets")
+    assert res["model"] == "BioEmu"
+    assert res["bioemu_installed"] is True
+    assert res["checkpoint_exists"] is True
+    assert res["colabfold_params_available"] is True
+    assert res["ready"] is True
+
+
 if __name__ == "__main__":
     test_real()
+    test_check_assets()
+    print("PASS")

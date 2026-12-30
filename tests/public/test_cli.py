@@ -38,6 +38,9 @@ def test_cli_info_blastp_json() -> None:
 
 
 def test_cli_version() -> None:
+    import tomllib
+
+    expected = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
     proc = subprocess.run(
         [sys.executable, str(ROOT / "zymekit.py"), "--version"],
         cwd=ROOT,
@@ -46,4 +49,4 @@ def test_cli_version() -> None:
         check=False,
     )
     assert proc.returncode == 0, proc.stderr or proc.stdout
-    assert proc.stdout.strip() == "zymekit 0.2.0"
+    assert proc.stdout.strip() == f"zymekit {expected}"

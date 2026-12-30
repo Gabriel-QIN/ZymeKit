@@ -83,6 +83,10 @@ def _reason(key: str) -> str | None:
     folder = _folders[key]
     record = _audit.get(key, {})
     if record.get("real") != "PASS":
+        if key in runtime.INSTANT_TOOLS and not _profiles.get(key):
+            return runtime.unavailable_reason(
+                key, folder=folder, profile={"python": sys.executable}
+            )
         reason = record.get("reason")
         if isinstance(reason, str) and reason.strip():
             return reason
@@ -120,7 +124,8 @@ def _summary(key: str) -> dict:
         "module": row.get("module", "Legacy"),
         "deployed": not reason,
         "description": reason or spec["description"],
-        "status": record.get("status", "PENDING"),
+        "status": record.get("status")
+        or ("INSTANT" if (not reason and key in runtime.INSTANT_TOOLS) else "PENDING"),
     }
     if reason:
         result["unavailable_reason"] = reason
@@ -348,7 +353,7 @@ class Scheduler:
                 key,
                 resolved_device,
                 folder=_folders[key],
-                profile=_profiles[key],
+                profile=_profiles.get(key, {}),
             )
             async with AsyncExitStack() as stack:
                 if env["CUDA_VISIBLE_DEVICES"]:

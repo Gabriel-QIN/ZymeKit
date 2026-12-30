@@ -98,7 +98,17 @@ def test_invalid() -> None:
         assert not response["ok"] and message in response["error"], response
 
 
+def test_check_assets() -> None:
+    res = run(operation="check_assets")
+    assert res["model"] == "BioEmu2"
+    assert res["bioemu2_installed"] is True
+    assert res["checkpoint_exists"] is True
+    assert res["ready"] is True
+
+
 if __name__ == "__main__":
     test_real()
     test_small_xtc()
     test_invalid()
+    test_check_assets()
+    print("PASS")
