@@ -1,0 +1,60 @@
+{
+  "description": "Predict protein melting temperature (Tm, in degrees Celsius) under whole-cell ('Cell') or cell-lysate ('Lysate') measurement conditions using DeepSTABp (ProtT5-XL-UniRef50 embeddings + MLP).",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["sequence"],
+    "properties": {
+      "sequence": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096,
+        "description": "Single amino-acid sequence (1 to 4,096 residues after whitespace removal)."
+      },
+      "growth_temp": {
+        "type": "number",
+        "minimum": -20.0,
+        "maximum": 130.0,
+        "default": 37.0,
+        "description": "Organism optimal growth temperature in degrees Celsius."
+      },
+      "mt_mode": {
+        "type": "string",
+        "enum": ["Lysate", "Cell"],
+        "default": "Lysate",
+        "description": "Measurement condition ('Lysate' for cell-lysate or 'Cell' for whole-cell)."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "auto",
+        "description": "Compute device for ProtT5 embedding extraction and MLP inference."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "model",
+      "inference_executed",
+      "device",
+      "sequence_length",
+      "growth_temp_c",
+      "mt_mode",
+      "predicted_tm_c",
+      "unit"
+    ],
+    "properties": {
+      "model": {"type": "string"},
+      "inference_executed": {"const": true},
+      "device": {"type": "string", "enum": ["cpu", "cuda"]},
+      "sequence_length": {"type": "integer", "minimum": 1},
+      "growth_temp_c": {"type": "number"},
+      "mt_mode": {"type": "string", "enum": ["Lysate", "Cell"]},
+      "predicted_tm_c": {"type": "number"},
+      "unit": {"const": "degC"}
+    }
+  },
+  "assets": []
+}

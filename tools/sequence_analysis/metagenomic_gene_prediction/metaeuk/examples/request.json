@@ -1,0 +1,13 @@
+{
+  "contigs_path": "examples/contigs.fna",
+  "targets_path": "examples/targets.faa",
+  "sensitivity": 4.0,
+  "evalue": 0.001,
+  "target_cov": 0.5,
+  "min_length": 15,
+  "max_intron": 10000,
+  "min_intron": 15,
+  "translation_table": 1,
+  "allow_overlap": false,
+  "threads": 4
+}

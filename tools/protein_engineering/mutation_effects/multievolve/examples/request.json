@@ -1,0 +1,23 @@
+{
+  "wt_sequence": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG",
+  "mode": "train_and_score",
+  "encoding": "onehot",
+  "ensemble_size": 5,
+  "epochs": 150,
+  "device": "auto",
+  "training_variants": [
+    {"mutations": [], "score": 0.0},
+    {"mutations": ["M1A"], "score": -0.2},
+    {"mutations": ["Q2K"], "score": 0.3},
+    {"mutations": ["I3V"], "score": 0.1},
+    {"mutations": ["M1A", "Q2K"], "score": 0.9},
+    {"mutations": ["Q2K", "I3V"], "score": 0.25},
+    {"mutations": ["M1A", "I3V"], "score": -0.05}
+  ],
+  "candidate_variants": [
+    ["M1A", "Q2K", "I3V"],
+    ["M1A", "Q2K"],
+    ["Q2K", "I3V"],
+    ["M1A", "I3V"]
+  ]
+}

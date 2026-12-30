@@ -1,0 +1,8 @@
+{
+  "pdb_path": "examples/1ubi.pdb",
+  "chain": "A",
+  "mutations": ["P19S", "E24D", "A28S", "M1A", "P19S:E24D"],
+  "msa_path": "examples/1ubi_homologs.a2m",
+  "alpha": 0.7,
+  "device": "auto"
+}

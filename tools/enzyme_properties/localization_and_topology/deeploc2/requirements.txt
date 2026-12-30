@@ -1,0 +1,4 @@
+# DeepLoc 2.1 is license-gated and distributed directly by DTU Health Tech.
+# Obtain the official tarball from https://services.healthtech.dtu.dk/services/DeepLoc-2.1/
+# and install it with: pip install DeepLoc-2.1.0.tar.gz
+python>=3.10

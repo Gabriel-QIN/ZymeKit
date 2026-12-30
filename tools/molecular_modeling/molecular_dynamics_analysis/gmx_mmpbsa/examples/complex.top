@@ -1,0 +1,34 @@
+;
+;	File 'complex.top' was generated
+;	By user: zhqin (1002)
+;	On host: A100
+;	At date: Wed Dec 30 00:43:09 2026
+;
+;	This is a standalone topology file
+;
+;	Created by:
+;	              :-) GROMACS - gmx pdb2gmx, 2026.3-conda_forge (-:
+;	
+;	Executable:   /data2026/public/ZymeScientist/environments/gmx_mmpbsa/bin.AVX2_256/gmx
+;	Data prefix:  /data2026/public/ZymeScientist/environments/gmx_mmpbsa
+;	Working dir:  /data2026/zhqin/ZymeScientist_dev/enzyme-tools/tools/molecular_modeling/molecular_dynamics_analysis/gmx_mmpbsa/examples
+;	Command line:
+;	  gmx pdb2gmx -f complex.pdb -o complex.gro -p complex.top -ignh -ff amber99sb-ildn -water none
+;	Force field was read from the standard GROMACS share directory.
+;
+
+; Include forcefield parameters
+#include "amber99sb-ildn.ff/forcefield.itp"
+
+; Include chain topologies
+#include "complex_Protein_chain_A.itp"
+#include "complex_Protein_chain_B.itp"
+
+[ system ]
+; Name
+Protein
+
+[ molecules ]
+; Compound        #mols
+Protein_chain_A     1
+Protein_chain_B     1

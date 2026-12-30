@@ -1,0 +1,14 @@
+{
+  "receptor_path": "examples/papain_1ppn.pdb",
+  "ligand_smiles": "CCSCCC(=O)Nc1ccccc1",
+  "reactive_residue": "A:CYS:25",
+  "mode": "covalent",
+  "tether_smarts": "[CH3][CH2]S",
+  "tether_atom_indices": [0, 1],
+  "size": [20.0, 20.0, 20.0],
+  "exhaustiveness": 4,
+  "num_modes": 5,
+  "cpu": 2,
+  "seed": 42,
+  "include_poses_pdbqt": false
+}

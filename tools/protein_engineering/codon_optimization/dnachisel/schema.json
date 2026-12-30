@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Host-specific codon optimization for wet-lab gene synthesis using DNA Chisel with restriction-site avoidance, sliding-window GC constraints, homopolymer limits, and verified amino acid translation.",
+  "inputs": {
+    "type": "object",
+    "required": ["protein_sequence"],
+    "additionalProperties": false,
+    "properties": {
+      "protein_sequence": {
+        "type": "string",
+        "minLength": 5,
+        "description": "Target amino acid sequence (1-letter IUPAC codes; optional FASTA header or trailing '*' stop)."
+      },
+      "host": {
+        "type": "string",
+        "default": "e_coli",
+        "description": "Expression host alias or codon table name (e.g. 'e_coli', 'p_pastoris', 's_cerevisiae', 'b_subtilis', 'h_sapiens')."
+      },
+      "avoid_restriction_sites": {
+        "type": ["array", "null"],
+        "default": ["BsaI", "BsmBI", "EcoRI", "BamHI", "XhoI", "NdeI"],
+        "items": {"type": "string"},
+        "description": "Restriction enzyme names (Bio.Restriction) or raw DNA motifs to eliminate from both strands."
+      },
+      "gc_min": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "default": 0.4,
+        "description": "Minimum GC fraction allowed in each sliding window."
+      },
+      "gc_max": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "default": 0.65,
+        "description": "Maximum GC fraction allowed in each sliding window."
+      },
+      "gc_window": {
+        "type": "integer",
+        "minimum": 10,
+        "default": 50,
+        "description": "Sliding window length (bp) for GC content enforcement."
+      },
+      "max_homopolymer": {
+        "type": "integer",
+        "minimum": 3,
+        "default": 6,
+        "description": "Maximum allowed length of consecutive identical nucleotides (A/T/C/G)."
+      },
+      "add_stop_codon": {
+        "type": "boolean",
+        "default": true,
+        "description": "Whether to append a host-preferred stop codon at the 3' end."
+      },
+      "optimization_method": {
+        "type": "string",
+        "enum": ["use_best_codon", "match_codon_usage", "harmonize_rca"],
+        "default": "use_best_codon",
+        "description": "DNA Chisel CodonOptimize objective strategy."
+      },
+      "seed": {
+        "type": "integer",
+        "default": 42,
+        "description": "Random seed for deterministic sequence optimization."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "tool",
+      "host",
+      "codon_table",
+      "optimization_method",
+      "protein_length",
+      "dna_length",
+      "has_stop_codon",
+      "optimized_dna",
+      "translated_protein",
+      "translation_identity",
+      "gc_content",
+      "cai_score",
+      "max_homopolymer_found",
+      "avoided_patterns_remaining",
+      "constraints_passed",
+      "constraints_summary",
+      "objectives_summary"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "tool": {"type": "string", "const": "dnachisel"},
+      "host": {"type": "string"},
+      "codon_table": {"type": "string"},
+      "optimization_method": {"type": "string"},
+      "protein_length": {"type": "integer"},
+      "dna_length": {"type": "integer"},
+      "has_stop_codon": {"type": "boolean"},
+      "optimized_dna": {"type": "string"},
+      "translated_protein": {"type": "string"},
+      "translation_identity": {"type": "number"},
+      "gc_content": {"type": "number"},
+      "cai_score": {"type": "number"},
+      "max_homopolymer_found": {"type": "integer"},
+      "avoided_patterns_remaining": {"type": "object"},
+      "constraints_passed": {"type": "boolean"},
+      "constraints_summary": {"type": "string"},
+      "objectives_summary": {"type": "string"}
+    }
+  }
+}

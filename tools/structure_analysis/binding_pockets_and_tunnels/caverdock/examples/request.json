@@ -1,0 +1,15 @@
+{
+  "receptor_path": "examples/receptor.pdbqt",
+  "ligand_path": "examples/ligand.pdbqt",
+  "tunnel_path": "examples/tunnel1_fast.dsd",
+  "direction": "out",
+  "mode": "lb",
+  "center": [2.5213, 65.5242, 67.6543],
+  "size": [29.0, 31.0, 33.0],
+  "exhaustiveness": 1,
+  "mpi_procs": 4,
+  "multiple_search": 3,
+  "seed": 42,
+  "include_trajectory_pdbqt": false,
+  "timeout": 180
+}

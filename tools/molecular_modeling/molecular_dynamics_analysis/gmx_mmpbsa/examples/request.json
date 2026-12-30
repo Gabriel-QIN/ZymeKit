@@ -1,0 +1,18 @@
+{
+  "structure_path": "examples/complex.tpr",
+  "index_path": "examples/index.ndx",
+  "trajectory_path": "examples/traj.xtc",
+  "topology_path": "examples/complex.top",
+  "complex_groups": [0, 1],
+  "method": "gb",
+  "startframe": 1,
+  "endframe": 3,
+  "interval": 1,
+  "temperature": 298.15,
+  "igb": 5,
+  "saltcon": 0.15,
+  "forcefield": "oldff/leaprc.ff99SB",
+  "decomp": true,
+  "print_res": "within 8",
+  "threads": 2
+}

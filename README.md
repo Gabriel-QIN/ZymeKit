@@ -5,7 +5,6 @@
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)
 [![PyPI version](https://img.shields.io/pypi/v/zymekit.svg)](https://pypi.org/project/zymekit/)
 [![GitHub release](https://img.shields.io/github/v/release/Gabriel-QIN/ZymeKit.svg)](https://github.com/Gabriel-QIN/ZymeKit/releases)
-![Tools](https://img.shields.io/badge/Tools-156-046e7a.svg)
 ![MCP Ready](https://img.shields.io/badge/MCP-stdio%20server-046e7a.svg)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![GitHub](https://img.shields.io/badge/GitHub-ZymeKit-181717.svg?logo=github)](https://github.com/Gabriel-QIN/ZymeKit)
@@ -13,16 +12,13 @@
 > [!NOTE]
 > **To add a tool, please fork [ZymeKit](https://github.com/Gabriel-QIN/ZymeKit) and open a pull request!** See [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) for layout, testing, and PR conventions, and [`docs/PRODUCT.md`](docs/PRODUCT.md) for the full product overview and capability breakdown.
 
-**ZymeKit** is a universal computational infrastructure for enzyme discovery and engineering. It gives 156 tools across 9 scientific modules a single typed interface while running every tool in its own isolated environment so conflicting dependencies coexist cleanly.
+**ZymeKit** is a universal computational infrastructure for enzyme discovery and engineering. It gives tools across 9 scientific modules a single typed interface while running every tool in its own isolated environment so conflicting dependencies coexist cleanly.
 
-**Capabilities (156 tools, 155 verified on reference):** **Local inference**: 122 · **Report reader**: 17 · **Database lookup**: 15 · **License required**: 1 · **Catalog entry**: 1. Full per-tool matrix: [`docs/capabilities.csv`](docs/capabilities.csv).
-
-Use ZymeKit in five ways:
+Use ZymeKit in four ways:
 - **Python API** (`zymekit`) — call verified tools directly from scripts and pipelines.
 - **Command Line** (`python zymekit.py` / `zymekit`) — `list`, `search`, `info`, `verify`, and `run` with `--example`, `--file`, `--device auto`, and `--batch-size auto`.
 - **Jupyter Notebooks** (`example.ipynb`) — runnable walkthroughs with environment setup, schema inspection, and single/batch examples.
 - **MCP Server** (`server.py`) — expose verified local tools over stdio to Claude, Cursor, Antigravity, or any Model Context Protocol client.
-- **Shared Utilities** (`utils.py`, `utils_helpers/`, `data_utils/`, `visualization/`) — FASTA/structure I/O, mutagenesis/cloning/degenerate-library design, clustering, multi-objective ranking, and structure/alignment visualization.
 
 ## Setup
 
@@ -334,7 +330,7 @@ Add the following entry to your MCP client configuration:
 
 ### Shared Utilities, Data Analysis & Visualization
 
-Supporting non-tool helpers are organized separately from the 156 scientific toolkits:
+Supporting non-tool helpers are organized separately from the scientific toolkits:
 
 - **[`utils.py`](utils.py) & [`utils_helpers/`](utils_helpers/)** — FASTA/structure I/O (`Bio.PDB`, `biotite`, `gemmi`, `fetch_pdb`, `fetch_cif`, `cif_to_pdb`), sequence filtering/deduplication, codon optimization, reaction lookup, UniProt functional search, and wet-lab mutagenesis/cloning/degenerate-library helpers (`primer3_mutagenesis`, `cloning_assembly_check`, `swiftlib_library_design`).
 - **[`data_utils/`](data_utils/)** — dimensionality reduction (`pca`, `umap`, `tsne`), clustering (`hdbscan`, `kmeans`, `hierarchical_clustering`), vector indexing (`faiss`), and multi-objective ranking (`pareto_ranking`, `topsis`, `weighted_sum`, `reciprocal_rank_fusion`, `maximal_marginal_relevance`, `nsga_ii`, `candidate_subset`).

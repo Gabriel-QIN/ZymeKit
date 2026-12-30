@@ -1,0 +1,9 @@
+{
+  "operation": "extract_contacts",
+  "confidences_path": "examples/tada8e_dimer_rna_confidences.json",
+  "protein_chains": ["A"],
+  "nucleic_chains": ["C"],
+  "top_n": 3,
+  "top_k_residues": 10,
+  "min_cp_threshold": 0.2
+}

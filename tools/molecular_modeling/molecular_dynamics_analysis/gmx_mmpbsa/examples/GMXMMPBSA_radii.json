@@ -1,0 +1,78 @@
+{
+  "components": {
+    "complex": {
+      "RADIUS_SET": "ArgH and AspGluO modified Bondi2 radii (mbondi3)",
+      "assignment_route": "parmed_ChRad",
+      "atom_count": 61,
+      "atom_representation": "all_atom",
+      "component": "complex",
+      "effective_radius_set": "mbondi3",
+      "effective_radius_source": "PBRadii applied through ParmEd ChRad",
+      "flag_counts": {},
+      "gb_model": "igb=5",
+      "gbnsr6_model": null,
+      "input_pbradii_applied": true,
+      "models": {
+        "gb": "igb=5"
+      },
+      "parmed_version": "4.3.1",
+      "pb_model": null,
+      "radii_sha256": "4bf57083070005fb7b9396f485af0c94fbf1a7481c51a6b51e87f6aeca89a6cc",
+      "requested_radius_set": "mbondi3",
+      "screen_sha256": "304a8d957ce01bbb6ed3eebab7f7a96074afb06a080c9cff58bd695475282840",
+      "source_force_field_family": "amber"
+    },
+    "ligand": {
+      "RADIUS_SET": "ArgH and AspGluO modified Bondi2 radii (mbondi3)",
+      "assignment_route": "parmed_ChRad",
+      "atom_count": 20,
+      "atom_representation": "all_atom",
+      "component": "ligand",
+      "effective_radius_set": "mbondi3",
+      "effective_radius_source": "PBRadii applied through ParmEd ChRad",
+      "flag_counts": {},
+      "gb_model": "igb=5",
+      "gbnsr6_model": null,
+      "input_pbradii_applied": true,
+      "models": {
+        "gb": "igb=5"
+      },
+      "parmed_version": "4.3.1",
+      "pb_model": null,
+      "radii_sha256": "619320f28789284974277a55d133aa6a2c0e58af69fa52c9d0590cd08315aaca",
+      "requested_radius_set": "mbondi3",
+      "screen_sha256": "de8ed6f698efb84b7322a9f369e4de131242f509cf62cb6e96996ee4df16998a",
+      "source_force_field_family": "amber"
+    },
+    "receptor": {
+      "RADIUS_SET": "ArgH and AspGluO modified Bondi2 radii (mbondi3)",
+      "assignment_route": "parmed_ChRad",
+      "atom_count": 41,
+      "atom_representation": "all_atom",
+      "component": "receptor",
+      "effective_radius_set": "mbondi3",
+      "effective_radius_source": "PBRadii applied through ParmEd ChRad",
+      "flag_counts": {},
+      "gb_model": "igb=5",
+      "gbnsr6_model": null,
+      "input_pbradii_applied": true,
+      "models": {
+        "gb": "igb=5"
+      },
+      "parmed_version": "4.3.1",
+      "pb_model": null,
+      "radii_sha256": "5de5638cb0cdfb65ebbbfd66632637774062c19807b1f2ee8967435483b54c4b",
+      "requested_radius_set": "mbondi3",
+      "screen_sha256": "4a8cf715dbd9e2a4bfbdd28666c899c213eb5b669112a76b10ae4737ee1701f7",
+      "source_force_field_family": "amber"
+    }
+  },
+  "input_pbradii_semantics": "requested value was applied while preparing the generated topology",
+  "models": {
+    "gb": "igb=5"
+  },
+  "prepared_topologies": {},
+  "requested_radius_set": "mbondi3",
+  "schema_version": 1,
+  "source_force_field_override": "auto"
+}

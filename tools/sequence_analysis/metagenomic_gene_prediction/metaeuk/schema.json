@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Predict eukaryotic protein-coding genes, spliced exon-intron structures, and translated protein sequences from metagenomic contigs using MetaEuk easy-predict.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+      "contigs_fasta": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Inline nucleotide contig FASTA text (mutually exclusive with contigs_path)."
+      },
+      "contigs_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to a nucleotide contig FASTA file relative to cwd or toolkit directory."
+      },
+      "targets_fasta": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Inline reference protein FASTA text (mutually exclusive with targets_path)."
+      },
+      "targets_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to a reference protein FASTA file relative to cwd or toolkit directory."
+      },
+      "sensitivity": {
+        "type": "number",
+        "minimum": 1.0,
+        "maximum": 7.5,
+        "default": 4.0,
+        "description": "MMseqs2 search sensitivity (1.0 faster, 4.0 fast, 7.5 sensitive)."
+      },
+      "evalue": {
+        "type": "number",
+        "exclusiveMinimum": 0.0,
+        "default": 0.001,
+        "description": "Maximum combined E-value for a predicted gene (--metaeuk-eval)."
+      },
+      "target_cov": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "default": 0.5,
+        "description": "Minimum fraction of reference protein covered by combined exons (--metaeuk-tcov)."
+      },
+      "min_length": {
+        "type": "integer",
+        "minimum": 5,
+        "maximum": 5000,
+        "default": 15,
+        "description": "Minimum codon count in candidate open reading frames."
+      },
+      "max_intron": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 10000,
+        "description": "Maximum allowed intron length in nucleotides."
+      },
+      "min_intron": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 15,
+        "description": "Minimum allowed intron length in nucleotides."
+      },
+      "translation_table": {
+        "type": "integer",
+        "enum": [1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 21, 22, 23, 24, 25],
+        "default": 1,
+        "description": "NCBI genetic code translation table (1 = canonical eukaryotic)."
+      },
+      "allow_overlap": {
+        "type": "boolean",
+        "default": false,
+        "description": "Allow overlapping predictions on the same strand (--overlap 1)."
+      },
+      "threads": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 64,
+        "default": 4,
+        "description": "Number of CPU threads passed to MetaEuk."
+      },
+      "timeout": {
+        "type": "integer",
+        "minimum": 10,
+        "maximum": 3600,
+        "default": 300,
+        "description": "Subprocess timeout in seconds."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "backend",
+      "backend_version",
+      "num_contigs",
+      "num_targets",
+      "num_predictions",
+      "predictions",
+      "gff"
+    ],
+    "properties": {
+      "backend": {"type": "string", "const": "metaeuk"},
+      "backend_version": {"type": "string"},
+      "num_contigs": {"type": "integer", "minimum": 1},
+      "num_targets": {"type": "integer", "minimum": 1},
+      "num_predictions": {"type": "integer", "minimum": 0},
+      "predictions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "target_id",
+            "contig_id",
+            "strand",
+            "score",
+            "evalue",
+            "num_exons",
+            "start_0based",
+            "end_0based",
+            "exons",
+            "length_aa",
+            "protein_sequence",
+            "codon_sequence"
+          ],
+          "properties": {
+            "target_id": {"type": "string"},
+            "contig_id": {"type": "string"},
+            "strand": {"type": "string", "enum": ["+", "-"]},
+            "score": {"type": "number"},
+            "evalue": {"type": "number"},
+            "num_exons": {"type": "integer", "minimum": 1},
+            "start_0based": {"type": "integer", "minimum": 0},
+            "end_0based": {"type": "integer", "minimum": 0},
+            "exons": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "start_0based",
+                  "start_no_intron_0based",
+                  "end_0based",
+                  "end_no_intron_0based",
+                  "length_nt",
+                  "length_no_intron_nt"
+                ],
+                "properties": {
+                  "start_0based": {"type": "integer", "minimum": 0},
+                  "start_no_intron_0based": {"type": "integer", "minimum": 0},
+                  "end_0based": {"type": "integer", "minimum": 0},
+                  "end_no_intron_0based": {"type": "integer", "minimum": 0},
+                  "length_nt": {"type": "integer", "minimum": 1},
+                  "length_no_intron_nt": {"type": "integer", "minimum": 1}
+                }
+              }
+            },
+            "length_aa": {"type": "integer", "minimum": 1},
+            "protein_sequence": {"type": "string"},
+            "codon_sequence": {"type": "string"}
+          }
+        }
+      },
+      "gff": {"type": "string"}
+    }
+  },
+  "assets": [],
+  "binaries": ["metaeuk"]
+}

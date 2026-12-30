@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Open Source Translation Initiation Rates (OSTIR) predictor for bacterial (E. coli) RBS strength and start-codon thermodynamic free energies using ViennaRNA.",
+  "inputs": {
+    "type": "object",
+    "required": ["sequence"],
+    "additionalProperties": false,
+    "properties": {
+      "sequence": {
+        "type": "string",
+        "minLength": 10,
+        "description": "DNA or mRNA sequence covering the 5' UTR / RBS and coding start region (FASTA headers allowed)."
+      },
+      "name": {
+        "type": "string",
+        "default": "construct",
+        "description": "Name label for the expression construct."
+      },
+      "anti_sd": {
+        "type": ["string", "null"],
+        "description": "Optional 16S rRNA anti-Shine-Dalgarno sequence (defaults to E. coli 'ACCUCCUUA')."
+      },
+      "start": {
+        "type": ["integer", "null"],
+        "minimum": 0,
+        "description": "Optional 0-based start coordinate limiting start-codon scanning."
+      },
+      "end": {
+        "type": ["integer", "null"],
+        "minimum": 1,
+        "description": "Optional 0-based exclusive end coordinate limiting start-codon scanning."
+      },
+      "threads": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1,
+        "description": "Number of worker threads for OSTIR."
+      },
+      "circular": {
+        "type": "boolean",
+        "default": false,
+        "description": "Treat the input sequence as circular."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "tool",
+      "backend",
+      "name",
+      "sequence_length",
+      "n_start_codons",
+      "top_site",
+      "predictions"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "tool": {"type": "string", "const": "ostir"},
+      "backend": {"type": "string", "const": "ostir/viennarna"},
+      "name": {"type": "string"},
+      "sequence_length": {"type": "integer"},
+      "n_start_codons": {"type": "integer"},
+      "top_site": {"type": ["object", "null"]},
+      "predictions": {"type": "array"}
+    }
+  }
+}

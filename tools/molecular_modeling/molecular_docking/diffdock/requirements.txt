@@ -1,0 +1,10 @@
+# Candidate existing environment:
+# /data2026/public/ZymeScientist/environments/dynamicbind
+torch>=2.0
+torch-geometric
+e3nn
+rdkit
+pyyaml
+pandas
+scipy
+prody

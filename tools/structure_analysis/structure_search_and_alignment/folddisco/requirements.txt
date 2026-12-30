@@ -1,0 +1,2 @@
+# Folddisco is a precompiled Rust binary installed via install.sh.
+# No third-party Python packages are required by api.py (Python stdlib only).

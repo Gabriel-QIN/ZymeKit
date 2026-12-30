@@ -1,0 +1,7 @@
+{
+  "input_pdb": "examples/dnHEM1.pdb",
+  "ligand_file": ["HEM:examples/HEM.mol2"],
+  "nsamples": 2,
+  "rerank": "prmsd",
+  "device": "cuda"
+}

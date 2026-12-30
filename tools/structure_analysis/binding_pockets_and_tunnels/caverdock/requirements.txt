@@ -1,0 +1,1 @@
+# CaverDock is distributed as a precompiled Linux C++/MPI binary (no extra Python packages required).

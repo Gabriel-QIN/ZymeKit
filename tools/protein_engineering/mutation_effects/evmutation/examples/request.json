@@ -1,0 +1,10 @@
+{
+  "msa_text": ">WT\nACDEFGHIKL\n>S1\nGCDEFGHIKM\n>S2\nGCDEFGHIKM\n>S3\nACDEFGHIKL\n>S4\nGCDEFGHIKM\n>S5\nACDEFGHIKL\n>S6\nGCDEFGHIKM\n>S7\nACDEFGHIKL\n>S8\nGCDEFGHIKM\n>S9\nACDEFGHIKL\n>S10\nGCDEFGHIKM\n>S11\nACDEFGHIKL\n>S12\nGCDEFGHIKM\n>S13\nACDEFGHIKL\n>S14\nGCDEFGHIKM\n>S15\nACDEFGHIKL\n>S16\nGCDEFGHIKM\n",
+  "mutations": ["A1G", "L10M", "A1G:L10M"],
+  "theta": 0.1,
+  "lambda_h": 0.01,
+  "lambda_e": 2.0,
+  "max_iter": 100,
+  "ncores": 2,
+  "top_couplings": 5
+}

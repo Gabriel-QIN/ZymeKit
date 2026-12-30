@@ -1,0 +1,172 @@
+{
+  "description": "Compute ligand transport binding-energy profiles and trajectories along discretized protein tunnels using CaverDock (MPI-parallelized AutoDock Vina tunnel docking).",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+      "receptor_pdbqt": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 5000000,
+        "default": null,
+        "description": "Inline receptor PDBQT text (mutually exclusive with receptor_path)."
+      },
+      "receptor_path": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "default": null,
+        "description": "Path to receptor .pdbqt file relative to cwd or the toolkit directory."
+      },
+      "ligand_pdbqt": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 5000000,
+        "default": null,
+        "description": "Inline ligand PDBQT text (mutually exclusive with ligand_path)."
+      },
+      "ligand_path": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "default": null,
+        "description": "Path to ligand .pdbqt file relative to cwd or the toolkit directory."
+      },
+      "tunnel_dsd": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 2000000,
+        "default": null,
+        "description": "Inline discretized tunnel (.dsd) or CAVER sphere tunnel (.pdb) text (mutually exclusive with tunnel_path)."
+      },
+      "tunnel_path": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "default": null,
+        "description": "Path to a discretized tunnel (.dsd) or CAVER sphere tunnel (.pdb) file."
+      },
+      "direction": {
+        "type": "string",
+        "enum": ["out", "in"],
+        "default": "out",
+        "description": "Transport direction: 'out' (active site to surface) or 'in' (surface to active site)."
+      },
+      "mode": {
+        "type": "string",
+        "enum": ["lb", "ub"],
+        "default": "lb",
+        "description": "Trajectory calculation mode: 'lb' (lower-bound) or 'ub' (contiguous smoothed upper-bound)."
+      },
+      "center": {
+        "type": ["array", "null"],
+        "items": {"type": "number"},
+        "minItems": 3,
+        "maxItems": 3,
+        "default": null,
+        "description": "Optional docking box center [x, y, z] in Angstroms; auto-computed from tunnel bounds if null."
+      },
+      "size": {
+        "type": ["array", "null"],
+        "items": {"type": "number"},
+        "minItems": 3,
+        "maxItems": 3,
+        "default": null,
+        "description": "Optional docking box dimensions [sx, sy, sz] in Angstroms; auto-computed from tunnel bounds if null."
+      },
+      "exhaustiveness": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 16,
+        "default": 1,
+        "description": "Global search exhaustiveness per disc."
+      },
+      "mpi_procs": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 16,
+        "default": 4,
+        "description": "Number of MPI processes for CaverDock (minimum 2)."
+      },
+      "multiple_search": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 3,
+        "description": "Number of multiple backtracking/forward searches."
+      },
+      "seed": {
+        "type": "integer",
+        "default": 42,
+        "description": "Random seed for reproducible docking."
+      },
+      "include_trajectory_pdbqt": {
+        "type": "boolean",
+        "default": false,
+        "description": "Include full multi-model trajectory PDBQT string in the JSON output."
+      },
+      "timeout": {
+        "type": "integer",
+        "minimum": 10,
+        "maximum": 600,
+        "default": 180,
+        "description": "Subprocess timeout in seconds."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "backend",
+      "caverdock_version",
+      "mode",
+      "direction",
+      "disc_count",
+      "evaluated_discs",
+      "center",
+      "size",
+      "tunnel_length_a",
+      "bottleneck_radius_a",
+      "e_bound_kcal_mol",
+      "e_surface_kcal_mol",
+      "e_min_kcal_mol",
+      "e_max_kcal_mol",
+      "activation_barrier_kcal_mol",
+      "binding_energy_profile",
+      "trajectory_pdbqt"
+    ],
+    "properties": {
+      "backend": {"type": "string", "const": "caverdock"},
+      "caverdock_version": {"type": "string"},
+      "mode": {"type": "string", "enum": ["lb", "ub"]},
+      "direction": {"type": "string", "enum": ["out", "in"]},
+      "disc_count": {"type": "integer", "minimum": 2},
+      "evaluated_discs": {"type": "integer", "minimum": 1},
+      "center": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+      "size": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+      "tunnel_length_a": {"type": "number"},
+      "bottleneck_radius_a": {"type": "number"},
+      "e_bound_kcal_mol": {"type": "number"},
+      "e_surface_kcal_mol": {"type": "number"},
+      "e_min_kcal_mol": {"type": "number"},
+      "e_max_kcal_mol": {"type": "number"},
+      "activation_barrier_kcal_mol": {"type": "number"},
+      "binding_energy_profile": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["disc_index", "distance_a", "radius_a", "energy_kcal_mol"],
+          "properties": {
+            "disc_index": {"type": "integer", "minimum": 0},
+            "distance_a": {"type": "number"},
+            "radius_a": {"type": "number"},
+            "energy_kcal_mol": {"type": "number"}
+          }
+        }
+      },
+      "trajectory_pdbqt": {"type": ["string", "null"]}
+    }
+  },
+  "assets": [],
+  "binaries": ["caverdock", "mpirun"]
+}

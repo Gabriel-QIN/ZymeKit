@@ -1,0 +1,7 @@
+{
+  "genome_path": "examples/contig.fna",
+  "translation_table": 11,
+  "meta": true,
+  "skip_plot": true,
+  "threads": 4
+}

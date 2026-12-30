@@ -1,0 +1,10 @@
+{
+  "input_pdb": "examples/7v11.pdb",
+  "ligand": "OQO",
+  "contigs": ["60-60"],
+  "diffuser_T": 15,
+  "num_designs": 1,
+  "design_startnum": 0,
+  "deterministic": true,
+  "device": "cuda"
+}

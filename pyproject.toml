@@ -1,13 +1,14 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "zymekit"
-version = "0.1.0"
+version = "0.2.0"
 description = "A universal computational infrastructure for enzyme discovery and engineering."
 readme = "README.md"
-license = {text = "Apache-2.0"}
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 authors = [
     {name = "ZymeKit Contributors"},
 ]
@@ -22,7 +23,6 @@ keywords = [
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
@@ -56,15 +56,30 @@ packages = ["tools", "scripts", "utils_helpers", "data_utils", "visualization"]
 [tool.setuptools.package-data]
 tools = [
     "catalog.csv",
+    "databases.json",
     "README.md",
     "*/*/*/api.py",
+    "*/*/*/example.py",
     "*/*/*/schema.json",
     "*/*/*/README.md",
     "*/*/*/install.sh",
-    "*/*/*/requirements.txt",
+    "*/*/*/requirements*.txt",
+    "*/*/*/environment.yml",
+    "*/*/*/environment*.yml",
+    "*/*/*/env.yml",
+    "*/*/*/resources.yaml",
+    "*/*/*/source.py",
+    "*/*/*/source.lock.json",
+    "*/*/*/*.pl",
+    "*/*/*/subcommands/*.py",
+    "*/*/*/*_runtime/*.py",
+    "*/*/*/*_runtime/*/*.py",
+    "*/*/*/*_runtime/*/*/*.py",
     "*/*/*/examples/*.json",
     "*/*/*/examples/*.fasta",
     "*/*/*/examples/*.fa",
+    "*/*/*/examples/*.fna",
+    "*/*/*/examples/*.faa",
     "*/*/*/examples/*.csv",
     "*/*/*/examples/*.tsv",
     "*/*/*/examples/*.txt",
@@ -73,6 +88,16 @@ tools = [
     "*/*/*/examples/*.pdbqt",
     "*/*/*/examples/*.gff",
     "*/*/*/examples/*.sdf",
+    "*/*/*/examples/*.mol2",
+    "*/*/*/examples/*.smi",
+    "*/*/*/examples/*.rsmi",
+    "*/*/*/examples/*.xyz",
+    "*/*/*/examples/*.dsd",
+    "*/*/*/examples/*.xtc",
+    "*/*/*/examples/*.sto",
+    "*/*/*/examples/*.afa",
+    "*/*/*/examples/*.a3m",
+    "*/*/*/examples/*.a2m",
     "*/*/*/examples/*.yaml",
     "*/*/*/examples/*.yml",
     "*/*/*/examples/*.gro",
@@ -100,4 +125,7 @@ tools = [
     "*.mp4",
     "*.tar.gz",
     "*.zip",
+    "*.pyc",
+    "__pycache__/*",
+    "*/*/*/upstream/*",
 ]

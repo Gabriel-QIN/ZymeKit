@@ -1,0 +1,30 @@
+{
+  "description": "Generate OpenMM and GROMACS molecular dynamics workflows and environment configs for protein_only, protein_protein, protein_nucleic (DNA/RNA), and protein_ligand (holo-enzyme) systems.",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "mode": {"type": "string", "enum": ["protein_only", "protein_protein", "protein_nucleic", "protein_ligand"], "default": "protein_only"},
+      "pdb_name": {"type": "string", "default": "input.pdb"},
+      "ligand_sdf": {"type": ["string", "null"]},
+      "temperature_k": {"type": "number", "minimum": 100, "maximum": 500, "default": 300.0},
+      "ph": {"type": "number", "minimum": 0, "maximum": 14, "default": 7.0},
+      "duration_ns": {"type": "number", "minimum": 0.01, "maximum": 1000, "default": 10.0},
+      "ionic_strength_m": {"type": "number", "minimum": 0, "maximum": 2, "default": 0.15},
+      "output_dir": {"type": ["string", "null"]}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["ok", "tool", "mode", "profile", "openmm_script", "gromacs_script"],
+    "properties": {
+      "ok": {"type": "boolean"},
+      "tool": {"const": "md_complex_setup"},
+      "mode": {"type": "string"},
+      "openmm_script": {"type": "string"},
+      "gromacs_script": {"type": "string"}
+    }
+  },
+  "assets": []
+}

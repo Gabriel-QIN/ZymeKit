@@ -1,0 +1,101 @@
+{
+  "description": "All-atom diffusion model (RFdiffusionAA) for de novo design of enzyme scaffolds and small-molecule binding proteins around ligands and catalytic motifs.",
+  "assets": [
+    "run_inference.py",
+    "RFDiffusionAA_paper_weights.pt"
+  ],
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["input_pdb"],
+    "properties": {
+      "input_pdb": {
+        "type": "string",
+        "description": "Path to input PDB structure containing the target ligand and optional protein motif."
+      },
+      "contigs": {
+        "type": ["array", "string"],
+        "items": { "type": "string" },
+        "default": ["100-100"],
+        "description": "Contig map specification (e.g. ['100-100'] or ['10-60,A84-87,10-60'])."
+      },
+      "ligand": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Three-letter HETATM ligand residue name in input_pdb (e.g. 'OQO', 'HEM', 'CYC')."
+      },
+      "num_designs": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1
+      },
+      "design_startnum": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0
+      },
+      "diffuser_T": {
+        "type": "integer",
+        "minimum": 15,
+        "default": 100,
+        "description": "Number of reverse diffusion denoising steps (must be >= 15)."
+      },
+      "length": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional total scaffold length constraint (e.g. '150-150')."
+      },
+      "deterministic": {
+        "type": "boolean",
+        "default": true
+      },
+      "out_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Output directory for generated design PDBs and denoising trajectories."
+      },
+      "design_prefix": {
+        "type": "string",
+        "default": "sample"
+      },
+      "ckpt_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional override path to RFDiffusionAA_paper_weights.pt."
+      },
+      "extra_overrides": {
+        "type": ["array", "null"],
+        "items": { "type": "string" },
+        "default": null,
+        "description": "Additional Hydra key=value configuration overrides."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cuda", "auto"],
+        "default": "auto",
+        "description": "Compute device (CUDA GPU required)."
+      },
+      "timeout_seconds": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 3600
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["operation", "input_pdb", "out_dir", "n_designs", "design_pdbs", "trajectory_pdbs"],
+    "properties": {
+      "operation": { "type": "string" },
+      "device": { "type": "string" },
+      "input_pdb": { "type": "string" },
+      "ligand": { "type": ["string", "null"] },
+      "contigs": { "type": "array", "items": { "type": "string" } },
+      "diffuser_T": { "type": "integer" },
+      "out_dir": { "type": "string" },
+      "n_designs": { "type": "integer" },
+      "design_pdbs": { "type": "array", "items": { "type": "string" } },
+      "trajectory_pdbs": { "type": "array", "items": { "type": "string" } }
+    }
+  }
+}

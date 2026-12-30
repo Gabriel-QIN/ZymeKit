@@ -1,0 +1,40 @@
+{
+  "description": "Ultra-fast structure-based saturation mutagenesis ΔΔG scanning with RaSP (KULL-Centre). Uses pretrained 3D-CNN cavity representations and a 10-model downstream MLP ensemble.",
+  "inputs": {
+    "type": "object",
+    "required": ["pdb_path"],
+    "additionalProperties": false,
+    "properties": {
+      "pdb_path": {"type": "string", "description": "Path to input PDB structure file."},
+      "chain_id": {"type": ["string", "null"], "default": "A", "description": "Target chain ID (null for all chains)."},
+      "mutations": {
+        "type": ["array", "null"],
+        "items": {"type": "string"},
+        "default": null,
+        "description": "Optional list of mutations (e.g. ['A42G', 'A:V10L']). Omit for full saturation mutagenesis."
+      },
+      "max_results": {"type": ["integer", "null"], "default": null, "minimum": 1},
+      "device": {"type": "string", "enum": ["cpu", "auto", "cuda"], "default": "cpu"}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["ok", "model", "inference_executed", "n_residues", "n_mutations", "mean_ddg", "top_stabilizing", "top_destabilizing", "predictions"],
+    "properties": {
+      "ok": {"type": "boolean"},
+      "model": {"const": "RaSP"},
+      "inference_executed": {"type": "boolean"},
+      "n_residues": {"type": "integer"},
+      "n_mutations": {"type": "integer"},
+      "mean_ddg": {"type": "number"},
+      "std_ddg": {"type": "number"},
+      "top_stabilizing": {"type": "array"},
+      "top_destabilizing": {"type": "array"},
+      "predictions": {"type": "array"}
+    }
+  },
+  "assets": [
+    "pretrained_models/cavity/model.pt",
+    "data/train/cavity/pdb_frequencies.npz"
+  ]
+}

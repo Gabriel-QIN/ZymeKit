@@ -1,0 +1,4 @@
+# LocalColabFold uses the existing Conda environment at
+# /mnt/data2024/Structure/miniforge3/envs/fold
+colabfold[alphafold]
+jax[cuda12]

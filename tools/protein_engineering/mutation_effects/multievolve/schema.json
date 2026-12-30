@@ -1,0 +1,104 @@
+{
+  "tool": "multievolve",
+  "title": "multiEVOLVE",
+  "version": "1.0.0",
+  "description": "Multi-mutant combinatorial epistasis modeling and scoring (MULTI-evolve): PyTorch FCN ensemble with additive Ridge baseline and local ESM-2 650M zero-shot epistasis mode.",
+  "inputs": {
+    "type": "object",
+    "required": ["wt_sequence", "candidate_variants"],
+    "properties": {
+      "wt_sequence": {
+        "type": "string",
+        "description": "Wild-type protein amino-acid sequence."
+      },
+      "candidate_variants": {
+        "type": "array",
+        "description": "List of multi-mutant variants (each a list like ['M1A','Q2K'] or slash-separated string like 'M1A/Q2K')."
+      },
+      "training_variants": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["mutations", "score"],
+          "properties": {
+            "mutations": {},
+            "score": {"type": "number"}
+          }
+        },
+        "description": "Optional experimental training variants for supervised epistasis modeling."
+      },
+      "mode": {
+        "type": "string",
+        "enum": ["auto", "train_and_score", "zero_shot_epistasis"],
+        "default": "auto",
+        "description": "Scoring mode ('auto' picks train_and_score when training_variants are supplied, else zero_shot_epistasis)."
+      },
+      "encoding": {
+        "type": "string",
+        "enum": ["onehot", "esm2"],
+        "default": "onehot",
+        "description": "Sequence feature encoding for supervised train_and_score mode."
+      },
+      "ensemble_size": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 5,
+        "description": "Number of neural network ensemble members."
+      },
+      "hidden_dims": {
+        "type": "array",
+        "items": {"type": "integer"},
+        "default": [128, 64],
+        "description": "Hidden layer widths for the FCN ensemble."
+      },
+      "epochs": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 200,
+        "description": "Training epochs per ensemble member."
+      },
+      "learning_rate": {
+        "type": "number",
+        "default": 0.001,
+        "description": "AdamW learning rate."
+      },
+      "dropout": {
+        "type": "number",
+        "default": 0.1,
+        "description": "Dropout probability between hidden layers."
+      },
+      "seed": {
+        "type": "integer",
+        "default": 42,
+        "description": "Base random seed for reproducibility."
+      },
+      "maximize": {
+        "type": "boolean",
+        "default": true,
+        "description": "Rank variants descending when true, ascending when false."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "cuda", "auto"],
+        "default": "auto",
+        "description": "Execution device."
+      },
+      "esm2_path": {
+        "type": "string",
+        "description": "Optional override path to local esm2_t33_650M_UR50D.pt checkpoint."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "tool": {"type": "string"},
+      "model": {"type": "string"},
+      "mode": {"type": "string"},
+      "inference_executed": {"type": "boolean"},
+      "device": {"type": "string"},
+      "n_candidates": {"type": "integer"},
+      "predictions": {"type": "array"}
+    }
+  }
+}

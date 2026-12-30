@@ -1,0 +1,4 @@
+dnachisel>=3.2.0
+python_codon_tables>=0.1.12
+biopython>=1.80
+pytest>=8.0

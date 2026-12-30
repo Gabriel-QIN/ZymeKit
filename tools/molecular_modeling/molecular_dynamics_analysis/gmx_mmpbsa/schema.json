@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Compute MM/GBSA or MM/PBSA protein-ligand binding free energy (Delta G_bind) and optional per-residue energy decomposition from GROMACS trajectories using gmx_MMPBSA.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["structure_path", "index_path", "trajectory_path", "topology_path", "complex_groups"],
+    "properties": {
+      "structure_path": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Path to GROMACS structure file (.tpr or .pdb)."
+      },
+      "index_path": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Path to GROMACS index file (.ndx)."
+      },
+      "trajectory_path": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Path to GROMACS trajectory file (.xtc, .trr, or .pdb)."
+      },
+      "complex_groups": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "Two-element list identifying [receptor_group, ligand_group] in the index file."
+      },
+      "topology_path": {
+        "type": "string",
+        "minLength": 1,
+        "description": "GROMACS complex topology file (.top) required by gmx_MMPBSA >= 1.7."
+      },
+      "method": {
+        "type": "string",
+        "enum": ["gb", "pb"],
+        "default": "gb",
+        "description": "Solvation model: Generalized Born ('gb', MM/GBSA) or Poisson-Boltzmann ('pb', MM/PBSA)."
+      },
+      "startframe": {"type": "integer", "minimum": 1, "default": 1},
+      "endframe": {"type": "integer", "minimum": 1, "default": 10},
+      "interval": {"type": "integer", "minimum": 1, "default": 1},
+      "temperature": {"type": "number", "exclusiveMinimum": 0, "default": 298.15},
+      "igb": {"type": "integer", "enum": [1, 2, 5, 7, 8], "default": 5},
+      "saltcon": {"type": "number", "minimum": 0, "default": 0.15},
+      "forcefield": {
+        "type": "string",
+        "default": "oldff/leaprc.ff99SB,leaprc.gaff",
+        "description": "Comma-separated AMBER leaprc force fields passed to gmx_MMPBSA."
+      },
+      "decomp": {
+        "type": "boolean",
+        "default": true,
+        "description": "Compute per-residue energy decomposition (idecomp=1)."
+      },
+      "print_res": {
+        "type": "string",
+        "default": "within 4",
+        "description": "Residue selection passed to &decomp print_res."
+      },
+      "threads": {"type": "integer", "minimum": 1, "maximum": 64, "default": 2},
+      "timeout": {"type": "integer", "minimum": 30, "maximum": 3600, "default": 600}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "backend",
+      "backend_version",
+      "method",
+      "delta_g_bind_kcal_mol",
+      "delta_g_bind_sd",
+      "delta_components",
+      "per_residue_decomp",
+      "results_dat",
+      "decomp_dat"
+    ],
+    "properties": {
+      "backend": {"type": "string", "const": "gmx_MMPBSA"},
+      "backend_version": {"type": "string"},
+      "method": {"type": "string", "enum": ["gb", "pb"]},
+      "delta_g_bind_kcal_mol": {"type": "number"},
+      "delta_g_bind_sd": {"type": ["number", "null"]},
+      "delta_components": {"type": "object"},
+      "per_residue_decomp": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "residue",
+            "vdw_kcal_mol",
+            "eel_kcal_mol",
+            "polar_solv_kcal_mol",
+            "nonpolar_solv_kcal_mol",
+            "total_kcal_mol",
+            "total_sd"
+          ],
+          "properties": {
+            "residue": {"type": "string"},
+            "vdw_kcal_mol": {"type": "number"},
+            "eel_kcal_mol": {"type": "number"},
+            "polar_solv_kcal_mol": {"type": "number"},
+            "nonpolar_solv_kcal_mol": {"type": "number"},
+            "total_kcal_mol": {"type": "number"},
+            "total_sd": {"type": "number"}
+          }
+        }
+      },
+      "results_dat": {"type": "string"},
+      "decomp_dat": {"type": ["string", "null"]}
+    }
+  },
+  "assets": [],
+  "binaries": ["gmx_MMPBSA", "gmx"]
+}

@@ -45,10 +45,24 @@ from tools.api import (
     search,
 )
 
+def _read_pyproject_version() -> str:
+    pyproject = Path(__file__).resolve().parent / "pyproject.toml"
+    try:
+        import tomllib
+
+        data = tomllib.loads(pyproject.read_text(encoding="utf-8"))
+        version = data.get("project", {}).get("version")
+        if isinstance(version, str) and version.strip():
+            return version.strip()
+    except (OSError, ValueError):
+        pass
+    return "0.0.0+unknown"
+
+
 try:
     __version__ = _importlib_metadata.version("zymekit")
 except _importlib_metadata.PackageNotFoundError:
-    __version__ = "0.1.0"
+    __version__ = _read_pyproject_version()
 
 __all__ = [
     "__version__",

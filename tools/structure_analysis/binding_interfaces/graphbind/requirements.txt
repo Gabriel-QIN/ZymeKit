@@ -1,0 +1,6 @@
+# GraphBind runtime pins (Python 3.7 CPU environment: /data2026/zhqin/ZymeForge/envs/graphbind)
+torch==1.4.0+cpu
+torch-geometric==1.4.3
+numpy
+pandas
+biopython

@@ -1,0 +1,29 @@
+{
+  "description": "Resolve substrate and ligand names, CIDs, InChIKeys, or SMILES via the PubChem PUG-REST API, returning standardized SMILES, InChIKey, formula, molecular weight, and optional 3D SDF.",
+  "inputs": {
+    "type": "object",
+    "required": ["query"],
+    "additionalProperties": false,
+    "properties": {
+      "query": {"type": "string", "minLength": 1},
+      "query_type": {"type": "string", "enum": ["name", "cid", "smiles", "inchikey"], "default": "name"},
+      "include_sdf_3d": {"type": "boolean", "default": false},
+      "timeout": {"type": "integer", "minimum": 1, "maximum": 120, "default": 20}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["ok", "database", "query"],
+    "properties": {
+      "ok": {"type": "boolean"},
+      "database": {"const": "PubChem"},
+      "cid": {"type": ["integer", "null"]},
+      "smiles": {"type": ["string", "null"]},
+      "inchikey": {"type": ["string", "null"]},
+      "molecular_formula": {"type": ["string", "null"]},
+      "molecular_weight": {"type": ["number", "string", "null"]},
+      "sdf_3d": {"type": ["string", "null"]}
+    }
+  },
+  "assets": []
+}

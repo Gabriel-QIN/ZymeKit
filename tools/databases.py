@@ -8,7 +8,9 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
-CATALOG_PATH = ROOT / "databases.json"
+_PACKAGE_CATALOG_PATH = Path(__file__).resolve().parent / "databases.json"
+_ROOT_CATALOG_PATH = ROOT / "databases.json"
+CATALOG_PATH = _PACKAGE_CATALOG_PATH if _PACKAGE_CATALOG_PATH.is_file() else _ROOT_CATALOG_PATH
 LOCAL_CONFIG_PATH = ROOT / "local.json"
 
 

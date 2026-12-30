@@ -1,0 +1,7 @@
+{
+  "sequence": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG",
+  "mode": "embed",
+  "pooling": "both",
+  "mutations": ["M1A", "Q2K", "I3V"],
+  "device": "auto"
+}

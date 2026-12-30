@@ -1,0 +1,101 @@
+{
+  "description": "Generate de novo artificial enzyme sequences conditioned on an Enzyme Commission (EC) number using ZymCTRL (AI4PD/ZymCTRL, 738M-parameter GPT-2/CTRL architecture), returning generated sequences ranked by perplexity.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["ec_number"],
+    "properties": {
+      "ec_number": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32,
+        "description": "Target Enzyme Commission (EC) number prompt (e.g. '4.2.1.1' or '3.1.1.101')."
+      },
+      "num_sequences": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50,
+        "default": 5,
+        "description": "Number of candidate enzyme sequences to sample."
+      },
+      "max_length": {
+        "type": "integer",
+        "minimum": 32,
+        "maximum": 1024,
+        "default": 512,
+        "description": "Maximum total token length per generation (up to 1024)."
+      },
+      "top_k": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 9,
+        "description": "Top-k sampling cutoff (official ZymCTRL default is 9)."
+      },
+      "repetition_penalty": {
+        "type": "number",
+        "minimum": 1.0,
+        "maximum": 2.0,
+        "default": 1.2,
+        "description": "Repetition penalty applied during autoregressive sampling."
+      },
+      "temperature": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 2.0,
+        "default": 1.0,
+        "description": "Sampling temperature."
+      },
+      "seed": {
+        "type": ["integer", "null"],
+        "default": 42,
+        "description": "Optional random seed for reproducible sampling."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "auto",
+        "description": "Compute device for ZymCTRL generation."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "model",
+      "inference_executed",
+      "device",
+      "ec_number",
+      "num_requested",
+      "num_generated",
+      "best_perplexity",
+      "sequences"
+    ],
+    "properties": {
+      "model": {"type": "string"},
+      "inference_executed": {"const": true},
+      "device": {"type": "string", "enum": ["cpu", "cuda"]},
+      "ec_number": {"type": "string"},
+      "num_requested": {"type": "integer", "minimum": 1},
+      "num_generated": {"type": "integer", "minimum": 0},
+      "best_perplexity": {"type": ["number", "null"]},
+      "sequences": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rank", "sequence", "length", "perplexity", "truncated"],
+          "properties": {
+            "rank": {"type": "integer", "minimum": 1},
+            "sequence": {"type": "string", "minLength": 1},
+            "length": {"type": "integer", "minimum": 1},
+            "perplexity": {"type": "number"},
+            "truncated": {"type": "boolean"}
+          }
+        }
+      }
+    }
+  },
+  "assets": []
+}

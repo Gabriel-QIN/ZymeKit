@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "EVOLVEpro few-shot directed evolution active learning: extracts local ESM-2 protein language model embeddings and trains a top-layer Random Forest regressor on 10-50 wet-lab assay variants to rank next-round mutants.",
+  "inputs": {
+    "type": "object",
+    "required": ["wt_sequence"],
+    "additionalProperties": false,
+    "properties": {
+      "wt_sequence": {
+        "type": "string",
+        "minLength": 10,
+        "description": "Wild-type enzyme amino acid sequence."
+      },
+      "assay_csv": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to Round-N wet-lab assay CSV with variant labels and measured activity values."
+      },
+      "observed_variants": {
+        "type": ["array", "null"],
+        "default": null,
+        "items": {"type": "object"},
+        "description": "Optional inline list of {'variant': str, 'activity': float} observations."
+      },
+      "candidate_variants": {
+        "type": ["array", "null"],
+        "default": null,
+        "items": {"type": "string"},
+        "description": "Explicit untested candidate variant labels (e.g. ['S121D', 'N233K'])."
+      },
+      "candidate_positions": {
+        "type": ["array", "null"],
+        "default": null,
+        "items": {"type": "integer", "minimum": 1},
+        "description": "Optional 1-indexed residue positions to expand into single-site saturation candidates."
+      },
+      "variant_column": {
+        "type": "string",
+        "default": "variant",
+        "description": "Column name for variant labels in assay_csv."
+      },
+      "activity_column": {
+        "type": "string",
+        "default": "activity",
+        "description": "Column name for measured activity in assay_csv."
+      },
+      "top_n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "default": 10,
+        "description": "Number of top-ranked next-round mutants to recommend."
+      },
+      "regression_type": {
+        "type": "string",
+        "enum": ["randomforest", "ridge", "gbr"],
+        "default": "randomforest",
+        "description": "EVOLVEpro top-layer regressor ('randomforest' default)."
+      },
+      "n_estimators": {
+        "type": "integer",
+        "minimum": 10,
+        "maximum": 1000,
+        "default": 100,
+        "description": "Number of trees for Random Forest or Gradient Boosting."
+      },
+      "locked_positions": {
+        "type": ["array", "null"],
+        "default": null,
+        "items": {"type": "integer", "minimum": 1},
+        "description": "Optional 1-indexed catalytic positions protected from mutation."
+      },
+      "model_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional explicit path to local ESM-2 checkpoint directory."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["auto", "cuda", "cpu"],
+        "default": "auto",
+        "description": "Compute device for ESM-2 embedding extraction."
+      },
+      "batch_size": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 256,
+        "default": 16,
+        "description": "Batch size for ESM-2 inference."
+      },
+      "seed": {
+        "type": "integer",
+        "default": 42,
+        "description": "Random seed for reproducible training."
+      },
+      "output_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional output directory to export round_next_recommendations.csv."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "tool",
+      "plm_model",
+      "embedding_dim",
+      "device",
+      "regression_type",
+      "observed_count",
+      "candidate_pool_count",
+      "excluded_locked_count",
+      "cv_folds",
+      "cv_spearman",
+      "cv_rmse",
+      "best_observed_variant",
+      "best_observed_activity",
+      "recommended_count",
+      "recommendations",
+      "exported_csv"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "tool": {"type": "string", "const": "evolvepro"},
+      "plm_model": {"type": "string"},
+      "embedding_dim": {"type": "integer"},
+      "device": {"type": "string"},
+      "regression_type": {"type": "string"},
+      "observed_count": {"type": "integer"},
+      "candidate_pool_count": {"type": "integer"},
+      "excluded_locked_count": {"type": "integer"},
+      "cv_folds": {"type": "integer"},
+      "cv_spearman": {"type": "number"},
+      "cv_rmse": {"type": "number"},
+      "best_observed_variant": {"type": "string"},
+      "best_observed_activity": {"type": "number"},
+      "recommended_count": {"type": "integer"},
+      "recommendations": {"type": "array"},
+      "exported_csv": {"type": ["string", "null"]}
+    }
+  }
+}

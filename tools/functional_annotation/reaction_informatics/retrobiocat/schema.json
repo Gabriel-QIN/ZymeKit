@@ -1,0 +1,132 @@
+{
+  "description": "Multi-step biocatalytic retrosynthesis planning from a target product SMILES using RetroBioCat-2 curated enzyme reaction rules, RDKit SMARTS transformations, literature precedent matching, and SCScore complexity scoring.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["target_smiles"],
+    "properties": {
+      "target_smiles": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048,
+        "description": "Target product molecule in SMILES notation (e.g. 'CC(N)c1ccccc1')."
+      },
+      "max_steps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5,
+        "default": 2,
+        "description": "Maximum number of retrosynthetic enzymatic steps."
+      },
+      "max_routes": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50,
+        "default": 10,
+        "description": "Maximum number of top-ranked retrosynthetic routes to return."
+      },
+      "max_branching": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 15,
+        "default": 5,
+        "description": "Maximum reaction rules expanded per intermediate molecule."
+      },
+      "require_precedent": {
+        "type": "boolean",
+        "default": false,
+        "description": "If true, restrict expansions to steps with matched RetroBioCat literature precedents."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "model",
+      "inference_executed",
+      "target_smiles",
+      "target_complexity",
+      "max_steps",
+      "num_routes",
+      "routes"
+    ],
+    "properties": {
+      "model": {"type": "string"},
+      "inference_executed": {"const": true},
+      "target_smiles": {"type": "string"},
+      "target_complexity": {"type": "number"},
+      "max_steps": {"type": "integer", "minimum": 1},
+      "num_routes": {"type": "integer", "minimum": 0},
+      "routes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rank",
+            "num_steps",
+            "starting_materials",
+            "total_precedents",
+            "steps_with_precedent",
+            "avg_starting_complexity",
+            "route_score",
+            "steps"
+          ],
+          "properties": {
+            "rank": {"type": "integer", "minimum": 1},
+            "num_steps": {"type": "integer", "minimum": 1},
+            "starting_materials": {
+              "type": "array",
+              "items": {"type": "string"}
+            },
+            "total_precedents": {"type": "integer", "minimum": 0},
+            "steps_with_precedent": {"type": "integer", "minimum": 0},
+            "avg_starting_complexity": {"type": "number"},
+            "route_score": {"type": "number"},
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "step",
+                  "reaction_name",
+                  "product",
+                  "substrates",
+                  "possible_enzymes",
+                  "selected_enzyme",
+                  "precedent_count",
+                  "top_precedent",
+                  "complexity_change",
+                  "rule_score"
+                ],
+                "properties": {
+                  "step": {"type": "integer", "minimum": 1},
+                  "reaction_name": {"type": "string"},
+                  "product": {"type": "string"},
+                  "substrates": {"type": "array", "items": {"type": "string"}},
+                  "possible_enzymes": {"type": "array", "items": {"type": "string"}},
+                  "selected_enzyme": {"type": ["string", "null"]},
+                  "precedent_count": {"type": "integer", "minimum": 0},
+                  "top_precedent": {
+                    "type": ["object", "null"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {"type": "string"},
+                      "rxn_smiles": {"type": "string"},
+                      "precedent_id": {"type": "string"}
+                    }
+                  },
+                  "complexity_change": {"type": ["number", "null"]},
+                  "rule_score": {"type": "number"}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "assets": []
+}

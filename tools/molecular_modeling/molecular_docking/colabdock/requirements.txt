@@ -1,0 +1,6 @@
+# ColabDock uses the existing Conda environment at
+# /mnt/data2024/Structure/miniforge3/envs/colabdock
+jax==0.3.8
+ml-collections
+joblib
+biopython

@@ -1,0 +1,9 @@
+{
+  "name": "trp_cage",
+  "sequence": "NLYIQWLKDGGPSSGRPPPS",
+  "msa_mode": "single_sequence",
+  "model_type": "alphafold2_ptm",
+  "num_models": 1,
+  "num_recycle": 1,
+  "cuda_visible_devices": "0"
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "VenusREM retrieval-enhanced zero-shot mutation effect predictor combining structure-conditioned ProSST-2048 logits with homologous sequence alignment (MSA) retrieval logits fusion.",
+  "inputs": {
+    "type": "object",
+    "required": ["pdb_path", "mutations"],
+    "additionalProperties": false,
+    "properties": {
+      "pdb_path": {
+        "type": "string",
+        "description": "Path to input PDB structure file."
+      },
+      "mutations": {
+        "type": "array",
+        "minItems": 1,
+        "items": {"type": "string"},
+        "description": "1-indexed single or multi-point mutations (e.g. ['M1A', 'Q2K', 'M1A:Q2K'])."
+      },
+      "chain": {
+        "type": ["string", "null"],
+        "default": "A",
+        "description": "Chain identifier to extract from the PDB."
+      },
+      "msa_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional path to aligned homologous sequences (FASTA/A2M/A3M) for retrieval logits fusion."
+      },
+      "homologous_sequences": {
+        "type": ["array", "null"],
+        "default": null,
+        "items": {"type": "string"},
+        "description": "Optional inline list of aligned homologous sequences for retrieval logits fusion."
+      },
+      "alpha": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "default": 0.7,
+        "description": "Retrieval logits fusion weight alpha in [0, 1] (0.0 = pure ProSST-2048)."
+      },
+      "model_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional explicit path to local ProSST-2048 model directory."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["auto", "cuda", "cpu"],
+        "default": "auto",
+        "description": "Compute device ('auto', 'cuda', or 'cpu')."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "tool",
+      "model",
+      "structure_vocab_size",
+      "device",
+      "pdb_path",
+      "chain",
+      "sequence_length",
+      "sequence",
+      "retrieval_used",
+      "retrieval_sequences_used",
+      "alpha",
+      "sign_convention",
+      "predictions"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "tool": {"type": "string", "const": "venusrem"},
+      "model": {"type": "string"},
+      "structure_vocab_size": {"type": "integer"},
+      "device": {"type": "string"},
+      "pdb_path": {"type": "string"},
+      "chain": {"type": "string"},
+      "sequence_length": {"type": "integer"},
+      "sequence": {"type": "string"},
+      "retrieval_used": {"type": "boolean"},
+      "retrieval_sequences_used": {"type": "integer"},
+      "alpha": {"type": "number"},
+      "sign_convention": {"type": "string"},
+      "predictions": {"type": "array"}
+    }
+  }
+}
