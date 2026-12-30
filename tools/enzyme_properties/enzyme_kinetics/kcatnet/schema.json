@@ -1,0 +1,46 @@
+{
+  "description": "Predict genome-wide enzyme turnover number (kcat, s^-1) from enzyme sequence and substrate SMILES using KcatNet (geometric deep learning combining ProtT5-XL, ESM-2 650M contact graphs, and SMILES Transformer).",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict", "check_assets"],
+        "default": "predict"
+      },
+      "sequence": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 10000,
+        "description": "Enzyme amino-acid sequence (truncated to first 1,000 residues per upstream KcatNet)."
+      },
+      "substrate_smiles": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 4096,
+        "description": "Substrate SMILES string."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto", "cuda"],
+        "default": "cpu"
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["operation", "model"],
+    "properties": {
+      "operation": {"type": "string"},
+      "model": {"const": "KcatNet"},
+      "inference_executed": {"type": "boolean"},
+      "device": {"type": "string"},
+      "prediction": {"type": "number"},
+      "prediction_log10": {"type": "number"},
+      "unit": {"const": "s^-1"}
+    }
+  },
+  "assets": []
+}

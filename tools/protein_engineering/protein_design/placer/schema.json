@@ -1,0 +1,109 @@
+{
+  "description": "All-atom active-site side-chain and small-molecule ligand conformational ensemble validation using PLACER.",
+  "assets": [
+    "run_PLACER.py",
+    "weights/PLACER_model_1.pt"
+  ],
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "input_pdb": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to input PDB or RCSB mmCIF structure file."
+      },
+      "input_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Directory of PDB/mmCIF files for batch processing."
+      },
+      "out_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Output directory for predicted ensemble PDB models and score CSV."
+      },
+      "nsamples": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 10,
+        "description": "Number of stochastic conformational ensemble samples to generate."
+      },
+      "predict_ligand": {
+        "type": ["array", "null"],
+        "items": { "type": "string" },
+        "default": null,
+        "description": "Ligand identifier(s) (<name3>, <name3-resno>, or <chain-name3-resno>) to predict."
+      },
+      "fixed_ligand": {
+        "type": ["array", "null"],
+        "items": { "type": "string" },
+        "default": null,
+        "description": "Ligand identifier(s) to hold fixed during prediction."
+      },
+      "predict_multi": {
+        "type": "boolean",
+        "default": false,
+        "description": "Predict and score all allowed ligands simultaneously."
+      },
+      "target_res": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Protein residue crop center (<chain-resno> or <chain-name3-resno>)."
+      },
+      "ligand_file": {
+        "type": ["array", "null"],
+        "items": { "type": "string" },
+        "default": null,
+        "description": "Custom ligand bond/chemistry definitions in '<RESNAME>:<path.mol2/sdf>' format."
+      },
+      "exclude_common_ligands": {
+        "type": "boolean",
+        "default": false,
+        "description": "Exclude common crystallization solvents and additives."
+      },
+      "rerank": {
+        "type": "string",
+        "enum": ["prmsd", "plddt", "plddt_pde"],
+        "default": "prmsd",
+        "description": "Metric used to rank output ensemble models."
+      },
+      "suffix": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional suffix appended to output PDB and CSV filenames."
+      },
+      "weights": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional path to a custom PLACER PyTorch .pt checkpoint."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cuda", "auto"],
+        "default": "auto",
+        "description": "Compute device (CUDA GPU required)."
+      },
+      "timeout_seconds": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1800
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["operation", "out_dir", "nsamples", "rerank", "n_scores", "csv_files", "pdb_files", "scores"],
+    "properties": {
+      "operation": { "type": "string" },
+      "device": { "type": "string" },
+      "out_dir": { "type": "string" },
+      "nsamples": { "type": "integer" },
+      "rerank": { "type": "string" },
+      "n_scores": { "type": "integer" },
+      "csv_files": { "type": "array", "items": { "type": "string" } },
+      "pdb_files": { "type": "array", "items": { "type": "string" } },
+      "scores": { "type": "array", "items": { "type": "object" } }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# Standard library only; invokes local Rosetta static binaries from
+# /data2026/public/rosetta.binary.linux.release-371/main/source/bin

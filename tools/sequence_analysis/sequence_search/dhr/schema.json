@@ -1,0 +1,70 @@
+{
+  "tool": "dhr",
+  "title": "DHR",
+  "version": "1.0.0",
+  "description": "Dense Homolog Retriever (DHR) asymmetric dual-encoder remote homology search and 480-dim protein sequence embedding using inner-product scoring.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "queries": {
+        "description": "Query protein sequence(s) as a dict {id: seq}, list of {id, sequence} or strings, inline FASTA text, or FASTA file path."
+      },
+      "targets": {
+        "description": "Candidate/target protein sequence(s) in the same formats. Required when mode='search'."
+      },
+      "mode": {
+        "type": "string",
+        "enum": ["search", "embed"],
+        "default": "search",
+        "description": "Run asymmetric inner-product homolog retrieval ('search') or return raw 480-dim CLS embeddings ('embed')."
+      },
+      "top_k": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 10,
+        "description": "Maximum number of ranked hits returned per query in search mode."
+      },
+      "batch_size": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 8,
+        "description": "Batch size for encoder forward passes."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "cuda", "auto"],
+        "default": "auto",
+        "description": "Execution device."
+      },
+      "model_dir": {
+        "type": "string",
+        "description": "Optional override path to directory containing dhr_qencoder.pt and dhr_cencoder.pt."
+      },
+      "include_embeddings": {
+        "type": "boolean",
+        "default": false,
+        "description": "Include raw 480-dim embeddings in search mode output."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "tool": {"type": "string"},
+      "model": {"type": "string"},
+      "mode": {"type": "string"},
+      "inference_executed": {"type": "boolean"},
+      "device": {"type": "string"},
+      "embedding_dim": {"type": "integer"},
+      "pooling": {"type": "string"},
+      "normalization": {"type": "string"},
+      "metric": {"type": "string"},
+      "num_queries": {"type": "integer"},
+      "num_targets": {"type": "integer"},
+      "score_matrix": {"type": "array"},
+      "results": {"type": "array"},
+      "query_embeddings": {"type": "array"},
+      "target_embeddings": {"type": "array"}
+    }
+  }
+}

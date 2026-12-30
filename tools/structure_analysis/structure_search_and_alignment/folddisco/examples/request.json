@@ -1,0 +1,9 @@
+{
+  "operation": "index_and_query",
+  "pdb_dir": "examples/pdbs",
+  "query_pdb": "examples/pdbs/1AMY.pdb",
+  "motif_residues": "A179,A204,A289",
+  "threads": 2,
+  "distance_tol": 0.5,
+  "angle_tol": 5.0
+}

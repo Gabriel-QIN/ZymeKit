@@ -1,0 +1,18 @@
+name: zymekit-md
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - openmm>=8.1
+  - pdbfixer
+  - ambertools>=23
+  - openff-toolkit>=0.15
+  - openmmforcefields
+  - rdkit
+  - mdanalysis
+  - numpy
+  - scipy
+  - pip
+  - pip:
+    - acpype

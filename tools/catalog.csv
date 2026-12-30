@@ -155,3 +155,37 @@ order,module,categories,category,web_id,id,title,mode,category_order
 229,09_metagenomic_dark_matter,Domain Segmentation,domain_segmentation,merizo_domain_split,merizo_domain_split,Merizo Domain Splitter,local,46
 230,09_metagenomic_dark_matter,Genomic Context,genomic_context,operon_pul_context,operon_pul_context,Operon & PUL Context Scanner,local,47
 231,09_metagenomic_dark_matter,Novelty Auditing,novelty_auditing,dark_matter_novelty_auditor,dark_matter_novelty_auditor,Dark Matter Novelty Auditor,local,48
+232,Structure Analysis,Binding Interfaces,binding_interfaces,contactseek,contactseek,ContactSeek,local,20
+233,Enzyme Properties,Enzyme Kinetics,enzyme_kinetics,kcatnet,kcatnet,KcatNet,native,22
+234,Functional Annotation,Reaction Informatics,reaction_informatics,pubchem_lookup,pubchem_lookup,PubChem Lookup,api,12
+235,Functional Annotation,Reaction Informatics,reaction_informatics,chebi_lookup,chebi_lookup,ChEBI Lookup,api,12
+236,Functional Annotation,Reaction Informatics,reaction_informatics,chembl_lookup,chembl_lookup,ChEMBL Lookup,api,12
+237,Protein Engineering,Mutation Effects,mutation_effects,evmutation,evmutation,EVmutation,local,30
+238,Protein Engineering,Mutation Effects,mutation_effects,rasp,rasp,RaSP,native,30
+239,Protein Engineering,Protein Design,protein_design,rfdiffusion_aa,rfdiffusion_aa,RFdiffusionAA,native,32
+240,Molecular Modeling,Molecular Dynamics,molecular_dynamics,md_complex_setup,md_complex_setup,MD Complex Setup,local,35
+241,10_expression_cloning,Codon Optimization,codon_optimization,codon_optimize_gene,codon_optimize_gene,Codon Optimizer,local,49
+242,Sequence Analysis,Sequence Search,sequence_search,dhr,dhr,DHR,local,1
+243,Sequence Analysis,Protein Representation,protein_representation,esmc,esmc,ESMC,local,4
+244,Sequence Analysis,Metagenomic Gene Prediction,metagenomic_gene_prediction,metaeuk,metaeuk,MetaEuk,local,1
+245,Functional Annotation,Reaction Informatics,reaction_informatics,retrobiocat,retrobiocat,RetroBioCat,native,12
+246,Structure Analysis,Structure Prediction,structure_prediction,chai1,chai1,Chai-1,local,15
+247,Structure Analysis,Structure Prediction,structure_prediction,localcolabfold,localcolabfold,LocalColabFold,native,15
+248,Structure Analysis,Structure Search & Alignment,structure_search_and_alignment,folddisco,folddisco,Folddisco,local,16
+249,Structure Analysis,Binding Pockets & Tunnels,binding_pockets_and_tunnels,caverdock,caverdock,CaverDock,local,19
+250,Structure Analysis,Binding Interfaces,binding_interfaces,graphbind,graphbind,GraphBind,local,20
+251,Enzyme Properties,Thermostability & Optimal Temperature,thermostability_and_optimal_temperature,deepstabp,deepstabp,DeepSTABp,native,25
+252,Enzyme Properties,Solubility & Aggregation,solubility_and_aggregation,iupred3,iupred3,IUPred3 / AIUPred,local,26
+253,Protein Engineering,Mutation Effects,mutation_effects,venusrem,venusrem,VenusREM,local,30
+254,Protein Engineering,Mutation Effects,mutation_effects,mutcomputex,mutcomputex,MutComputeX (Stability Oracle),local,30
+255,Protein Engineering,Mutation Effects,mutation_effects,multievolve,multievolve,multiEVOLVE,local,30
+256,Protein Engineering,Mutation Effects,mutation_effects,rosetta_ddg,rosetta_ddg,Rosetta FastRelax & cartesian_ddg,local,30
+257,Protein Engineering,Protein Design,protein_design,placer,placer,PLACER,local,32
+258,Protein Engineering,Protein Design,protein_design,zymctrl,zymctrl,ZymCTRL,native,32
+259,Protein Engineering,Codon Optimization,codon_optimization,dnachisel,dnachisel,DNA Chisel,local,49
+260,Protein Engineering,Codon Optimization,codon_optimization,ostir,ostir,OSTIR (RBS Calculator),local,49
+261,Molecular Modeling,Molecular Docking,molecular_docking,covalent_docking,covalent_docking,Covalent Docking,local,33
+262,Molecular Modeling,Molecular Docking,molecular_docking,colabdock,colabdock,ColabDock,native,33
+263,Molecular Modeling,Molecular Dynamics Analysis,molecular_dynamics_analysis,gmx_mmpbsa,gmx_mmpbsa,gmx_MMPBSA,local,37
+264,Molecular Modeling,Quantum Chemistry,quantum_chemistry,mace_off,mace_off,MACE-OFF23,local,39
+265,08_wetlab_dbtl,Active Learning,active_learning,evolvepro,evolvepro,EVOLVEpro,local,42

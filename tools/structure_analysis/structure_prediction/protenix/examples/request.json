@@ -1,0 +1,10 @@
+{
+  "name": "trp_cage",
+  "sequence": "NLYIQWLKDGGPSSGRPPPS",
+  "n_sample": 1,
+  "n_step": 20,
+  "n_cycle": 2,
+  "seed": 101,
+  "use_deepspeed_evo_attention": false,
+  "cuda_visible_devices": "0"
+}

@@ -1,0 +1,15 @@
+torch>=2.1.0
+transformers>=4.40.0
+safetensors>=0.4.0
+torch-geometric>=2.5.0
+torch-scatter>=2.1.0
+biotite>=0.38.0,<1.0.0
+biopython>=1.80
+joblib>=1.3.0
+scikit-learn>=1.4.0
+scipy>=1.11.0
+numpy>=1.26.0
+pandas>=2.0.0
+tqdm>=4.66.0
+prosst
+pytest>=8.0

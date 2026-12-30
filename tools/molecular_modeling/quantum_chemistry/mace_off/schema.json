@@ -1,0 +1,126 @@
+{
+  "description": "Evaluate DFT-accuracy machine-learning interatomic potential energies, atomic forces, and geometry optimizations for organic ligands and enzyme active-site clusters using MACE-OFF23.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+      "xyz": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 1000000,
+        "default": null,
+        "description": "Inline XYZ coordinate block (mutually exclusive with input_path)."
+      },
+      "input_path": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "default": null,
+        "description": "Path to an input .xyz file relative to cwd or the toolkit directory."
+      },
+      "operation": {
+        "type": "string",
+        "enum": ["opt", "sp"],
+        "default": "opt",
+        "description": "Calculation mode: geometry optimization ('opt') or single-point energy and forces ('sp')."
+      },
+      "model": {
+        "type": "string",
+        "enum": ["small", "medium", "large"],
+        "default": "small",
+        "description": "MACE-OFF23 pretrained model size."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["auto", "cuda", "cpu"],
+        "default": "auto",
+        "description": "Compute device ('auto' uses CUDA when available, otherwise CPU)."
+      },
+      "default_dtype": {
+        "type": "string",
+        "enum": ["float64", "float32"],
+        "default": "float64",
+        "description": "Floating-point precision (float64 recommended for geometry optimization)."
+      },
+      "fmax": {
+        "type": "number",
+        "minimum": 0.0001,
+        "maximum": 1.0,
+        "default": 0.02,
+        "description": "Maximum atomic force convergence threshold in eV/A for 'opt'."
+      },
+      "max_steps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500,
+        "default": 150,
+        "description": "Maximum optimization steps for 'opt'."
+      },
+      "optimizer": {
+        "type": "string",
+        "enum": ["BFGS", "LBFGS"],
+        "default": "BFGS",
+        "description": "ASE geometry optimizer."
+      },
+      "return_forces": {
+        "type": "boolean",
+        "default": true,
+        "description": "Return per-atom Cartesian forces [fx, fy, fz] in eV/A."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "backend",
+      "mace_version",
+      "model",
+      "operation",
+      "device",
+      "default_dtype",
+      "atom_count",
+      "elements",
+      "initial_energy_ev",
+      "total_energy_ev",
+      "total_energy_kcal_mol",
+      "energy_change_kcal_mol",
+      "max_force_ev_a",
+      "rms_force_ev_a",
+      "steps",
+      "converged",
+      "forces_ev_a",
+      "optimized_xyz"
+    ],
+    "properties": {
+      "backend": {"type": "string", "const": "mace_off"},
+      "mace_version": {"type": "string"},
+      "model": {"type": "string", "enum": ["small", "medium", "large"]},
+      "operation": {"type": "string", "enum": ["opt", "sp"]},
+      "device": {"type": "string", "enum": ["cuda", "cpu"]},
+      "default_dtype": {"type": "string", "enum": ["float64", "float32"]},
+      "atom_count": {"type": "integer", "minimum": 1},
+      "elements": {"type": "array", "items": {"type": "string"}},
+      "initial_energy_ev": {"type": "number"},
+      "total_energy_ev": {"type": "number"},
+      "total_energy_kcal_mol": {"type": "number"},
+      "energy_change_kcal_mol": {"type": "number"},
+      "max_force_ev_a": {"type": "number", "minimum": 0},
+      "rms_force_ev_a": {"type": "number", "minimum": 0},
+      "steps": {"type": "integer", "minimum": 0},
+      "converged": {"type": "boolean"},
+      "forces_ev_a": {
+        "type": ["array", "null"],
+        "items": {
+          "type": "array",
+          "items": {"type": "number"},
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "optimized_xyz": {"type": ["string", "null"]}
+    }
+  },
+  "assets": ["MACE-OFF23_small.model", "MACE-OFF23_medium.model"],
+  "binaries": []
+}

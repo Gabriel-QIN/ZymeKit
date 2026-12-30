@@ -1,0 +1,3 @@
+# Runtime dependencies are installed via Conda/Bioconda:
+#   mamba create -y -p "$TOOL_PREFIX" -c conda-forge -c bioconda python=3.11 gmx_mmpbsa ambertools gromacs pytest
+pytest>=7.0

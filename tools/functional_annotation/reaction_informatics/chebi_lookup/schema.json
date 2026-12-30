@@ -1,0 +1,24 @@
+{
+  "description": "Search ChEBI biological small molecules, substrates, and cofactors via the EMBL-EBI OLS4 REST API.",
+  "inputs": {
+    "type": "object",
+    "required": ["query"],
+    "additionalProperties": false,
+    "properties": {
+      "query": {"type": "string", "minLength": 1},
+      "max_hits": {"type": "integer", "minimum": 1, "maximum": 50, "default": 5},
+      "timeout": {"type": "integer", "minimum": 1, "maximum": 120, "default": 20}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["ok", "database", "query"],
+    "properties": {
+      "ok": {"type": "boolean"},
+      "database": {"const": "ChEBI"},
+      "hit_count": {"type": "integer"},
+      "hits": {"type": "array"}
+    }
+  },
+  "assets": []
+}

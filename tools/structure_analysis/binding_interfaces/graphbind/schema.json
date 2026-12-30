@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Predict nucleic-acid (DNA, RNA), metal-ion (Ca2+, Mg2+, Mn2+), and small-molecule ligand (ATP, HEME) binding residues using GraphBind GNN models.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "pdb": {
+        "type": ["string", "null"],
+        "default": null,
+        "minLength": 1,
+        "maxLength": 5000000,
+        "description": "Inline PDB structure text for full feature extraction and prediction."
+      },
+      "pdb_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "minLength": 1,
+        "description": "Path to a local PDB file for full feature extraction and prediction."
+      },
+      "feature_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "minLength": 1,
+        "description": "Directory containing precomputed GraphBind features (<query_id>.resfea, <query_id>_psepos_SC.pkl, <query_id>.df)."
+      },
+      "query_id": {
+        "type": "string",
+        "default": "chain",
+        "minLength": 1,
+        "description": "Filename prefix inside feature_dir (default: 'chain')."
+      },
+      "chain_id": {
+        "type": "string",
+        "default": "",
+        "maxLength": 1,
+        "description": "Single-character chain ID when running from a PDB file (empty for single-chain PDBs)."
+      },
+      "ligands": {
+        "type": ["array", "null"],
+        "default": null,
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "enum": ["DNA", "RNA", "CA", "MG", "MN", "ATP", "HEME"]
+        },
+        "description": "Ligand types to predict (defaults to all seven supported types)."
+      },
+      "cpu": {
+        "type": "integer",
+        "default": 2,
+        "minimum": 1,
+        "maximum": 64,
+        "description": "Number of CPU threads for PyTorch and sequence profile search."
+      },
+      "top_k": {
+        "type": "integer",
+        "default": 15,
+        "minimum": 1,
+        "maximum": 500,
+        "description": "Number of highest-scoring residues to include in top_residues per ligand."
+      },
+      "include_all_residues": {
+        "type": "boolean",
+        "default": false,
+        "description": "Include per-residue probability entries for the entire chain."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "model",
+      "inference_executed",
+      "device",
+      "mode",
+      "chain_id",
+      "residue_count",
+      "sequence",
+      "ligands"
+    ],
+    "properties": {
+      "model": {"type": "string", "const": "GraphBind"},
+      "inference_executed": {"type": "boolean", "const": true},
+      "device": {"type": "string", "const": "cpu"},
+      "mode": {"type": "string", "enum": ["cached_features", "full_pdb"]},
+      "chain_id": {"type": ["string", "null"]},
+      "residue_count": {"type": "integer", "minimum": 1},
+      "sequence": {"type": "string"},
+      "ligands": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "required": [
+            "ligand",
+            "label",
+            "model_dir",
+            "threshold",
+            "positive_count",
+            "max_probability",
+            "positive_residues",
+            "top_residues"
+          ],
+          "properties": {
+            "ligand": {"type": "string"},
+            "label": {"type": "string"},
+            "model_dir": {"type": "string"},
+            "threshold": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+            "positive_count": {"type": "integer", "minimum": 0},
+            "max_probability": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+            "positive_residues": {"type": "array"},
+            "top_residues": {"type": "array"},
+            "residues": {"type": "array"}
+          }
+        }
+      }
+    }
+  },
+  "assets": [
+    "models/PDNA/model/model0.pth",
+    "models/PRNA/model/model0.pth",
+    "models/PCA/model/model0.pth",
+    "models/PMG/model/model0.pth",
+    "models/PMN/model/model0.pth",
+    "models/PATP/model/model0.pth",
+    "models/PHEM/model/model0.pth"
+  ],
+  "binaries": ["psiblast", "hhblits", "dssp"]
+}

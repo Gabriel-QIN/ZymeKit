@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "tool": "rosetta_ddg",
+  "title": "Rosetta FastRelax & cartesian_ddg",
+  "version": "1.0.0",
+  "description": "Structure relaxation (FastRelax), thermodynamic stability mutation scoring (cartesian_ddg), and optional enzyme active-site matching (RosettaMatch) using local Rosetta 3.14 static binaries.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["pdb_path"],
+    "properties": {
+      "pdb_path": {
+        "type": "string",
+        "description": "Path to an input PDB structure file."
+      },
+      "operation": {
+        "type": "string",
+        "enum": ["relax", "ddg", "relax_and_ddg", "match"],
+        "default": "relax_and_ddg"
+      },
+      "mutations": {
+        "type": ["array", "null"],
+        "default": null,
+        "items": {
+          "oneOf": [
+            {"type": "string"},
+            {"type": "object"}
+          ]
+        },
+        "description": "Point mutations in WT<resseq>MUT format (e.g. ['M1A', 'A:I4V']) or dicts with chain/resseq/wt/mut or pose_index."
+      },
+      "chain": {
+        "type": "string",
+        "default": "A"
+      },
+      "nstruct": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20,
+        "default": 1
+      },
+      "iterations": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 1
+      },
+      "bbnbrs": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 5,
+        "default": 1
+      },
+      "cartesian_relax": {
+        "type": "boolean",
+        "default": true
+      },
+      "scorefxn": {
+        "type": "string",
+        "default": "ref2015_cart"
+      },
+      "relax_repeats": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5,
+        "default": 1
+      },
+      "cstfile": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Geometric constraint file path for operation='match'."
+      },
+      "params_files": {
+        "type": ["array", "null"],
+        "default": null,
+        "items": {"type": "string"},
+        "description": "Ligand .params files for operation='match'."
+      },
+      "extra_flags": {
+        "type": ["array", "null"],
+        "default": null,
+        "items": {"type": "string"},
+        "description": "Additional CLI flags forwarded to RosettaMatch."
+      },
+      "rosetta_home": {
+        "type": ["string", "null"],
+        "default": null
+      },
+      "output_dir": {
+        "type": ["string", "null"],
+        "default": null
+      },
+      "timeout": {
+        "type": "integer",
+        "minimum": 10,
+        "maximum": 14400,
+        "default": 1800
+      }
+    }
+  },
+  "binaries": [
+    "relax.static.linuxgccrelease",
+    "cartesian_ddg.static.linuxgccrelease",
+    "match.static.linuxgccrelease"
+  ]
+}

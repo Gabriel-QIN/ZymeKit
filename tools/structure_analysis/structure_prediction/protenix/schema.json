@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "tool": "protenix",
+  "title": "Protenix",
+  "version": "1.0.0",
+  "description": "Biomolecular structure prediction using Protenix (Apache-2.0 AlphaFold 3 reproduction).",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+      "sequence": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Protein amino acid sequence (use ':' between chains for multimers). Provide exactly one of sequence or input_json_path."
+      },
+      "input_json_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to a native Protenix JSON input file."
+      },
+      "ligand_smiles": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional ligand SMILES string to co-fold with sequence."
+      },
+      "name": {"type": "string", "default": "query"},
+      "n_sample": {"type": "integer", "minimum": 1, "maximum": 20, "default": 1},
+      "n_step": {"type": "integer", "minimum": 10, "maximum": 500, "default": 50},
+      "n_cycle": {"type": "integer", "minimum": 1, "maximum": 20, "default": 4},
+      "seed": {"type": "integer", "minimum": 0, "default": 101},
+      "use_deepspeed_evo_attention": {"type": "boolean", "default": false},
+      "output_dir": {"type": ["string", "null"], "default": null},
+      "repo_dir": {"type": ["string", "null"], "default": null},
+      "checkpoint_path": {"type": ["string", "null"], "default": null},
+      "python_bin": {"type": ["string", "null"], "default": null},
+      "cuda_visible_devices": {"type": ["string", "null"], "default": null},
+      "timeout": {"type": "integer", "minimum": 10, "maximum": 14400, "default": 1800}
+    }
+  },
+  "assets": ["model_v1.pt"]
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "3D atomic microenvironment mutation stability predictor powered by Stability Oracle (MutComputeXGT SiameseGraphormer) for predicting point-mutation ddG (kcal/mol) directly from PDB structures.",
+  "inputs": {
+    "type": "object",
+    "required": ["pdb_path", "mutations"],
+    "additionalProperties": false,
+    "properties": {
+      "pdb_path": {
+        "type": "string",
+        "description": "Path to input PDB structure file."
+      },
+      "mutations": {
+        "type": "array",
+        "minItems": 1,
+        "items": {"type": "string"},
+        "description": "1-indexed point mutations (e.g. ['L8A', 'I44A', 'K48R'])."
+      },
+      "chain": {
+        "type": "string",
+        "default": "A",
+        "description": "Chain identifier in the PDB structure."
+      },
+      "radius": {
+        "type": "number",
+        "minimum": 2.0,
+        "maximum": 25.0,
+        "default": 10.0,
+        "description": "3D microenvironment radius in Angstroms around each target residue CA atom."
+      },
+      "model_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional explicit path to local StabilityOracle directory or checkpoint (.pt)."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["auto", "cuda", "cpu"],
+        "default": "auto",
+        "description": "Compute device ('auto', 'cuda', or 'cpu')."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "tool",
+      "model",
+      "device",
+      "pdb_path",
+      "chain",
+      "sequence_length",
+      "sequence",
+      "microenvironment_radius_angstrom",
+      "units",
+      "sign_convention",
+      "predictions"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "tool": {"type": "string", "const": "mutcomputex"},
+      "model": {"type": "string"},
+      "device": {"type": "string"},
+      "pdb_path": {"type": "string"},
+      "chain": {"type": "string"},
+      "sequence_length": {"type": "integer"},
+      "sequence": {"type": "string"},
+      "microenvironment_radius_angstrom": {"type": "number"},
+      "units": {"type": "string"},
+      "sign_convention": {"type": "string"},
+      "predictions": {"type": "array"}
+    }
+  }
+}

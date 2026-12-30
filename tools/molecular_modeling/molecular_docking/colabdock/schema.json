@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "tool": "colabdock",
+  "title": "ColabDock",
+  "version": "1.0.0",
+  "description": "Protein-protein complex docking guided by experimental or geometric restraints using AlphaFold2-Multimer gradients (ColabDock).",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["template_pdb"],
+    "properties": {
+      "template_pdb": {
+        "type": "string",
+        "description": "Path to template PDB containing the chains to dock."
+      },
+      "chains": {
+        "type": "string",
+        "default": "A,B",
+        "description": "Comma-separated chain IDs in concatenation order (e.g. 'A,B' or 'A,B,C,D')."
+      },
+      "fixed_chains": {
+        "type": ["array", "null"],
+        "default": null,
+        "items": {"type": "string"},
+        "description": "Groups of chains whose relative coordinates stay fixed (e.g. ['A,B', 'C,D'])."
+      },
+      "native_pdb": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional native complex PDB for RMSD reporting."
+      },
+      "res_thres": {
+        "type": "number",
+        "minimum": 2.0,
+        "maximum": 22.0,
+        "default": 8.0
+      },
+      "rep_thres": {
+        "type": "number",
+        "minimum": 2.0,
+        "maximum": 22.0,
+        "default": 8.0
+      },
+      "rest_1v1": {"type": ["array", "null"], "default": null},
+      "rest_1vN": {"type": ["array", "null"], "default": null},
+      "rest_MvN": {"type": ["array", "null"], "default": null},
+      "rest_MvN_pkl": {"type": ["string", "null"], "default": null},
+      "rest_rep": {"type": ["array", "null"], "default": null},
+      "crop_len": {"type": ["integer", "null"], "default": null},
+      "rounds": {"type": "integer", "minimum": 1, "maximum": 20, "default": 1},
+      "steps": {"type": "integer", "minimum": 1, "maximum": 500, "default": 10},
+      "save_every_n_step": {"type": "integer", "minimum": 1, "maximum": 50, "default": 1},
+      "use_multimer": {"type": "boolean", "default": true},
+      "bfloat": {"type": "boolean", "default": true},
+      "output_dir": {"type": ["string", "null"], "default": null},
+      "repo_dir": {"type": ["string", "null"], "default": null},
+      "params_dir": {"type": ["string", "null"], "default": null},
+      "python_bin": {"type": ["string", "null"], "default": null},
+      "cuda_visible_devices": {"type": ["string", "null"], "default": null},
+      "timeout": {"type": "integer", "minimum": 10, "maximum": 14400, "default": 1800}
+    }
+  },
+  "assets": ["params/params_model_1_multimer_v3.npz"]
+}

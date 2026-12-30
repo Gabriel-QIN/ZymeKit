@@ -2,7 +2,7 @@
 
 ## 1. Positioning
 
-**ZymeKit** is a universal computational infrastructure for enzyme discovery and engineering. It unifies **156 specialized computational biology, cheminformatics, quantum chemistry, and deep-learning tools** across **9 scientific modules** behind one typed Python API, one CLI, runnable Jupyter notebooks, and a local Model Context Protocol (MCP) server—while keeping every tool isolated in its own runtime environment.
+**ZymeKit** is a universal computational infrastructure for enzyme discovery and engineering. It unifies **specialized computational biology, cheminformatics, quantum chemistry, and deep-learning tools** across **9 scientific modules** behind one typed Python API, one CLI, runnable Jupyter notebooks, and a local Model Context Protocol (MCP) server—while keeping every tool isolated in its own runtime environment.
 
 ## 2. Target Users & Core Use Cases
 
@@ -10,17 +10,17 @@
 - **Protein & metabolic engineers** segmenting multi-domain enzymes (`Merizo`, `Chainsaw`), reconstructing thermostable ancestors (`GRASP`, `FireProt-ASR`), calculating catalytic residue $pK_a$ shifts (`PROPKA3`), scanning surface solubility and N-glycosylation risks (`CamSol`, `NetNGlyc`), engineering disulfide bonds (`Disulfide by Design 2`), scoring mutations (`ProSST`, `GEMME`, `ThermoMPNN`), scaffolding theozymes (`Riff-Diff`), and designing wet-lab mutagenesis/cloning/degenerate primers (`utils_helpers/`).
 - **AI scientific agents & workflow developers** needing deterministic JSON schemas, honest structured failure codes (`BACKEND_UNAVAILABLE`), GPU-0 concurrency isolation, and zero-import-overhead tool discovery over MCP stdio.
 
-## 3. Core Capabilities (9 Modules / 156 Tools)
+## 3. Core Capabilities (9 Modules)
 
-| Module | Tools | Verified (Reference) | Scientific Coverage |
-| --- | ---: | ---: | --- |
-| **Sequence Analysis** | 15 | 15 | Sequence search, metagenomic ORF calling, MSA, clustering, and protein/3Di language model embeddings |
-| **Evolutionary Analysis** | 11 | 11 | Phylogenetic inference, ancestral sequence reconstruction, conservation, SSNs, orthology, and genome neighborhoods |
-| **Functional Annotation** | 37 | 37 | Protein and plastic-degrading families, biosynthetic gene clusters, EC/GO, reaction informatics, sites, mechanisms, and cofactors |
-| **Structure Analysis** | 24 | 24 | 3D structure prediction, structural search and alignment, domain segmentation, geometry quality, pockets/tunnels, interfaces, and metal sites |
-| **Enzyme Properties** | 25 | 25 | Enzyme kinetics (kcat/Km/Ki), specificity, optimal pH and residue pKa, thermostability, solubility, N-glycosylation risk, and localization |
-| **Protein Engineering** | 19 | 19 | Mutation fitness, epistasis and ddG, engineered disulfides, 3D inverse folding, and de novo catalytic-motif/binder design |
-| **Molecular Modeling** | 16 | 15 | Rigid and induced-fit docking, ligand force-field parameterization, Poisson-Boltzmann electrostatics, xTB quantum chemistry, dynamics, and MD analysis |
+| Module | Scientific Coverage |
+| --- | --- |
+| **Sequence Analysis** | Sequence search, metagenomic ORF calling, MSA, clustering, and protein/3Di language model embeddings |
+| **Evolutionary Analysis** | Phylogenetic inference, ancestral sequence reconstruction, conservation, SSNs, orthology, and genome neighborhoods |
+| **Functional Annotation** | Protein and plastic-degrading families, biosynthetic gene clusters, EC/GO, reaction informatics, sites, mechanisms, and cofactors |
+| **Structure Analysis** | 3D structure prediction, structural search and alignment, domain segmentation, geometry quality, pockets/tunnels, interfaces, and metal sites |
+| **Enzyme Properties** | Enzyme kinetics (kcat/Km/Ki), specificity, optimal pH and residue pKa, thermostability, solubility, N-glycosylation risk, and localization |
+| **Protein Engineering** | Mutation fitness, epistasis and ddG, engineered disulfides, 3D inverse folding, and de novo catalytic-motif/binder design |
+| **Molecular Modeling** | Rigid and induced-fit docking, ligand force-field parameterization, Poisson-Boltzmann electrostatics, xTB quantum chemistry, dynamics, and MD analysis |
 
 ## 4. Access Modes
 
@@ -50,18 +50,13 @@
 
 Every tool in ZymeKit is explicitly categorized by what the wrapper executes locally (full CSV: [`docs/capabilities.csv`](capabilities.csv); visual browser: [Tool Catalog](../tools/README.md)):
 
-| Capability | Tools | Execution Scope |
-| --- | ---: | --- |
-| **Local inference** | 122 | Executes local ML models, bioinformatics binaries, or computational physics/cheminformatics/QM engines. |
-| **Report reader** | 17 | Parses, validates, or summarizes archived outputs, logs, trajectories, or alignment/structure files without running model inference. |
-| **Database lookup** | 15 | Queries curated offline enzyme, family, domain, or biochemical reaction snapshots. |
-| **License required** | 1 | Requires a separate academic or commercial license (`FoldX`) installed locally by the user. |
-| **Catalog entry** | 1 | Tracks catalog metadata and local environment readiness (`RFD4-Proteina`); no executable inference API yet. |
-
-**Reference deployment verification (155 / 156 tools verified on 2026-12-26):**
-- **155 tools** pass local `zymekit verify` on the reference deployment, including all 15 Sequence Analysis tools, all 11 Evolutionary Analysis tools, all 37 Functional Annotation tools, all 24 Structure Analysis tools, all 25 Enzyme Properties tools, all 19 Protein Engineering tools, 15/16 Molecular Modeling tools, all 3 Wet-Lab DBTL tools, and all 6 Metagenomic Dark Matter tools.
-- **1 tool** remains unverified locally pending manual weight download:
-  - `dynamicbind`: `luwei0917/DynamicBind` code, GPU PyTorch/PyG/e3nn environment, and local ESM-2 650M embedding pipeline pass copy-out tests; official `workdir.zip` weights on Zenodo returned an `HTTP 403 /unblock` anti-bot gate, so full diffusion checkpoint verification awaits manual download into `DYNAMICBIND_DATA/workdir/`.
+| Capability | Execution Scope |
+| --- | --- |
+| **Local inference** | Executes local ML models, bioinformatics binaries, or computational physics/cheminformatics/QM engines. |
+| **Report reader** | Parses, validates, or summarizes archived outputs, logs, trajectories, or alignment/structure files without running model inference. |
+| **Database lookup** | Queries curated offline enzyme, family, domain, or biochemical reaction snapshots. |
+| **License required** | Requires a separate academic or commercial license (`FoldX`) installed locally by the user. |
+| **Catalog entry** | Tracks catalog metadata and local environment readiness (`RFD4-Proteina`); no executable inference API yet. |
 
 ## 7. Installation & Onboarding (5 Steps)
 

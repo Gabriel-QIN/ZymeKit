@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "EVmutation pairwise Potts model mutation effect and epistasis scorer backed by the debbiemarkslab/plmc C/OpenMP binary. Supports fitting directly on an MSA FASTA/A2M alignment or scoring from a pre-fitted PLMC .params binary file.",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "msa_text": {
+        "type": ["string", "null"],
+        "description": "Inline FASTA or A2M multiple sequence alignment text."
+      },
+      "msa_path": {
+        "type": ["string", "null"],
+        "description": "Path to a FASTA or A2M multiple sequence alignment file."
+      },
+      "params_path": {
+        "type": ["string", "null"],
+        "description": "Path to a pre-fitted PLMC binary .params file (skips fitting)."
+      },
+      "save_params_path": {
+        "type": ["string", "null"],
+        "description": "Optional output path to persist the fitted PLMC .params binary."
+      },
+      "save_couplings_path": {
+        "type": ["string", "null"],
+        "description": "Optional output path to persist the PLMC text couplings table."
+      },
+      "mutations": {
+        "type": ["array", "null"],
+        "items": {"type": "string"},
+        "description": "Single or combinatorial mutation specifications such as ['A1G', 'L10M', 'A1G:L10M']."
+      },
+      "focus": {
+        "type": ["string", "null"],
+        "description": "Optional focus sequence identifier passed to plmc -f."
+      },
+      "theta": {
+        "type": "number",
+        "exclusiveMinimum": 0.0,
+        "exclusiveMaximum": 1.0,
+        "default": 0.2,
+        "description": "Neighborhood divergence threshold for sequence reweighting."
+      },
+      "lambda_h": {
+        "type": "number",
+        "minimum": 0.0,
+        "default": 0.01,
+        "description": "L2 regularization strength for single-site fields h_i."
+      },
+      "lambda_e": {
+        "type": "number",
+        "minimum": 0.0,
+        "default": 16.0,
+        "description": "L2 regularization strength for pairwise couplings J_ij."
+      },
+      "lambda_group": {
+        "type": "number",
+        "minimum": 0.0,
+        "default": 0.0,
+        "description": "Optional group L1 regularization strength for couplings."
+      },
+      "max_iter": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 100,
+        "description": "Maximum L-BFGS optimization iterations."
+      },
+      "ncores": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 4,
+        "description": "Maximum OpenMP threads for plmc."
+      },
+      "gap_ignore": {
+        "type": "boolean",
+        "default": false,
+        "description": "Ignore gaps when evaluating sequence pseudolikelihoods (plmc -g)."
+      },
+      "alphabet": {
+        "type": ["string", "null"],
+        "description": "Optional custom alphabet passed to plmc -a."
+      },
+      "top_couplings": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 10,
+        "description": "Number of top APC-corrected Frobenius-norm coupled pairs to return."
+      },
+      "plmc_bin": {
+        "type": ["string", "null"],
+        "description": "Optional explicit path to the plmc executable."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "tool",
+      "backend",
+      "source_mode",
+      "alphabet",
+      "target_sequence",
+      "sequence_length",
+      "num_seqs",
+      "num_invalid_seqs",
+      "n_eff",
+      "theta",
+      "lambda_h",
+      "lambda_j",
+      "max_iter",
+      "mutation_scores",
+      "top_coupled_pairs"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "tool": {"type": "string", "const": "evmutation"},
+      "backend": {"type": "string", "const": "debbiemarkslab/plmc"},
+      "source_mode": {"type": "string", "enum": ["plmc_fit", "pretrained_params"]},
+      "plmc_binary": {"type": ["string", "null"]},
+      "alphabet": {"type": "string"},
+      "target_sequence": {"type": "string"},
+      "sequence_length": {"type": "integer"},
+      "num_seqs": {"type": "integer"},
+      "num_invalid_seqs": {"type": "integer"},
+      "n_eff": {"type": "number"},
+      "theta": {"type": "number"},
+      "lambda_h": {"type": "number"},
+      "lambda_j": {"type": "number"},
+      "max_iter": {"type": "integer"},
+      "mutation_scores": {"type": "array"},
+      "top_coupled_pairs": {"type": "array"}
+    }
+  }
+}

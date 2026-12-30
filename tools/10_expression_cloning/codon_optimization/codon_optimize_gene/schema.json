@@ -1,0 +1,25 @@
+{
+  "description": "Host-aware gene codon optimization (E. coli, S. cerevisiae, H. sapiens) with CAI, GC%, and restriction-site avoidance.",
+  "inputs": {
+    "type": "object",
+    "required": ["protein_sequence"],
+    "additionalProperties": false,
+    "properties": {
+      "protein_sequence": {"type": "string", "minLength": 1},
+      "host": {"type": "string", "enum": ["e_coli", "s_cerevisiae", "h_sapiens"], "default": "e_coli"},
+      "avoid_motifs": {"type": ["array", "null"], "items": {"type": "string"}},
+      "seed": {"type": "integer", "default": 42}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["dna_sequence"],
+    "properties": {
+      "dna_sequence": {"type": "string"},
+      "host": {"type": "string"},
+      "cai": {"type": "number"},
+      "gc_content": {"type": "number"}
+    }
+  },
+  "assets": []
+}

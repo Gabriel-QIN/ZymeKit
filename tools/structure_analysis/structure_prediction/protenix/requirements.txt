@@ -1,0 +1,8 @@
+# Requires a PyTorch + CUDA environment with Protenix installed:
+#   pip install -e /mnt/data2024/Structure/Protenix
+torch>=2.1
+ml-collections
+biopython
+scipy
+pandas
+rdkit

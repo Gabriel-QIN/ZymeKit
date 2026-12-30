@@ -46,4 +46,4 @@ def test_cli_version() -> None:
         check=False,
     )
     assert proc.returncode == 0, proc.stderr or proc.stdout
-    assert proc.stdout.strip() == "zymekit 0.1.0"
+    assert proc.stdout.strip() == "zymekit 0.2.0"

@@ -1,0 +1,3 @@
+ostir
+viennarna
+pytest>=7.0

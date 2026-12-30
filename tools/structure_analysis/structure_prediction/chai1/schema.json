@@ -1,0 +1,128 @@
+{
+  "description": "All-atom biomolecular structure prediction for proteins, small-molecule ligands, nucleic acids, and glycans using Chai-1.",
+  "binaries": [
+    "chai-lab"
+  ],
+  "assets": [
+    "conformers_v1.apkl",
+    "models_v2/trunk.pt",
+    "models_v2/diffusion_module.pt",
+    "models_v2/confidence_head.pt"
+  ],
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "fasta_file": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to a Chai-1 formatted FASTA file (>protein|name=..., >ligand|name=..., etc.)."
+      },
+      "entities": {
+        "type": ["array", "null"],
+        "default": null,
+        "description": "List of biomolecular entities to co-fold.",
+        "items": {
+          "type": "object",
+          "required": ["type", "sequence"],
+          "properties": {
+            "type": { "type": "string", "enum": ["protein", "ligand", "dna", "rna", "glycan"] },
+            "name": { "type": "string" },
+            "sequence": { "type": "string" }
+          }
+        }
+      },
+      "sequence": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Convenience single protein amino acid sequence."
+      },
+      "ligand_smiles": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional ligand SMILES string to co-fold with sequence."
+      },
+      "out_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Output directory for predicted mmCIF structures and score files."
+      },
+      "downloads_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional override for CHAI_DOWNLOADS_DIR containing local model weights."
+      },
+      "use_esm_embeddings": {
+        "type": "boolean",
+        "default": true,
+        "description": "Use ESM2 single-sequence embeddings (recommended when MSAs are not supplied)."
+      },
+      "use_msa_server": {
+        "type": "boolean",
+        "default": false,
+        "description": "Query external ColabFold MSA server (disabled by default for offline execution)."
+      },
+      "msa_directory": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional local directory of precomputed .aligned.pqt MSA files."
+      },
+      "constraint_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional path to Chai-1 restraint CSV file."
+      },
+      "num_trunk_recycles": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 3
+      },
+      "num_diffn_timesteps": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 200
+      },
+      "num_diffn_samples": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 5
+      },
+      "num_trunk_samples": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1
+      },
+      "seed": {
+        "type": ["integer", "null"],
+        "default": 42
+      },
+      "device": {
+        "type": "string",
+        "default": "auto",
+        "description": "CUDA device string (e.g. 'cuda:0' or 'auto')."
+      },
+      "low_memory": {
+        "type": "boolean",
+        "default": true
+      },
+      "timeout_seconds": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1800
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["operation", "input_fasta", "out_dir", "n_structures", "structure_files", "scores"],
+    "properties": {
+      "operation": { "type": "string" },
+      "device": { "type": "string" },
+      "input_fasta": { "type": "string" },
+      "out_dir": { "type": "string" },
+      "n_structures": { "type": "integer" },
+      "structure_files": { "type": "array", "items": { "type": "string" } },
+      "scores": { "type": "array", "items": { "type": "object" } }
+    }
+  }
+}

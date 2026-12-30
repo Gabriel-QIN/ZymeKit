@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "ReactZyme enzyme-reaction matching and retrieval wrapper (requires a trained local ReactZyme checkpoint and dataset tables).",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["reaction_smiles"],
+    "properties": {
+      "reaction_smiles": {
+        "type": "string",
+        "minLength": 5,
+        "description": "Reaction SMILES in 'reactants>>products' format."
+      },
+      "sequence": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional single query enzyme amino-acid sequence."
+      },
+      "candidate_sequences": {
+        "type": ["array", "null"],
+        "default": null,
+        "items": {"type": "string"},
+        "description": "Optional list of candidate enzyme sequences to rank."
+      },
+      "top_k": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500,
+        "default": 10
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "cuda", "auto"],
+        "default": "cuda"
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["model", "inference_executed", "device", "reaction_smiles", "predictions"],
+    "properties": {
+      "model": {"type": "string"},
+      "inference_executed": {"type": "boolean"},
+      "device": {"type": "string"},
+      "reaction_smiles": {"type": "string"},
+      "predictions": {"type": "array"}
+    }
+  },
+  "assets": [
+    "REACTZYME_CHECKPOINT",
+    "cleaned_uniprot_rhea.tsv",
+    "rhea_molecules.tsv"
+  ],
+  "binaries": []
+}

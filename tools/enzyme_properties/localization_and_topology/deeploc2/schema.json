@@ -1,0 +1,65 @@
+{
+  "description": "Predict eukaryotic protein subcellular localization, membrane association type, and sorting signals using a locally installed, DTU-licensed DeepLoc 2.1 release.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["sequence"],
+    "properties": {
+      "sequence": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 6000,
+        "description": "Single amino-acid sequence (1 to 6,000 residues after whitespace removal)."
+      },
+      "model": {
+        "type": "string",
+        "enum": ["Fast", "Accurate"],
+        "default": "Fast",
+        "description": "DeepLoc 2.1 model preset ('Fast' using ESM-1b or 'Accurate' using ProtT5)."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "cuda", "auto"],
+        "default": "auto",
+        "description": "Compute device for DeepLoc 2.1 inference."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "model",
+      "inference_executed",
+      "device",
+      "sequence_length",
+      "localizations",
+      "signals",
+      "membrane_types",
+      "probabilities"
+    ],
+    "properties": {
+      "model": {"type": "string"},
+      "inference_executed": {"const": true},
+      "device": {"type": "string", "enum": ["cpu", "cuda"]},
+      "sequence_length": {"type": "integer", "minimum": 1},
+      "localizations": {
+        "type": "array",
+        "items": {"type": "string"}
+      },
+      "signals": {
+        "type": "array",
+        "items": {"type": "string"}
+      },
+      "membrane_types": {
+        "type": "array",
+        "items": {"type": "string"}
+      },
+      "probabilities": {
+        "type": "object",
+        "additionalProperties": {"type": "number"}
+      }
+    }
+  },
+  "assets": []
+}

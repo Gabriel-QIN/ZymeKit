@@ -1,0 +1,6 @@
+{
+  "reaction_smiles": "CCO.O=O>>CC=O.OO",
+  "split": "easy",
+  "top_k": 5,
+  "device": "cuda"
+}

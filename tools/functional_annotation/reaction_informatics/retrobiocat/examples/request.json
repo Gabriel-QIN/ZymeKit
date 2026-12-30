@@ -1,0 +1,7 @@
+{
+  "target_smiles": "CC(N)c1ccccc1",
+  "max_steps": 2,
+  "max_routes": 5,
+  "max_branching": 4,
+  "require_precedent": false
+}

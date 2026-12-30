@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "tool": "diffdock",
+  "title": "DiffDock",
+  "version": "1.0.0",
+  "description": "Diffusion-based blind protein-ligand docking using DiffDock v1.1.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["ligand"],
+    "properties": {
+      "protein_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to receptor PDB file. Provide exactly one of protein_path or protein_sequence."
+      },
+      "protein_sequence": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Amino acid sequence (uses ESMFold inside DiffDock when supported)."
+      },
+      "ligand": {
+        "type": "string",
+        "description": "Ligand SMILES string or path to an RDKit-readable SDF/MOL2 file."
+      },
+      "complex_name": {"type": "string", "default": "complex"},
+      "samples_per_complex": {"type": "integer", "minimum": 1, "maximum": 100, "default": 5},
+      "inference_steps": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20},
+      "actual_steps": {"type": "integer", "minimum": 1, "maximum": 100, "default": 19},
+      "batch_size": {"type": "integer", "minimum": 1, "maximum": 64, "default": 5},
+      "model_dir": {"type": ["string", "null"], "default": null},
+      "confidence_model_dir": {"type": ["string", "null"], "default": null},
+      "repo_dir": {"type": ["string", "null"], "default": null},
+      "python_bin": {"type": ["string", "null"], "default": null},
+      "output_dir": {"type": ["string", "null"], "default": null},
+      "cuda_visible_devices": {"type": ["string", "null"], "default": null},
+      "timeout": {"type": "integer", "minimum": 10, "maximum": 14400, "default": 1800}
+    }
+  },
+  "assets": [
+    "workdir/v1.1/score_model/best_ema_inference_epoch_model.pt",
+    "workdir/v1.1/confidence_model/best_model_epoch75.pt"
+  ]
+}

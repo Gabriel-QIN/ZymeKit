@@ -1,0 +1,102 @@
+{
+  "description": "Identify, slice, and rank AlphaFold 3 protein–nucleic acid contact probabilities (CP) and differential ΔCP specificity hotspots using ContactSeek.",
+  "inputs": {
+    "type": "object",
+    "required": [],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["extract_contacts", "slice_matrix", "rank_contact_residues"],
+        "default": "extract_contacts",
+        "description": "Operation to perform on the AF3 contact_probs matrix."
+      },
+      "confidences_path": {
+        "type": ["string", "null"],
+        "description": "Path to AlphaFold 3 *_confidences.json containing contact_probs."
+      },
+      "ref_confidences_path": {
+        "type": ["string", "null"],
+        "description": "Optional reference AF3 *_confidences.json (e.g. on-target complex) to compute ΔCP = input - ref."
+      },
+      "confidences": {
+        "type": ["object", "null"],
+        "description": "Inline AF3 confidences JSON object (alternative to confidences_path)."
+      },
+      "ref_confidences": {
+        "type": ["object", "null"],
+        "description": "Optional inline reference AF3 confidences object for ΔCP calculation."
+      },
+      "protein_chains": {
+        "type": ["array", "null"],
+        "items": {"type": "string"},
+        "description": "Chain IDs treated as protein (auto-inferred as first chain when omitted)."
+      },
+      "nucleic_chains": {
+        "type": ["array", "null"],
+        "items": {"type": "string"},
+        "description": "Chain IDs treated as nucleic acid targets (auto-inferred as remaining chains when omitted)."
+      },
+      "protein_residues": {
+        "type": ["array", "null"],
+        "items": {"type": "integer", "minimum": 1},
+        "description": "Optional explicit 1-based token indices for protein residues."
+      },
+      "query_regions": {
+        "type": ["array", "null"],
+        "items": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
+        "description": "Optional explicit [start, end] 0-based token slice intervals for nucleic acid regions."
+      },
+      "slice_rows": {
+        "type": ["array", "null"],
+        "items": {"type": "integer"},
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "slice_cols": {
+        "type": ["array", "null"],
+        "items": {"type": "integer"},
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "top_n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20,
+        "default": 3
+      },
+      "top_k_residues": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "default": 15
+      },
+      "min_cp_threshold": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.1
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "auto"],
+        "default": "cpu"
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["operation", "model", "inference_executed", "device", "matrix_shape"],
+    "properties": {
+      "operation": {"type": "string"},
+      "model": {"const": "ContactSeek"},
+      "inference_executed": {"const": true},
+      "device": {"const": "cpu"},
+      "matrix_shape": {"type": "array", "items": {"type": "integer"}},
+      "chain_spans": {"type": "array"},
+      "contact_residue_count": {"type": "integer"},
+      "top_contact_residues": {"type": "array"}
+    }
+  },
+  "assets": []
+}

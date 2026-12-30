@@ -1,0 +1,153 @@
+{
+  "description": "Perform flexible-sidechain covalent docking (tethered adduct via Meeko CovalentBuilder) or pre-reactive flexible-nucleophile docking using Meeko and AutoDock Vina 1.2.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["ligand_smiles", "reactive_residue"],
+    "properties": {
+      "receptor_pdb": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 5000000,
+        "default": null,
+        "description": "Inline receptor PDB text (mutually exclusive with receptor_path)."
+      },
+      "receptor_path": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "default": null,
+        "description": "Path to receptor .pdb file relative to cwd or the toolkit directory."
+      },
+      "ligand_smiles": {
+        "type": "string",
+        "minLength": 1,
+        "description": "SMILES of the covalent sidechain-ligand adduct (mode='covalent') or free electrophilic ligand (mode='prereactive')."
+      },
+      "reactive_residue": {
+        "type": "string",
+        "minLength": 5,
+        "description": "Target catalytic residue in 'CHAIN:RESNAME:RESNUM' format (e.g. 'A:CYS:25' or 'A:SER:195')."
+      },
+      "mode": {
+        "type": "string",
+        "enum": ["covalent", "prereactive"],
+        "default": "covalent",
+        "description": "'covalent' anchors the covalent sidechain-ligand adduct on CA-CB and docks it as a flexible residue; 'prereactive' docks the free ligand with the catalytic sidechain flexible."
+      },
+      "tether_smarts": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional SMARTS matching the sidechain anchor in ligand_smiles for mode='covalent' (auto-selected for CYS/SER/THR/LYS/TYR if null)."
+      },
+      "tether_atom_indices": {
+        "type": ["array", "null"],
+        "items": {"type": "integer", "minimum": 0},
+        "minItems": 2,
+        "maxItems": 2,
+        "default": null,
+        "description": "Two 0-based atom indices within tether_smarts corresponding to [CA, CB] (defaults to [0, 1])."
+      },
+      "center": {
+        "type": ["array", "null"],
+        "items": {"type": "number"},
+        "minItems": 3,
+        "maxItems": 3,
+        "default": null,
+        "description": "Optional docking box center [x, y, z] in Angstroms; auto-centered on the reactive nucleophile if null."
+      },
+      "size": {
+        "type": ["array", "null"],
+        "items": {"type": "number"},
+        "minItems": 3,
+        "maxItems": 3,
+        "default": null,
+        "description": "Docking box dimensions [sx, sy, sz] in Angstroms (defaults to [20, 20, 20])."
+      },
+      "exhaustiveness": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 64,
+        "default": 4,
+        "description": "AutoDock Vina global search exhaustiveness."
+      },
+      "num_modes": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20,
+        "default": 5,
+        "description": "Maximum number of docked poses to return."
+      },
+      "cpu": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 16,
+        "default": 2,
+        "description": "Number of CPU threads for AutoDock Vina."
+      },
+      "seed": {
+        "type": "integer",
+        "default": 42,
+        "description": "Random seed for conformer embedding and Vina search."
+      },
+      "include_poses_pdbqt": {
+        "type": "boolean",
+        "default": false,
+        "description": "Include full multi-model docked PDBQT text in output."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "backend",
+      "vina_version",
+      "meeko_version",
+      "mode",
+      "reactive_residue",
+      "ligand_smiles",
+      "center",
+      "size",
+      "best_score_kcal_mol",
+      "pose_count",
+      "poses",
+      "poses_pdbqt"
+    ],
+    "properties": {
+      "backend": {"type": "string", "const": "meeko_vina"},
+      "vina_version": {"type": "string"},
+      "meeko_version": {"type": "string"},
+      "mode": {"type": "string", "enum": ["covalent", "prereactive"]},
+      "reactive_residue": {"type": "string"},
+      "ligand_smiles": {"type": "string"},
+      "center": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+      "size": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+      "best_score_kcal_mol": {"type": "number"},
+      "pose_count": {"type": "integer", "minimum": 1},
+      "poses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "score_kcal_mol",
+            "inter_kcal_mol",
+            "intra_kcal_mol",
+            "min_nucleophile_distance_a"
+          ],
+          "properties": {
+            "mode": {"type": "integer", "minimum": 1},
+            "score_kcal_mol": {"type": "number"},
+            "inter_kcal_mol": {"type": "number"},
+            "intra_kcal_mol": {"type": "number"},
+            "min_nucleophile_distance_a": {"type": ["number", "null"]}
+          }
+        }
+      },
+      "poses_pdbqt": {"type": ["string", "null"]}
+    }
+  },
+  "assets": [],
+  "binaries": []
+}

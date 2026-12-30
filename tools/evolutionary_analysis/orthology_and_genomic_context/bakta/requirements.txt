@@ -1,0 +1,5 @@
+# Runtime dependencies are installed via Conda/Bioconda:
+#   mamba create -y -p "$TOOL_PREFIX" -c conda-forge -c bioconda python=3.11 bakta pytest
+# Database download:
+#   bakta_db download --output "$BAKTA_DB" --type light
+pytest>=7.0

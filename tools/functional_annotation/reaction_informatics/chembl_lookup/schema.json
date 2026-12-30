@@ -1,0 +1,24 @@
+{
+  "description": "Search bioactive small molecules, enzyme substrates, and inhibitors in ChEMBL via the EMBL-EBI ChEMBL REST API.",
+  "inputs": {
+    "type": "object",
+    "required": ["query"],
+    "additionalProperties": false,
+    "properties": {
+      "query": {"type": "string", "minLength": 1},
+      "max_hits": {"type": "integer", "minimum": 1, "maximum": 50, "default": 5},
+      "timeout": {"type": "integer", "minimum": 1, "maximum": 120, "default": 20}
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["ok", "database", "query"],
+    "properties": {
+      "ok": {"type": "boolean"},
+      "database": {"const": "ChEMBL"},
+      "hit_count": {"type": "integer"},
+      "hits": {"type": "array"}
+    }
+  },
+  "assets": []
+}

@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "tool": "localcolabfold",
+  "title": "LocalColabFold",
+  "version": "1.0.0",
+  "description": "Local protein monomer and multimer structure prediction using LocalColabFold (colabfold_batch) with optional offline MMseqs2 MSA generation (colabfold_search).",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+      "sequence": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Amino acid sequence (use ':' between chains for multimers). Provide exactly one of sequence or fasta_path."
+      },
+      "fasta_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to an input FASTA, A3M, CSV, or TSV file."
+      },
+      "name": {
+        "type": "string",
+        "default": "query",
+        "description": "Job name prefix used for FASTA header and output files."
+      },
+      "output_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Directory for output PDB, A3M, and score JSON files."
+      },
+      "data_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Directory containing ColabFold params/params_model_*.npz weights."
+      },
+      "db_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Directory containing local MMseqs2 ColabFold databases (uniref30_2302_db, colabfold_envdb_202108_db)."
+      },
+      "bin_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Directory containing colabfold_batch and colabfold_search executables."
+      },
+      "msa_mode": {
+        "type": "string",
+        "enum": [
+          "single_sequence",
+          "mmseqs2_local",
+          "mmseqs2_uniref_env",
+          "mmseqs2_uniref"
+        ],
+        "default": "single_sequence",
+        "description": "MSA generation mode. Use 'mmseqs2_local' for offline local database search or 'single_sequence' for fast template-free folding."
+      },
+      "model_type": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "alphafold2",
+          "alphafold2_ptm",
+          "alphafold2_multimer_v1",
+          "alphafold2_multimer_v2",
+          "alphafold2_multimer_v3",
+          "deepfold_v1"
+        ],
+        "default": "auto"
+      },
+      "num_models": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5,
+        "default": 1
+      },
+      "num_recycle": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 20,
+        "default": 1
+      },
+      "num_seeds": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 1
+      },
+      "random_seed": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0
+      },
+      "rank": {
+        "type": "string",
+        "enum": ["auto", "plddt", "ptm", "iptm", "multimer"],
+        "default": "auto"
+      },
+      "amber": {
+        "type": "boolean",
+        "default": false
+      },
+      "use_gpu_relax": {
+        "type": "boolean",
+        "default": false
+      },
+      "templates": {
+        "type": "boolean",
+        "default": false
+      },
+      "msa_only": {
+        "type": "boolean",
+        "default": false
+      },
+      "threads": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 128,
+        "default": 8
+      },
+      "cuda_visible_devices": {
+        "type": ["string", "null"],
+        "default": null
+      },
+      "timeout": {
+        "type": "integer",
+        "minimum": 10,
+        "maximum": 14400,
+        "default": 1800
+      }
+    }
+  },
+  "binaries": ["colabfold_batch", "colabfold_search"],
+  "assets": ["params/params_model_1_ptm.npz"]
+}

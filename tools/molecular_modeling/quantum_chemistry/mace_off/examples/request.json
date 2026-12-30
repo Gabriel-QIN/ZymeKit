@@ -1,0 +1,11 @@
+{
+  "input_path": "examples/p_nitrophenyl_acetate.xyz",
+  "operation": "opt",
+  "model": "small",
+  "device": "auto",
+  "default_dtype": "float64",
+  "fmax": 0.02,
+  "max_steps": 150,
+  "optimizer": "BFGS",
+  "return_forces": true
+}

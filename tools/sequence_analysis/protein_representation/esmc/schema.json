@@ -1,0 +1,78 @@
+{
+  "tool": "esmc",
+  "title": "ESMC",
+  "version": "1.0.0",
+  "description": "ESM Cambrian (ESMC-6B) protein sequence embedding extraction, per-residue masked-LM logits, and wild-type marginal mutation scoring.",
+  "inputs": {
+    "type": "object",
+    "required": ["sequence"],
+    "properties": {
+      "sequence": {
+        "type": "string",
+        "description": "Input protein amino-acid sequence."
+      },
+      "mode": {
+        "type": "string",
+        "enum": ["embed", "logits", "score"],
+        "default": "embed",
+        "description": "Operation mode: pooled embeddings ('embed'), per-residue AA logits/log-probs ('logits'), or mutation LLR scoring ('score')."
+      },
+      "pooling": {
+        "type": "string",
+        "enum": ["mean", "cls", "both"],
+        "default": "mean",
+        "description": "Sequence pooling strategy for embed mode."
+      },
+      "mutations": {
+        "type": "array",
+        "items": {"type": "string"},
+        "description": "1-indexed point mutations in WT<pos>MUT format (e.g. ['M1A', 'Q2K']). Required when mode='score'."
+      },
+      "return_per_residue": {
+        "type": "boolean",
+        "default": false,
+        "description": "Include per-residue [L, D] embedding matrix."
+      },
+      "return_logits": {
+        "type": "boolean",
+        "default": false,
+        "description": "Include per-residue [L, 20] logits and log-probabilities."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "cuda", "auto"],
+        "default": "auto",
+        "description": "Execution device."
+      },
+      "dtype": {
+        "type": "string",
+        "enum": ["bfloat16", "float16", "float32"],
+        "description": "Model precision (defaults to bfloat16 on CUDA, float32 on CPU)."
+      },
+      "model_path": {
+        "type": "string",
+        "description": "Optional override path to local ESMC weights directory."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "tool": {"type": "string"},
+      "model": {"type": "string"},
+      "mode": {"type": "string"},
+      "inference_executed": {"type": "boolean"},
+      "device": {"type": "string"},
+      "dtype": {"type": "string"},
+      "sequence_length": {"type": "integer"},
+      "embedding_dim": {"type": "integer"},
+      "num_layers": {"type": "integer"},
+      "mean_embedding": {"type": "array"},
+      "cls_embedding": {"type": "array"},
+      "per_residue_embeddings": {"type": "array"},
+      "logits": {"type": "array"},
+      "log_probabilities": {"type": "array"},
+      "predictions": {"type": "array"}
+    }
+  }
+}

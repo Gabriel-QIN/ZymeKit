@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Per-residue intrinsic disorder (IDR) and N/C-terminal truncation boundary predictor backed by open-source AIUPred (Dosztanyi lab successor to registration-gated IUPred3).",
+  "inputs": {
+    "type": "object",
+    "required": ["sequence"],
+    "additionalProperties": false,
+    "properties": {
+      "sequence": {
+        "type": "string",
+        "minLength": 5,
+        "description": "Protein amino acid sequence (1-letter IUPAC codes; optional FASTA header or trailing '*')."
+      },
+      "disorder_threshold": {
+        "type": "number",
+        "exclusiveMinimum": 0.0,
+        "exclusiveMaximum": 1.0,
+        "default": 0.5,
+        "description": "Probability cutoff above which residues are labeled disordered."
+      },
+      "min_region_length": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 5,
+        "description": "Minimum contiguous length to report a disordered region."
+      },
+      "min_core_length": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 20,
+        "description": "Minimum ordered core length retained by the truncation recommender."
+      },
+      "predict_binding": {
+        "type": "boolean",
+        "default": false,
+        "description": "Also compute per-residue disordered binding scores (AIUPred-binding)."
+      },
+      "force_cpu": {
+        "type": "boolean",
+        "default": true,
+        "description": "Force CPU execution instead of CUDA."
+      },
+      "gpu_id": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0,
+        "description": "CUDA device index when force_cpu is false."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "tool",
+      "backend",
+      "note",
+      "device",
+      "sequence_length",
+      "disorder_threshold",
+      "mean_disorder_score",
+      "max_disorder_score",
+      "disordered_residue_count",
+      "disordered_fraction",
+      "disordered_regions",
+      "truncation_recommendation",
+      "per_residue_disorder",
+      "per_residue_binding"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "tool": {"type": "string", "const": "iupred3"},
+      "backend": {"type": "string", "const": "doszilab/AIUPred"},
+      "note": {"type": "string"},
+      "device": {"type": "string"},
+      "sequence_length": {"type": "integer"},
+      "disorder_threshold": {"type": "number"},
+      "mean_disorder_score": {"type": "number"},
+      "max_disorder_score": {"type": "number"},
+      "disordered_residue_count": {"type": "integer"},
+      "disordered_fraction": {"type": "number"},
+      "disordered_regions": {"type": "array"},
+      "truncation_recommendation": {"type": "object"},
+      "per_residue_disorder": {"type": "array"},
+      "per_residue_binding": {"type": ["array", "null"]}
+    }
+  }
+}

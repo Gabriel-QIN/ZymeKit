@@ -1,0 +1,15 @@
+{
+  "queries": {
+    "q1": "MKTIIALSYIFCLVFADYKDDDDK",
+    "q2": "MALWMRLLPLLALLALWGPDPAAA"
+  },
+  "targets": {
+    "t1": "MKTIIALSYIFCLVFADYKDDDDK",
+    "t2": "MALWMRLLPLLALLALWGPDPAAA",
+    "t3": "MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG"
+  },
+  "mode": "search",
+  "top_k": 3,
+  "batch_size": 2,
+  "device": "auto"
+}

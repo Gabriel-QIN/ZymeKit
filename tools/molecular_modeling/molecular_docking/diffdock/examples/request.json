@@ -1,0 +1,10 @@
+{
+  "complex_name": "6moa_demo",
+  "protein_path": "examples/6moa_protein_processed.pdb",
+  "ligand": "examples/6moa_ligand.sdf",
+  "samples_per_complex": 3,
+  "inference_steps": 10,
+  "actual_steps": 9,
+  "batch_size": 3,
+  "cuda_visible_devices": "0"
+}

@@ -1,0 +1,8 @@
+{
+  "feature_dir": "examples/6ama_features",
+  "query_id": "chain",
+  "ligands": ["DNA", "RNA", "CA", "MG", "MN", "ATP", "HEME"],
+  "cpu": 2,
+  "top_k": 5,
+  "include_all_residues": false
+}

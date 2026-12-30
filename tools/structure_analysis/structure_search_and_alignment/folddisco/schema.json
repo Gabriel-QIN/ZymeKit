@@ -1,0 +1,154 @@
+{
+  "description": "Fast 3D catalytic motif and active-site structural search using Folddisco geometric hashing and inverted indexes.",
+  "binaries": [
+    "folddisco"
+  ],
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["index", "query", "index_and_query"],
+        "default": "index_and_query",
+        "description": "Operation to execute: build an inverted index, query an existing index, or index and query in one step."
+      },
+      "pdb_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Directory of PDB/mmCIF files or Foldcomp DB path to index (required for index and index_and_query)."
+      },
+      "index_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Prefix path for the Folddisco index table (required for query; optional for index/index_and_query)."
+      },
+      "query_pdb": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to the query PDB/mmCIF structure containing the 3D motif."
+      },
+      "motif_residues": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Comma-separated motif residues (e.g. 'A179,A204,A289' or 'B57,B102,C195')."
+      },
+      "query_file": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional text file containing batch motif queries."
+      },
+      "out_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Output directory for index files and TSV hit table."
+      },
+      "threads": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 4,
+        "description": "Number of CPU threads."
+      },
+      "hash_type": {
+        "type": "string",
+        "enum": ["default", "pdb", "trrosetta", "ppf", "3di"],
+        "default": "default",
+        "description": "Geometric hash encoding type for indexing."
+      },
+      "distance_bins": {
+        "type": ["integer", "null"],
+        "minimum": 1,
+        "default": null,
+        "description": "Optional override for number of distance bins during indexing."
+      },
+      "angle_bins": {
+        "type": ["integer", "null"],
+        "minimum": 1,
+        "default": null,
+        "description": "Optional override for number of angle bins during indexing."
+      },
+      "recursive": {
+        "type": "boolean",
+        "default": false,
+        "description": "Recursively scan pdb_dir subdirectories during indexing."
+      },
+      "id_type": {
+        "type": "string",
+        "enum": ["pdb", "uniprot", "afdb", "relpath", "abspath"],
+        "default": "relpath",
+        "description": "Target structure identifier format stored in the index."
+      },
+      "distance_tol": {
+        "type": "number",
+        "minimum": 0,
+        "default": 0.5,
+        "description": "Distance tolerance in Angstroms for motif query."
+      },
+      "angle_tol": {
+        "type": "number",
+        "minimum": 0,
+        "default": 5.0,
+        "description": "Angle tolerance in degrees for motif query."
+      },
+      "ca_distance": {
+        "type": "number",
+        "minimum": 0,
+        "default": 1.0,
+        "description": "C-alpha distance threshold in Angstroms for residue matching."
+      },
+      "rmsd_threshold": {
+        "type": ["number", "null"],
+        "minimum": 0,
+        "default": null,
+        "description": "Optional maximum RMSD filter in Angstroms."
+      },
+      "top_n": {
+        "type": ["integer", "null"],
+        "minimum": 1,
+        "default": null,
+        "description": "Optional limit on number of top hits returned."
+      },
+      "per_structure": {
+        "type": "boolean",
+        "default": false,
+        "description": "Aggregate results per target structure."
+      },
+      "sensitive": {
+        "type": "boolean",
+        "default": false,
+        "description": "Enable sensitive search preset for deformed motifs."
+      },
+      "aa_subst": {
+        "type": ["string", "null"],
+        "enum": ["blosum62", "group", "size", null],
+        "default": null,
+        "description": "Optional amino-acid substitution matrix/grouping for query residues."
+      },
+      "sort_by": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional Folddisco --sort-by specification (e.g. 'node_count,rmsd')."
+      },
+      "timeout_seconds": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 600
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["operation", "index_path"],
+    "properties": {
+      "operation": { "type": "string" },
+      "pdb_dir": { "type": ["string", "null"] },
+      "index_path": { "type": "string" },
+      "index_files": { "type": "array", "items": { "type": "string" } },
+      "query_pdb": { "type": ["string", "null"] },
+      "motif_residues": { "type": ["string", "null"] },
+      "output_tsv": { "type": "string" },
+      "n_hits": { "type": "integer" },
+      "hits": { "type": "array", "items": { "type": "object" } }
+    }
+  }
+}

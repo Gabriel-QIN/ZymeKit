@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Contrastive reaction-to-EC retrieval using CARE/CREEP pretrained checkpoints.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["reaction_smiles"],
+    "properties": {
+      "reaction_smiles": {
+        "type": "string",
+        "minLength": 5,
+        "description": "Reaction SMILES in 'reactants>>products' format."
+      },
+      "split": {
+        "type": "string",
+        "enum": ["easy", "medium", "hard"],
+        "default": "easy",
+        "description": "CARE benchmark split checkpoint to load."
+      },
+      "top_k": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "default": 10
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "cuda", "auto"],
+        "default": "cuda"
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "model",
+      "inference_executed",
+      "device",
+      "split",
+      "reaction_smiles",
+      "candidate_count",
+      "predictions"
+    ],
+    "properties": {
+      "model": {"type": "string", "const": "CARE-CREEP"},
+      "inference_executed": {"type": "boolean", "const": true},
+      "device": {"type": "string"},
+      "split": {"type": "string"},
+      "reaction_smiles": {"type": "string"},
+      "candidate_count": {"type": "integer", "minimum": 1},
+      "predictions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["rank", "ec_number", "cosine_similarity"],
+          "properties": {
+            "rank": {"type": "integer", "minimum": 1},
+            "ec_number": {"type": "string"},
+            "cosine_similarity": {"type": "number"}
+          }
+        }
+      }
+    }
+  },
+  "assets": [
+    "task2_baselines/CREEP/output/easy_split/reaction_model.pth",
+    "task2_baselines/CREEP/output/easy_split/reaction2latent_model.pth",
+    "task2_baselines/CREEP/output/easy_split/protein_model.pth",
+    "task2_baselines/CREEP/output/easy_split/protein2latent_model.pth",
+    "task2_baselines/CREEP/output/easy_split/representations/all_ECs_cluster_centers.npy",
+    "processed_data/EC_list.txt",
+    "CREEP/data/pretrained_rxnfp/vocab.txt"
+  ],
+  "binaries": []
+}

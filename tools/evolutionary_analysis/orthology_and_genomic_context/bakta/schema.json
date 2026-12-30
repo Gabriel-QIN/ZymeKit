@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Rapid and standardized annotation of bacterial genomes, MAGs, plasmids, and enzyme-encoding contigs using Bakta, returning parsed features plus GFF3, GBFF, TSV, and FAA outputs.",
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [],
+    "properties": {
+      "genome_fasta": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Inline nucleotide FASTA text (mutually exclusive with genome_path)."
+      },
+      "genome_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Path to a nucleotide FASTA file relative to cwd or toolkit directory."
+      },
+      "db_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional path to Bakta database directory containing bakta.db (defaults to BAKTA_DB)."
+      },
+      "genus": {"type": ["string", "null"], "default": null, "description": "Optional genus name."},
+      "species": {"type": ["string", "null"], "default": null, "description": "Optional species name."},
+      "strain": {"type": ["string", "null"], "default": null, "description": "Optional strain name."},
+      "locus_tag": {"type": ["string", "null"], "default": null, "description": "Optional locus tag prefix."},
+      "translation_table": {
+        "type": "integer",
+        "enum": [11, 4, 25],
+        "default": 11,
+        "description": "NCBI bacterial translation table (11, 4, or 25)."
+      },
+      "meta": {
+        "type": "boolean",
+        "default": false,
+        "description": "Run CDS prediction in metagenome mode (--meta)."
+      },
+      "complete": {
+        "type": "boolean",
+        "default": false,
+        "description": "Treat all input sequences as complete replicons (--complete)."
+      },
+      "min_contig_length": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1,
+        "description": "Minimum contig length retained for annotation."
+      },
+      "skip_plot": {
+        "type": "boolean",
+        "default": true,
+        "description": "Skip circular genome plot generation (--skip-plot)."
+      },
+      "skip_crispr": {
+        "type": "boolean",
+        "default": false,
+        "description": "Skip CRISPR array detection (--skip-crispr)."
+      },
+      "threads": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 64,
+        "default": 4,
+        "description": "Number of CPU threads passed to Bakta."
+      },
+      "timeout": {
+        "type": "integer",
+        "minimum": 30,
+        "maximum": 3600,
+        "default": 600,
+        "description": "Subprocess timeout in seconds."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "backend",
+      "backend_version",
+      "db_path",
+      "num_contigs",
+      "num_features",
+      "num_cds",
+      "summary",
+      "features",
+      "gff3",
+      "gbff",
+      "tsv",
+      "faa"
+    ],
+    "properties": {
+      "backend": {"type": "string", "const": "bakta"},
+      "backend_version": {"type": "string"},
+      "db_path": {"type": "string"},
+      "num_contigs": {"type": "integer", "minimum": 1},
+      "num_features": {"type": "integer", "minimum": 0},
+      "num_cds": {"type": "integer", "minimum": 0},
+      "summary": {"type": "object"},
+      "features": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sequence_id", "type", "start", "stop", "strand", "locus_tag", "gene", "product", "dbxrefs"],
+          "properties": {
+            "sequence_id": {"type": "string"},
+            "type": {"type": "string"},
+            "start": {"type": ["integer", "null"]},
+            "stop": {"type": ["integer", "null"]},
+            "strand": {"type": "string"},
+            "locus_tag": {"type": ["string", "null"]},
+            "gene": {"type": ["string", "null"]},
+            "product": {"type": ["string", "null"]},
+            "dbxrefs": {"type": ["string", "null"]}
+          }
+        }
+      },
+      "gff3": {"type": "string"},
+      "gbff": {"type": "string"},
+      "tsv": {"type": "string"},
+      "faa": {"type": "string"}
+    }
+  },
+  "assets": ["bakta_light"],
+  "binaries": ["bakta"]
+}

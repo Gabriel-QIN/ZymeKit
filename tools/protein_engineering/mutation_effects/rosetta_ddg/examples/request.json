@@ -1,0 +1,11 @@
+{
+  "pdb_path": "examples/native.pdb",
+  "operation": "relax_and_ddg",
+  "chain": "A",
+  "mutations": ["V3A"],
+  "nstruct": 1,
+  "iterations": 1,
+  "relax_repeats": 1,
+  "cartesian_relax": true,
+  "scorefxn": "ref2015_cart"
+}
