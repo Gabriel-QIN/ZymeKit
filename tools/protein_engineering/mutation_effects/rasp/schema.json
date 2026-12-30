@@ -14,7 +14,7 @@
         "description": "Optional list of mutations (e.g. ['A42G', 'A:V10L']). Omit for full saturation mutagenesis."
       },
       "max_results": {"type": ["integer", "null"], "default": null, "minimum": 1},
-      "device": {"type": "string", "enum": ["cpu", "auto", "cuda"], "default": "cpu"}
+      "device": {"type": "string", "enum": ["cpu", "auto"], "default": "cpu"}
     }
   },
   "outputs": {

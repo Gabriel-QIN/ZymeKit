@@ -132,12 +132,25 @@ def run(
         sys.path.insert(0, str(repo_dir))
     os.chdir(str(repo_dir))
     try:
-        from models.model_kcat import KcatNet
-        from utils.Kcat_Dataset import EnzMolDataset
-        from utils.ligand_init import smiles2graph, split as smiles_split
-        from utils.build_vocab import WordVocab
-        from utils.pretrain_trfm import TrfmSeq2seq
-        from utils.protein_init import contact_map, esm_extract
+        # Upstream utils/ligand_init.py calls torch.load('utils/trfm_12_23000.pkl')
+        # without map_location or weights_only at import time, which fails on CPU-only workers.
+        orig_torch_load = torch.load
+
+        def _compat_torch_load(*args: Any, **kwargs: Any) -> Any:
+            kwargs.setdefault("map_location", "cpu")
+            kwargs.setdefault("weights_only", False)
+            return orig_torch_load(*args, **kwargs)
+
+        torch.load = _compat_torch_load
+        try:
+            from models.model_kcat import KcatNet
+            from utils.Kcat_Dataset import EnzMolDataset
+            from utils.ligand_init import smiles2graph, split as smiles_split
+            from utils.build_vocab import WordVocab
+            from utils.pretrain_trfm import TrfmSeq2seq
+            from utils.protein_init import contact_map, esm_extract
+        finally:
+            torch.load = orig_torch_load
 
         # 1. ProtT5 per-residue embedding (L x 1024)
         t5_tokenizer = T5Tokenizer.from_pretrained(str(prott5_dir), do_lower_case=False, local_files_only=True)
@@ -281,9 +294,17 @@ if __name__ == "__main__":
     elif args.json:
         print(json.dumps(run(**json.loads(args.json)), indent=2, allow_nan=False))
     elif not sys.stdin.isatty():
-        payload = json.load(sys.stdin)
-        if not isinstance(payload, dict):
-            raise TypeError("Expected a JSON object on stdin.")
-        print(json.dumps({"ok": True, "tool": "kcatnet", "result": run(**payload)}, allow_nan=False))
+        from contextlib import redirect_stdout
+
+        try:
+            payload = json.load(sys.stdin)
+            if not isinstance(payload, dict):
+                raise TypeError("Expected a JSON object on stdin.")
+            with redirect_stdout(sys.stderr):
+                result = run(**payload)
+            print(json.dumps({"ok": True, "tool": "kcatnet", "result": result}, allow_nan=False))
+        except Exception as exc:
+            print(json.dumps({"ok": False, "tool": "kcatnet", "code": "EXECUTION_FAILED", "error": str(exc)}, allow_nan=False))
+            sys.exit(1)
     else:
         parser.error("Pass --example, --file, --json, or pipe JSON on stdin")

@@ -20,6 +20,18 @@ for k, m in inventory.items():
         catalog.append({"id": k, "title": m["title"], "category": m["category"]})
 profiles = ROOT / "local.json"
 
+# Pure-Python stdlib and public REST tools that work out of the box without
+# Conda environments, model weights, or a local.json entry.
+INSTANT_TOOLS = frozenset(
+    {
+        "pubchem_lookup",
+        "chebi_lookup",
+        "chembl_lookup",
+        "codon_optimize_gene",
+        "md_complex_setup",
+    }
+)
+
 
 def read_profiles() -> dict:
     """Read the private worker map without loading any scientific packages."""
@@ -173,6 +185,8 @@ def worker(
 ) -> tuple[str, dict[str, str]]:
     folder = paths[key] if folder is None else folder
     profile = read_profiles().get(key, {}) if profile is None else profile
+    if not profile and key in INSTANT_TOOLS:
+        profile = {"python": sys.executable}
     if not valid_profile(profile, key):
         raise ValueError("Invalid worker profile.")
     if profile and (folder / "schema.json").is_file():
@@ -250,6 +264,8 @@ def unavailable_reason(
         if not (folder / name).is_file():
             return f"Missing {name}"
     profile = read_profiles().get(key) if profile is None else profile
+    if not profile and key in INSTANT_TOOLS:
+        profile = {"python": sys.executable}
     if not profile:
         return "No local worker profile"
     if not valid_profile(profile, key):
@@ -322,7 +338,13 @@ async def execute(key: str, folder: Path, inputs: dict, python: str, env: dict) 
     import tempfile
 
     payload = json.dumps(inputs, allow_nan=False).encode()
-    env["ENZYME_OUTPUT_DIR"] = str(ROOT / "outputs" / key)
+    if not env.get("ENZYME_OUTPUT_DIR"):
+        if "site-packages" not in ROOT.parts and os.access(ROOT, os.W_OK):
+            out_dir = ROOT / "outputs" / key
+        else:
+            base = Path.cwd() if os.access(Path.cwd(), os.W_OK) else Path(tempfile.gettempdir())
+            out_dir = base / "zymekit_outputs" / key
+        env["ENZYME_OUTPUT_DIR"] = str(out_dir)
     with tempfile.TemporaryDirectory(prefix="enzyme-tools-") as tmp:
         proc = await asyncio.create_subprocess_exec(
             python,

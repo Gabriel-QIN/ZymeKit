@@ -232,7 +232,33 @@ def _cli_main(argv: list[str]) -> tuple[Any, Path | None]:
     res_p.add_argument("mode", choices=["plan", "check", "sync"])
     res_p.add_argument("keys", nargs="*")
 
+    doc_p = sub.add_parser("doctor", help="Diagnose local Python, GPU, Conda, config, tools, and databases.")
+    doc_p.add_argument("--json", action="store_true", help="Print raw JSON output.")
+
+    mcp_p = sub.add_parser("mcp", help="Launch the ZymeKit MCP 2.0 server.")
+    mcp_p.add_argument("--transport", choices=["stdio", "streamable-http", "sse"], default="stdio")
+    mcp_p.add_argument("--host", default="127.0.0.1")
+    mcp_p.add_argument("--port", type=int, default=8765)
+
     args, extras = parser.parse_known_args(argv)
+    if args.command == "doctor":
+        if extras:
+            parser.error(f"unrecognized arguments: {' '.join(extras)}")
+        return _run_doctor(), (None if args.json else "__TABLE_INFO__")
+    if args.command == "mcp":
+        if extras:
+            parser.error(f"unrecognized arguments: {' '.join(extras)}")
+        try:
+            import server as _mcp_server
+        except ModuleNotFoundError as exc:
+            raise ToolError(
+                "DEPENDENCY_MISSING",
+                "MCP server requires the optional 'mcp' extra: pip install 'zymekit[mcp]'",
+                "mcp",
+            ) from exc
+
+        _mcp_server.main(["--transport", args.transport, "--host", args.host, "--port", str(args.port)])
+        return None, "__SILENT__"
     if args.command == "verify":
         if extras:
             parser.error(f"unrecognized arguments: {' '.join(extras)}")
@@ -312,6 +338,33 @@ def _cli_main(argv: list[str]) -> tuple[Any, Path | None]:
     return response, out_path
 
 
+def _run_doctor() -> dict[str, Any]:
+    """Zero-import local health diagnostic for Python, GPU, Conda, tools, and databases."""
+    import importlib.util
+    import shutil
+    from tools import databases as _dbs
+
+    conda_bin = shutil.which("mamba") or shutil.which("conda")
+    free_mib = _gpu_free_memory_mib()
+    inventory = list_tools(deployed_only=False)
+    deployed = sum(1 for row in inventory if row.get("deployed"))
+    db_rows = _dbs.list_databases()
+    db_avail = sum(1 for row in db_rows if row.get("available_locally"))
+    local_cfg = Path(__file__).resolve().parent / "local.json"
+    return {
+        "version": __version__,
+        "python": f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}",
+        "mcp_installed": importlib.util.find_spec("mcp") is not None,
+        "conda_or_mamba": conda_bin or "not found",
+        "gpu0_free_mib": free_mib,
+        "recommended_batch_size": recommend_batch_size("auto"),
+        "local_json_present": local_cfg.is_file(),
+        "tools_deployed": f"{deployed} / {len(inventory)}",
+        "databases_available": f"{db_avail} / {len(db_rows)}",
+        "mcp_entrypoint": "zymekit-mcp (or: zymekit mcp --transport streamable-http --port 8765)",
+    }
+
+
 def _format_tool_table(rows: list[dict[str, Any]], *, verified_only: bool = False) -> str:
     if not rows:
         if verified_only:
@@ -358,6 +411,8 @@ def main(argv: list[str] | None = None) -> int:
         result, out_path = exc.response(), None
     except (OSError, RuntimeError, ValueError, ImportError, subprocess.SubprocessError) as exc:
         result, out_path = {"ok": False, "code": "CONFIGURATION_ERROR", "error": str(exc)}, None
+    if out_path == "__SILENT__":
+        return 0
     if out_path == "__VERIFY__" and isinstance(result, list):
         failed = False
         for item in result:

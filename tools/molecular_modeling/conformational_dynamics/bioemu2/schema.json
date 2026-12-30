@@ -1,13 +1,64 @@
 {
-  "description": "Inspect an existing BioEmu2 topology.cif and samples.xtc pair. Check every frame and report coordinate bounds for the selected stride. No model execution.",
+  "description": "Local BioEmu2 foundation model for biomolecular structure prediction (predict_structure), equilibrium conformational ensemble sampling (sample_equilibrium), and offline mmCIF/XTC trajectory inspection (inspect_trajectory).",
   "inputs": {
     "type": "object",
-    "required": [
-      "topology_cif",
-      "samples_xtc_base64"
-    ],
     "additionalProperties": false,
     "properties": {
+      "operation": {
+        "type": "string",
+        "enum": [
+          "inspect_trajectory",
+          "sample_equilibrium",
+          "predict_structure",
+          "check_assets"
+        ],
+        "description": "Operation mode. Automatically inferred when omitted."
+      },
+      "sequence": {
+        "type": ["string", "null"],
+        "minLength": 1,
+        "maxLength": 10000,
+        "description": "Protein amino-acid sequence (or single-record FASTA text) for sample_equilibrium or predict_structure."
+      },
+      "system_yaml": {
+        "type": ["string", "null"],
+        "description": "Optional path to a BioEmu2 system YAML definition."
+      },
+      "a3m_text": {
+        "type": ["string", "null"],
+        "description": "Optional inline A3M alignment text (defaults to single-sequence offline MSA)."
+      },
+      "msa_file": {
+        "type": ["string", "null"],
+        "description": "Optional path to a local A3M MSA file."
+      },
+      "num_samples": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500,
+        "default": 2
+      },
+      "seed": {
+        "type": "integer",
+        "default": 42
+      },
+      "step_scale": {
+        "type": ["number", "null"],
+        "default": null
+      },
+      "checkpoint_path": {
+        "type": ["string", "null"],
+        "default": null
+      },
+      "out_dir": {
+        "type": ["string", "null"],
+        "default": null
+      },
+      "device": {
+        "type": "string",
+        "enum": ["auto", "cuda", "cpu"],
+        "default": "auto"
+      },
       "topology_cif": {
         "type": "string",
         "minLength": 1,
@@ -42,79 +93,48 @@
   "assets": [],
   "outputs": {
     "type": "object",
-    "additionalProperties": false,
-    "required": [
-      "atoms",
-      "frames",
-      "stride",
-      "selected_frames",
-      "length_unit",
-      "first_atom_xyz",
-      "min_xyz",
-      "max_xyz",
-      "first_frame_max_abs_delta"
-    ],
+    "required": [],
     "properties": {
-      "atoms": {
-        "type": "integer",
-        "minimum": 1,
-        "description": "Number of topology atoms and coordinates per XTC frame."
-      },
-      "frames": {
-        "type": "integer",
-        "minimum": 1,
-        "description": "Number of complete XTC frames before selection."
-      },
-      "stride": {
-        "type": "integer",
-        "minimum": 1,
-        "description": "Applied selection interval in frames."
-      },
-      "selected_frames": {
-        "type": "integer",
-        "minimum": 1,
-        "description": "Number of frames contributing to the coordinate bounds."
-      },
-      "length_unit": {
-        "type": "string",
-        "enum": [
-          "angstrom",
-          "nm"
-        ],
-        "description": "Applied length unit for all coordinate fields and the maximum difference."
-      },
+      "operation": { "type": "string" },
+      "model": { "type": "string" },
+      "inference_executed": { "type": "boolean" },
+      "device": { "type": "string" },
+      "mode": { "type": "string" },
+      "num_samples_requested": { "type": "integer" },
+      "out_dir": { "type": "string" },
+      "topology_cif_path": { "type": "string" },
+      "samples_xtc_path": { "type": "string" },
+      "bioemu2_installed": { "type": "boolean" },
+      "bioemu2_version": { "type": ["string", "null"] },
+      "checkpoint_path": { "type": ["string", "null"] },
+      "checkpoint_exists": { "type": "boolean" },
+      "cuda_available": { "type": "boolean" },
+      "ready": { "type": "boolean" },
+      "status": { "type": "string" },
+      "atoms": { "type": "integer", "minimum": 1 },
+      "frames": { "type": "integer", "minimum": 1 },
+      "stride": { "type": "integer", "minimum": 1 },
+      "selected_frames": { "type": "integer", "minimum": 1 },
+      "length_unit": { "type": "string", "enum": ["angstrom", "nm"] },
       "first_atom_xyz": {
         "type": "array",
-        "items": {
-          "type": "number"
-        },
+        "items": { "type": "number" },
         "minItems": 3,
-        "maxItems": 3,
-        "description": "XTC coordinates of the first atom in frame 0, in length_unit."
+        "maxItems": 3
       },
       "min_xyz": {
         "type": "array",
-        "items": {
-          "type": "number"
-        },
+        "items": { "type": "number" },
         "minItems": 3,
-        "maxItems": 3,
-        "description": "Per-axis minima across all atoms in selected frames, in length_unit."
+        "maxItems": 3
       },
       "max_xyz": {
         "type": "array",
-        "items": {
-          "type": "number"
-        },
+        "items": { "type": "number" },
         "minItems": 3,
-        "maxItems": 3,
-        "description": "Per-axis maxima across all atoms in selected frames, in length_unit."
+        "maxItems": 3
       },
-      "first_frame_max_abs_delta": {
-        "type": "number",
-        "minimum": 0,
-        "description": "Largest absolute per-coordinate difference between the mmCIF model and XTC frame 0 in stored atom order, in length_unit."
-      }
+      "first_frame_max_abs_delta": { "type": "number", "minimum": 0 }
     }
   }
 }

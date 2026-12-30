@@ -1,4 +1,4 @@
-"""Read an existing BioEmu2 topology.cif / samples.xtc pair on CPU."""
+"""Standalone BioEmu2 wrapper: real equilibrium/structure sampling on GPU plus offline mmCIF/XTC inspection."""
 
 from __future__ import annotations
 
@@ -7,17 +7,20 @@ import binascii
 import io
 import json
 import math
+import os
+import re
 import struct
 import sys
 import tempfile
 from contextlib import redirect_stdout
 from functools import wraps
 from pathlib import Path
-from typing import Literal, TypedDict
+from typing import Any, Literal, TypedDict
 
 LengthUnit = Literal["angstrom", "nm"]
 MAX_CIF = 8 * 1024 * 1024
 MAX_XTC = 24 * 1024 * 1024
+TOOL_ROOT = Path(__file__).resolve().parent
 
 
 class TrajectorySummary(TypedDict):
@@ -30,6 +33,86 @@ class TrajectorySummary(TypedDict):
     min_xyz: list[float]
     max_xyz: list[float]
     first_frame_max_abs_delta: float
+
+
+def _resolve_checkpoint_path(explicit: str | None = None) -> Path | None:
+    candidates: list[Path] = []
+    if explicit:
+        candidates.append(Path(explicit).expanduser())
+    for var in ("BIOEMU2_CHECKPOINT",):
+        val = os.environ.get(var)
+        if val:
+            candidates.append(Path(val).expanduser())
+    for var in ("BIOEMU2_DATA",):
+        val = os.environ.get(var)
+        if val:
+            base = Path(val).expanduser()
+            candidates.append(base / "checkpoints" / "bioemu2-preview" / "checkpoint.ckpt")
+            candidates.append(base / "bioemu2-preview" / "checkpoint.ckpt")
+    for cand in candidates:
+        p = cand.resolve()
+        if p.is_file() and (p.parent / "config.yaml").is_file():
+            return p
+    return None
+
+
+def _check_assets(checkpoint_path: str | None = None) -> dict[str, Any]:
+    ckpt = _resolve_checkpoint_path(checkpoint_path)
+    bioemu2_installed = False
+    bioemu2_version: str | None = None
+    cuda_available = False
+    try:
+        import importlib.metadata
+
+        import bioemu2  # noqa: F401
+        import torch
+
+        bioemu2_installed = True
+        try:
+            bioemu2_version = importlib.metadata.version("bioemu2")
+        except Exception:
+            bioemu2_version = None
+        cuda_available = bool(torch.cuda.is_available())
+    except Exception:
+        pass
+    ready = bool(bioemu2_installed and ckpt is not None)
+    return {
+        "operation": "check_assets",
+        "model": "BioEmu2",
+        "bioemu2_installed": bioemu2_installed,
+        "bioemu2_version": bioemu2_version,
+        "checkpoint_path": str(ckpt) if ckpt else None,
+        "checkpoint_exists": ckpt is not None,
+        "cuda_available": cuda_available,
+        "ready": ready,
+        "status": "READY" if ready else "MISSING_DEPENDENCY",
+    }
+
+
+def _resolve_output_dir(out_dir: str | None) -> Path:
+    if out_dir:
+        p = Path(out_dir).expanduser()
+        if not p.is_absolute():
+            base = os.environ.get("ENZYME_OUTPUT_DIR")
+            p = (Path(base) / p) if base else (Path.cwd() / p)
+        p = p.resolve()
+        p.mkdir(parents=True, exist_ok=True)
+        return p
+    base = os.environ.get("ENZYME_OUTPUT_DIR")
+    if base:
+        Path(base).mkdir(parents=True, exist_ok=True)
+        return Path(tempfile.mkdtemp(prefix="bioemu2_", dir=base)).resolve()
+    return Path(tempfile.mkdtemp(prefix="bioemu2_")).resolve()
+
+
+def _clean_sequence(sequence: str) -> str:
+    seq = re.sub(r"\s+", "", sequence).rstrip("*").upper()
+    if seq.startswith(">"):
+        lines = [ln.strip() for ln in sequence.splitlines() if ln.strip() and not ln.strip().startswith(">")]
+        seq = "".join(lines).rstrip("*").upper()
+    if not seq or not re.fullmatch(r"[ACDEFGHIKLMNPQRSTVWYX]+", seq):
+        raise ValueError("sequence must contain uppercase standard amino-acid letters (or X).")
+    return seq
 
 
 def _topology_coordinates(text: str):
@@ -56,11 +139,7 @@ def _topology_coordinates(text: str):
 
 
 def _frame_count(xtc: bytes, atoms: int) -> int:
-    """Check XTC record boundaries before handing compressed coordinates to MDTraj.
-
-    A native reader may report a truncated final frame as end of file. Each
-    XDR frame has two atom counts and either raw floats or a padded bitstream.
-    """
+    """Check XTC record boundaries before handing compressed coordinates to MDTraj."""
     if not 0 < len(xtc) <= MAX_XTC:
         raise ValueError("The XTC file must contain 1 to 25165824 bytes.")
     offset = frames = 0
@@ -104,7 +183,6 @@ def _summarize(
     reference = _topology_coordinates(topology)
     atoms = len(reference)
     frames = _frame_count(samples, atoms)
-    # The low-level XTC reader uses nanometers. Biotite reads the CIF in angstroms.
     scale = 10.0 if length_unit == "angstrom" else 1.0
     minima = np.full(3, np.inf)
     maxima = np.full(3, -np.inf)
@@ -124,7 +202,6 @@ def _summarize(
                 if start == 0:
                     first = xyz[0].astype(np.float64)
                     delta = float(np.max(np.abs(first - reference / 10.0)))
-                # Preserve global frame numbering across chunk boundaries.
                 subset = xyz[(-start) % stride :: stride]
                 if len(subset):
                     selected += len(subset)
@@ -157,13 +234,168 @@ def read_files(
     return _summarize(text, samples, stride, length_unit)
 
 
+def _run_inference(
+    operation: str,
+    sequence: str | None = None,
+    system_yaml: str | None = None,
+    a3m_text: str | None = None,
+    msa_file: str | None = None,
+    num_samples: int = 2,
+    device: str = "auto",
+    seed: int = 42,
+    step_scale: float | None = None,
+    checkpoint_path: str | None = None,
+    out_dir: str | None = None,
+) -> dict[str, Any]:
+    ckpt = _resolve_checkpoint_path(checkpoint_path)
+    if ckpt is None:
+        raise RuntimeError(
+            "BioEmu2 checkpoint not found. Set BIOEMU2_CHECKPOINT or BIOEMU2_DATA to the directory containing bioemu2-preview/checkpoint.ckpt and config.yaml."
+        )
+
+    import torch
+    from bioemu2 import EDMSampler, MSA, Protein, System, load_model, sample_with_embeddings, save_frames
+
+    req_dev = (device or "auto").strip().lower()
+    if req_dev == "cuda":
+        if not torch.cuda.is_available():
+            raise RuntimeError("CUDA requested for BioEmu2 but no GPU is available.")
+        eff_dev = "cuda"
+        precision = "bf16-mixed"
+    elif req_dev == "auto":
+        eff_dev = "cuda" if torch.cuda.is_available() else "cpu"
+        precision = "bf16-mixed" if eff_dev == "cuda" else "32-true"
+    else:
+        eff_dev = "cpu"
+        precision = "32-true"
+
+    if system_yaml:
+        ypath = Path(system_yaml).expanduser().resolve()
+        if not ypath.is_file():
+            raise FileNotFoundError(f"system_yaml not found: {ypath}")
+        system = System.from_yaml(ypath)
+    elif sequence:
+        seq = _clean_sequence(sequence)
+        system = System([Protein(sequence=seq, asym_ids=["A"])])
+    else:
+        raise ValueError("Provide either 'sequence' or 'system_yaml' for BioEmu2 inference.")
+
+    # Build offline MSA per protein chain (user A3M or single-sequence fallback).
+    unpaired: dict[str, str] = {}
+    if msa_file:
+        mpath = Path(msa_file).expanduser().resolve()
+        if not mpath.is_file():
+            raise FileNotFoundError(f"msa_file not found: {mpath}")
+        raw_a3m = mpath.read_text(encoding="utf-8")
+        for entity in system.entities:
+            if getattr(entity, "entity_type", None) == "protein":
+                for cid in entity.asym_ids:
+                    unpaired[cid] = raw_a3m
+    elif a3m_text:
+        for entity in system.entities:
+            if getattr(entity, "entity_type", None) == "protein":
+                for cid in entity.asym_ids:
+                    unpaired[cid] = a3m_text
+    else:
+        for entity in system.entities:
+            if getattr(entity, "entity_type", None) == "protein":
+                for cid in entity.asym_ids:
+                    unpaired[cid] = f">query_{cid}\n{entity.sequence}\n"
+    msa = MSA(unpaired_a3m=unpaired)
+
+    mode = "structure" if operation == "predict_structure" else "equilibrium"
+    scale = float(step_scale) if step_scale is not None else (1.5 if mode == "structure" else 1.0)
+    work_dir = _resolve_output_dir(out_dir)
+
+    model = load_model(checkpoint_path=ckpt, device=eff_dev, precision=precision)
+    embeddings = model.embed(system, msa=msa, mode=mode)
+    traj = sample_with_embeddings(
+        system,
+        embeddings,
+        model=model,
+        num_samples=int(num_samples),
+        sampler=EDMSampler(step_scale=scale),
+        seed=int(seed),
+        progress=False,
+    )
+    save_frames(traj, work_dir)
+    cif_path = work_dir / "topology.cif"
+    xtc_path = work_dir / "samples.xtc"
+    if not cif_path.is_file() or not xtc_path.is_file():
+        raise RuntimeError(f"BioEmu2 did not write topology.cif and samples.xtc to {work_dir}")
+    summary = read_files(cif_path, xtc_path, stride=1, length_unit="angstrom")
+    return {
+        "operation": operation,
+        "model": "BioEmu2",
+        "inference_executed": True,
+        "device": eff_dev,
+        "mode": mode,
+        "num_samples_requested": int(num_samples),
+        "out_dir": str(work_dir),
+        "topology_cif_path": str(cif_path),
+        "samples_xtc_path": str(xtc_path),
+        "atoms": summary["atoms"],
+        "frames": summary["frames"],
+        "stride": summary["stride"],
+        "selected_frames": summary["selected_frames"],
+        "length_unit": summary["length_unit"],
+        "first_atom_xyz": summary["first_atom_xyz"],
+        "min_xyz": summary["min_xyz"],
+        "max_xyz": summary["max_xyz"],
+        "first_frame_max_abs_delta": summary["first_frame_max_abs_delta"],
+    }
+
+
 def run(
-    topology_cif: str,
-    samples_xtc_base64: str,
+    topology_cif: str | None = None,
+    samples_xtc_base64: str | None = None,
     stride: int = 1,
     length_unit: LengthUnit = "angstrom",
-) -> TrajectorySummary:
-    """Inspect inline mmCIF and standard Base64 XTC data without opening user paths."""
+    operation: str | None = None,
+    sequence: str | None = None,
+    system_yaml: str | None = None,
+    a3m_text: str | None = None,
+    msa_file: str | None = None,
+    num_samples: int = 2,
+    device: str = "auto",
+    seed: int = 42,
+    step_scale: float | None = None,
+    checkpoint_path: str | None = None,
+    out_dir: str | None = None,
+) -> dict[str, Any]:
+    """Run BioEmu2 inference (sample_equilibrium / predict_structure), check_assets, or inspect_trajectory."""
+    op = operation
+    if op is None:
+        if topology_cif is not None or samples_xtc_base64 is not None:
+            op = "inspect_trajectory"
+        elif sequence is not None or system_yaml is not None:
+            op = "sample_equilibrium"
+        else:
+            raise ValueError("Provide either (topology_cif, samples_xtc_base64) or 'sequence' / 'operation'.")
+
+    if op == "check_assets":
+        return _check_assets(checkpoint_path=checkpoint_path)
+
+    if op in ("sample_equilibrium", "predict_structure"):
+        return _run_inference(
+            operation=op,
+            sequence=sequence,
+            system_yaml=system_yaml,
+            a3m_text=a3m_text,
+            msa_file=msa_file,
+            num_samples=num_samples,
+            device=device,
+            seed=seed,
+            step_scale=step_scale,
+            checkpoint_path=checkpoint_path,
+            out_dir=out_dir,
+        )
+
+    if op != "inspect_trajectory":
+        raise ValueError(f"Unsupported operation: {op!r}")
+
+    if not isinstance(topology_cif, str):
+        raise ValueError("topology_cif must be provided for inspect_trajectory.")
     if not isinstance(samples_xtc_base64, str) or len(samples_xtc_base64) > 33554432:
         raise ValueError("Expected a Base64 XTC string of at most 33554432 characters.")
     try:

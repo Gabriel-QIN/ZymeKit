@@ -15,7 +15,7 @@ from functools import wraps
 from pathlib import Path
 
 TOOL_NAME = "rosetta_ddg"
-DEFAULT_ROSETTA_ROOT = os.environ.get("ROSETTA_HOME", "")
+DEFAULT_ROSETTA_ROOT = os.environ.get("ROSETTA_DDG_HOME") or os.environ.get("ROSETTA_HOME", "")
 VALID_OPERATIONS = ("relax", "ddg", "relax_and_ddg", "match")
 _AA3_TO_1 = {
     "ALA": "A", "ARG": "R", "ASN": "N", "ASP": "D", "CYS": "C",

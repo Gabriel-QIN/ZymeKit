@@ -12,90 +12,171 @@
 > [!NOTE]
 > **To add a tool, please fork [ZymeKit](https://github.com/Gabriel-QIN/ZymeKit) and open a pull request!** See [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) for layout, testing, and PR conventions, and [`docs/PRODUCT.md`](docs/PRODUCT.md) for the full product overview and capability breakdown.
 
-**ZymeKit** is a universal computational infrastructure for enzyme discovery and engineering. It gives tools across 9 scientific modules a single typed interface while running every tool in its own isolated environment so conflicting dependencies coexist cleanly.
+**ZymeKit** puts enzyme discovery and engineering tools—plus mining and reference databases—behind one clean interface. Each tool still runs in its own Conda environment, so incompatible PyTorch, JAX, and CUDA dependencies never step on each other.
 
-Use ZymeKit in four ways:
-- **Python API** (`zymekit`) — call verified tools directly from scripts and pipelines.
-- **Command Line** (`python zymekit.py` / `zymekit`) — `list`, `search`, `info`, `verify`, and `run` with `--example`, `--file`, `--device auto`, and `--batch-size auto`.
-- **Jupyter Notebooks** (`example.ipynb`) — runnable walkthroughs with environment setup, schema inspection, and single/batch examples.
-- **MCP Server** (`server.py`) — expose verified local tools over stdio to Claude, Cursor, Antigravity, or any Model Context Protocol client.
+You can use it from the **CLI** (`zymekit`), **Python** (`import zymekit`), **standalone toolkit folders** (`python api.py`), or as an **MCP stdio server** (`server.py`) for Claude, Cursor, or Antigravity.
 
-## Setup
+## Quick Start
 
-### Step 1: Install ZymeKit
+### 1. Install
 
 ```bash
-# Option A: Install from PyPI (or from the GitHub Release wheel)
 pip install zymekit
-# Optional MCP server dependencies:
-# pip install "zymekit[mcp]"
-zymekit --version
-zymekit list --all
+# Optional: add MCP server support
+pip install "zymekit[mcp]"
 
-# Option B: Source / Conda environment for local development
-conda env create -f environment.yml
-conda activate zymekit-api
+# Or install from source
 pip install -e .
-python zymekit.py list --all
 ```
 
-### Step 2: Configure and verify local tool environments
+### 2. Point ZymeKit to your local environments & databases
 
-Each toolkit owns its own `install.sh` and `README.md` with exact environment and weight download instructions. Register local interpreters, asset directories (`assets` → `<KEY>_DATA`), and optional tool-prefixed `env` paths in `local.json` (gitignored):
+Create a gitignored `local.json` in your workspace root to register installed tool interpreters, weight folders (`assets` maps to `<TOOL_KEY>_DATA`), and local database paths under `_databases`:
 
 ```json
 {
   "blastp": {
-    "python": "/path/to/conda/envs/enzyme-blastp/bin/python"
+    "python": "/path/to/envs/blastp/bin/python"
   },
   "catpred": {
-    "python": "/path/to/conda/envs/catpred/bin/python",
-    "assets": "/path/to/model_weights/CatPred"
+    "python": "/path/to/envs/catpred/bin/python",
+    "assets": "/path/to/weights/CatPred"
+  },
+  "_databases": {
+    "logan": {
+      "path": "/path/to/databases/logan.fa",
+      "index_path": "/path/to/databases/logan_db"
+    },
+    "afdb_foldseek": {
+      "path": "/path/to/databases/afdb_foldseek/afdb"
+    }
   }
 }
 ```
 
-Verify each installed toolkit before running it through the unified CLI, Python API, or MCP server:
+Verify each tool once after setup:
 
 ```bash
-python zymekit.py verify blastp catpred
-python zymekit.py list
+zymekit verify blastp catpred
+zymekit list            # verified & ready
+zymekit list --all      # full catalog
 ```
 
-### Step 3: Run tools via Python, CLI, or MCP
+## Calling Tools
 
-**Python**
-
-```python
-from zymekit import example, run
-
-result = run("blastp", **example("blastp"))
-print(result)
-```
+Tool keys are case-sensitive (`blastp`, `mmseqs`, `esmfold`, `catpred`, `contactseek`, `assay_ingestor`, `linclust_ultrafast`).
 
 **CLI**
 
 ```bash
-python zymekit.py list --all
-python zymekit.py info blastp
-python zymekit.py run blastp --example
-python zymekit.py run blastp --file tools/sequence_analysis/sequence_search/blastp/examples/request.json
+zymekit search "kcat" --all
+zymekit info catpred
+zymekit schema catpred
+zymekit example catpred
+
+zymekit run blastp --example
+zymekit run catpred --file request.json --device auto --batch-size auto --output out.json
+zymekit run esmfold --example --device cuda --param num_recycles=3
 ```
 
-**MCP (stdio)**
+**Python**
 
-Add the following entry to your MCP client configuration:
+```python
+import asyncio
+import zymekit
+
+# Inspect & run
+tools = zymekit.list_tools(deployed_only=False)
+req = zymekit.example("blastp")
+result = zymekit.run("blastp", **req)
+
+# Non-raising wrapper (returns {"ok": True/False, ...})
+resp = zymekit.call("catpred", {"sequence": "MKTLL...", "smiles": "CCO"}, device="auto")
+
+# Concurrent runs (CPU semaphore + GPU lock built in)
+async def batch():
+    sched = zymekit.Scheduler(slots=4)
+    return await asyncio.gather(
+        sched.invoke("blastp", use_example=True),
+        sched.invoke("catpred", use_example=True, device="auto", batch_size="auto"),
+    )
+
+asyncio.run(batch())
+```
+
+**Standalone** (copy any toolkit folder and run it on its own):
+
+```bash
+cd tools/sequence_analysis/sequence_search/blastp
+python api.py < examples/request.json
+```
+
+## Calling Databases
+
+The built-in database catalog (`tools/databases.json`) merges automatically with your local paths in `local.json -> _databases`.
+
+| Category | Representative Keys | Typical Engines |
+|---|---|---|
+| **Sequence** | `logan`, `pmgc`, `ncbi_nr`, `gopc`, `mgnify`, `afesm`, `uniprot`, `uniref90`, `eemc`, `bfd`, `colabfold_envdb` | `mmseqs`, `blastp`, `diamond`, `hmmer` |
+| **Structure** | `afdb_foldseek`, `esmatlas_foldseek`, `pdb_foldseek`, `bfmd_foldseek` | `foldseek`, `tm_align`, `usalign`, `dali` |
+| **Small Molecule** | `pubchem`, `chebi`, `chembl`, `zinc` | `pubchem_lookup`, `chebi_lookup`, `chembl_lookup`, `rdkit`, `vina`, `unidock` |
+| **Catalytic** | `rhea`, `brenda_enzymemap`, `kegg_reaction`, `sabio_rk`, `mcsa` | `rhea`, `brenda`, `kegg_reaction`, `sabio_rk`, `mcsa` |
+| **Families & BGCs** | `interpro_pfam_cath`, `cazy_dbcan`, `scope`, `pazy`, `antismash_db` | `pfam`, `cath`, `cazy`, `dbcan`, `pazy`, `antismash` |
+
+```python
+from tools import databases
+import zymekit
+
+# Browse and locate local indexes
+local_dbs = databases.list_databases(available_only=True)
+seq_dbs = databases.list_databases(category="Sequence", search_engine="mmseqs")
+hits = databases.search_databases("marine", limit=5)
+
+db = databases.get_database_info("logan")
+print(db["available_locally"], db.get("index_path") or db.get("local_path"))
+
+# API-backed small-molecule lookups work without local downloads
+aspirin = zymekit.run("pubchem_lookup", query="aspirin")
+atp = zymekit.run("chebi_lookup", query="ATP")
+```
+
+## MCP Server (stdio & Streamable HTTP)
+
+Start instantly with zero config (supports both `mcp 1.x` and `mcp 2.x`):
+
+```bash
+# One-line launch (Claude Desktop, Cursor, Claude Code, Antigravity)
+uvx --from "zymekit[mcp]" zymekit-mcp
+
+# Local environment & database diagnostics
+zymekit doctor
+
+# Remote GPU server mode (connect from any laptop)
+zymekit mcp --transport streamable-http --host 0.0.0.0 --port 8765
+```
+
+Add this to your MCP client config:
 
 ```json
 {
   "mcpServers": {
     "zymekit": {
-      "command": "/path/to/conda/envs/zymekit-api/bin/python",
-      "args": ["/path/to/ZymeKit/server.py"]
+      "command": "uvx",
+      "args": ["--from", "zymekit[mcp]", "zymekit-mcp"]
     }
   }
 }
 ```
+
+> **Zero-Config Instant Tier:** Pure-Python and public REST tools (`pubchem_lookup`, `chebi_lookup`, `chembl_lookup`, `codon_optimize_gene`, `md_complex_setup`) work immediately out of the box—no `local.json`, Conda environment, or model weights required.
+
+Exposed MCP 2.0 endpoints:
+- **Status & Routing**: `workspace_info`, `recommend_tools`
+- **Tools**: `list_tools`, `search_tools`, `get_tool_schema`, `get_tool_info`, `get_tool_example`, `run_tool` (supports `compact=True`)
+- **Async Background Jobs**: `submit_job`, `job_status`, `job_result`, `cancel_job`, `list_jobs`
+- **Databases**: `list_databases`, `search_databases`, `get_database_info`
+- **Resources**: `zymekit://catalog`, `zymekit://databases`, `zymekit://workflows`
+- **Prompts**: `discover_thermostable_enzyme`, `active_site_audit`, `rational_mutation_scan`, `wetlab_dbtl_round2`, `holo_enzyme_md`, `expression_ready_gene`
 
 ## Available Tools
 

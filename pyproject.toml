@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "zymekit"
-version = "0.2.0"
+version = "0.3.0"
 description = "A universal computational infrastructure for enzyme discovery and engineering."
 readme = "README.md"
 license = "Apache-2.0"
@@ -36,7 +36,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-mcp = ["mcp==1.30.0"]
+mcp = ["mcp>=1.9.0"]
 test = ["pytest>=8"]
 
 [project.urls]
@@ -47,6 +47,7 @@ Releases = "https://github.com/Gabriel-QIN/ZymeKit/releases"
 
 [project.scripts]
 zymekit = "zymekit:main"
+zymekit-mcp = "server:main"
 
 [tool.setuptools]
 include-package-data = false

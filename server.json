@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.Gabriel-QIN/zymekit",
+  "description": "Universal enzyme discovery, protein engineering, structural modeling, kinetics, and DBTL MCP server.",
+  "repository": {
+    "url": "https://github.com/Gabriel-QIN/ZymeKit",
+    "source": "github"
+  },
+  "version": "0.3.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "zymekit",
+      "version": "0.3.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": []
+    }
+  ]
+}
