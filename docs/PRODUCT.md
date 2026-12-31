@@ -55,7 +55,6 @@ Every tool in ZymeKit is explicitly categorized by what the wrapper executes loc
 | **Local inference** | Executes local ML models, bioinformatics binaries, or computational physics/cheminformatics/QM engines. |
 | **Report reader** | Parses, validates, or summarizes archived outputs, logs, trajectories, or alignment/structure files without running model inference. |
 | **Database lookup** | Queries curated offline enzyme, family, domain, or biochemical reaction snapshots. |
-| **License required** | Requires a separate academic or commercial license (`FoldX`) installed locally by the user. |
 | **Catalog entry** | Tracks catalog metadata and local environment readiness (`RFD4-Proteina`); no executable inference API yet. |
 
 ## 7. Installation & Onboarding (5 Steps)
@@ -208,7 +207,6 @@ A typical end-to-end enzyme engineering session follows **Discover -> Choose -> 
 
 ### Protein Engineering (19 tools)
 
-- [FoldX](../tools/06_protein_engineering/mutation_effects/foldx/README.md) — Compute protein mutation ddG, repair structures, evaluate stability, and analyze complexes using the FoldX empirical force field. *(License required)*
 - [ESM-1v](../tools/06_protein_engineering/mutation_effects/esm1v/README.md) — Score single-site protein mutations using ESM-1v (esm1v_t33_650M_UR90S_1) zero-shot log-likelihood ratios. *(Local inference)*
 - [ThermoMPNN](../tools/06_protein_engineering/mutation_effects/thermompnn/README.md) — Single-mutation thermodynamic stability change (ddG, kcal/mol) prediction using ThermoMPNN (thermoMPNN_default.pt). *(Local inference)*
 - [SaProtDG](../tools/06_protein_engineering/mutation_effects/saprotdg/README.md) — Predict single-site mutation ΔΔG (ΔG_mutant - ΔG_wild_type) using SaProt-ddG with sequence-only masked structure tokens ('#'). *(Local inference)*
@@ -250,7 +248,6 @@ A typical end-to-end enzyme engineering session follows **Discover -> Choose -> 
 ## 10. Known Limitations
 
 - **Report-reader & database-lookup scope:** 17 toolkits parse, validate, or summarize archived reports/trajectories/files without running model inference, and 15 query offline curated snapshots. Each tool page and README states its exact local execution scope under **In ZymeKit:**.
-- **Licensed software:** `FoldX` requires a separate academic or commercial license obtained directly from its provider.
 - **GPU requirements:** Heavy structure-prediction, docking, and generative design models require CUDA GPUs; ZymeKit serializes GPU execution on physical GPU 0 to prevent VRAM contention.
 - **Verification scope:** Local `verify` validates each toolkit's standalone `test_api.py` in a copy-out directory; scientific benchmarking and wet-lab validation remain the user's responsibility. See [DEVELOPMENT.md](DEVELOPMENT.md) for common fixes.
 

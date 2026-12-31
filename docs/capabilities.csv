@@ -93,7 +93,6 @@ aggrescan3d,Aggrescan3D,Enzyme Properties,solubility_and_aggregation,Local infer
 deeptmhmm,DeepTMHMM,Enzyme Properties,localization_and_topology,Local inference,CPU · GPU,yes,2026-12-23
 deepsig,DeepSig,Enzyme Properties,localization_and_topology,Local inference,CPU · GPU,yes,2026-12-23
 prosperousplus,ProsperousPlus,Enzyme Properties,protease_cleavage_prediction,Local inference,CPU · GPU,yes,2026-12-23
-foldx,FoldX,Protein Engineering,mutation_effects,License required,CPU,yes,2026-12-25
 esm1v,ESM-1v,Protein Engineering,mutation_effects,Local inference,CPU · GPU,yes,2026-12-24
 thermompnn,ThermoMPNN,Protein Engineering,mutation_effects,Local inference,CPU · GPU,yes,2026-12-25
 saprotdg,SaProtDG,Protein Engineering,mutation_effects,Local inference,CPU · GPU,yes,2026-12-24

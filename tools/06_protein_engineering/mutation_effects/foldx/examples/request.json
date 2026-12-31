@@ -1,6 +1,0 @@
-{
-  "operation": "build_model",
-  "pdb_path": "examples/1ubi.pdb",
-  "mutations": ["MA1A", "QA2E"],
-  "number_of_runs": 1
-}

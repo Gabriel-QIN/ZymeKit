@@ -1,2 +1,0 @@
-# Standalone FoldX api.py uses only the Python standard library.
-# No external pip packages are required for api.py.
