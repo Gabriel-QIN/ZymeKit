@@ -435,6 +435,6 @@ Contributions are welcome! To add a new toolkit, fix a bug, or improve documenta
 2. Follow the repository layout, isolated environment setup, and PR checklist in [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
 3. Verify your changes with `./install.sh --check`, `python zymekit.py verify <tool_key>`, and `pytest tests/public -q` before opening a pull request.
 
-## Citation & License
+## License
 
-**ZymeKit** is released under the [Apache License 2.0](LICENSE). Each wrapped original model, binary, and database retains its original license and citation requirements, recorded at the bottom of its toolkit `README.md` under **Sources & Citation**. Please cite the underlying tools you use in your research.
+**ZymeKit** is released under the [Apache License 2.0](LICENSE).
