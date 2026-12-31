@@ -1,0 +1,18 @@
+{
+  "modality": "peptide",
+  "target": "hPDL1",
+  "binder_name": "pdl1_peptide_demo",
+  "binder_lengths": [15, 15],
+  "number_of_final_designs": 1,
+  "core": "benchmark",
+  "settings_overrides": {
+    "max_trajectories": 1,
+    "sequence_candidates": 2,
+    "screen_steps": 15,
+    "refine_steps": 15,
+    "anneal_steps": 10,
+    "harden_steps": 10,
+    "mutate_steps": 5
+  },
+  "device": "cuda"
+}

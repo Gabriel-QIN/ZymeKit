@@ -1,0 +1,13 @@
+{
+  "design_spec_yaml": "entities:\n  - protein:\n      id: A\n      sequence: 12..12\n  - protein:\n      id: B\n      sequence: GGGILPWKWPWWPWRRGGG\n",
+  "protocol": "protein-anything",
+  "num_designs": 1,
+  "budget": 1,
+  "steps": [
+    "design",
+    "inverse_folding"
+  ],
+  "sampling_steps": 8,
+  "recycling_steps": 1,
+  "device": "auto"
+}

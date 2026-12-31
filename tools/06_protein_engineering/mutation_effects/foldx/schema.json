@@ -1,0 +1,70 @@
+{
+  "description": "Compute protein mutation ddG, repair structures, evaluate stability, and analyze complexes using the FoldX empirical force field.",
+  "binaries": ["foldx"],
+  "inputs": {
+    "type": "object",
+    "required": ["operation", "pdb_path"],
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["build_model", "repair_pdb", "stability", "analyse_complex"],
+        "default": "build_model",
+        "description": "FoldX command to execute."
+      },
+      "pdb_path": {
+        "type": "string",
+        "description": "Path to input PDB structure file."
+      },
+      "mutations": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Mutation specifications in FoldX format (e.g. ['MA1A', 'QA2E']) for build_model."
+      },
+      "number_of_runs": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1,
+        "description": "Number of BuildModel runs to average over."
+      },
+      "analyse_complex_chains": {
+        "type": "string",
+        "description": "Comma-separated chain groups for analyse_complex (e.g. 'A,B')."
+      },
+      "output_dir": {
+        "type": "string",
+        "description": "Optional directory to persist FoldX output files. Required for repair_pdb."
+      },
+      "timeout": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 300,
+        "description": "Subprocess timeout in seconds."
+      }
+    },
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["status", "tool", "operation"],
+    "properties": {
+      "status": { "type": "string" },
+      "tool": { "type": "string" },
+      "operation": { "type": "string" },
+      "foldx_bin": { "type": "string" },
+      "pdb_path": { "type": "string" },
+      "number_of_runs": { "type": "integer" },
+      "results": { "type": "array" },
+      "num_dif_rows": { "type": "integer" },
+      "total_energy": { "type": ["number", "null"] },
+      "raw_line": { "type": "string" },
+      "repaired_pdb": { "type": "string" },
+      "chains": { "type": ["string", "null"] },
+      "summary": { "type": "array" },
+      "output_dir": { "type": "string" },
+      "average_fxout": { "type": "string" },
+      "dif_fxout": { "type": "string" },
+      "stability_fxout": { "type": "string" },
+      "summary_fxout": { "type": "string" }
+    }
+  }
+}

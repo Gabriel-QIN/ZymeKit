@@ -1,0 +1,12 @@
+{
+  "pdb_path": "examples/pdl1_seed_binder.pdb",
+  "binder_chain": "A",
+  "mode": "design_ph",
+  "combined_lambda": 0.3,
+  "center_types": ["HIS-P", "ASP-P", "GLU-P"],
+  "block_size": 3,
+  "temperature": 0.05,
+  "neighbour_k": 16,
+  "max_mutations": 20,
+  "seed": 0
+}

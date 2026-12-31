@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "tool": "alphafold2",
+  "repository": "https://github.com/google-deepmind/alphafold",
+  "commit": "3f31725591b0c6b0b6d63214235d3abe6b81742c",
+  "mode": "selected",
+  "files": {
+    "LICENSE": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "README.md": "d66230534e3a28af9f6d1dab36915e078ea0944d",
+    "alphafold/common/confidence.py": "787ec44dd4650867636a4c771b221bc1707eda4b",
+    "alphafold/common/protein.py": "8faa4c0aac33b35767d39469d4aeefa46fa828f8",
+    "alphafold/data/mmcif_parsing.py": "61cf149c0c6c75b02948cd6f354abcfb1e11a98e",
+    "imgs/casp14_predictions.gif": "0d9ce2c8a4066e686b6ab8cc726df2f60200b847",
+    "imgs/header.jpg": "d4000a16955bcc6d961be8c476531ab4714b5361",
+    "requirements.txt": "a5819a1d3caea1be2ad1731af11d6fa55ce33442"
+  },
+  "sha256": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "README.md": "f20d3dea3caa034c60c461b4fd6ef769a2fd29385a33216ec3e2bd2f63a99ee6",
+    "alphafold/common/confidence.py": "f2bbcae52103e5e4b0534f152696c1ab236b2564636d16b6822f3dffb439db1b",
+    "alphafold/common/protein.py": "7c54f8a337ebb0a5a3765f77179b7d86c71ec89d9153272320cd9384b1c66916",
+    "alphafold/data/mmcif_parsing.py": "5ecd48c7b55eeb44f8d33c254cc5602bdb430d66f1af6dc42e9201d25af95729",
+    "imgs/casp14_predictions.gif": "563fa5b911fafc3cd07ec2f486f6abf8d9dfbf64c974171917e437697e166249",
+    "imgs/header.jpg": "14c94186d8eda4efa9edcf9811355e30e9b1ff1030eec927294e03894373c68b",
+    "requirements.txt": "32169fa30b74e590b4dd535c7e80f0af29b0bd7d285be86fb6282c4d593ec367"
+  }
+}

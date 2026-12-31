@@ -1,0 +1,53 @@
+{
+  "tool": "esm_if1",
+  "title": "ESM-IF1",
+  "version": "1.0.0",
+  "description": "Inverse-folding sequence log-likelihood scoring and backbone-conditioned sequence sampling using ESM-IF1 (esm_if1_gvp4_t16_142M_UR50).",
+  "inputs": {
+    "type": "object",
+    "required": ["pdb_path"],
+    "properties": {
+      "pdb_path": {
+        "type": "string",
+        "description": "Path to an input PDB structure file."
+      },
+      "chain": {
+        "type": "string",
+        "default": "A",
+        "description": "Chain identifier to extract backbone coordinates from."
+      },
+      "sequence": {
+        "type": "string",
+        "default": null,
+        "description": "Optional amino-acid sequence to score (defaults to the native chain sequence)."
+      },
+      "mode": {
+        "type": "string",
+        "enum": ["score", "sample"],
+        "default": "score",
+        "description": "Operation mode: 'score' for log-likelihood evaluation or 'sample' for sequence generation."
+      },
+      "temperature": {
+        "type": "number",
+        "default": 1.0,
+        "description": "Sampling temperature (> 0) used when mode='sample'."
+      },
+      "num_samples": {
+        "type": "integer",
+        "default": 1,
+        "description": "Number of sequences to sample when mode='sample' (1 to 16)."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "cuda", "auto"],
+        "default": "cpu",
+        "description": "Execution device."
+      },
+      "seed": {
+        "type": "integer",
+        "default": 0,
+        "description": "Random seed for reproducible sampling."
+      }
+    }
+  }
+}

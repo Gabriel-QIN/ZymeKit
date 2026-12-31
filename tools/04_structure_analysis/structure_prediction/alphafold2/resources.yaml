@@ -1,0 +1,45 @@
+version: 1
+tool: alphafold2
+source:
+  repository: https://github.com/google-deepmind/alphafold
+  reference: v2.3.2
+  commit: 3f31725591b0c6b0b6d63214235d3abe6b81742c
+  environment: ALPHAFOLD2_SOURCE_DIR
+database:
+  environment: ALPHAFOLD2_DATABASE_DIR
+  resources:
+    - name: UniRef90
+      scope: Protein sequences
+      note: Record the clustered sequence release separately from the software tag.
+    - name: MGnify
+      scope: Metagenomic sequences
+      note: The v2.3.2 documentation cites the May 2022 mirror.
+    - name: BFD
+      scope: Full database collection
+      note: A separate resource from the smaller BFD collection.
+    - name: UniRef30
+      scope: Full database collection
+      note: Formerly UniClust30. Upstream cites the March 2021 mirror.
+    - name: Small BFD
+      scope: Reduced database collection
+      note: Record the reduced collection separately from full BFD.
+    - name: PDB70
+      scope: Monomer templates
+      note: Clustered PDB reference data, distinct from the structure files.
+    - name: PDB mmCIF
+      scope: Structure templates
+      note: Record the archive date and obsolete-entry mapping.
+    - name: PDB seqres
+      scope: Multimer templates
+      note: Upstream requires the same snapshot date as the PDB mmCIF collection.
+    - name: UniProt
+      scope: Multimer protein sequences
+      note: Record the UniProt release separately from UniRef90.
+weights:
+  environment: ALPHAFOLD2_WEIGHTS_DIR
+  note: The workspace manifest lists five parameter files each for monomer, monomer pTM and Multimer v3. No tensors were opened.
+evidence:
+  source: The workspace manifest lists a ColabFold installation. Its source revision is unverified.
+  databases: No AlphaFold 2 database snapshot is listed in the workspace manifest.
+  weights: Only the 15 manifest entries were counted. Digests and completeness remain unverified.
+  execution: No AlphaFold 2 inference or MCP execution was tested.

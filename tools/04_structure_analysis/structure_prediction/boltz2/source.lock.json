@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "tool": "boltz2",
+  "repository": "https://github.com/jwohlwend/boltz",
+  "commit": "b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc",
+  "mode": "selected",
+  "files": {
+    "LICENSE": "a9d65753867c33f8fbcf5e17068964cf98a326a4",
+    "README.md": "450e0bdad265fcf4e6430f63433c6ac887773dd8",
+    "docs/boltz1_pred_figure.png": "e55f26c5ddf7d88b4f768db698938f0ff3ffe91b",
+    "docs/boltz2_title.png": "d01a8dd8bbbb9b4926dda36764666d369813131f",
+    "docs/pearson_plot.png": "7c8e8ba211aca042aa6ab91331ad8d48b124c45c",
+    "docs/plot_test_boltz2.png": "9fd3e70b61b19f275fb7f4d9aa4cb189cb073f3d",
+    "pyproject.toml": "666a4aab05f47980870a1f4863ca0b01113e1172",
+    "src/boltz/data/write/mmcif.py": "cfd3a6e482b76bad7d023608e5229b3c7d848f8a",
+    "src/boltz/data/write/pdb.py": "d9240adcff1c3ad7f47401a4d2276e2b8d3dfbdf",
+    "src/boltz/model/layers/confidence_utils.py": "de9eb50e5517755bd46d27c1bd7b965880980ed5",
+    "src/boltz/model/modules/confidence_utils.py": "5ffacf1169e526413237bdb0f65e4c0c9c2b9c5f"
+  },
+  "sha256": {
+    "LICENSE": "f0667fd5e66c51e1ba8ddaa0249c6d7225b30037e02c45782d8f2c2943ac2617",
+    "README.md": "79149435313841e6f9cc0c8b581259f3952a2469cbe6f9a733f7143b557025c2",
+    "docs/boltz1_pred_figure.png": "41b98b5dc50faf71334f8a30eb43e27e6195bd86b580cf9bb583527638c9706f",
+    "docs/boltz2_title.png": "5b716dd223850ab9d784f98f4a0e60edf65a98192731f89025e3cfa729625604",
+    "docs/pearson_plot.png": "c581a65888878e3070e4b2cfeadcef5fc1bccfee94d9372b080f2862fcabc4f2",
+    "docs/plot_test_boltz2.png": "a3a57b8ca343bd0de1615c2571459e4c6cadc4010a09655bca947bb4828afe3b",
+    "pyproject.toml": "2cd9d9f737b1143719f2bdb980325750bfd043e5b71ce19648e4c9c3fadeb9b3",
+    "src/boltz/data/write/mmcif.py": "ebf4c5773903bb4f5dbe8121ece2def65855c7f5947157586cca74d26ec3337c",
+    "src/boltz/data/write/pdb.py": "a7ec3450deaec04fe4c030a99e778df5ed23a6f483b286d10fed00fa22aa6db9",
+    "src/boltz/model/layers/confidence_utils.py": "50cc0fe50e6088127c04ae715875e612c0f8a690ee8114b86a5ad41aebc63db7",
+    "src/boltz/model/modules/confidence_utils.py": "2b71b1e9b675544d8cfc435b27df2e2adb719319ea44f94fffb806a05359c88c"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "tool": "proton_pottsmpnn",
+  "tool_id": "proton_pottsmpnn",
+  "title": "Proton-PottsMPNN",
+  "version": "1.0.0",
+  "description": "Protonation-state-aware PottsMPNN for pH-sensitive binder design and per-residue protonation labelling.",
+  "inputs": {
+    "type": "object",
+    "required": ["pdb_path"],
+    "properties": {
+      "pdb_path": {
+        "type": "string",
+        "description": "Path to the input complex or monomer PDB file."
+      },
+      "binder_chain": {
+        "type": "string",
+        "default": "A",
+        "description": "Chain ID of the binder to redesign (used when mode='design_ph')."
+      },
+      "mode": {
+        "type": "string",
+        "enum": ["design_ph", "label"],
+        "default": "design_ph",
+        "description": "Operation mode: 'design_ph' for pH-sensitive block-descent redesign, or 'label' for v6 protonation-state labelling."
+      },
+      "combined_lambda": {
+        "type": "number",
+        "default": 0.3,
+        "description": "Trade-off weight between global Potts stability (0.0) and selective protonation gap (1.0)."
+      },
+      "center_types": {
+        "type": "array",
+        "items": {"type": "string"},
+        "default": ["HIS-P", "ASP-P", "GLU-P"],
+        "description": "Protonated centre tokens to place during pH-conditioned redesign."
+      },
+      "block_size": {
+        "type": "integer",
+        "default": 3,
+        "description": "Block size for Potts-head block-descent optimisation."
+      },
+      "temperature": {
+        "type": "number",
+        "default": 0.05,
+        "description": "Sampling temperature for block descent."
+      },
+      "neighbour_k": {
+        "type": "integer",
+        "default": 16,
+        "description": "Number of coupled neighbour residues around each pinned centre."
+      },
+      "max_mutations": {
+        "type": "integer",
+        "default": 20,
+        "description": "Maximum number of mutations allowed on the binder."
+      },
+      "seed": {
+        "type": "integer",
+        "default": 0,
+        "description": "Random seed for reproducible design."
+      },
+      "checkpoint_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional override for epoch-0125.ckpt."
+      },
+      "data_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional override for PROTON_POTTSMPNN_DATA."
+      },
+      "output_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional directory to save JSON output."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["status", "tool_id"],
+    "properties": {
+      "status": {"type": "string", "enum": ["OK", "BACKEND_UNAVAILABLE", "ERROR"]},
+      "tool_id": {"type": "string"},
+      "mode": {"type": "string"},
+      "designs": {"type": "array"},
+      "labels": {"type": "array"},
+      "blockers": {"type": "array", "items": {"type": "string"}}
+    }
+  }
+}

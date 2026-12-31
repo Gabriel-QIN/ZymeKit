@@ -1,0 +1,13 @@
+{
+  "operation": "predict",
+  "sequence": "ACDEFGHIKLMNPQRSTVWY",
+  "model": "boltz2",
+  "recycling_steps": 1,
+  "sampling_steps": 10,
+  "diffusion_samples": 1,
+  "output_format": "mmcif",
+  "seed": 42,
+  "num_workers": 0,
+  "no_kernels": true,
+  "device": "auto"
+}

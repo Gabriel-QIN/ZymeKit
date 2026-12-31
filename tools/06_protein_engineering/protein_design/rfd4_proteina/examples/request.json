@@ -1,0 +1,26 @@
+{
+  "input_structure": "examples/1crn.cif",
+  "contig": "15-15,A10-14,30-30",
+  "design_name": "crn_motif_demo",
+  "conditions": {
+    "C_SEQ": {
+      "true": [
+        {
+          "select": "(chain_id == 'A') & (res_id >= 10) & (res_id <= 14)"
+        }
+      ]
+    },
+    "C_CRD": {
+      "true": [
+        {
+          "select": "(chain_id == 'A') & (res_id >= 10) & (res_id <= 14)"
+        }
+      ]
+    }
+  },
+  "inference_experiment": "quickstart",
+  "num_replicates": 1,
+  "batch_size": 1,
+  "seed": 42,
+  "device": "cuda"
+}

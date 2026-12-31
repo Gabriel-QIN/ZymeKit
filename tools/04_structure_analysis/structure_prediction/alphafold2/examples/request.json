@@ -1,0 +1,9 @@
+{
+  "operation": "predict",
+  "name": "short_peptide",
+  "sequence": "GGSGGSGG",
+  "msa_mode": "single_sequence",
+  "model_type": "alphafold2_ptm",
+  "num_models": 1,
+  "num_recycle": 0
+}

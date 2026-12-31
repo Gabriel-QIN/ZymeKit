@@ -1,0 +1,6 @@
+{
+  "operation": "predict",
+  "pdb_path": "examples/1ubi.pdb",
+  "distance": 10.0,
+  "ph": null
+}

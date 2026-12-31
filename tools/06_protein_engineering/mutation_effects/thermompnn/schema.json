@@ -1,0 +1,32 @@
+{
+  "tool": "thermompnn",
+  "title": "ThermoMPNN",
+  "version": "1.0.0",
+  "description": "Single-mutation thermodynamic stability change (ddG, kcal/mol) prediction using ThermoMPNN (thermoMPNN_default.pt).",
+  "inputs": {
+    "type": "object",
+    "required": ["pdb_path", "mutations"],
+    "properties": {
+      "pdb_path": {
+        "type": "string",
+        "description": "Path to an input PDB structure file."
+      },
+      "chain": {
+        "type": "string",
+        "default": "A",
+        "description": "Chain identifier in the PDB structure."
+      },
+      "mutations": {
+        "type": "array",
+        "items": {"type": "string"},
+        "description": "List of 1-indexed point mutations in WT<pos>MUT format (e.g. ['M1A', 'Q2K'])."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cpu", "cuda", "auto"],
+        "default": "cpu",
+        "description": "Execution device."
+      }
+    }
+  }
+}

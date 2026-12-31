@@ -1,0 +1,4 @@
+numpy
+matplotlib>=2.0
+requests
+setuptools<82

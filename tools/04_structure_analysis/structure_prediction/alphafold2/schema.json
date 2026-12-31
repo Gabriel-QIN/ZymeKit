@@ -1,0 +1,259 @@
+{
+  "description": "Predict protein structures locally with ColabFold / AlphaFold 2 (colabfold_batch), or summarize saved predicted-LDDT logits.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": [
+          "predict",
+          "plddt"
+        ],
+        "default": "predict",
+        "description": "Operation to run: 'predict' for real colabfold_batch structure prediction, or 'plddt' to reduce saved pLDDT logits."
+      },
+      "sequence": {
+        "type": "string",
+        "description": "Amino acid sequence for structure prediction (use ':' between chains for multimers)."
+      },
+      "fasta_path": {
+        "type": "string",
+        "description": "Path to an input FASTA, A3M, CSV, or TSV file for colabfold_batch."
+      },
+      "output_dir": {
+        "type": "string",
+        "description": "Directory to write predicted PDB and score files. Defaults to a new temporary directory."
+      },
+      "name": {
+        "type": "string",
+        "default": "query",
+        "description": "Job name used as the FASTA header when sequence is provided."
+      },
+      "data_dir": {
+        "type": "string",
+        "description": "ColabFold data directory containing params/params_model_*.npz."
+      },
+      "msa_mode": {
+        "type": "string",
+        "enum": [
+          "mmseqs2_uniref_env",
+          "mmseqs2_uniref",
+          "single_sequence"
+        ],
+        "default": "single_sequence"
+      },
+      "model_type": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "alphafold2",
+          "alphafold2_ptm",
+          "alphafold2_multimer_v1",
+          "alphafold2_multimer_v2",
+          "alphafold2_multimer_v3",
+          "deepfold_v1"
+        ],
+        "default": "auto"
+      },
+      "num_models": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5,
+        "default": 1
+      },
+      "num_recycle": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 20,
+        "default": 1
+      },
+      "num_seeds": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "default": 1
+      },
+      "random_seed": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0
+      },
+      "rank": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "plddt",
+          "ptm",
+          "iptm",
+          "multimer"
+        ],
+        "default": "auto"
+      },
+      "amber": {
+        "type": "boolean",
+        "default": false
+      },
+      "use_gpu_relax": {
+        "type": "boolean",
+        "default": false
+      },
+      "templates": {
+        "type": "boolean",
+        "default": false
+      },
+      "overwrite": {
+        "type": "boolean",
+        "default": false
+      },
+      "timeout_seconds": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 86400,
+        "default": 1800
+      },
+      "lddt_logits": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1e+30,
+            "maximum": 1e+30
+          },
+          "minItems": 50,
+          "maxItems": 50
+        },
+        "minItems": 1,
+        "maxItems": 10000
+      },
+      "cutoff": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "default": 70.0
+      },
+      "device": {
+        "type": "string",
+        "enum": [
+          "cpu",
+          "cuda",
+          "auto"
+        ],
+        "default": "auto",
+        "description": "Device preference. For plddt, cpu uses NumPy and cuda uses JAX. For predict, cpu sets CUDA_VISIBLE_DEVICES=''."
+      }
+    },
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": [
+          "predict",
+          "plddt"
+        ]
+      },
+      "backend": {
+        "type": "string"
+      },
+      "device": {
+        "type": "string",
+        "enum": [
+          "cpu",
+          "cuda",
+          "auto"
+        ]
+      },
+      "data_dir": {
+        "type": "string"
+      },
+      "msa_mode": {
+        "type": "string"
+      },
+      "model_type": {
+        "type": "string"
+      },
+      "num_models": {
+        "type": "integer"
+      },
+      "num_recycle": {
+        "type": "integer"
+      },
+      "output_dir": {
+        "type": "string"
+      },
+      "pdb_files": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "top_pdb": {
+        "type": "string"
+      },
+      "scores_files": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "top_mean_plddt": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "top_ptm": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "top_iptm": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "command": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "residues": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "mean_plddt": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "median_plddt": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "cutoff": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "at_or_above": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "operation",
+      "device"
+    ],
+    "additionalProperties": false
+  },
+  "assets": [
+    "params/params_model_1_ptm.npz"
+  ]
+}

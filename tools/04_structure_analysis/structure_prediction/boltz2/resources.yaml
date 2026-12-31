@@ -1,0 +1,21 @@
+version: 1
+tool: boltz2
+source:
+  repository: https://github.com/jwohlwend/boltz
+  reference: main
+  commit: b1ebfc46ecf57f5414e0d1a6f9027bbb122c53bc
+  environment: BOLTZ2_SOURCE_DIR
+database:
+  environment: BOLTZ2_DATABASE_DIR
+  resources:
+  - name: mols
+    scope: Molecular reference files
+    note: The legacy record identifies a directory with this name. Snapshot, origin and completeness are unverified.
+weights:
+  environment: BOLTZ2_WEIGHTS_DIR
+  note: Two separate entries are named boltz2_aff.ckpt and boltz2_conf.ckpt. No checkpoint digest was recorded.
+evidence:
+  source: The earlier integration lists version 2.2.1 with a preflight result. It does not identify a Git revision.
+  databases: The mols directory is listed as an auxiliary asset. No database snapshot date was recorded.
+  weights: Two checkpoint names were inventoried without reading their contents.
+  execution: No local model run or MCP execution was verified.

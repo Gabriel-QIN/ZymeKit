@@ -16,11 +16,23 @@ def _catalog_rows() -> list[dict[str, str]]:
         return list(csv.DictReader(stream))
 
 
+MODULE_DIRS = {
+    "sequence_analysis": "01_sequence_analysis",
+    "evolutionary_analysis": "02_evolutionary_analysis",
+    "functional_annotation": "03_functional_annotation",
+    "structure_analysis": "04_structure_analysis",
+    "enzyme_properties": "05_enzyme_properties",
+    "protein_engineering": "06_protein_engineering",
+    "molecular_modeling": "07_molecular_modeling",
+}
+
+
 def _tool_dir(row: dict[str, str]) -> Path:
+    slug = row["module"].lower().replace(" ", "_")
     return (
         ROOT
         / "tools"
-        / row["module"].lower().replace(" ", "_")
+        / MODULE_DIRS.get(slug, slug)
         / row["category"]
         / row["id"]
     )

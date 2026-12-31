@@ -1,0 +1,215 @@
+{
+  "description": "Run Boltz-2 biomolecular structure prediction or aggregate saved PDE logits.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": [
+          "predict",
+          "pde"
+        ],
+        "default": "predict",
+        "description": "Run full structure prediction ('predict') or aggregate saved PDE logits ('pde')."
+      },
+      "input_yaml": {
+        "type": "string",
+        "description": "Path to a Boltz YAML/JSON input file for structure prediction."
+      },
+      "sequence": {
+        "type": "string",
+        "description": "Single protein amino acid sequence to fold as chain A."
+      },
+      "sequences": {
+        "type": "array",
+        "description": "List of Boltz sequence entries (protein, ligand, etc.)."
+      },
+      "out_dir": {
+        "type": "string",
+        "description": "Directory where Boltz writes prediction outputs. Uses a temp directory if omitted."
+      },
+      "cache_dir": {
+        "type": "string",
+        "description": "Boltz model/reference cache directory. Defaults to $BOLTZ_CACHE."
+      },
+      "model": {
+        "type": "string",
+        "enum": [
+          "boltz1",
+          "boltz2"
+        ],
+        "default": "boltz2",
+        "description": "Model version passed to boltz predict."
+      },
+      "recycling_steps": {
+        "type": "integer",
+        "default": 3,
+        "minimum": 1,
+        "maximum": 10
+      },
+      "sampling_steps": {
+        "type": "integer",
+        "default": 200,
+        "minimum": 1,
+        "maximum": 500
+      },
+      "diffusion_samples": {
+        "type": "integer",
+        "default": 1,
+        "minimum": 1,
+        "maximum": 25
+      },
+      "output_format": {
+        "type": "string",
+        "enum": [
+          "mmcif",
+          "pdb"
+        ],
+        "default": "mmcif"
+      },
+      "seed": {
+        "type": "integer",
+        "default": 42
+      },
+      "num_workers": {
+        "type": "integer",
+        "default": 0,
+        "minimum": 0
+      },
+      "no_kernels": {
+        "type": "boolean",
+        "default": true
+      },
+      "override": {
+        "type": "boolean",
+        "default": false
+      },
+      "msa": {
+        "type": "string",
+        "default": "empty",
+        "description": "MSA setting when building a single-chain YAML from sequence."
+      },
+      "pde_logits": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1e+30,
+              "maximum": 1e+30
+            },
+            "minItems": 64,
+            "maxItems": 64
+          },
+          "minItems": 2,
+          "maxItems": 128
+        },
+        "minItems": 2,
+        "maxItems": 128
+      },
+      "include_diagonal": {
+        "type": "boolean",
+        "default": false
+      },
+      "device": {
+        "type": "string",
+        "enum": [
+          "cpu",
+          "cuda",
+          "auto"
+        ],
+        "default": "auto",
+        "description": "Device for inference. Auto prefers visible CUDA. Explicit cuda requires an available GPU."
+      }
+    },
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": [
+          "predict",
+          "pde"
+        ]
+      },
+      "device": {
+        "type": "string",
+        "enum": [
+          "cpu",
+          "cuda"
+        ]
+      },
+      "accelerator": {
+        "type": "string",
+        "enum": [
+          "cpu",
+          "gpu"
+        ]
+      },
+      "model": {
+        "type": "string"
+      },
+      "input_path": {
+        "type": "string"
+      },
+      "out_dir": {
+        "type": "string"
+      },
+      "structure_files": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "confidence_files": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "confidence": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "command": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "tokens": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "ordered_pairs": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "mean_pde_a": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 32
+      },
+      "max_asymmetry_a": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 32
+      },
+      "include_diagonal": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "operation",
+      "device"
+    ],
+    "additionalProperties": false
+  },
+  "assets": []
+}

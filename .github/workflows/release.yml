@@ -48,7 +48,7 @@ jobs:
           /tmp/smoke-venv/bin/zymekit info assay_ingestor --json >/dev/null
           /tmp/smoke-venv/bin/zymekit info linclust_ultrafast --json >/dev/null
           /tmp/smoke-venv/bin/python -c "from tools import databases; dbs=databases.list_databases(); print('Databases:', len(dbs)); assert len(dbs) > 0"
-          /tmp/smoke-venv/bin/python -c "import ast; from pathlib import Path; import tools; base=Path(tools.__file__).parent/'structure_analysis/binding_interfaces/contactseek'; rt=base/'contactseek_runtime/ContactExtraction.py'; assert rt.is_file(), f'Missing {rt}'; tree=ast.parse(rt.read_text(encoding='utf-8'), filename=str(rt)); names={n.name for n in tree.body if isinstance(n, ast.FunctionDef)}; assert 'query_cp_with_top_n' in names, f'Missing query_cp_with_top_n in {rt}'; print('ContactSeek runtime OK')"
+          /tmp/smoke-venv/bin/python -c "import ast; from pathlib import Path; import tools; base=Path(tools.__file__).parent/'04_structure_analysis/binding_interfaces/contactseek'; rt=base/'contactseek_runtime/ContactExtraction.py'; assert rt.is_file(), f'Missing {rt}'; tree=ast.parse(rt.read_text(encoding='utf-8'), filename=str(rt)); names={n.name for n in tree.body if isinstance(n, ast.FunctionDef)}; assert 'query_cp_with_top_n' in names, f'Missing query_cp_with_top_n in {rt}'; print('ContactSeek runtime OK')"
 
       - name: Upload built distributions
         uses: actions/upload-artifact@v4

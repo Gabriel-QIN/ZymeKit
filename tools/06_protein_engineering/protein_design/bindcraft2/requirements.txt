@@ -1,0 +1,16 @@
+# Core BindCraft2 dependencies (Python >= 3.12 required).
+# Upstream repo: https://github.com/PacesaLab/BindCraft2 (v1.0.4)
+jax>=0.11,<0.12
+dm-haiku
+optax
+biotite>=2.0
+matplotlib
+numpy
+scipy
+ml_collections
+absl-py
+# Optional GPU extras (install one matching your CUDA/ROCm stack):
+# jax[cuda12]>=0.11,<0.12
+# jax[cuda13]>=0.11,<0.12
+# cuequivariance-jax>=0.11,<0.12
+# cuequivariance-ops-cu12>=0.11,<0.12

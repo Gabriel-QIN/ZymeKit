@@ -1,0 +1,134 @@
+{
+  "description": "De novo protein, peptide, and scaffolded binder design using BindCraft2 (AlphaFold2 gradient hallucination + ProteinMPNN redesign + AF2 refolding).",
+  "binaries": [
+    "bindcraft"
+  ],
+  "assets": [
+    "bindcraft/weights/alphafold/params_model_1_multimer_v3.npz",
+    "bindcraft/weights/proteinmpnn/weights_negative/v_48_020.npz"
+  ],
+  "inputs": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "target": {
+        "type": ["string", "array", "null"],
+        "description": "Shipped BindCraft2 target preset name (e.g. 'hPDL1') or list of target names for multitarget design."
+      },
+      "targets": {
+        "type": ["array", "null"],
+        "description": "Custom target entries with name, target_path (PDB/mmCIF/FASTA), chains, hotspots, coldspots, or objective.",
+        "items": {
+          "type": "object",
+          "required": ["target_path"],
+          "properties": {
+            "name": { "type": "string" },
+            "target_path": { "type": "string" },
+            "chains": { "type": "string", "default": "A" },
+            "hotspots": { "type": "string" },
+            "coldspots": { "type": "string" },
+            "objective": { "type": "string", "enum": ["target", "detarget"] }
+          }
+        }
+      },
+      "target_pdb": {
+        "type": ["string", "null"],
+        "description": "Convenience alias for a single custom target PDB/mmCIF/FASTA file path."
+      },
+      "target_chain": {
+        "type": "string",
+        "default": "A",
+        "description": "Chain ID(s) on target_pdb (e.g. 'A' or 'A,B')."
+      },
+      "target_hotspot_residues": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Target hotspot residue specification (e.g. '54,56,66-70' or 'A54,B12-16')."
+      },
+      "modality": {
+        "type": "string",
+        "default": "binder",
+        "description": "BindCraft2 modality preset (e.g. 'binder', 'large_binder', 'peptide', 'cyclic_peptide', 'homo_oligomer', 'multidomain', 'VHH', 'ARP', 'scFv', 'Fab', or comma-separated with 'induced_fit'/'fold_switch')."
+      },
+      "binder_lengths": {
+        "type": ["array", "null"],
+        "items": { "type": "integer", "minimum": 1 },
+        "minItems": 1,
+        "maxItems": 2,
+        "default": [60, 100],
+        "description": "Inclusive [min_length, max_length] range (or [length]) for de novo binders."
+      },
+      "binder_name": {
+        "type": "string",
+        "default": "bindcraft2_design",
+        "description": "Campaign name prefix for outputs."
+      },
+      "number_of_final_designs": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1,
+        "description": "Number of accepted final binder designs to generate."
+      },
+      "project_folder": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Output campaign directory (relative paths resolve under ENZYME_OUTPUT_DIR when set)."
+      },
+      "core": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional core profile (e.g. 'benchmark')."
+      },
+      "forced_targeting": { "type": "boolean", "default": false },
+      "humanize": { "type": "boolean", "default": false },
+      "protease_stable": { "type": "boolean", "default": false },
+      "disulfide_staple": { "type": "boolean", "default": false },
+      "mixed_topology": { "type": "boolean", "default": false },
+      "termini_together": { "type": "boolean", "default": false },
+      "termini_accessible": { "type": "boolean", "default": false },
+      "hard_target": { "type": "boolean", "default": false },
+      "large_complex": { "type": "boolean", "default": false },
+      "settings_overrides": {
+        "type": "object",
+        "default": {},
+        "description": "Additional key/value pairs forwarded to BindCraft2 via --set key=value."
+      },
+      "timeout_seconds": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 14400
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cuda", "auto"],
+        "default": "cuda",
+        "description": "Compute device ('cuda' or 'auto'; CPU-only execution is not supported by BindCraft2)."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "project_folder",
+      "campaign_config",
+      "command",
+      "n_designs_accepted",
+      "designs",
+      "trajectory_structures",
+      "ranked_csv",
+      "device",
+      "inference_executed"
+    ],
+    "properties": {
+      "project_folder": { "type": "string" },
+      "campaign_config": { "type": "string" },
+      "command": { "type": "array", "items": { "type": "string" } },
+      "n_designs_accepted": { "type": "integer" },
+      "designs": { "type": "array", "items": { "type": "object" } },
+      "trajectory_structures": { "type": "array", "items": { "type": "string" } },
+      "ranked_csv": { "type": "string" },
+      "device": { "type": "string" },
+      "inference_executed": { "type": "boolean" }
+    }
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "description": "Run BoltzGen all-atom generative binder design and SolubleMPNN/BoltzIF inverse folding from a YAML target specification.",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "design_spec_yaml": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Inline BoltzGen design specification YAML text. Mutually exclusive with design_spec."
+      },
+      "design_spec": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Path to a BoltzGen design specification YAML file. Mutually exclusive with design_spec_yaml."
+      },
+      "protocol": {
+        "type": "string",
+        "enum": [
+          "protein-anything",
+          "peptide-anything",
+          "protein-small_molecule",
+          "nanobody-anything",
+          "antibody-anything",
+          "protein-redesign"
+        ],
+        "default": "protein-anything",
+        "description": "BoltzGen design protocol preset."
+      },
+      "num_designs": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 1,
+        "description": "Number of intermediate diffusion designs to generate."
+      },
+      "budget": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 1,
+        "description": "Number of final diversity-optimized designs to select."
+      },
+      "steps": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "enum": [
+            "design",
+            "inverse_folding",
+            "design_folding",
+            "folding",
+            "affinity",
+            "esmfold2_scoring",
+            "analysis",
+            "filtering"
+          ]
+        },
+        "default": [
+          "design",
+          "inverse_folding"
+        ],
+        "description": "Pipeline steps to execute (defaults to design + inverse_folding for CUDA 12.x / CPU compatibility)."
+      },
+      "sampling_steps": {
+        "type": "integer",
+        "minimum": 5,
+        "maximum": 500,
+        "description": "Optional diffusion sampling steps override for design/folding steps."
+      },
+      "recycling_steps": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "description": "Optional pairformer recycling steps override for design/folding steps."
+      },
+      "reuse": {
+        "type": "boolean",
+        "default": false,
+        "description": "Reuse existing intermediate results in out_dir."
+      },
+      "out_dir": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Optional directory where BoltzGen outputs are written. Uses a managed temp directory if omitted."
+      },
+      "cache_dir": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Optional model/dataset cache directory. Defaults to $BOLTZGEN_CACHE or $BOLTZGEN_DATA."
+      },
+      "device": {
+        "type": "string",
+        "enum": [
+          "cpu",
+          "cuda",
+          "auto"
+        ],
+        "default": "auto",
+        "description": "Compute device. Explicit 'cuda' fails if unavailable; 'auto' prefers CUDA if visible."
+      }
+    },
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "model",
+      "protocol",
+      "device",
+      "steps",
+      "num_designs",
+      "budget",
+      "design_count",
+      "residue_count",
+      "cif",
+      "designs",
+      "output_dir",
+      "command"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "model": {
+        "type": "string"
+      },
+      "protocol": {
+        "type": "string"
+      },
+      "device": {
+        "type": "string",
+        "enum": [
+          "cpu",
+          "cuda"
+        ]
+      },
+      "steps": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "num_designs": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "budget": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "design_count": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "residue_count": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "cif": {
+        "type": "string",
+        "minLength": 1
+      },
+      "designs": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "path",
+            "filename",
+            "residue_count",
+            "cif_preview"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "filename": {
+              "type": "string"
+            },
+            "residue_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "cif_preview": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "metrics_csv": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "output_dir": {
+        "type": "string"
+      },
+      "command": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "binaries": [
+    "boltzgen"
+  ],
+  "assets": []
+}

@@ -1,0 +1,28 @@
+# BoltzGen runtime requirements (Python >= 3.11)
+# Upstream package: https://github.com/HannesStark/boltzgen
+numpy>=2.0.2,<2.5
+numba>=0.61.0,<0.66
+matplotlib
+hydride
+biotite
+pydssp
+logomaker
+gemmi>=0.6.5
+torch>=2.4.1
+scikit-learn
+hydra-core
+edit_distance
+pytorch-lightning
+rdkit
+pandas
+pdbeccdutils
+einx
+einops
+mashumaro
+nvidia-ml-py>=12.535.133
+cuequivariance_ops_cu12>=0.5.0
+cuequivariance_ops_torch_cu12>=0.5.0
+cuequivariance_torch>=0.5.0
+huggingface_hub
+biopython
+uv>=0.12.3,<0.13

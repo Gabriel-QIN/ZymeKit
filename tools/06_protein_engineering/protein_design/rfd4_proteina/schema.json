@@ -1,0 +1,85 @@
+{
+  "description": "All-atom biomolecular structure design (monomers, motif scaffolding, and ligand/protein binders) using RFD4-Proteina flow matching.",
+  "binaries": ["rfd4-generate"],
+  "assets": ["config.json", "model.safetensors"],
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "contig": {
+        "type": ["string", "null"],
+        "description": "RFD4 contig specification (e.g. '50-50' for a 50-aa monomer or '80-120,/0,L1-1' for ligand binder design)."
+      },
+      "design_name": {
+        "type": "string",
+        "default": "design",
+        "description": "Identifier for the design specification."
+      },
+      "input_structure": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional path to an input PDB/mmCIF structure for motif scaffolding or binder conditioning."
+      },
+      "conditions": {
+        "type": ["object", "null"],
+        "default": null,
+        "description": "Optional RFD4 C_SEQ / C_CRD conditioning dictionary."
+      },
+      "inputs_json": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional path to a prebuilt RFD4 JSON/YAML/CIF input specification."
+      },
+      "inference_experiment": {
+        "type": "string",
+        "default": "quickstart",
+        "description": "Hydra inference_experiment preset (e.g. 'quickstart', 'sm_binder_hbond_search')."
+      },
+      "num_replicates": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1,
+        "description": "Number of design replicates to generate."
+      },
+      "batch_size": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1,
+        "description": "Inference batch size."
+      },
+      "seed": {
+        "type": "integer",
+        "default": 42,
+        "description": "Random seed."
+      },
+      "out_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional output directory for generated structures."
+      },
+      "ckpt_path": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional directory containing config.json and model.safetensors."
+      },
+      "device": {
+        "type": "string",
+        "enum": ["cuda", "auto"],
+        "default": "cuda"
+      }
+    },
+    "additionalProperties": false
+  },
+  "outputs": {
+    "type": "object",
+    "required": ["inference_experiment", "out_dir", "generated_structures", "num_structures", "seed", "device", "inference_executed"],
+    "properties": {
+      "inference_experiment": {"type": "string"},
+      "out_dir": {"type": "string"},
+      "generated_structures": {"type": "array", "items": {"type": "string"}},
+      "num_structures": {"type": "integer"},
+      "seed": {"type": "integer"},
+      "device": {"type": "string"},
+      "inference_executed": {"type": "boolean"}
+    }
+  }
+}

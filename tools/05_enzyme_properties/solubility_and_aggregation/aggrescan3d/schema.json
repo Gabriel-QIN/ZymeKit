@@ -1,0 +1,82 @@
+{
+  "description": "Compute structure-based protein aggregation propensity scores (A3D) in static mode using the Python 3 port of Aggrescan3D (aggrescan3d_py3) and bundled FreeSASA.",
+  "inputs": {
+    "type": "object",
+    "required": ["pdb_path"],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": ["predict"],
+        "default": "predict",
+        "description": "Run static-mode Aggrescan3D scoring on a PDB structure."
+      },
+      "pdb_path": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Path to the input PDB file (absolute, relative to cwd, or relative to the toolkit directory)."
+      },
+      "chain": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional single-character chain ID to score (e.g. 'A'). If null, all chains are scored."
+      },
+      "distance": {
+        "type": "number",
+        "minimum": 1.0,
+        "maximum": 30.0,
+        "default": 10.0,
+        "description": "Spatial aggregation sphere radius in Angstroms (upstream -D flag)."
+      },
+      "ph": {
+        "type": ["number", "null"],
+        "exclusiveMinimum": 0.0,
+        "maximum": 14.0,
+        "default": null,
+        "description": "Optional pH value in (0, 14] to enable the pH-dependent A3D scoring scale (upstream -ph flag)."
+      },
+      "output_dir": {
+        "type": ["string", "null"],
+        "default": null,
+        "description": "Optional directory where Aggrescan3D artifacts (A3D.csv, A3D_summary.json, output.pdb, plots) are saved."
+      }
+    }
+  },
+  "outputs": {
+    "type": "object",
+    "required": [
+      "operation",
+      "backend",
+      "inference_executed",
+      "pdb_path",
+      "chain",
+      "distance",
+      "ph",
+      "residue_count",
+      "summary",
+      "top_aggregation_prone",
+      "residues",
+      "output_dir",
+      "output_pdb",
+      "output_csv"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "operation": {"type": "string", "const": "predict"},
+      "backend": {"type": "string"},
+      "inference_executed": {"type": "boolean", "const": true},
+      "pdb_path": {"type": "string"},
+      "chain": {"type": "string"},
+      "distance": {"type": "number"},
+      "ph": {"type": ["number", "null"]},
+      "residue_count": {"type": "integer", "minimum": 1},
+      "summary": {"type": "object"},
+      "top_aggregation_prone": {"type": "array"},
+      "residues": {"type": "array"},
+      "output_dir": {"type": ["string", "null"]},
+      "output_pdb": {"type": ["string", "null"]},
+      "output_csv": {"type": ["string", "null"]}
+    }
+  },
+  "assets": []
+}
